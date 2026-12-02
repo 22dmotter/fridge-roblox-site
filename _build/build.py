@@ -216,6 +216,7 @@ nav.main .nav-dd-panel a:hover,nav.main .nav-dd-panel a:focus-visible,nav.main .
 .game-icon:hover,.game-icon:focus-visible{color:var(--acc)}
 .game-icon:hover .game-icon-art,.game-icon:focus-visible .game-icon-art{border-color:var(--acc);transform:translateY(-2px)}
 .game-icon-art{display:block;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .15s,border-color .15s}
+.game-icon-meta{display:block;font-size:.72rem;color:var(--mut);font-weight:600}
 .game-icon-art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .game-icon-ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--ph,var(--acc)),var(--accd));color:var(--ink);font-weight:800;font-size:clamp(1.1rem,3.4vw,1.55rem);letter-spacing:.04em}
 .game-icon-name{font-weight:700;font-size:.82rem;line-height:1.25;max-width:100%;hyphens:auto}
@@ -456,7 +457,7 @@ def _asset_ver():
     import hashlib
     return hashlib.md5((minify_css(CSS)+JS).encode()).hexdigest()[:8]
 
-def head(title, desc, path, og_type="website", image=None, image_alt=None, extra_ld=None, prefix=""):
+def head(title, desc, path, og_type="website", image=None, image_alt=None, extra_ld=None, prefix="", robots="index,follow,max-image-preview:large"):
     url = BASE + ("" if path=="index.html" else path)
     image = image or BASE + "assets/og-default.png"
     image_alt = image_alt or "Fridge Roblox guides and codes hub"
@@ -475,7 +476,7 @@ def head(title, desc, path, og_type="website", image=None, image_alt=None, extra
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#ffb020">
 <meta property="og:site_name" content="Fridge">
 <meta property="og:locale" content="en_US">
@@ -524,7 +525,7 @@ def footer(prefix=""):
 <div><h2>Latest guides</h2><ul>{latest}</ul></div>
 <div><h2>Categories</h2><ul>{cats}<li><a href="{prefix}games.html">Games</a></li><li><a href="{prefix}about.html">About Fridge</a></li><li><a href="{prefix}sitemap.xml">Sitemap</a></li></ul></div>
 </div><div class="wrap legal">
-<p class="legal-nav"><a href="{prefix}privacy-policy.html">Privacy Policy</a><a href="{prefix}terms.html">Terms of Use</a><a href="{prefix}contact.html">Contact</a><a href="{prefix}about.html">About</a></p>
+<p class="legal-nav"><a href="{prefix}privacy-policy.html">Privacy Policy</a><a href="{prefix}terms.html">Terms of Use</a><a href="{prefix}disclaimer.html">Disclaimer</a><a href="{prefix}contact.html">Contact</a><a href="{prefix}about.html">About</a></p>
 <p class="small">Site email: {email_link()}</p>
 <p class="small disclosure"><strong>Disclosure:</strong> This site may display advertisements, including ads served by Google. Links to third-party tools such as ExoPanda are provided for context and are not sponsored unless a page says otherwise. We are not affiliated with those vendors or with Roblox Corporation.</p>
 <p class="small">If you are in the EEA, the UK or Switzerland, Google requires a Google-certified consent management platform before personalized ads can be shown. We have not added an unofficial cookie banner. After AdSense approval, the operator intends to enable Google's Privacy &amp; messaging GDPR (and applicable US state) messages. See the <a href="{prefix}privacy-policy.html">Privacy Policy</a> for cookies, ads and your choices.</p>
@@ -577,7 +578,6 @@ PLACEHOLDER = """<!-- YOUTUBE EMBED PLACEHOLDER: no matching Fridge video yet.
      When a video exists, add ("VIDEO_ID", "Video title") to this guide's videos=[...] list in _build/g/
      and replace {VIDEO_PLACEHOLDER} in the body with {VIDEO0}, then run python3 _build/build.py.
      Raw HTML alternative: copy any <div class="yt" data-id="VIDEO_ID_HERE"> block from another guide. -->
-<p class="small"><strong>No matching Fridge video yet.</strong> The written guide above is complete on its own. <a class="yt-sub" href="https://www.youtube.com/@Fridgetherealone?sub_confirmation=1" rel="noopener" target="_blank">Subscribe on YouTube</a> if you want to catch a video version later.</p>
 <!-- /YOUTUBE EMBED PLACEHOLDER -->"""
 
 SHORT_PLACEHOLDER = """<!-- YOUTUBE SHORTS EMBED SLOT (9:16): no matching Fridge Short yet.
@@ -617,11 +617,15 @@ def write(path, s):
     with open(os.path.join(OUT, path), "w") as f: f.write(s)
 
 ORG = {"@type":"Organization","name":"Fridge","url":BASE,"logo":BASE+"assets/apple-touch-icon.png","sameAs":[YT]}
-PERSON = {"@type":"Person","name":"Fridge","url":BASE+"about.html","sameAs":[YT]}
+PERSON = {"@type":"Person","name":"Daniel Motter","alternateName":"Fridge","url":BASE+"about.html","jobTitle":"Roblox YouTube creator","sameAs":[YT]}
 
-def page(path, title, desc, crumbs_items, body, active=None, og_type="website", image=None, image_alt=None, ld=None):
+# Pages written with robots="noindex,follow" stay reachable for readers but are left out of the sitemap.
+NOINDEX = set()
+def page(path, title, desc, crumbs_items, body, active=None, og_type="website", image=None, image_alt=None, ld=None, robots=None):
     ld = (ld or []) + [bc_ld(crumbs_items, path)]
-    return head(title, desc, path, og_type, image, image_alt, ld) + header(active or path) + body.replace("{CRUMBS}", bc_html(crumbs_items)) + footer()
+    if robots and "noindex" in robots:
+        NOINDEX.add(path)
+    return head(title, desc, path, og_type, image, image_alt, ld, robots=robots or "index,follow,max-image-preview:large") + header(active or path) + body.replace("{CRUMBS}", bc_html(crumbs_items)) + footer()
 
 # working-code counts per codes page (from each page's verified table); None = game has no code system
 CODE_COUNTS = {"steal-an-egg-codes":None,"blox-fruits-codes":24,"rivals-codes":8,"99-nights-in-the-forest-codes":3,"jujutsu-shenanigans-codes":1,
@@ -652,10 +656,10 @@ for g in guides:
     body = body.replace("{VIDEO_PLACEHOLDER}", PLACEHOLDER)
     body = body.replace("{SHORT_PLACEHOLDER}", SHORT_PLACEHOLDER)
     if "{CODES_TABLE}" in body: body = body.replace("{CODES_TABLE}", codes_table())
-    if g.get("chapters"):
+    if g.get("chapters") and (g["videos"] or g.get("shorts")):
         ch = "".join(f'<li><span class="ts">{esc(ts)}</span> <a href="#{an}">{esc(t)}</a></li>' for ts,t,an in g["chapters"])
         body = body.replace("{CHAPTERS}", f"""<!-- VIDEO CHAPTERS: suggested YouTube chapter timestamps for the matching Fridge video. Each chapter maps to the linked section below; paste them into the video description as "0:00 Title" lines. -->
-<section class="chapters" aria-labelledby="chap-h"><h2 id="chap-h">Video Chapters</h2><p class="small">Planned segments for the matching Fridge video. Each one jumps to the section it covers, so you can read along or skip ahead.</p><ol>{ch}</ol></section>""")
+<section class="chapters" aria-labelledby="chap-h"><h2 id="chap-h">Video Chapters</h2><p class="small">Segments of the Fridge video on this page. Each one jumps to the section it covers, so you can read along or skip ahead.</p><ol>{ch}</ol></section>""")
     body = body.replace("{CHAPTERS}", "")
     h2s = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
     toc = "".join(f'<li><a href="#{i}">{re.sub("<[^>]+>","",t)}</a></li>' for i,t in h2s) + '<li><a href="#faq">FAQ</a></li>'
@@ -686,7 +690,7 @@ for g in guides:
 <header>
 <a class="tag" href="{catp}">{g['cat']}</a>
 <h1>{esc(g['h1'])}</h1>
-<p class="updated">By <a href="about.html">Fridge</a> · Published <time datetime="{g['date']}">{human(g['date'])}</time> · <strong>Last updated: <time datetime="{TODAY}">{MOD_HUMAN}</time></strong></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Published <time datetime="{g['date']}">{human(g['date'])}</time> · <strong>Last updated: <time datetime="{TODAY}">{MOD_HUMAN}</time></strong></p>
 </header>
 {body}
 {sources_html}
@@ -971,6 +975,8 @@ def _build_game_catalog():
             "img": img,
             "img_alt": img_alt or f"{name} icon",
             "initials": _game_initials(name),
+            "count": len(pages),
+            "kinds": sorted({("codes" if x["cat"] == "Codes" else "guides") for x in pages}),
             "color": _game_icon_color(name),
         })
     pin = {n: i for i, n in enumerate(GAME_ORDER)}
@@ -990,7 +996,9 @@ def game_icon(item):
             f'<span class="game-icon-art game-icon-ph" style="--ph:{item["color"]}" aria-hidden="true">'
             f'{esc(item["initials"])}</span>'
         )
-    return f'<a class="game-icon" href="{item["hub"]}" title="{name}">{art}<span class="game-icon-name">{name}</span></a>'
+    n = item.get("count", 0)
+    meta = f'<small class="game-icon-meta">{n} page{"s" if n != 1 else ""}</small>' if n else ""
+    return f'<a class="game-icon" href="{item["hub"]}" title="{name}">{art}<span class="game-icon-name">{name}</span>{meta}</a>'
 
 _all_games = _build_game_catalog()
 _games_title = "Games | Roblox Guides and Codes"
@@ -1002,12 +1010,26 @@ _games_ld = [
      ]}},
 ]
 _games_og = BASE + "assets/thumbs/the-forge-races-guide.png"
-_icon_grid = "".join(game_icon(it) for it in _all_games)
+_HUB_NAMES = ("The Forge", "Fisch")
+_hub_grid = "".join(game_icon(it) for it in _all_games if it["name"] in _HUB_NAMES)
+_guide_games = [it for it in _all_games if it["name"] not in _HUB_NAMES and "guides" in it["kinds"]]
+_code_games = [it for it in _all_games if it["name"] not in _HUB_NAMES and "guides" not in it["kinds"]]
 _games_body = (
     '<div class="wrap games-page">{CRUMBS}'
-    "<h1>Games</h1>"
-    f'<div class="game-icons">{_icon_grid}</div>'
-    '<p class="small">Game icons © their Roblox developers.</p>'
+    "<h1>Roblox Games on Roblox Guides</h1>"
+    f'<p class="lead">Every game below links to at least one real page on this site. {len(_all_games)} games are covered in total. '
+    'The Forge and Fisch have full game hubs; the other games have a walkthrough, a codes page, or both. '
+    'Codes pages list a code as working only when two independent sources agree, and they say so plainly when a game has no code system.</p>'
+    '<h2 id="hubs">Game hubs</h2>'
+    '<p>Hubs collect every page for one game: codes, walkthroughs and reference lists such as The Forge ores list.</p>'
+    f'<div class="game-icons">{_hub_grid}</div>'
+    '<h2 id="guides">Games with walkthroughs</h2>'
+    '<p>These games have at least one written guide based on a Fridge video or on checked sources, usually alongside a codes page.</p>'
+    f'<div class="game-icons">{"".join(game_icon(it) for it in _guide_games)}</div>'
+    '<h2 id="codes">Games with a codes page</h2>'
+    '<p>These games currently have a codes page only. Each page shows when it was last checked and which sources were used.</p>'
+    f'<div class="game-icons">{"".join(game_icon(it) for it in _code_games)}</div>'
+    '<p class="small">Game icons © their Roblox developers. Not affiliated with Roblox Corporation or any game studio.</p>'
     "</div>"
 )
 write("games.html", page(
@@ -1023,7 +1045,7 @@ write("games.html", page(
 ))
 
 # ---------- Games placeholder hubs ----------
-_forge_hub_desc = "Find Roblox The Forge codes and existing walkthroughs on Roblox Guides. This game hub is a placeholder while we build it out. Open the pages now!"
+_forge_hub_desc = "Roblox The Forge hub: a two-source ores list with 114 ores, a codes page, and walkthroughs for forging, races, pickaxes and money. Open the hub now!"
 _forge_cards = []
 for _slug in ("the-forge-codes", "the-forge-beginners-guide", "the-forge-forging-guide", "the-forge-races-guide"):
     if _slug not in BY:
@@ -1038,22 +1060,22 @@ _ORE_PAGE_COUNT = len(json.load(open(os.path.join(os.path.dirname(os.path.abspat
 _forge_wiki_cats = f"""
 
 <div class="wiki-cats" role="list">
-<a class="wiki-cat" role="listitem" href="the-forge-ores.html">Ores<small>{_ORE_PAGE_COUNT} ore pages</small></a>
-<div class="wiki-cat is-soon" role="listitem">Weapons<small>Coming soon</small></div>
-<div class="wiki-cat is-soon" role="listitem">Armor<small>Coming soon</small></div>
-<div class="wiki-cat is-soon" role="listitem">Pickaxes<small>Coming soon</small></div>
-<div class="wiki-cat is-soon" role="listitem">Races<small>Coming soon</small></div>
-<div class="wiki-cat is-soon" role="listitem">Runes<small>Coming soon</small></div>
+<a class="wiki-cat" role="listitem" href="the-forge-ores.html">Ores<small>{_ORE_PAGE_COUNT} ores</small></a>
+<a class="wiki-cat" role="listitem" href="the-forge-races-guide.html">Races<small>Guide</small></a>
+<a class="wiki-cat" role="listitem" href="the-forge-pickaxe-progression.html">Pickaxes<small>Guide</small></a>
+<a class="wiki-cat" role="listitem" href="the-forge-runes-guide.html">Runes<small>Guide</small></a>
+<a class="wiki-cat" role="listitem" href="the-forge-armor-guide.html">Armor<small>Guide</small></a>
+<a class="wiki-cat" role="listitem" href="the-forge-codes.html">Codes<small>Codes page</small></a>
 </div>"""
 _forge_body = f"""<div class="wrap">{{CRUMBS}}
 <article>
 <h1>Roblox The Forge</h1>
 <p class="updated"><strong>Last updated: <time datetime="{TODAY}">{MOD_HUMAN}</time></strong></p>
-<p>This is the Roblox The Forge hub on Roblox Guides. Use it to jump to codes, walkthroughs, and the ores wiki.</p>
+<p>This is the Roblox The Forge hub on Roblox Guides, the written companion to Fridge's The Forge videos. Use it to jump to the ores list, codes, and the walkthroughs already on the site. Every ore stat on the ores list was checked against at least two independent sources; where sources disagree, the list shows a dash and explains why instead of guessing.</p>
 <h2 id="wiki">The Forge Wiki</h2>
 <p>The ores wiki now covers 114 confirmed ores, from Stonewake's Cross through Goblin Cave, Frostspire Expanse, The Peak, Raven Cave, Bamboo Forest, and the Holy Tree, with official icons and two-source stats.</p>
 {_forge_wiki_cats}
-<p>A fuller game hub will still grow here. For now, start with the ores list, The Forge codes, the Guides category, and the walkthroughs already on the site.</p>
+<p>New players should start with the <a href="the-forge-beginners-guide.html">beginner guide</a>, then the <a href="the-forge-forging-guide.html">forging guide</a> and <a href="the-forge-money-guide.html">money guide</a>. Planned next: weapons and a fuller armor list, added only once each entry has two agreeing sources.</p>
 <div class="grid">{_guides_card}{''.join(_forge_cards)}</div>
 </article>
 </div>"""
@@ -1076,7 +1098,7 @@ import fischwikilib
 _FISCH_WIKI_PATHS, _FISCH_CHECKED = fischwikilib.write_pages(page, write, BASE, ORG, PERSON)
 _FISCH_CHECKED_HUMAN = "November 16, 2026"
 _fisch_title = "Roblox Fisch Hub | Wiki and Guides"
-_fisch_desc = "Roblox Fisch is a fishing adventure published by the Fisching group. This hub has the official game link and wiki categories coming soon. Open the hub!"
+_fisch_desc = "Roblox Fisch hub: a fishing adventure by the Fisching group, with two-source checked codes, the AFK macro video guide and the official game link. Open it!"
 if not (140 <= len(_fisch_desc) <= 160) or len(_fisch_title) > 60:
     raise SystemExit(f"Fisch hub SEO T {len(_fisch_title)} D {len(_fisch_desc)}")
 _fisch_icon = BASE + _file_ver("assets/game-icons/fisch.webp")
@@ -1094,8 +1116,9 @@ _fisch_body = f"""<div class="wrap">{{CRUMBS}}
 <p>Play the official experience on <a href="https://www.roblox.com/games/16732694052/Fisch" rel="noopener" target="_blank">Roblox: Fisch</a>. This page is the Fisch hub on <a href="games.html">Roblox Guides</a>.</p>
 <p class="small">Game icon © Fisching, via Roblox. We do not hotlink the live CDN file; the copy on this site was downloaded from the official 512×512 Roblox thumbnail.</p>
 <h2 id="wiki">Fisch Wiki</h2>
-<p>These category cards follow the Official Fisch Wiki (fischipedia.org) main-page navigation and Popular sidebar, checked {_FISCH_CHECKED_HUMAN}. Item pages are not on this site yet, so every category is marked coming soon.</p>
+<p>Fisch pages on this site so far are the checked codes list and the macro guide. Categories follow the Official Fisch Wiki (fischipedia.org) navigation, checked {_FISCH_CHECKED_HUMAN}.</p>
 {fischwikilib.wiki_cats_html()}
+<p class="small">Planned: {", ".join(fischwikilib.planned_names())}. Each will be added only when its entries can be checked against two sources.</p>
 <p>Working codes are on the <a href="fisch-codes.html">Fisch codes</a> guide, last checked November 16, 2026. The <a href="fisch-macro.html">Fisch macro</a> page pairs Fridge's November 16, 2026 AFK macro video with unofficial auto-fishing tools and the ban risk; it is not an official Fisch feature.</p>
 <div class="grid">{_fisch_codes_card}{_fisch_macro_card}</div>
 <h2 id="src-h">Sources</h2>
@@ -1123,10 +1146,14 @@ write("roblox-fisch.html", page(
 
 
 # ---------- about / legal ----------
-from legalpages import privacy_body, terms_body, contact_body, about_body
+from legalpages import privacy_body, terms_body, contact_body, about_body, disclaimer_body
 
 def write_legal(path, title, desc, crumb, body, page_type="WebPage"):
-    ld = [{"@context":"https://schema.org","@type":page_type,"name":title.split("|")[0].strip(),"url":BASE+path,"dateModified":TODAY,"publisher":ORG}]
+    ld = [{"@context":"https://schema.org","@type":page_type,"name":title.split("|")[0].strip(),"url":BASE+path,"dateModified":"2026-12-01","publisher":ORG}]
+    if path == "about.html":
+        ld[0]["mainEntity"] = {**PERSON, "@context":"https://schema.org", "description":"Independent Roblox creator since August 2025 who runs the Fridge YouTube channel and Roblox Guides.",
+                               "homeLocation":{"@type":"Place","name":"Georgia, United States"}}
+        ld.append({"@context":"https://schema.org","@type":"Organization","name":"Roblox Guides","alternateName":"Fridge","url":BASE,"logo":BASE+"assets/apple-touch-icon.png","founder":{"@type":"Person","name":"Daniel Motter"},"sameAs":[YT]})
     write(path, page(path, title, desc, [("Home","index.html"),(crumb,path)], body, active="about.html" if path=="about.html" else path, ld=ld))
 
 ab_ld_name = "About Roblox Guides and Fridge"
@@ -1142,15 +1169,18 @@ write_legal("terms.html",
     "Terms of Use | Roblox Guides",
     "Terms of Use for Roblox Guides: informational content, editorial rules, third-party links, ads, and unofficial-tool disclaimers. Read the terms today!",
     "Terms of Use", terms_body())
+write_legal("disclaimer.html",
+    "Disclaimer | Roblox Guides (Not Affiliated with Roblox)",
+    "Roblox Guides is an independent fan site, not affiliated with Roblox. How codes are checked, the risks of macros, ads and external links. Read it first!",
+    "Disclaimer", disclaimer_body())
 write_legal("contact.html",
     "Contact Roblox Guides | Fridge on YouTube",
-    "Contact Roblox Guides through the Fridge YouTube channel. Use it for corrections, privacy requests or feedback — no personal email is published here. Reach out!",
+    "Contact Roblox Guides by email for corrections, expired codes, privacy requests or feedback, or reach Fridge on YouTube. The address is on this page!",
     "Contact", contact_body())
 
 # ---------- 404 (absolute paths so it works at any depth) ----------
 P = "/"
-nf = head("Page Not Found (404) | Fridge Roblox Guides", "This page doesn't exist or has moved. Search Fridge's Roblox guides or jump to the latest codes for Steal an Egg, Anime Dice and Huzz Valley right here.", "404.html", prefix=P, extra_ld=[bc_ld([("Home","index.html"),("Page not found","404.html")])])
-nf = nf.replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,follow">')
+nf = head("Page Not Found (404) | Fridge Roblox Guides", "This page doesn't exist or has moved. Search Fridge's Roblox guides or jump to the latest codes for Steal an Egg, Anime Dice and Huzz Valley right here.", "404.html", prefix=P, extra_ld=[bc_ld([("Home","index.html"),("Page not found","404.html")])], robots="noindex,follow")
 nf += header("", prefix=P) + f"""<div class="wrap">{bc_html([("Home",P+"index.html"),("Page not found","")])}
 <section class="notfound"><h1>404</h1><h2>This page melted.</h2><p>The guide you're looking for doesn't exist or has moved. Try a search or pick a popular guide below.</p>
 <form action="{P}guides.html" method="get" role="search" class="searchbox" style="max-width:520px;margin:20px auto"><label class="skip" for="nf-q">Search guides</label><input id="nf-q" name="q" type="search" placeholder="Search guides…"></form>
@@ -1159,10 +1189,11 @@ nf += header("", prefix=P) + f"""<div class="wrap">{bc_html([("Home",P+"index.ht
 write("404.html", nf)
 
 # ---------- sitemap / robots ----------
-urls = [("",TODAY,"1.0","daily"),("guides.html",TODAY,"0.9","daily"),("games.html",TODAY,"0.8","weekly"),("about.html",TODAY,"0.5","monthly"),("privacy-policy.html",TODAY,"0.5","yearly"),("terms.html",TODAY,"0.5","yearly"),("contact.html",TODAY,"0.5","yearly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_CHECKED,"0.7","weekly")] + \
+urls = [("",TODAY,"1.0","daily"),("guides.html",TODAY,"0.9","daily"),("games.html",TODAY,"0.8","weekly"),("about.html",TODAY,"0.5","monthly"),("privacy-policy.html",TODAY,"0.5","yearly"),("terms.html",TODAY,"0.5","yearly"),("contact.html",TODAY,"0.5","yearly"),("disclaimer.html",TODAY,"0.5","yearly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_CHECKED,"0.7","weekly")] + \
        [(v[0],TODAY,"0.7","weekly") for v in CATS.values()] + [(g["slug"]+".html",TODAY,"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, _FISCH_CHECKED, "0.7", "weekly") for p in _FISCH_WIKI_PATHS]
+urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u,d,p,c in urls) + "</urlset>\n"
 write("sitemap.xml", sm)

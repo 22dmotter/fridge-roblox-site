@@ -19,6 +19,17 @@ GUIDE_LABELS = {
     "the-forge-raven-cave": "Raven Cave guide",
 }
 
+INDEX_MIN_PROSE = 250
+
+
+def prose_words(item):
+    """Words in the item's own written prose (lead, how to get, uses), excluding tables and template text."""
+    import re as _re
+    txt = " ".join(item.get(k) or "" for k in ("lead", "how_to_get", "uses"))
+    txt = html.unescape(_re.sub(r"<[^>]+>", " ", txt))
+    return len(_re.findall(r"[A-Za-z0-9][\w'’.-]*", txt))
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -478,9 +489,14 @@ def write_pages(page, write, BASE, ORG, PERSON):
     ))
     paths.append(list_path)
 
+    noindexed = []
     for item in items:
         path = item["slug"] + ".html"
         _check_seo(item["title"], item["desc"], path)
+        # Ore pages share one template (infobox, stat table, related ores). Only index an
+        # ore page once its own written prose reaches INDEX_MIN_PROSE words; until then the
+        # ores list is the indexed page and the item page stays reachable as noindex,follow.
+        indexable = prose_words(item) >= INDEX_MIN_PROSE
         crumbs = [
             ("Home", "index.html"),
             ("Games", "games.html"),
@@ -499,8 +515,13 @@ def write_pages(page, write, BASE, ORG, PERSON):
             image=BASE + item["image"],
             image_alt=f"{item['name']} item icon from The Forge Wiki",
             ld=_item_ld(item, BASE, ORG, PERSON),
+            robots=None if indexable else "noindex,follow",
         ))
-        paths.append(path)
+        if indexable:
+            paths.append(path)
+        else:
+            noindexed.append(path)
         print("wiki", path, "T", len(item["title"]), "D", len(item["desc"]))
     print("wiki", list_path, "T", len(list_title), "D", len(list_desc))
+    print(f"wiki ores: {len(paths) - 1} indexed item pages, {len(noindexed)} noindex (prose < {INDEX_MIN_PROSE} words)")
     return paths, CHECKED

@@ -161,16 +161,23 @@ def validate_site(out_dir, base="https://robloxguides.org/"):
         path = urlparse(loc).path or "/"
         sm_files.add("index.html" if path in ("/", "/index.html") else path.lstrip("/"))
     extra = sorted(p.name for p in pages if p.name not in sm_files)
-    unexpected = [n for n in extra if n not in expected_noindex]
+    # Any page left out of the sitemap must say noindex, so Google and the sitemap agree.
+    unexpected = []
+    for n in extra:
+        rm = ROBOTS_RE.search((out / n).read_text(encoding="utf-8"))
+        if n not in expected_noindex and not (rm and re.search(r"\bnoindex\b", rm.group(1), re.I)):
+            unexpected.append(n)
     if unexpected:
-        errors.append(f"HTML pages missing from sitemap (and not known noindex stubs): {unexpected}")
+        errors.append(f"HTML pages missing from sitemap without noindex: {unexpected}")
+    stats["noindex_not_in_sitemap"] = len(extra)
     stats["sitemap_pages_ok"] = sitemap_pages_ok
     stats["html_not_in_sitemap"] = extra
 
     print("JSON-LD / indexing audit")
     for k in ("html_pages", "jsonld_blocks", "breadcrumb_lists", "breadcrumb_items", "video_objects", "sitemap_urls", "sitemap_pages_ok"):
         print(f"  {k}: {stats[k]}")
-    print(f"  html_not_in_sitemap: {stats['html_not_in_sitemap']}")
+    print(f"  noindex_not_in_sitemap: {stats['noindex_not_in_sitemap']}")
+    print(f"  html_not_in_sitemap (non-ore): {[n for n in stats['html_not_in_sitemap'] if not n.endswith('-ore.html')]}")
     if errors:
         print(f"FAILED: {len(errors)} issue(s)")
         for e in errors:

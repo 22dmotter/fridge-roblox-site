@@ -57,7 +57,7 @@ def items_for(data, category_id):
 
 
 def wiki_cats_html(data=None):
-    """Hub category cards. Linked list pages appear only after a category has items."""
+    """Hub category cards for categories that have a live page. Empty categories are not shown as cards."""
     data = data or load_data()
     cards = []
     for cat in categories(data):
@@ -68,11 +68,14 @@ def wiki_cats_html(data=None):
             label = f"{n} page" if n == 1 else f"{n} pages"
             cards.append(f'<a class="wiki-cat" role="listitem" href="{esc(path)}">{name}<small>{esc(label)}</small></a>')
         elif cat.get("id") == "codes":
-            # Existing codes guide is live; other empty wiki categories stay coming-soon.
             cards.append(f'<a class="wiki-cat" role="listitem" href="fisch-codes.html">{name}<small>Working codes</small></a>')
-        else:
-            cards.append(f'<div class="wiki-cat is-soon" role="listitem">{name}<small>Coming soon</small></div>')
     return '<div class="wiki-cats" role="list">\n' + "\n".join(cards) + "\n</div>"
+
+
+def planned_names(data=None):
+    """Names of official-wiki categories that have no page on this site yet."""
+    data = data or load_data()
+    return [c["name"] for c in categories(data) if not items_for(data, c["id"]) and c.get("id") != "codes"]
 
 
 def _item_ld(item, BASE, ORG, PERSON):
