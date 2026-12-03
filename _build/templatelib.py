@@ -44,8 +44,14 @@ def takeaways(g):
     out = []
     for q, a in g.get("faq", [])[:4]:
         s = _sentences(a)
-        if s:
-            out.append(_html.escape(s[0]))
+        if not s:
+            continue
+        # Each takeaway must make sense on its own: keep the question, and add the next sentence
+        # when the first one is only a short answer such as "No." (Dec 3, 2026 thin-content audit).
+        ans = s[0]
+        if len(ans.split()) < 8 and len(s) > 1:
+            ans = ans + " " + s[1]
+        out.append(f"<strong>{_html.escape(q)}</strong> {_html.escape(ans)}")
     return out
 
 def takeaways_html(g):

@@ -70,7 +70,7 @@ body="""
 faq=[
 ("Are The Strongest Battlegrounds codes real?","The kill sound IDs are real Roblox audio IDs, but they aren't reward codes. They only work with the Kill Sound pass."),
 ("Does The Strongest Battlegrounds have codes?","Not reward codes. As of December 3, 2026, TSB has no redeem box. The codes people share are sound IDs for custom kill sounds."),
-("Are TSB kill sound codes free?","The IDs are free to copy, but you need the Kill Sound game pass (199 Robux) to use them."),
+("Are TSB kill sound codes free?","Copying an ID costs nothing. Playing it in a match is the part that needs the 199-Robux Kill Sound game pass."),
 ("How do you use kill sound IDs in TSB?","Open Settings, choose Customize Kill Sound, and enter a sound ID. You need the Kill Sound pass first."),
 ("When did the TSB Halloween event end?","The official listing ended November 22, 2026 at 9 PM ET (November 23, 02:00 UTC)."),
 ("Why doesn't my TSB sound ID work?","Some listed IDs aren't public audio or contain a typo. Use an ID that's been checked against Roblox's asset records."),

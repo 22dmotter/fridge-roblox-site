@@ -57,8 +57,7 @@ G = make(
     ]),
     sections=[
         ("why", "Why we feature ExoPanda for Fisch",
-         f"""{exo_cta()}
-<p>Plenty of Fisch macro pages exist, so here is the honest case for putting ExoPanda first, based on what is documented and not on a promise:</p>
+         f"""<p>Plenty of Fisch macro pages exist, so here is the honest case for putting ExoPanda first, based on what is documented and not on a promise:</p>
 <ul>
 <li><strong>It covers the whole fishing loop.</strong> ExoPanda's {a(EXO_FISCH, "Fisch guide")} lists auto cast, perfect cast, auto shake and auto reel, plus auto aquarium, auto totems and auto appraisal, all from one dashboard.</li>
 <li><strong>It is documented.</strong> ExoPanda publishes a setup guide, a troubleshooting guide and a page for each feature, all modified October 9, 2026. Most older Fisch scripts are a file and a forum thread.</li>

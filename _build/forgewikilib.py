@@ -232,7 +232,7 @@ def item_body(item, items, BASE):
 <header class="wiki-head">
 <p class="wiki-kicker"><a href="the-forge-ores.html">The Forge ores</a></p>
 <h1>{esc(item["h1"])}</h1>
-<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
 </header>
 <div class="wiki-main">
 <p class="lead">{item["lead"]}</p>
@@ -383,7 +383,7 @@ def list_body(data, items):
 <header>
 <p class="wiki-kicker"><a href="roblox-the-forge.html">The Forge</a></p>
 <h1>The Forge Ores: Stats and Locations</h1>
-<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
 </header>
 <p class="lead">This list covers every ore we could confirm with two or more sources across World 1 (Stonewake's Cross), World 2 (Forgotten Kingdom), Goblin Cave, World 3 (Frostspire Expanse), The Peak, Raven Cave, Bamboo Forest, and the Holy Tree, in official Forge Wiki list order. Every stat on these pages was checked against at least two sources on {CHECKED_HUMAN}. A dash (—) means we did not find two sources that agree.</p>
 {jump_nav}

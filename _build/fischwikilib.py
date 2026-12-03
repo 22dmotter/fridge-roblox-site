@@ -81,7 +81,7 @@ def load_baits():
 
 
 def _check_seo(title, desc, path):
-    if len(title) > 60:
+    if len(title) >= 60:
         raise SystemExit(f"SEO title too long ({len(title)}) for {path}: {title}")
     if not (140 <= len(desc) <= 160):
         raise SystemExit(f"SEO desc length {len(desc)} for {path}: {desc}")
@@ -181,11 +181,31 @@ def _rod_style(r):
     return f'--rarity:{esc(c)};--rarity-glow:{esc(c)}66'
 
 
+PASSIVE_MAX_WORDS = 14   # longer wiki sentences are not reproduced (copied-prose rule, Dec 3 2026 audit)
+
+
+def passive_rows(r):
+    """Confirmed passive effects as short (trigger, effect) facts for a table.
+    Returns (rows, n_long): lines whose trigger or effect is a long wiki sentence are counted, not copied."""
+    rows, n_long = [], 0
+    for x in r.get("passive") or []:
+        x = re.sub(r"\s+", " ", x).strip()
+        m = re.match(r"^(.{4,160}?):\s+(.+)$", x)
+        trig, eff = (m.group(1), m.group(2)) if m else ("Always active", x)
+        if len(eff.split()) > PASSIVE_MAX_WORDS or len(trig.split()) > 10:
+            n_long += 1
+            continue
+        rows.append((trig, eff.rstrip(".")))
+    return rows, n_long
+
+
 def _short_passive(r):
-    if r.get("passive"):
-        t = r["passive"][0]
-        t = re.sub(r"\s+", " ", t)
+    rows, n_long = passive_rows(r)
+    if rows:
+        t = rows[0][1] if rows[0][0] == "Always active" else f"{rows[0][0]}: {rows[0][1]}"
         return t if len(t) <= 70 else t[:67].rstrip() + "…"
+    if r.get("passive"):
+        return "Yes (see rod page)"
     return "None confirmed" if r.get("passive_unverified") else "No passive"
 
 
@@ -215,9 +235,9 @@ def rod_title(r):
               f"{n} Fisch: How to Get & Stats (2026)",
               f"{n} in Fisch: Stats & How to Get",
               f"{n} Fisch Guide (2026)"):
-        if len(t) <= 60:
+        if len(t) < 60:
             return t
-    return n[:52] + " (Fisch)"
+    return n[:50] + " (Fisch)"
 
 
 def rod_desc(r):
@@ -363,18 +383,15 @@ def _verify_block(r):
     items = []
     for n in r.get("stat_notes") or []:
         items.append(f"<li>{esc(n)} We show the value most sources agree on.</li>")
-    for t in r.get("passive_unverified") or []:
-        items.append(f"<li>Passive detail listed only by the Official Fisch Wiki (no second source matched it): {esc(t)}</li>")
-    other = r.get("passive_other") or []
-    if r.get("passive_unverified") and other:
-        for nm, t in other:
-            items.append(f"<li>For comparison, {esc(nm)} describes the passive as: “{esc(t[:400])}{'…' if len(t) > 400 else ''}”</li>")
+    nu = len(r.get("passive_unverified") or [])
+    if nu:
+        items.append(f"<li>{nu} passive detail{'s' if nu != 1 else ''} appear{'' if nu != 1 else 's'} only on the Official Fisch Wiki. No second source confirmed {'them' if nu != 1 else 'it'}, so {'they are' if nu != 1 else 'it is'} left out of this page.</li>")
     if r.get("recipe") and r["recipe"].get("items") and r["name"] not in ("Wisdom Rod",):
         items.append(f"<li>Crafting recipe ({esc(', '.join(r['recipe']['items']))}) is as listed by the Official Fisch Wiki; we did not find a second source that lists the ingredient counts.</li>")
     unv = ("<h3>Unverified or disputed</h3><ul>" + "".join(items) + "</ul>") if items else "<p>No disputed values for this rod: every source we checked that lists it agrees.</p>"
     return (f"<h3>Confirmed</h3><p>Lure Speed, Luck, Control, Resilience and max weight were checked on {CHECKED_HUMAN} against the Official Fisch Wiki and {esc(agree) or 'other trackers'}. "
             "A stat is shown only when the Official Fisch Wiki and at least one other source agree; otherwise it is a dash (—). "
-            "Passive lines in the passive section were matched in at least one source besides the wiki.</p>" + unv)
+            "Passive effects in the passive table were matched in at least one source besides the wiki; long mechanic descriptions are summarized, not copied.</p>" + unv)
 
 
 def _faq(r, rods):
@@ -392,9 +409,12 @@ def _faq(r, rods):
             stat_bits.append(f"{lab} {f(s.get(key))}")
     faqs.append((f"What are the {n} stats in Fisch?", f"The {n} has " + ", ".join(stat_bits) + ", checked against two or more sources on " + CHECKED_HUMAN + "."))
     if r.get("passive"):
-        faqs.append((f"What does the {n} passive do?", g.get("passive") or ("Confirmed effects: " + "; ".join(r["passive"][:6]) + ".")))
+        prow, _nl = passive_rows(r)
+        auto = ("Confirmed effects: " + "; ".join((e if t == "Always active" else f"{t}: {e}") for t, e in prow[:6]) + ".") if prow else \
+               f"The {n} has a confirmed passive that changes how the catch plays out. The effects table on this page and the Official Fisch Wiki page linked in Sources cover the details."
+        faqs.append((f"What does the {n} passive do?", g.get("passive") or auto))
     else:
-        faqs.append((f"Does the {n} have a passive?", "No confirmed passive. " + ("The Official Fisch Wiki lists ability details that we could not match in a second source." if r.get("passive_unverified") else "Sources list no passive ability for it.")))
+        faqs.append((f"Does the {n} have a passive?", "No confirmed passive. " + ("The Official Fisch Wiki lists ability details that we could not match in a second source, so we leave them out." if r.get("passive_unverified") else "Sources list no passive ability for it.")))
     prev, nxt, on_path = _neighbors(r, rods)
     if on_path:
         faqs.append((f"Is the {n} good in Fisch?",
@@ -473,9 +493,18 @@ def rod_body(r, rods):
     if r.get("price_sources"):
         cost_p += f" The price matches across the Official Fisch Wiki and {esc(', '.join(r['price_sources']))}."
     if r.get("passive"):
-        plist = "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in r["passive"]) + "</ul>"
+        prow, n_long = passive_rows(r)
+        plist = ""
+        if prow:
+            plist = ('<div class="table-wrap"><table>'
+                     f"<caption>{esc(n)} passive effects (Official Fisch Wiki, matched in a second source, {CHECKED_HUMAN})</caption>"
+                     "<thead><tr><th scope='col'>When</th><th scope='col'>Effect</th></tr></thead><tbody>"
+                     + "".join(f"<tr><td>{esc(t)}</td><td>{esc(e)}</td></tr>" for t, e in prow) + "</tbody></table></div>")
+        if n_long:
+            plist += (f"<p>{'The passive also has' if prow else 'This passive has'} {n_long} longer mechanic description{'s' if n_long != 1 else ''}. "
+                      f'We don\'t reproduce that wording here; the <a href="{esc(r["wiki_url"])}" rel="noopener" target="_blank">Official Fisch Wiki page</a> explains {"them" if n_long != 1 else "it"} in full.</p>')
     else:
-        plist = "<p>No passive effect could be confirmed with two sources." + (" The details the Official Fisch Wiki lists are in the unverified section below." if r.get("passive_unverified") else " Sources list no passive ability for this rod.") + "</p>"
+        plist = "<p>No passive effect could be confirmed with two sources." + (" The Official Fisch Wiki lists details no second source matched, so they are left out." if r.get("passive_unverified") else " Sources list no passive ability for this rod.") + "</p>"
     passive_p = f"<p>{esc(g['passive'])}</p>" if g else ""
     who = (f'<h2 id="who">Is the {esc(n)} Good? Who It\'s For</h2><p>{esc(g["who"])}</p>' + (f'<h3>Where the {esc(n)} fits in progression</h3><p>{esc(g["fit"])}</p>' if g.get("fit") else "")) if g else ""
     tips = ('<h2 id="tips">' + esc(n) + ' Tips</h2><ul>' + "".join(f"<li>{esc(t)}</li>" for t in g["tips"]) + "</ul>") if g and g.get("tips") else ""
@@ -494,7 +523,7 @@ def rod_body(r, rods):
 <header class="wiki-head">
 <p class="wiki-kicker"><a href="{RODS_LIST}">Fisch rods</a></p>
 <h1>{esc(n)} in Fisch: How to Get It, Stats and Passive</h1>
-<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
 </header>
 <div class="wiki-main">
 <p class="lead">{intro}</p>
@@ -615,7 +644,7 @@ def list_body(rods):
 <header>
 <p class="wiki-kicker"><a href="{HUB}">Fisch</a></p>
 <h1>All Fisch Rods: Stats, Passives and How to Get Each</h1>
-<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
 </header>
 <p class="lead">Every obtainable rod in Roblox Fisch, grouped by how you get it, with its cost, location, Lure Speed, Luck, Control, Resilience, max weight and confirmed passive. Each stat was checked on {CHECKED_HUMAN} against the Official Fisch Wiki and at least one other tracker (Bloxodes, Pocket Tactics, game.guide or BloxGuidesGG). Tap any rod for a full page with how to get it step by step.</p>
 {nav}
@@ -686,7 +715,7 @@ def best_body(rods):
 <header>
 <p class="wiki-kicker"><a href="{RODS_LIST}">Fisch rods</a></p>
 <h1>Best Fisch Rods (2026): Rod Progression Tier List</h1>
-<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
 </header>
 <p class="lead">The best rod in Fisch right now is the Olympian Godbreaker or the Stellarwave Melody, the two endgame picks the Official Fisch Wiki's progression guide ends with. Until you can reach them, the best rod for you is the next one on the path below. This order is the one that the Official Fisch Wiki Progression Guide, Fisch Calculator (checked October 29, 2026) and How to Fisch (September 2026) agree on, and every stat comes from our two-source <a href="{RODS_LIST}">Fisch rods list</a>.</p>
 <nav class="wiki-world-nav" aria-label="Jump to a stage"><a class="wiki-world-jump" href="#early-game">Early</a><a class="wiki-world-jump" href="#mid-game">Mid</a><a class="wiki-world-jump" href="#late-game">Late</a><a class="wiki-world-jump" href="#endgame">Endgame</a><a class="wiki-world-jump" href="{RODS_LIST}">All rods</a></nav>
@@ -746,6 +775,33 @@ def _rc(color):
     return f"color:{c};font-weight:800"
 
 
+def _bait_guide(baits):
+    """Original how-to-choose section computed from the two-source bait stats above (no new facts)."""
+    def top(k, n=3, special=True):
+        v = [b for b in baits if b.get(k) is not None and (special or b["rarity"] != "Special")]
+        return sorted(v, key=lambda b: -b[k])[:n]
+    def names(lst, k):
+        return ", ".join(f"{b['name']} ({b[k]:g}%, {b['rarity']})" for b in lst)
+    neg_res = [b for b in baits if (b.get("resilience") or 0) < 0]
+    neg_lure = [b for b in baits if (b.get("lure") or 0) < 0]
+    neg_univ = [b for b in baits if (b.get("univ_luck") or 0) < 0]
+    rods = {r["name"]: r for r in load_rods()}
+    low = [r for r in rods.values() if r["stats"].get("resilience") not in (None, "") and _num(r["stats"]["resilience"]) is not None and _num(r["stats"]["resilience"]) < 0]
+    low_names = sorted(r["name"] for r in low if is_full(r))[:4] or sorted(r["name"] for r in low)[:4]
+    res_pick = top("resilience", 3, special=False)
+    return f"""<h2 id="choose">Which Fisch Bait Should You Use?</h2>
+<p>The tables above are long, so here is how we read them. These picks are worked out from the two-source stats on this page, not from extra claims: we sorted each column and looked at what you give up. Rarity is not the same as quality: lower-rarity baits sometimes beat higher-rarity ones in a single stat, and some high-rarity baits pay for one big number with a negative one.</p>
+<h3>For rare fish on every cast: Universal Luck</h3>
+<p>Universal Luck is the stat that helps no matter what you are fishing for. The highest values on the list are {names(top("univ_luck"), "univ_luck")}. Outside the Special group, the top picks are {names(top("univ_luck", 3, special=False), "univ_luck")}. {len(neg_univ)} baits have negative Universal Luck, so check that column before you load a bait just because its rarity looks impressive.</p>
+<h3>For one target fish: Preferred Luck</h3>
+<p>Preferred Luck only counts when the fish you want prefers that bait, which makes it a targeting tool rather than an all-round boost. The biggest Preferred Luck numbers are {names(top("pref_luck"), "pref_luck")}. If you are hunting a specific fish, look up what it prefers first; if you are just farming, a bait with Universal Luck is usually the safer choice.</p>
+<h3>For heavy or slippery fish: Resilience</h3>
+<p>Resilience calms the fish while you reel, which matters most on rods with low or negative Resilience. Rods in our list with a negative Resilience stat include {", ".join(low_names) or "a few late-game rods"}. Outside the Special group, the strongest Resilience baits are {names(res_pick, "resilience")}. {len(neg_res)} baits lower Resilience instead, so avoid those on a rod that already struggles in the reeling bar.</p>
+<h3>For speed farming: Lure</h3>
+<p>Lure changes how fast fish bite. The fastest baits are {names(top("lure"), "lure")}. {len(neg_lure)} baits have negative Lure, which means slower bites in exchange for their other stats; that trade is usually only worth it when you want the Luck or Resilience on that bait.</p>
+<p class="small">Want the rod side of the equation? The <a href="{BEST}">best Fisch rods</a> page explains the progression order, and every rod page lists its Resilience so you can pair it with the right bait.</p>"""
+
+
 def bait_list_body(baits):
     if not baits:
         return ""
@@ -780,12 +836,13 @@ def bait_list_body(baits):
 <header>
 <p class="wiki-kicker"><a href="{HUB}">Fisch</a></p>
 <h1>Fisch Bait List: Every Bait, Stats and Where to Get It</h1>
-<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
 </header>
 <p class="lead">All {len(baits)} non-limited Fisch baits we could confirm, grouped by their in-game rarity with the rarity colors the game uses. Each stat was checked on {CHECKED_HUMAN} against the Official Fisch Wiki and at least one other source; a dash means the sources did not agree.</p>
 {nav}
 <div class="callout"><strong>How bait works:</strong> Preferred Luck only applies to fish that prefer that bait, Universal Luck applies to every fish, Lure changes how fast fish bite and Resilience calms fish during reeling. Bait stacks with your <a href="{RODS_LIST}">rod's stats</a>. Limited (seasonal event) bait is left out of this list. Stats were matched between the Official Fisch Wiki and Bloxodes; the Where to get column comes from the Official Fisch Wiki only.</div>
 {''.join(secs)}
+{_bait_guide(baits)}
 <h2 id="related">Related Fisch Guides</h2>
 <ul><li><a href="{RODS_LIST}">All Fisch rods</a></li><li><a href="{BEST}">Best Fisch rods (2026)</a></li><li><a href="fisch-codes.html">Fisch codes</a></li><li><a href="{HUB}">Fisch hub</a></li></ul>
 <h2 id="src-h">Sources</h2>

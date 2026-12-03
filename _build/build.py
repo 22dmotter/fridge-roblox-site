@@ -637,7 +637,9 @@ def _card_mod(g):
     return g_mod(g) if "g_mod" in globals() else max(TODAY, g["date"])
 def card(g, lvl="h3", excerpt=False, updated=False):
     cat = g["cat"]
-    search = " ".join([g["title"], g["h1"], g["desc"], g["game"], cat, g["kw_primary"], " ".join(g["kw_secondary"])]).lower()
+    # Search index for the on-page filter: title, H1, game and category only. Keyword lists were
+    # dropped from the markup in the Dec 3, 2026 spam-policy audit (no hidden keyword blocks).
+    search = " ".join([g["title"], g["h1"], g["game"], cat]).lower()
     return f"""<article class="card" data-cat="{cat}" data-search="{esc(search)}">
 <a class="thumb" href="{g['slug']}.html" tabindex="-1" aria-hidden="true"><img src="{g_img(g)}" alt="{esc(g_img_alt(g))}" loading="lazy" width="480" height="270"></a>
 <div class="bd"><div class="meta"><a class="tag" href="{CATS[cat][0]}">{cat}</a>{(f'<span>Updated <time datetime="{_card_mod(g)}">{human(_card_mod(g))}</time></span>') if updated else f'<time datetime="{g["date"]}">{human(g["date"])}</time>'}<span class="rt">{TL.read_time(g)} min read</span></div>
@@ -661,7 +663,24 @@ def short_embed(vid, title, date=None):
     return f"""<!-- YOUTUBE SHORT EMBED (vertical 9:16): Fridge Short "{esc(title)}" (ID {vid}). To swap it, replace the ID in the iframe src and the link. -->
 <figure class="short-slot"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" title="Fridge YouTube Short: {esc(title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption class="small"><a href="https://www.youtube.com/shorts/{vid}" rel="noopener" target="_blank">{esc(title)}</a>{d}</figcaption></figure>"""
 
+# Outbound promo/download links. Not affiliate links today, so rel="nofollow"; if Daniel adds an
+# affiliate or referral URL, list its host in AFFILIATE_HOSTS to get rel="sponsored nofollow".
+PROMO_HOSTS = ("exopanda.com",)
+AFFILIATE_HOSTS = ()
+def _promo_rel(m):
+    tag = m.group(0)
+    host = m.group(2).lower()
+    want = ["sponsored", "nofollow"] if any(host.endswith(h) for h in AFFILIATE_HOSTS) else ["nofollow"]
+    r = re.search(r'\srel="([^"]*)"', tag)
+    if r:
+        vals = r.group(1).split()
+        vals = [v for v in want if v not in vals] + vals
+        return tag[:r.start()] + f' rel="{" ".join(vals)}"' + tag[r.end():]
+    return tag[:-1] + f' rel="{" ".join(want + ["noopener"])}">'
 def write(path, s):
+    if path.endswith(".html"):
+        s = re.sub(r'<a\s[^>]*href="(https?://(?:www\.)?([a-z0-9.-]+))[^"]*"[^>]*>',
+                   lambda m: _promo_rel(m) if any(m.group(2).lower().endswith(h) for h in PROMO_HOSTS + AFFILIATE_HOSTS) else m.group(0), s)
     with open(os.path.join(OUT, path), "w") as f: f.write(s)
 
 ORG = {"@type":"Organization","name":"Fridge","url":BASE,"logo":BASE+"assets/apple-touch-icon.png","sameAs":[YT]}
@@ -896,11 +915,11 @@ write("guides.html", page("guides.html", "Roblox Guides, Codes & Walkthroughs (2
 
 # ---------- tag pages ----------
 TAGMETA = {
- "Codes": ("Roblox Codes December 2026 – Working Codes | Fridge", "Working Roblox codes for December 2026: Anime Dice rerolls, Huzz Valley free spins and the truth about Steal an Egg codes. Copy them and redeem today!"),
+ "Codes": ("Roblox Codes by Game: Every Codes Page | Fridge", "Browse every Roblox codes page on Fridge by game, from Anime Dice and Huzz Valley to Blox Fruits. Each code is checked against two sources. Pick a game now!"),
  "Guides": ("Roblox Game Guides & Walkthroughs | Fridge", "Step-by-step Roblox guides from Fridge: how to play Scrooms, every Scrooms statue, and all 9 Monkey Escape shards. Pick a walkthrough and start now!"),
  "Events": ("Roblox Event Guides 2026 – Hollow & Christmas Leak | Fridge", "Roblox event guides for 2026: the Slippers Christmas leak, the Hollow recap, and Steal an Egg Halloween Dimension guides. See what is confirmed!"),
  "Tips": ("Roblox Tips: Speed, XP & Racing Tricks | Fridge", "Quick Roblox tips from Fridge: how to get speed in Steal an Egg, level up fast in Scrooms, and win every race. Use these tricks to progress faster today!"),
- "Macro": ("Are Macros Allowed in Roblox? Ban Risk & Guides (2026)", "Are macros allowed in Roblox? Our macro guides cover ban risk, auto clickers, TinyTask and AutoHotkey, plus Fisch, Bee Swarm and Grow a Garden rules. Read it!"),
+ "Macro": ("Roblox Macro Guides: Every Macro Page | Fridge", "Every Roblox macro guide on Fridge: auto clickers, TinyTask and AutoHotkey, plus Fisch, Bee Swarm and Grow a Garden pages with ban-risk notes. Browse them now!"),
 }
 for k,(p,n,intro) in CATS.items():
     gs = [g for g in guides if g["cat"]==k]
@@ -910,15 +929,15 @@ for k,(p,n,intro) in CATS.items():
     extra = ""
     if k == "Macro":
         from macrolib import DISCLAIMER, MALWARE
-        extra = ('<section class="callout" aria-labelledby="macro-short-h"><h2 id="macro-short-h" style="margin-top:0">Are macros allowed in Roblox?</h2>'
-                 '<p>Not as a platform feature. Roblox has no official macro, and its Terms of Use and Cheating and Exploiting policy apply to anything that plays for you, so a macro or auto clicker can get you kicked, game-banned or actioned on your account. '
-                 'Some games set their own rules on top: Fisch\'s Discord rules allow macros in-game but ban sharing them, and players report that Bee Swarm Simulator\'s developer allows gathering macros. Neither makes a tool safe for your Roblox account. '
-                 'Start with <a href="what-is-a-roblox-macro.html">are macros bannable in Roblox?</a>, then read <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a>, the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a>, <a href="is-exopanda-safe.html">is ExoPanda safe?</a> and the <a href="roblox-auto-clicker.html">auto clicker guide</a>.</p></section>'
+        extra = ('<section class="callout" aria-labelledby="macro-short-h"><h2 id="macro-short-h" style="margin-top:0">Which macro page answers your question?</h2>'
+                 '<p>Each page below answers one question. Wondering whether macros are allowed or bannable on Roblox at all? Read <a href="what-is-a-roblox-macro.html">what a Roblox macro is and whether it can get you banned</a>. '
+                 'Fisch rules are on <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a>, the vendor and download check is <a href="is-exopanda-safe.html">is ExoPanda safe?</a>, '
+                 'setup for that one tool is the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a>, and the <a href="roblox-auto-clicker.html">auto clicker guide</a> covers download hygiene.</p></section>'
                  + DISCLAIMER + MALWARE)
     b = f"""<div class="wrap">{{CRUMBS}}
 <h1>{n} by Fridge</h1>
-<p class="updated"><strong>Last updated: <time datetime="{max([TODAY]+[g_mod(x) for x in gs])}">{human(max([TODAY]+[g_mod(x) for x in gs]))}</time></strong> · {len(gs)} guides</p>
-<p>{intro}</p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{max([TODAY]+[g_mod(x) for x in gs])}">{human(max([TODAY]+[g_mod(x) for x in gs]))}</time></strong> · {len(gs)} guides</p>
+<p>{intro}</p>{(' <p>Want one list of working codes? The <a href="roblox-codes-november-2026.html">Roblox codes roundup</a> shows the working-code count for every game on one page; this category page is the full library of codes guides.</p>') if k == "Codes" else ""}
 {extra}
 {(f'<section aria-labelledby="tp-h"><h2 id="tp-h">Most Popular {n}</h2><div class="grid">' + popular_cards(only=lambda x: x["cat"]==k) + '</div></section>') if any(BY[x]["cat"]==k for x in POPULAR) else ""}
 <div class="side-box" style="margin:18px 0"><strong>Popular across the site</strong><ul>{popular_links(exclude=[x for x in POPULAR if BY[x]["cat"]==k])}</ul></div>
@@ -1197,7 +1216,7 @@ _forge_wiki_cats = f"""
 _forge_body = f"""<div class="wrap">{{CRUMBS}}
 <article>
 <h1>Roblox The Forge</h1>
-<p class="updated"><strong>Last updated: <time datetime="{TODAY}">{MOD_HUMAN}</time></strong></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{TODAY}">{MOD_HUMAN}</time></strong></p>
 <p>This is the Roblox The Forge hub on Roblox Guides, the written companion to Fridge's The Forge videos. Use it to jump to the ores list, codes, and the walkthroughs already on the site. Every ore stat on the ores list was checked against at least two independent sources; where sources disagree, the list shows a dash and explains why instead of guessing.</p>
 <h2 id="wiki">The Forge Wiki</h2>
 <p>The ores wiki now covers 114 confirmed ores, from Stonewake's Cross through Goblin Cave, Frostspire Expanse, The Peak, Raven Cave, Bamboo Forest, and the Holy Tree, with official icons and two-source stats.</p>
@@ -1241,7 +1260,7 @@ _FISCH_HUB_MOD = max([_FISCH_CHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","f
 _fisch_body = f"""<div class="wrap">{{CRUMBS}}
 <article>
 <h1>Roblox Fisch</h1>
-<p class="updated"><strong>Last updated: <time datetime="{_FISCH_HUB_MOD}">{human(_FISCH_HUB_MOD)}</time></strong></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{_FISCH_HUB_MOD}">{human(_FISCH_HUB_MOD)}</time></strong></p>
 <p>Fisch is a Roblox fishing adventure published by the <strong>Fisching</strong> group. The official Roblox game page describes it as a fishing adventure focused on exploration and progression, with many possible fish variations. The <a href="https://fischipedia.org/wiki/Fisch_Wiki" rel="noopener" target="_blank">Official Fisch Wiki</a> likewise calls it an open-world adventure and exploration fishing game.</p>
 <p>Play the official experience on <a href="https://www.roblox.com/games/16732694052/Fisch" rel="noopener" target="_blank">Roblox: Fisch</a>. This page is the Fisch hub on <a href="games.html">Roblox Guides</a>.</p>
 <p class="small">Game icon © Fisching, via Roblox. We do not hotlink the live CDN file; the copy on this site was downloaded from the official 512×512 Roblox thumbnail.</p>

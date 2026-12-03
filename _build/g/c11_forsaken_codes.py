@@ -61,7 +61,7 @@ body="""
 </ol>
 """,
 faq=[
-("Are there any Forsaken codes?","No. As of December 3, 2026, Forsaken has no codes and no code redemption system."),
+("Are there any Forsaken codes?","No. When we checked on December 3, 2026, Forsaken had no code box and no released codes."),
 ("How do you redeem codes in Forsaken?","You can't yet. There's no Codes button or redeem box in the game."),
 ("Will Forsaken get codes?","The fan wiki lists a code system as an upcoming feature, but there's no release date and it hasn't been officially confirmed."),
 ("Are Forsaken codes on YouTube real?","No. With no redeem box in the game, any code shown is fake or belongs to a different game."),

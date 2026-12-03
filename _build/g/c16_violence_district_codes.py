@@ -24,7 +24,7 @@ body="""
 
 <h2 id="checked">What We Checked</h2>
 <ul>
-<li><strong>The official Roblox game page</strong> explains survivors, killers and pallets and points players to the Discord. It doesn't mention codes.</li>
+<li><strong>The official Roblox game page</strong> describes the survivor-versus-killer gameplay (pallets included) and sends players to the Discord, with no word about codes.</li>
 <li><strong>Timesaver</strong> (checked November 8, 2026) found 0 active and 0 expired codes. The verified VIOLENCE DISTRICT group has no code posts, and the community wiki has no Codes page.</li>
 <li><strong>RBX Radar and Bloxstatus</strong> (both checked December 3, 2026) list no working codes, and CodesHub and UrGameTips agreed in November.</li>
 <li>Older checks by TheTechBasket, TechWiser and Beebom (cited by Timesaver) agree the game has no redeem system.</li>
@@ -61,8 +61,8 @@ body="""
 <p>Violence District is an asymmetrical horror game in the style of Dead by Daylight. Five survivors repair generators and escape while one killer hunts them, and pallets are used to stun the killer. It was created on October 31, 2024, and the community wiki lists nine killers: The Slasher, The Stalker, The Killer, The Masked, The Hidden, The Abysswalker, The Veil, The Cure and The Butcher. Two optional game passes exist, V.I.P (599 Robux) and 2x Emotes (149 Robux), but neither is needed to play.</p>
 """,
 faq=[
-("Are there any Violence District codes?","No. As of December 3, 2026, Violence District has no codes and no code redemption system."),
-("Does VIOLENCE10 work in Violence District?","No. VIOLENCE10, KILLERBOOST and ESCAPEPLAN come from an unofficial look-alike site and aren't real codes."),
+("Are there any Violence District codes?","No. We checked on December 3, 2026: the game has no code box, and no developer has released a code."),
+("Does VIOLENCE10 work in Violence District?","No. VIOLENCE10, KILLERBOOST and ESCAPEPLAN were posted by an unofficial copycat site. The game has nowhere to enter them."),
 ("How do you get Screws fast in Violence District?","Repair generators, stun the killer with pallets, survive chases and escape as a survivor, or spike and kill survivors as the killer."),
 ("Where would Violence District codes be posted?","Most likely in the official VIOLENCE DISTRICT Discord and the verified Roblox group."),
 ("How much does The Butcher cost in Violence District?","150,000 Screws, according to the community wiki."),
