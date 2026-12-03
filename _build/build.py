@@ -355,9 +355,11 @@ a.wiki-cat:hover,a.wiki-cat:focus-visible{border-color:var(--acc);color:var(--ac
 import templatelib as TL
 import homelib as HL
 import codeshublib as CBL
+import macrohublib as MH
 CSS += TL.CSS_EXTRA
 CSS += HL.CSS
 CSS += CBL.CSS
+CSS += MH.CSS
 def minify_css(c):
     c = re.sub(r"/\*.*?\*/", "", c, flags=re.S); c = re.sub(r"\s+", " ", c)
     c = re.sub(r"\s*([{};,>])\s*", r"\1", c); c = re.sub(r";}", "}", c)
@@ -676,7 +678,8 @@ def short_embed(vid, title, date=None):
 # Outbound promo/download links. Not affiliate links today, so rel="nofollow"; if Daniel adds an
 # affiliate or referral URL, list its host in AFFILIATE_HOSTS to get rel="sponsored nofollow".
 PROMO_HOSTS = ("exopanda.com",)
-AFFILIATE_HOSTS = ()
+import macrolib as _ML
+AFFILIATE_HOSTS = ("exopanda.com",) if _ML.EXO_CTA_IS_AFFILIATE else ()   # follows the CTA switch in macrolib.py
 def _promo_rel(m):
     tag = m.group(0)
     host = m.group(2).lower()
@@ -880,23 +883,16 @@ TAGMETA = {
  "Guides": ("Roblox Game Guides & Walkthroughs | Fridge", "Step-by-step Roblox guides from Fridge: how to play Scrooms, every Scrooms statue, and all 9 Monkey Escape shards. Pick a walkthrough and start now!"),
  "Events": ("Roblox Event Guides 2026 – Hollow & Christmas Leak | Fridge", "Roblox event guides for 2026: the Slippers Christmas leak, the Hollow recap, and Steal an Egg Halloween Dimension guides. See what is confirmed!"),
  "Tips": ("Roblox Tips: Speed, XP & Racing Tricks | Fridge", "Quick Roblox tips from Fridge: how to get speed in Steal an Egg, level up fast in Scrooms, and win every race. Use these tricks to progress faster today!"),
- "Macro": ("Roblox Macro Guides: Every Macro Page | Fridge", "Every Roblox macro guide on Fridge: auto clickers, TinyTask and AutoHotkey, plus Fisch, Bee Swarm and Grow a Garden pages with ban-risk notes. Browse them now!"),
+ "Macro": ("Roblox Macro Guides: Top Pick and Every Page | Fridge", "Our #1 Roblox macro pick, ExoPanda, plus every Fridge macro guide: Fisch setup, Fisch rules, auto clickers and download checks. Browse the guides now!"),
 }
 for k,(p,n,intro) in CATS.items():
-    if k == "Codes":
-        continue   # written after the game catalog exists (see the codes index block below)
+    if k in ("Codes", "Macro"):
+        continue   # written after the game catalog exists (see the codes index and macro landing blocks below)
     gs = [g for g in guides if g["cat"]==k]
     t, d = TAGMETA[k]
     ld = [{"@context":"https://schema.org","@type":"CollectionPage","name":n,"description":d,"url":BASE+p,"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+g["slug"]+".html","name":g["h1"]} for i,g in enumerate(gs)]}}]
     others = " · ".join(f'<a href="{v[0]}">{v[1]}</a>' for kk,v in CATS.items() if kk!=k)
     extra = ""
-    if k == "Macro":
-        from macrolib import DISCLAIMER, MALWARE
-        extra = ('<section class="callout" aria-labelledby="macro-short-h"><h2 id="macro-short-h" style="margin-top:0">Which macro page answers your question?</h2>'
-                 '<p>Each page below answers one question. Wondering whether macros are allowed or bannable on Roblox at all? Read <a href="what-is-a-roblox-macro.html">what a Roblox macro is and whether it can get you banned</a>. '
-                 'Fisch rules are on <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a>, the vendor and download check is <a href="is-exopanda-safe.html">is ExoPanda safe?</a>, '
-                 'setup for that one tool is the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a>, and the <a href="roblox-auto-clicker.html">auto clicker guide</a> covers download hygiene.</p></section>'
-                 + DISCLAIMER + MALWARE)
     b = f"""<div class="wrap">{{CRUMBS}}
 <h1>{n} by Fridge</h1>
 <p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{max([TODAY]+[g_mod(x) for x in gs])}">{human(max([TODAY]+[g_mod(x) for x in gs]))}</time></strong> · {len(gs)} guides</p>
@@ -1207,6 +1203,19 @@ _cld = [{"@context":"https://schema.org","@type":"CollectionPage","name":CBL.IND
                                           for i,g in enumerate(_cgs)]}}]
 write(_cp, (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page(
     _cp, _ct, _cd, [("Home","index.html"),(_cn,_cp)], _cb, active=_cp, ld=_cld)))
+
+# ---------- macro landing (tag-macro.html): #1 pick feature block, notices, comparison, then every macro guide as a card ----------
+_mk = "Macro"; _mp, _mn, _mintro = CATS[_mk]
+_mgs = [g for g in guides if g["cat"]==_mk and not g.get("robots")]
+_mt, _md = TAGMETA[_mk]
+_mmod = max([TODAY, MH.MH_MOD]+[g_mod(x) for x in _mgs])
+_mothers = " · ".join(f'<a href="{v[0]}">{v[1]}</a>' for kk,v in CATS.items() if kk!=_mk)
+_mb = MH.build_index(dict(esc=esc, others=_mothers, asset_ver=_asset_ver, updated=_mmod, updated_human=human(_mmod)), _mgs, _c_hc)
+_mld = [{"@context":"https://schema.org","@type":"CollectionPage","name":_mn,"description":_md,"url":BASE+_mp,"dateModified":_mmod,"author":PERSON,"publisher":ORG,
+         "mainEntity":{"@type":"ItemList","numberOfItems":len(_mgs),"itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+g["slug"]+".html","name":g["h1"]} for i,g in enumerate(_mgs)]}},
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in MH.FAQ]}]
+write(_mp, (lambda h: h.replace("<body>", '<body class="home cxp mxp">', 1))(page(
+    _mp, _mt, _md, [("Home","index.html"),(_mn,_mp)], _mb, active=_mp, ld=_mld)))
 
 # ---------- Games placeholder hubs ----------
 _forge_hub_desc = "Roblox The Forge hub: a two-source ores list with 114 ores, a codes page, and walkthroughs for forging, races, pickaxes and money. Open the hub now!"

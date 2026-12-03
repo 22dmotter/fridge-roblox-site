@@ -16,7 +16,7 @@ G = make(
     sections=[
         ("video", "Watch: Best AFK Fisch Macro",
          """<p>Fridge's video, <a href="https://www.youtube.com/watch?v=oY9ruH_KAlI" rel="noopener" target="_blank">Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch)</a>, runs about four minutes and was uploaded on November 16, 2026 at 1:25 p.m. Eastern. YouTube has not published chapter markers, and auto-generated captions were not available when this page was updated. The official description says the video shows an AFK Fisch macro meant to catch fish while you are away. The description does not name a tool, and the video gives no verified catch rate. On screen, the video shows ExoPanda's downloads page and desktop app, and the screenshot below is one frame from it. This page does not repeat any settings or catch-rate claims.</p>
-<p>Auto fishing is still unofficial and can break the Roblox Terms of Use. The warning at the top of this page applies to anything the video demonstrates.</p>"""),
+<p>For a written walkthrough of the tool the video shows, see the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a>.</p>"""),
         ("what", "What a Fisch macro usually automates",
          """<p>Fisch is built around a fishing loop: cast, wait, react, reel, sell, repeat. That loop is why "Fisch macro," "Fisch auto fish" and "Fisch auto clicker" show up so often. Typical unofficial tools try to recast for you, spam the shake prompt or replay a recorded sell path. That is a <a href="what-is-a-roblox-macro.html">Roblox macro</a> applied to one game, not a setting you turn on in Fisch's official menu.</p>
 <p>If you want progress the developers actually hand out, use our checked <a href="fisch-codes.html">Fisch codes</a> list when codes are active, or start from the <a href="roblox-fisch.html">Roblox Fisch hub</a>. Codes and in-game events do not require a third-party executable. Picking gear? The <a href="fisch-best-rods.html">best Fisch rods (2026)</a> list shows which rod to get next, and the <a href="fisch-rods.html">Fisch rods list</a> has every rod's stats and passive.</p>"""),
@@ -30,17 +30,15 @@ G = make(
 <tr><td>Injected script or executor</td><td>Runs code inside Roblox</td><td>Anything the script author wants</td><td>Highest (bannable)</td></tr>
 </tbody></table></div>
 <p>Input-only tools break easily: they depend on your screen resolution, window size and display scaling, because they read pixels. Memory readers skip that problem, which is why they are popular, but that is also why players report Fisch treating them as exploits. If a tool's download page does not say which kind it is, assume the worst and do not run it. Fisch's actual rules, with sources, are on <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a></p>"""),
-        ("exo", "Where ExoPanda fits",
-         """<p>ExoPanda is the third-party hub most "Fisch macro" searches now surface, so we cover it on two separate pages rather than here. <a href="is-exopanda-safe.html">Is ExoPanda safe?</a> looks at the vendor: its terms, its optional bootstrapper and download safety. The <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a> is the setup walkthrough for that one tool. Fridge is not affiliated with ExoPanda, and neither page claims the tool is allowed or undetectable.</p>"""),
-        ("risk", "The risk in one paragraph",
-         """<p>Auto fishing is automated gameplay, so the <a href="https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use" rel="noopener" target="_blank">Roblox Terms of Use</a> and the <a href="https://en.help.roblox.com/hc/en-us/articles/203312450-Cheating-and-Exploiting" rel="noopener" target="_blank">Cheating and Exploiting</a> policy apply on top of anything Fisch allows. We will not provide a cast-timing tutorial or call any Fisch macro undetectable. If you still evaluate tools, use the download hygiene in our <a href="roblox-auto-clicker.html">Roblox auto clicker</a> guide.</p>"""),
+        ("exo", "Our top pick: ExoPanda",
+         """<p>ExoPanda is the Fisch macro we recommend first. It comes from an official, documented source, it lists auto cast, auto shake, auto reel and the aquarium, totem and appraisal routines on its own Fisch guide, and its Windows releases are described by ExoPanda as signed with public VirusTotal reports. Start with the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a> for setup, the settings ExoPanda documents and fixes. <a href="is-exopanda-safe.html">Is ExoPanda safe?</a> covers the vendor, its terms, its optional bootstrapper and the download check. Fridge has no affiliate deal with ExoPanda as of December 3, 2026.</p>"""),
         ("alt", "What to use instead of auto fishing",
          """<p>Most people want a macro for one of two things: C$ or XP. Both have in-game answers that carry no account risk.</p>
 <ul><li><strong>More C$ per catch:</strong> the <a href="fisch-midas-rod.html">Midas Rod</a> gives every catch the Midas mutation, which raises the sell value of everything you land. It is the money step on our <a href="fisch-best-rods.html">best Fisch rods</a> path.</li>
 <li><strong>More XP for level gates:</strong> the <a href="fisch-wisdom-rod.html">Wisdom Rod</a> stacks an XP bonus for every perfect catch in a row, so it rewards playing the minigame well instead of skipping it.</li>
 <li><strong>Fewer lost fish:</strong> a high-Resilience bait from the <a href="fisch-bait.html">Fisch bait list</a> calms fish during reeling, which helps on rods with low or negative Resilience.</li>
 <li><strong>Free boosts:</strong> redeem anything active on the checked <a href="fisch-codes.html">Fisch codes</a> list.</li></ul>
-<p>For similar unofficial-tool questions in other grind games, see <a href="grow-a-garden-macro.html">Grow a Garden macros</a> and <a href="bee-swarm-simulator-macro.html">Bee Swarm Simulator macros</a>. The policy warning is the same in each case.</p>"""),
+<p>For similar unofficial-tool questions in other grind games, see <a href="grow-a-garden-macro.html">Grow a Garden macros</a> and <a href="bee-swarm-simulator-macro.html">Bee Swarm Simulator macros</a>.</p>"""),
     ],
     faq=[
         ("What is the difference between an input-only and a memory-reading Fisch macro?",
@@ -52,12 +50,12 @@ G = make(
          "Not as a third-party download. Only features inside Fisch itself are official. A macro or auto clicker you install from another site is unofficial."),
         ("Is there a Fridge video about a Fisch macro?",
          "Yes. Fridge uploaded Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch) on November 16, 2026. The official description says it shows an AFK Fisch macro. This page does not repeat settings or catch-rate claims that are not in that description."),
-        ("Can a Fisch macro get you banned?",
-         "Yes. Auto fishing can violate Roblox's Terms of Use and the game's rules. No seller can honestly guarantee you will not be banned."),
+        ("Does Fisch allow macros?",
+         "Fisch's Discord rules, as quoted by Dot Esports and by players, allow macros in the game and ban sharing, linking or asking for them in the Fisch server, plus injectable scripts. Our Fisch macro rules page has the sources."),
         ("Does ExoPanda have a Fisch macro?",
-         "Yes, ExoPanda publishes a Fisch guide. Our ExoPanda Fisch macro guide covers its setup, and Is ExoPanda safe? covers its terms and download safety. Fridge is not affiliated with ExoPanda."),
+         "Yes, and it is our top pick. ExoPanda publishes a Fisch guide, our ExoPanda Fisch macro guide covers its setup, and Is ExoPanda safe? covers its terms and download check."),
         ("Is a Fisch auto clicker enough?",
-         "A clicker can only repeat a click. Fisch's loop often needs more than one input, which is why people look at full macros. Both approaches automate play and carry policy risk."),
+         "A clicker can only repeat a click. Fisch's loop often needs more than one input, which is why people look at full macros. Both approaches automate play."),
     ],
     sources=[
         ("Fridge: Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch)", "https://www.youtube.com/watch?v=oY9ruH_KAlI"),

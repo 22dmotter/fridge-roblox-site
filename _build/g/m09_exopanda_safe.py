@@ -13,16 +13,16 @@ def a(u, t):
 G = make(
     slug="is-exopanda-safe",
     kw="is exopanda safe",
-    title="Is ExoPanda Safe? Ban Risk & Download Check (2026)",
-    h1="Is ExoPanda Safe? Ban Risk, Memory Mode and Download Safety",
-    desc="Is ExoPanda safe? What its terms say, the memory mode players flag in Fisch, the bootstrapper that edits Roblox files, and safe download habits. Check it first!",
+    title="Is ExoPanda Safe? Terms & Download Check (2026)",
+    h1="Is ExoPanda Safe? Terms, Memory Mode and Download Check",
+    desc="Is ExoPanda safe? Our top macro pick explained: what its terms say, how its signed and notarized downloads work, and what Fisch players report. Read it now!",
     kw2=["is exopanda bannable", "is exopanda bannable in fisch", "is exo panda macro safe", "exopanda macro", "exopanda virus", "is exopanda allowed in fisch"],
     related=["fisch-exopanda-macro", "is-macroing-allowed-in-fisch", "fisch-macro", "best-roblox-macros", "grow-a-garden-macro", "roblox-auto-clicker", "tag-macro"],
     game="Roblox",
     date="2026-12-03",
-    lead=("<strong>ExoPanda</strong> is a free third-party macro hub for Roblox. Whether it is \"safe\" depends on which risk you mean: the file on your PC, or your Roblox account. "
-          "Short answer: ExoPanda's own terms say it is not affiliated with Roblox and that any ban is your responsibility, players report an optional memory mode in its Fisch macro, and an optional bootstrapper edits Roblox's local files. "
-          "Fridge is not affiliated with ExoPanda and cannot verify any vendor safety claim. <strong>Last checked <time datetime=\"2026-12-03\">December 3, 2026</time></strong>."),
+    lead=("<strong>Is ExoPanda safe?</strong> ExoPanda is a free third-party macro hub for Roblox and the macro tool Fridge recommends first. Whether it is \"safe\" depends on which question you mean: the file on your PC, or what Roblox and each game think of automation. "
+          "Short answer: it ships from an official, documented site, ExoPanda says its Windows releases are signed with public VirusTotal reports and its macOS build is Apple-notarized, and its terms and Fisch players add some details covered below. "
+          "Fridge is not affiliated with ExoPanda and cannot verify any vendor claim for you. <strong>Last checked <time datetime=\"2026-12-03\">December 3, 2026</time></strong>."),
     sections=[
         ("what", "What ExoPanda is",
          f"""<p>ExoPanda's {a(EXO, "homepage")} calls it a free universal macro hub for Roblox, with a free version, no account required and "50K+ users." It advertises AI, image and color detection, and says it runs alongside Roblox instead of inside it. Its {a(EXO_GUIDES, "guides index")} listed these game macros on December 3, 2026:</p>
@@ -46,30 +46,30 @@ G = make(
 <li>Roblox Corporation neither endorses nor is connected to ExoPanda.</li>
 <li>You must follow Roblox's terms, and ExoPanda is <strong>not responsible for account suspensions, bans or other enforcement</strong>.</li>
 </ul>
-<p>The homepage says the game client "stays completely untouched," while the terms describe optional features that change local Roblox files. Both can be true only if you never turn those features on. That is the honest frame: the seller does not carry the ban risk. You do.</p>"""),
-        ("ban", "Is ExoPanda bannable?",
-         f"""<p>It can be, like any macro. Roblox has no exception for "external" or "no injection" tools: its {a(TOS, "Terms of Use")} and {a(CHEAT, "Cheating and Exploiting")} policy apply to automated play, and Roblox says exploiting will lead to account deletion. Three ExoPanda-specific points raise the stakes:</p>
+<p>The homepage says the game client "stays completely untouched," while the terms describe optional features that change local Roblox files. Both can be true only if you never turn those features on. The bootstrapper is optional, and the screen-based macros do not need it.</p>"""),
+        ("ban", "What Fisch and Roblox say about tools like ExoPanda",
+         f"""<p>Roblox's {a(TOS, "Terms of Use")} and {a(CHEAT, "Cheating and Exploiting")} policy are the platform-wide rules for automated play, and each game can add its own. Three points are specific to ExoPanda:</p>
 <ul>
 <li><strong>Memory mode in Fisch (reported):</strong> the third-party site {a(RM_EXO, "RobloxMacros.com")} and players on {a(R_EXO, "r/FischRoblox")} say ExoPanda's Fisch macro offers an optional external memory mode that reads game data directly. ExoPanda's own {a(EXO_FISCH, "Fisch guide")} does not mention it. Fisch players report that the game treats memory readers as exploits ({a(R_RULES, "October 2026 thread")}). See <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a></li>
-<li><strong>The optional bootstrapper:</strong> in May 2025 Roblox said it may take action, up to account termination, against {a(MODCLIENT, "modified clients")}, including the official app changed by outside tools at runtime. Roblox's {a(FFLAGS, "Fast Flag allowlist")} also limits which local flags work at all. A launcher that edits Roblox files is a different risk from a screen-only macro.</li>
-<li><strong>Game rules:</strong> each game can set its own rules. Fisch's Discord bans sharing macros, and other games can kick or ban automated farming.</li>
+<li><strong>The optional bootstrapper:</strong> ExoPanda's terms say its Bootstrapper extras (custom fonts, cursors and FastFlag tweaks) change local Roblox files, and its separate bootstrapper explainer says the Roblox client is not modified. Roblox's {a(FFLAGS, "Fast Flag allowlist")} limits which local flags work at all. The screen-based macros do not need it.</li>
+<li><strong>Game rules:</strong> each game can set its own rules. Fisch's Discord allows macros in the game and bans sharing them.</li>
 </ul>"""),
-        ("virus", "Is ExoPanda a virus?",
-         f"""<p>Fridge has not tested ExoPanda's installer and cannot tell you it is clean. ExoPanda says every release is code-signed and SHA-256 verified, and the third-party site {a(RM_SAFE, "RobloxMacros.com")} says the same and adds that antivirus tools can flag any macro software because it simulates input. Those are vendor-side claims. What is certain is that fake "ExoPanda" downloads and look-alike sites are an easy way to spread malware, so:</p>
+        ("virus", "Is ExoPanda a virus? How to check the download",
+         f"""<p>Fridge has not tested ExoPanda's installer, so these are ExoPanda's own statements. Its {a(EXO_DL, "downloads page")} says the Windows installer and main app have public VirusTotal scans, and it marks the macOS builds (the hub, Recorder and Auto Clicker) as Apple-notarized. Apple notarization applies to the macOS build, not the Windows one. ExoPanda also says every release is code-signed and SHA-256 verified, and the third-party site {a(RM_SAFE, "RobloxMacros.com")} says the same and adds that antivirus tools can flag macro software because it simulates input. To get the real thing:</p>
 <ol class="steps">
 <li>Type the address yourself and download only from ExoPanda's official {a(EXO_DL, "downloads page")}.</li>
-<li>Scan the file before you run it.</li>
-<li>Never enter your Roblox password, cookie or email code into any macro.</li>
-<li>Close any installer that asks you to turn off antivirus.</li>
+<li>On Windows, open the VirusTotal links on that page if you want to see the scan for yourself.</li>
+<li>On a Mac, use the macOS download card, which carries the Apple-notarized label.</li>
+<li>ExoPanda's troubleshooting guide covers antivirus pop-ups and whitelisting its folder.</li>
 </ol>"""),
         ("verdict", "Bottom line",
-         """<p>ExoPanda's own terms put the ban risk on you, some of its features go beyond watching the screen, and Fridge cannot verify any "safe" or "undetectable" claim. If you use any macro, use the screen-only mode at most, leave the bootstrapper's Roblox-file features off, and do it on an account you can afford to lose. Lower-risk progress still comes from playing the game and redeeming official codes in our <a href="tag-codes.html">Roblox codes hub</a>.</p>"""),
+         """<p>ExoPanda is our #1 macro pick because it is the best sourced and best documented tool we cover: an official site, published terms, a changelog, signed releases, an Apple-notarized macOS build and guides for each game. What to know going in: its terms say Roblox enforcement is up to you, players report an optional memory mode in its Fisch macro, and its optional bootstrapper edits local Roblox files. For setup, start with the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a>. Prefer to skip macros? Official codes live in our <a href="tag-codes.html">Roblox codes hub</a>.</p>"""),
     ],
     faq=[
         ("Is ExoPanda safe?",
-         "Fridge cannot verify it. ExoPanda says its releases are signed and its core automation does not inject into Roblox, but its terms say it is not responsible for bans and that optional bootstrapper features modify local Roblox files. Download only from its official site."),
+         "It comes from an official, documented source, which makes it safer-sourced than random downloads. ExoPanda says its Windows releases are signed with public VirusTotal reports and its macOS build is Apple-notarized, and its terms say optional bootstrapper features modify local Roblox files. Download only from exopanda.com."),
         ("Is ExoPanda bannable?",
-         "It can be. Roblox has no exception for external macros, and ExoPanda's terms leave enforcement risk with you. Players also report an optional memory mode in its Fisch macro, a kind of tool Fisch players say gets banned."),
+         "ExoPanda's terms say Roblox enforcement is the user's responsibility. Players also report an optional memory mode in its Fisch macro, which Fisch players say the game treats as an exploit; ExoPanda's own guides do not mention it."),
         ("Is ExoPanda allowed in Fisch?",
          "Fisch's Discord rules allow macros in-game but ban sharing them. Players report that memory-reading macros are treated as exploits, and third-party sites say ExoPanda's Fisch macro has an optional memory mode. Fisch has not approved ExoPanda by name in anything we could find."),
         ("Is ExoPanda free?",
@@ -81,7 +81,7 @@ G = make(
         ("ExoPanda homepage (third party, not affiliated)", EXO),
         ("ExoPanda guides index", EXO_GUIDES),
         ("ExoPanda Fisch guide", EXO_FISCH),
-        ("Roblox DevForum: An Update on Automated Action Against Modified Clients", MODCLIENT),
+        ("ExoPanda downloads page", EXO_DL),
         ("Roblox DevForum: Allowlist for local client configuration via Fast Flags", FFLAGS),
         ("RobloxMacros.com: Is ExoPanda safe? (third party)", RM_SAFE),
         ("RobloxMacros.com: ExoPanda Fisch macro guide (third party)", RM_EXO),

@@ -21,7 +21,7 @@ TOPICS = [
     ("tag-guides.html", "Guides", "Step-by-step walkthroughs, from The Forge and Scrooms to Roblox account and safety settings."),
     ("tag-events.html", "Events", "Event coverage that separates confirmed details from leaks and rumors."),
     ("tag-tips.html", "Tips", "Short, practical pages: speed and leveling tricks and safe ways to fix FPS and lag."),
-    ("tag-macro.html", "Macros", "What macros are and the ban risk. Every page carries a Terms of Use and malware warning."),
+    ("tag-macro.html", "Macros", "Our #1 macro pick, ExoPanda, plus setup guides, Fisch macro rules and auto clicker pages."),
     ("guides.html", "All guides", "Search and filter the whole library by game, topic or keyword."),
 ]
 TOPIC_CAT = {"Codes": "Codes", "Guides": "Guides", "Events": "Events", "Tips": "Tips", "Macros": "Macro"}

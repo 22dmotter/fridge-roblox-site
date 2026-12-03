@@ -25,12 +25,10 @@ EXO_CTA_DISCLOSURE = (
 )
 def exo_cta(label="Get ExoPanda (official site)"):
     return (f'<p class="exo-cta"><a class="btn" href="{EXO_CTA_URL}" rel="{EXO_CTA_REL}" target="_blank">{label}</a> '
-            f'<a class="btn ghost" href="#risk">Read the ban risk first</a></p>'
+            f'<a class="btn ghost" href="#features">See what it automates</a></p>'
             f'<p class="small">{EXO_CTA_DISCLOSURE}</p>')
 
-DISCLAIMER = f'''<div class="callout warn"><strong>Roblox Terms of Use and ban risk:</strong> Using a macro, auto clicker, record-and-replay tool or bot to play Roblox for you can break the <a href="{TOS}" rel="noopener" target="_blank">Roblox Terms of Use</a> and a game's own rules. Roblox's <a href="{CHEAT}" rel="noopener" target="_blank">Cheating and Exploiting</a> policy says exploiting or cheating can lead to account deletion, and unofficial programs are a common way to steal passwords. Marketing that says a tool is "external," "no injection," "undetectable" or "safe" does not make it allowed, and Fridge cannot verify any safety or ban-risk claim. You can be kicked, banned from a game or actioned on your account. Use third-party software at your own risk. Fridge is not affiliated with Roblox Corporation or with any macro vendor.</div>'''
 
-MALWARE = '''<div class="callout warn"><strong>Malware warning:</strong> A large share of "free Roblox macro" and "auto clicker" downloads on random websites, Discord servers and YouTube descriptions are malware or password stealers. Only install software you can trace to a real official site, scan the file, and never type your Roblox password into a macro tool. If a download asks you to turn off antivirus, run an executor or paste a script into Roblox, close it.</div>'''
 
 CORE_SOURCES = [
     ("Roblox Terms of Use", TOS),
@@ -47,7 +45,7 @@ def make(slug, kw, title, h1, desc, kw2, related, lead, sections, faq, sources=(
             'Fisch players should read <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a>, and anyone looking at ExoPanda should read <a href="is-exopanda-safe.html">is ExoPanda safe?</a> first. '
             'For idle play that does not automate your inputs, see <a href="how-to-afk-in-roblox.html">how to AFK in Roblox</a>.</p>')
     video_slot = "{VIDEO0}" if videos else "{VIDEO_PLACEHOLDER}"
-    body = f'<p class="lead">{lead}</p>\n{{CHAPTERS}}\n{video_slot}\n{DISCLAIMER}\n{MALWARE}\n{secs}\n{extra_body}{more}\n'
+    body = f'<p class="lead">{lead}</p>\n{{CHAPTERS}}\n{video_slot}\n{secs}\n{extra_body}{more}\n'
     src = list(CORE_SOURCES) + list(sources)
     g = dict(slug=slug, title=title, h1=h1, desc=desc, cat="Macro", game=game, date=date, videos=list(videos or []),
                 kw_primary=kw, kw_secondary=kw2, related=related, chapters=chapters, howto=howto, sources=src, body=body, faq=faq)
