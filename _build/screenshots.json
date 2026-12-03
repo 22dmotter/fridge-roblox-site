@@ -1,0 +1,749 @@
+{
+ "the-forge-armor-guide": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "c7q21lhGiZ4",
+    "video_title": "The Best Armor Recipe in The Forge!! Easy Best Armor Recipe in The Forge Roblox! How to Craft Armor!",
+    "t": 48,
+    "section": "how",
+    "block": 2,
+    "file": "the-forge-armor-forge-chances-dark-knight-chestplate.webp",
+    "alt": "The Forge's Forge Chances panel next to the Select Ores panel, with the cursor on the Dark Knight Chestplate (1/2) in the heavy chestplate row",
+    "caption": "The Forge Chances panel lists each armor piece with its odds. Here the cursor is on the Dark Knight Chestplate, shown as a 1 in 2 chance, next to the ore list and the Armor and Weapon buttons.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "c7q21lhGiZ4",
+    "video_title": "The Best Armor Recipe in The Forge!! Easy Best Armor Recipe in The Forge Roblox! How to Craft Armor!",
+    "t": 138,
+    "section": "recipes",
+    "block": 1,
+    "file": "the-forge-armor-recipe-obsidian-mythril-uranium.webp",
+    "alt": "The Forge ore selection showing 13 Obsidian, 13 Mythril and 13 Uranium, 39 ores selected, a 2.95x multiplier and estimated damage",
+    "caption": "The recipe panel from Fridge's own example: 13 each of Obsidian, Mythril and Uranium (39 ores selected, 2.95x multiplier). This is Fridge's recipe from the video, separate from the wiki recipes listed here.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "the-forge-beginners-guide": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "ApLgUdMN0ss",
+    "video_title": "ULTIMATE The Forge Guide! Full Tutorial for THE FORGE Roblox!",
+    "t": 78,
+    "section": "first",
+    "block": 2,
+    "file": "the-forge-tutorial-add-ores-to-crucible.webp",
+    "alt": "The Forge tutorial step where Sensei Moro tells you to add three ores to the crucible, with the Forge Chances and Select Ores panels open",
+    "caption": "Sensei Moro's forging tutorial in Stonewake's Cross: the prompt says to add three ores to the crucible by clicking ores in the Select Ores panel, then press Weapon.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "ApLgUdMN0ss",
+    "video_title": "ULTIMATE The Forge Guide! Full Tutorial for THE FORGE Roblox!",
+    "t": 111,
+    "section": "first",
+    "block": 3,
+    "file": "the-forge-tutorial-hammer-minigame.webp",
+    "alt": "The Forge hammering mini-game with a glowing weapon on the anvil and rings to click, with Sensei Moro's tutorial prompt below",
+    "caption": "Next comes the hammering mini-game. The tutorial prompt reads to click the popping circles when they are near the inner circle.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "y-wxdCsdJEg",
+    "video_title": "FULL PICKAXE UPGRADE GUIDE in The Forge! Island 1 to Island 3 FAST! (Get to Island 3 Fast!)",
+    "t": 105,
+    "section": "islands",
+    "block": 1,
+    "file": "the-forge-teleport-forgotten-kingdom-level-10.webp",
+    "alt": "The Forge Teleport panel with Forgotten Kingdom selected, showing the requirements to complete the quest End of the Beginning and reach level 10",
+    "caption": "The Teleport panel with the Forgotten Kingdom selected. It lists the requirements: complete the quest End of the Beginning and reach level 10. (Frame from Fridge's pickaxe upgrade video.)",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "ApLgUdMN0ss",
+    "video_title": "ULTIMATE The Forge Guide! Full Tutorial for THE FORGE Roblox!",
+    "t": 324,
+    "section": "money",
+    "block": 1,
+    "file": "the-forge-sell-crafted-weapons-panel.webp",
+    "alt": "The Forge Sell Crafted Weapons panel listing a pickaxe and two helmets with Select buttons and an Accept button",
+    "caption": "The Sell Crafted Weapons screen, where you pick forged gear and press Accept to sell it for Gold.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "the-forge-money-guide": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "0YxnKk82Www",
+    "video_title": "How to Make MILLIONS Inside of The Forge FAST! – Best Money Making Strategy in The Forge",
+    "t": 154,
+    "section": "essence",
+    "block": 1,
+    "file": "the-forge-sell-items-essences-panel.webp",
+    "alt": "The Forge Sell Items panel with an inventory grid on the left, a Selected Items box on the right and an Accept button",
+    "caption": "The Sell Items panel Fridge uses to sell the essences and drops he collected from farming mobs. Select items on the left, check them under Selected Items and press Accept.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "the-forge-forging-guide": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "UR3EydGUBWo",
+    "video_title": "How to Craft the BEST KATANA in The Forge Roblox!",
+    "t": 65,
+    "section": "basics",
+    "block": 1,
+    "file": "the-forge-forge-chances-empty-crucible.webp",
+    "alt": "The Forge crucible with the Forge Chances panel on the left and the Select Ores panel on the right, with four empty ore slots and a 0x multiplier",
+    "caption": "An empty forge: four ore slots, a 0x multiplier and the Forge Chances panel that updates as you add ores.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "UR3EydGUBWo",
+    "video_title": "How to Craft the BEST KATANA in The Forge Roblox!",
+    "t": 112,
+    "section": "katana",
+    "block": 1,
+    "file": "the-forge-katana-forge-chances-ore-multiplier.webp",
+    "alt": "The Forge crucible holding several red ores with the Forge Chances panel showing weapon types and a 2.94x multiplier",
+    "caption": "Fridge's katana attempt: after he adds ores, the Forge Chances panel shows the odds for each weapon type and the multiplier updates (2.94x in this frame).",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "the-forge-pickaxe-progression": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "y-wxdCsdJEg",
+    "video_title": "FULL PICKAXE UPGRADE GUIDE in The Forge! Island 1 to Island 3 FAST! (Get to Island 3 Fast!)",
+    "t": 105,
+    "section": "island1",
+    "block": 1,
+    "file": "the-forge-teleport-forgotten-kingdom-level-10.webp",
+    "alt": "The Forge Teleport panel with Forgotten Kingdom selected, showing the requirements to complete the quest End of the Beginning and reach level 10",
+    "caption": "The Teleport panel for the Forgotten Kingdom. It asks you to complete the quest End of the Beginning and reach level 10, which matches the Island 2 requirement above.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "y-wxdCsdJEg",
+    "video_title": "FULL PICKAXE UPGRADE GUIDE in The Forge! Island 1 to Island 3 FAST! (Get to Island 3 Fast!)",
+    "t": 67,
+    "section": "order",
+    "block": 1,
+    "file": "the-forge-stonewakes-pickaxe-purchase-prompt.webp",
+    "alt": "The Forge purchase prompt for the Stonewake's Pickaxe at 3,333 Gold, showing Mine Power 33, Mine Speed -30%, Luck Boost +10% and 3 rune slots",
+    "caption": "The purchase prompt for the Stonewake's Pickaxe: 3,333 Gold, 33 Mine Power, -30% Mine Speed, +10% Luck Boost and 3 rune slots. This matches the stats in the table above.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "the-forge-island-3-guide": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "s7TJy8BU8-w",
+    "video_title": "FULL GUIDE to the Island 3 Update in The Forge! (Roblox)",
+    "t": 124,
+    "section": "island3-ores",
+    "block": 1,
+    "file": "the-forge-frostspire-icy-pebble-mining.webp",
+    "alt": "A player mining an Icy Pebble rock on the Frostspire Expanse in The Forge, with the quest tracker on the left",
+    "caption": "Mining an Icy Pebble rock on the Frostspire Expanse. These are the lowest-tier rocks in the ore table above.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "the-forge-goblin-cave": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "DvczuG8-rXA",
+    "video_title": "How to Unlock the Goblin Cave in The Forge Roblox! Full Tutorial!",
+    "t": 72,
+    "section": "where",
+    "block": 1,
+    "file": "the-forge-goblin-king-village.webp",
+    "alt": "A crowned green goblin at the gate of the Goblin Village in The Forge, with the dialogue Well? Have thee done what Goblin King demanded",
+    "caption": "The crowned goblin at the Goblin Village gate on the Forgotten Kingdom. The dialogue asks whether you have done what the Goblin King demanded.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "DvczuG8-rXA",
+    "video_title": "How to Unlock the Goblin Cave in The Forge Roblox! Full Tutorial!",
+    "t": 92,
+    "section": "unlock",
+    "block": 1,
+    "file": "the-forge-goblin-cave-entrance-torches.webp",
+    "alt": "A stone cave doorway lit by two wall torches in The Forge, with a player standing in front of it",
+    "caption": "Fridge walking up to the Goblin Cave's stone doorway, lit by two torches, after he finishes the Goblin King's requests and picks up the cave key.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "the-forge-raven-cave": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "taeQncP7cgQ",
+    "video_title": "How to Unlock Crimson Depths in The Forge! – Unlock the NEW Cave & Complete Raven Quests! (Roblox)",
+    "t": 94,
+    "section": "quests",
+    "block": 1,
+    "file": "the-forge-raven-1-quest-tracker-crystal-spider.webp",
+    "alt": "The Forge quest tracker showing Raven 1 with Kill Crystal Spider, Mine Icy Pebble and Bring 1 Aetherit, beside a Crystal Spider in webs",
+    "caption": "The Raven 1 quest tracker in the middle of the run: Kill Crystal Spider, Mine Icy Pebble (10/10) and Bring 1 Aetherit, with a Crystal Spider in the web cave. These are the Raven 1 objectives in the table above.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "taeQncP7cgQ",
+    "video_title": "How to Unlock Crimson Depths in The Forge! – Unlock the NEW Cave & Complete Raven Quests! (Roblox)",
+    "t": 185,
+    "section": "inside",
+    "block": 1,
+    "file": "the-forge-raven-cave-red-crystal-cave.webp",
+    "alt": "A dark red cave filled with red crystals and spiders in The Forge, seen after unlocking the door",
+    "caption": "The red crystal cave Fridge enters after unlocking the door, which he calls the Crimson Depths in the video.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "the-forge-volcanic-depths": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "SVb-UKmj5eM",
+    "video_title": "How To Get To The Volcanic Depths in The Forge Roblox!",
+    "t": 56,
+    "section": "dangers",
+    "block": 1,
+    "file": "the-forge-volcanic-depths-lava-cave.webp",
+    "alt": "A player holding a red-bladed sword inside a dark cave with glowing orange lava cracks in the walls, in The Forge",
+    "caption": "Inside the lava cave: glowing lava cracks run through the walls, which is why this zone is called a lava zone.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "the-forge-bard-quest": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "s62LkUlDC2c",
+    "video_title": "How To COMPLETE Bard's Lost Guitar Quest in The Forge Roblox!",
+    "t": 9,
+    "section": "bard",
+    "block": 1,
+    "file": "the-forge-bard-npc-campfire.webp",
+    "alt": "The Bard NPC sitting beside a campfire in The Forge, with the Lost Guitar quest tracker and Maria's potion stall behind him",
+    "caption": "The Bard at his campfire, next to Maria's potion stall. The tracker shows the Lost Guitar quest, Find Bard's Guitar.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "s62LkUlDC2c",
+    "video_title": "How To COMPLETE Bard's Lost Guitar Quest in The Forge Roblox!",
+    "t": 97,
+    "section": "guitar",
+    "block": 1,
+    "file": "the-forge-locked-gate-unknown-key.webp",
+    "alt": "A locked iron gate with an interact prompt in a dark cave in The Forge",
+    "caption": "The locked iron gate that the key from the Bard opens, with the interact prompt showing.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "the-forge-race-reroll-guide": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "APELI3KKolk",
+    "video_title": "How To REROLL RACES for FREE in The Forge Roblox!",
+    "t": 17,
+    "section": "steps",
+    "block": 1,
+    "file": "the-forge-shop-rerolls-go-to-race-menu.webp",
+    "alt": "The Forge Shop window on the Rerolls tab with a Race Chances list, Buy Spins options and a Go to Race Menu button",
+    "caption": "The Shop's Rerolls tab, with the Race Chances list and a Go to Race Menu button. Roll odds in this December 2025 frame are out of date, so use the current odds table below.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "APELI3KKolk",
+    "video_title": "How To REROLL RACES for FREE in The Forge Roblox!",
+    "t": 24,
+    "section": "steps",
+    "block": 2,
+    "file": "the-forge-race-menu-current-race-reroll.webp",
+    "alt": "The Forge Race Menu showing the current race Shadow, its race perks and a Race Chances list, with the number of spins",
+    "caption": "The Race Menu, where the current race is shown before you reroll. The odds in this December 2025 frame are out of date. The current odds are in the table below.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "steal-an-egg-speed-guide": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "iqPQE1lD18s",
+    "video_title": "How to Gain TONS of Speed FAST in Steal an Egg! (Roblox) | Best Speed Method",
+    "t": 46,
+    "section": "trails",
+    "block": 2,
+    "file": "steal-an-egg-trail-shop-eternal-divine-moonbloom.webp",
+    "alt": "The Steal an Egg Trail Shop showing the Eternal Trail x10 Speed, Divine Trail x14 Speed and Moonbloom Trail x20 Speed",
+    "caption": "The Trail Shop in Steal an Egg: the Eternal Trail (x10 Speed), Divine Trail (x14 Speed) and Moonbloom Trail (x20 Speed), the three top trails in the table above.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "steal-an-egg-win-races": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "kDdNVaI3eoY",
+    "video_title": "How to WIN EVERY RACE in Steal an Egg! (Roblox) | Easy Tips",
+    "t": 65,
+    "section": "when",
+    "block": 1,
+    "file": "steal-an-egg-race-rally-lineup.webp",
+    "alt": "Six racers lined up on a sandy track with the banner Race starts in 0:24 in Steal an Egg",
+    "caption": "The Race Rally lineup in Steal an Egg: racers on their mounts wait on the track with the countdown reading Race starts in 0:24.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "kDdNVaI3eoY",
+    "video_title": "How to WIN EVERY RACE in Steal an Egg! (Roblox) | Easy Tips",
+    "t": 82,
+    "section": "driving",
+    "block": 1,
+    "file": "steal-an-egg-race-lap-3-hud.webp",
+    "alt": "A Race Rally lap in Steal an Egg with the HUD showing your place, the lap number and a race timer, with other racers on mounts nearby",
+    "caption": "Mid-race in Steal an Egg: the HUD shows your position, the lap and the race timer while other racers drive nearby.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "steal-an-egg-candy-corn": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "VvEToNfPnjc",
+    "video_title": "This Method Gets You TONS of Candy Corn FAST in Steal an Egg! (Roblox Halloween Event)",
+    "t": 39,
+    "section": "sources",
+    "block": 2,
+    "file": "steal-an-egg-chest-mimic-halloween.webp",
+    "alt": "A Chest Mimic monster with a health bar standing in a swamp pool in the Steal an Egg Halloween Dimension",
+    "caption": "A Chest Mimic monster with its health bar in the Halloween Dimension, one of the Candy Corn sources in the table above.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "steal-an-egg-phantom-express-ticket": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "SYxWhwKmJWY",
+    "video_title": "How to GET & USE the Phantom Express Ticket in Steal an Egg! (Roblox Halloween)",
+    "t": 37,
+    "section": "echo",
+    "block": 1,
+    "file": "steal-an-egg-echos-memories-panel.webp",
+    "alt": "The Echo's Memories panel in Steal an Egg with four hidden item slots and the line I used to watch the trains at the old station, with Echo the ghost dog",
+    "caption": "The Echo's Memories panel from Echo, the ghost dog: four hidden item slots and the hint \"I used to watch the trains at the old station...\".",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "quBEcisA388",
+    "video_title": "ALL 4 Lost Echo Dog Item Locations in Steal an Egg! (Full Halloween Quest Guide) Roblox",
+    "t": 63,
+    "section": "items",
+    "block": 1,
+    "file": "steal-an-egg-old-collar-tracks-echo-1-of-4.webp",
+    "alt": "A player near the Phantom Express train tracks in Steal an Egg with the tracker Find the dog's lost things 1/4 and Echo saying My collar",
+    "caption": "Collecting the Old Collar near the tracks. The tracker moves to 1/4 and Echo says his collar line.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "quBEcisA388",
+    "video_title": "ALL 4 Lost Echo Dog Item Locations in Steal an Egg! (Full Halloween Quest Guide) Roblox",
+    "t": 75,
+    "section": "items",
+    "block": 2,
+    "file": "steal-an-egg-chewed-bone-swamp-echo-2-of-4.webp",
+    "alt": "A swampy area in Steal an Egg with the tracker Find the dog's lost things 2/4 and Echo saying My bone",
+    "caption": "The Chewed Bone in the swamp. The tracker reads 2/4 and Echo says his bone line.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "SYxWhwKmJWY",
+    "video_title": "How to GET & USE the Phantom Express Ticket in Steal an Egg! (Roblox Halloween)",
+    "t": 194,
+    "section": "ticket",
+    "block": 1,
+    "file": "steal-an-egg-train-pass-unlocked.webp",
+    "alt": "The Train Pass Unlocked screen in Steal an Egg: You can now board the Phantom Express whenever it appears",
+    "caption": "The Train Pass Unlocked screen: \"You can now board the Phantom Express whenever it appears.\"",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "scrooms-beginners-guide": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "77eMzqLl-C0",
+    "video_title": "How to Play Scrooms! Full Beginner's Guide (Roblox)",
+    "t": 42,
+    "section": "first-catch",
+    "block": 1,
+    "file": "scrooms-tuning-stage-waveform-frequency-slider.webp",
+    "alt": "The Scrooms tuning stage with a waveform and a frequency slider while the player holds a guitar",
+    "caption": "The tuning stage: a waveform and a frequency slider appear while you hold the instrument, and you drag the slider until the wave settles.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "77eMzqLl-C0",
+    "video_title": "How to Play Scrooms! Full Beginner's Guide (Roblox)",
+    "t": 52,
+    "section": "first-catch",
+    "block": 2,
+    "file": "scrooms-catching-stage-mushroom-marker.webp",
+    "alt": "The Scrooms catching stage with a blue mushroom creature and a bar at the bottom of the screen",
+    "caption": "The catching stage: a mushroom-shaped Scroom beside the player and a bar along the bottom that tracks the catch.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "77eMzqLl-C0",
+    "video_title": "How to Play Scrooms! Full Beginner's Guide (Roblox)",
+    "t": 66,
+    "section": "sell",
+    "block": 1,
+    "file": "scrooms-sell-held-sell-inventory-menu.webp",
+    "alt": "The Scrooms stall dialogue with the options Sell Held, Sell Inventory and Never mind",
+    "caption": "The sell menu at the wooden stall: Sell Held, Sell Inventory or Never mind.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "77eMzqLl-C0",
+    "video_title": "How to Play Scrooms! Full Beginner's Guide (Roblox)",
+    "t": 166,
+    "section": "sell",
+    "block": 2,
+    "file": "scrooms-equipment-bag-wooden-lute-tamers-guitar.webp",
+    "alt": "The Scrooms Equipment Bag on the Instruments tab showing the Wooden Lute and the Tamer's Guitar with their stats",
+    "caption": "The Equipment Bag's Instruments tab: the Wooden Lute and the Tamer's Guitar side by side, with their Precision, Harmony, Tension, Luck and Resonance stats.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "scrooms-level-up-fast": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "uRHKZNOa7jA",
+    "video_title": "How to Level Up FAST in Scrooms! (Roblox) | Best XP Method",
+    "t": 42,
+    "section": "quests",
+    "block": 1,
+    "file": "scrooms-quest-tracker-practice-makes-perfect.webp",
+    "alt": "The Scrooms quest tracker with Tamer in Training, Only Happiness and the new quest Practice Makes Perfect",
+    "caption": "The quest tracker right after Practice Makes Perfect starts, next to Tamer in Training (reach level 25) and Only Happiness.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "scrooms-statue-locations": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "EfNHlGPNoVI",
+    "video_title": "How to Find ALL Statues in Scrooms (Roblox Guide) | Every Location!",
+    "t": 21,
+    "section": "statues",
+    "block": 1,
+    "file": "scrooms-statue-stone-base-under-tree.webp",
+    "alt": "A statue standing on a raised stone base under a large tree in Songkeeper's Grove in Scrooms, with a small lantern beside the path",
+    "caption": "One of the statues in Songkeeper's Grove: it stands on a raised stone base under a large tree, with a waterfall behind it and a small lantern at the right.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "roblox-hollow-event-guide": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "uIiyYqexR-Y",
+    "video_title": "ALL NEW Roblox Hollow Event Leaks + How to Get EARLY ACCESS to The Hollow! (Halloween 2026)",
+    "t": 45,
+    "section": "monsters",
+    "block": 1,
+    "file": "roblox-hollow-event-poster-monsters-creators.webp",
+    "alt": "Roblox's red Hollow poster listing the nightly monsters, from 99 Nights in the Forest to Warden, with the creator names beside them",
+    "caption": "Roblox's Hollow poster as shown in the video, listing the nightly monsters and the creators paired with them. Poster artwork belongs to Roblox.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "monkey-escape-sunken-shards": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "usv5tJ8so_g",
+    "video_title": "WHERE TO FIND ALL 9 SUNKEN SHARDS in +1 Speed Monkey Escape!",
+    "t": 52,
+    "section": "stages-2-4",
+    "block": 1,
+    "file": "monkey-escape-collected-5-of-9-sunken-shards.webp",
+    "alt": "The +1 Speed Monkey Escape screen near the Stage 5 sign showing the message Collected 5/9 Sunken Shards",
+    "caption": "The game's shard counter message, Collected 5/9 Sunken Shards, right before the Stage 5 sign.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "usv5tJ8so_g",
+    "video_title": "WHERE TO FIND ALL 9 SUNKEN SHARDS in +1 Speed Monkey Escape!",
+    "t": 89,
+    "section": "stage-6",
+    "block": 1,
+    "file": "monkey-escape-collected-6-of-9-sunken-shards.webp",
+    "alt": "The +1 Speed Monkey Escape green platform area showing the message Collected 6/9 Sunken Shards",
+    "caption": "The counter moves to Collected 6/9 Sunken Shards in the Stage 6 area.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "how-to-turn-on-voice-chat-roblox": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "kwEbemArLIo",
+    "video_title": "How to Enable Voice Chat in Roblox | How to Get Voice Chat in Roblox (Easy Step-by-Step Guide)",
+    "t": 27,
+    "section": "age-check",
+    "block": 1,
+    "file": "roblox-settings-account-info-age-group.webp",
+    "alt": "The Roblox website Settings, Account Info page showing Age Group 21+ with a Checked badge and a Did we get your birthday right section with a Reset button",
+    "caption": "Settings, Account Info on roblox.com. Under Personal, Age Group shows a Checked badge once the age check is complete. The birthday is blurred in the video.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "how-to-upload-audio-to-roblox": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "GDnizk_JTk0",
+    "video_title": "How to Upload Audio Files to Roblox (2026) | Easy Step-by-Step Guide",
+    "t": 26,
+    "section": "steps",
+    "block": 1,
+    "file": "roblox-create-development-items-upload-assets.webp",
+    "alt": "The Roblox Creator Dashboard Development items page with an Upload assets button and the message No development items yet",
+    "caption": "Create, Creations, Development items. The Upload assets button is at the top right of the page.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "GDnizk_JTk0",
+    "video_title": "How to Upload Audio Files to Roblox (2026) | Easy Step-by-Step Guide",
+    "t": 37,
+    "section": "steps",
+    "block": 2,
+    "file": "roblox-upload-assets-panel-audio-file-ready.webp",
+    "alt": "The Roblox Upload assets panel listing one audio file marked Ready with an Upload 1 asset button",
+    "caption": "The Upload assets panel with one audio file marked Ready. Click Upload 1 asset to start processing.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "GDnizk_JTk0",
+    "video_title": "How to Upload Audio Files to Roblox (2026) | Easy Step-by-Step Guide",
+    "t": 46,
+    "section": "steps",
+    "block": 3,
+    "file": "roblox-development-items-audio-asset-id.webp",
+    "alt": "The Roblox Development items table listing the uploaded Audio asset with its Asset ID, source and date created",
+    "caption": "After processing, the audio shows up in the Development items table with its Asset ID, which is the number you copy for use in a game.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "roblox-age-verification": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "v1XNwzV_DYw",
+    "video_title": "How to Verify Your Age on Roblox (Fast Full Guide)",
+    "t": 37,
+    "section": "selfie",
+    "block": 1,
+    "file": "roblox-age-check-camera-verify-birthday.webp",
+    "alt": "The Roblox age check screen titled Let's use the camera to verify your birthday, with a list of what you need and a Continue button",
+    "caption": "The first screen of the camera-based age check. It says you will need a government ID and that the check unlocks more features on Roblox.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "v1XNwzV_DYw",
+    "video_title": "How to Verify Your Age on Roblox (Fast Full Guide)",
+    "t": 57,
+    "section": "id",
+    "block": 1,
+    "file": "roblox-age-verified-21-or-older.webp",
+    "alt": "The Roblox age check result screen reading We verified your age as 21 or older",
+    "caption": "The result screen after the check finishes. This one reads \"We verified your age as 21 or older.\"",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "fisch-macro": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "oY9ruH_KAlI",
+    "video_title": "Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch)",
+    "t": 208,
+    "section": "video",
+    "block": 1,
+    "file": "fisch-exopanda-macro-panel-over-fisch.webp",
+    "alt": "A macro control panel with a Start button, Normal Rods and Custom Rods tabs and Auto Cast, Perfect Cast, Auto Shake and Auto Reel options, over the Fisch game window",
+    "caption": "One frame from the video: a macro control panel (ExoPanda Fischer) laid over the Fisch window, with Normal Rods and Custom Rods tabs, the Start button and the Auto Cast, Perfect Cast, Auto Shake and Auto Reel options. This shows the tool in the video. It does not mean the tool is safe or allowed.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "fisch-exopanda-macro": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "oY9ruH_KAlI",
+    "video_title": "Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch)",
+    "t": 32,
+    "section": "download",
+    "block": 1,
+    "file": "exopanda-downloads-page-get-exopanda.webp",
+    "alt": "The ExoPanda downloads page at exopanda.com/downloads with the heading Get ExoPanda and a Download Now button for Windows",
+    "caption": "The ExoPanda downloads page as it appears in the video, at exopanda.com/downloads. Type the address yourself rather than following a link from a video or Discord.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "oY9ruH_KAlI",
+    "video_title": "Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch)",
+    "t": 47,
+    "section": "download",
+    "block": 2,
+    "file": "exopanda-macos-open-downloaded-app-prompt.webp",
+    "alt": "The ExoPanda disk image on a Mac with a macOS prompt asking whether you are sure you want to open an app downloaded from the internet",
+    "caption": "On a Mac, opening the downloaded ExoPanda disk image brings up macOS's \"app downloaded from the internet\" prompt. The video shows the Mac build. The setup steps on this page are written for Windows.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "oY9ruH_KAlI",
+    "video_title": "Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch)",
+    "t": 55,
+    "section": "install",
+    "block": 1,
+    "file": "exopanda-hub-home-tab.webp",
+    "alt": "The ExoPanda hub Home tab with a Fischer tile at the top, a Quick Info list, an activity log and a Manage updates button",
+    "caption": "The ExoPanda hub's Home tab: the Fischer tile at the top left, a quick-info list (Auto Clicker, Custom Bootstrapper, Roblox Engine, Discord Presence, ExoPanda Multi, Guides) and an activity log.",
+    "w": 1152,
+    "h": 720
+   },
+   {
+    "video": "oY9ruH_KAlI",
+    "video_title": "Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch)",
+    "t": 208,
+    "section": "settings",
+    "block": 1,
+    "file": "fisch-exopanda-macro-panel-over-fisch.webp",
+    "alt": "The ExoPanda Fischer panel over the Fisch window, with Normal Rods and Custom Rods, Auto Cast, Perfect Cast, Auto Shake and Auto Reel options and a Start button",
+    "caption": "The Fisch macro panel in the video: Normal Rods selected, the Auto Cast, Perfect Cast, Auto Shake and Auto Reel options, and the Start button. Compare it with the settings listed above.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "anime-dice-codes": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "nKPYNRuDQP4",
+    "video_title": "ALL WORKING Codes in Anime Dice! (2026) FREE Rerolls | Roblox",
+    "t": 26,
+    "section": "redeem",
+    "block": 1,
+    "file": "anime-dice-shop-codes-redeem-box.webp",
+    "alt": "The Anime Dice Shop window scrolled to the Codes section with an Enter Code box and a green Redeem button",
+    "caption": "The code box in Anime Dice: open Shop, scroll to the Codes section, type the code into Enter Code and press Redeem.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ },
+ "huzz-valley-codes": {
+  "modified": "2026-12-03",
+  "shots": [
+   {
+    "video": "aQiNgABeUtg",
+    "video_title": "ALL WORKING Codes in Huzz Valley! (2026) FREE Spins | Roblox",
+    "t": 22,
+    "section": "redeem",
+    "block": 1,
+    "file": "huzz-valley-codes-redeem-box.webp",
+    "alt": "The Huzz Valley Codes window with an Enter Code box and a green Redeem button",
+    "caption": "The Codes window in Huzz Valley: type a code into Enter Code and press Redeem.",
+    "w": 1152,
+    "h": 720
+   }
+  ]
+ }
+}

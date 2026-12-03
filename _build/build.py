@@ -67,6 +67,10 @@ for f in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "g", "*.py")))
     guides.append(m.G)
 guides.sort(key=lambda g: g["date"], reverse=True)
 BY = {g["slug"]: g for g in guides}
+import shotslib as SHOTS  # screenshots from Fridge's own videos (screenshots.json); sets the page's last-updated date
+for _g in guides:
+    _sm = SHOTS.mod_for(_g["slug"])
+    if _sm: _g["modified"] = max(_g.get("modified") or "", _sm)
 # Search-click title rewrites for codes pages that Google shows often (Search Console, Nov 3 - Dec 2, 2026).
 # The month comes from each codes module's own title, so whoever re-checks the codes keeps control of the
 # month and the codes list; only the wording around it changes here. Descriptions are left to the modules.
@@ -758,13 +762,13 @@ for g in guides:
     if g.get("sources"):
         sources_html = '<section class="side-box" aria-labelledby="src-h" style="margin-top:28px"><h2 id="src-h" style="margin-top:0">Sources</h2><ul>' + "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n,u in g["sources"]) + '</ul></section>'
     rel_html = "".join(card(r) for r in rel)
-    body_out = TL.insert_after_lead(body, TL.takeaways_html(g) + TL.inline_toc(h2s))
+    body_out = TL.insert_after_lead(SHOTS.insert(g["slug"], body), TL.takeaways_html(g) + TL.inline_toc(h2s))
     catp, catn, _ = CATS[g["cat"]]
     items = [("Home","index.html"),(catn,catp),(g["h1"].split(":")[0], g["slug"]+".html")]
     url = BASE + g["slug"] + ".html"
     vids_ld = [{"@type":"VideoObject","name":v[1],"embedUrl":f"https://www.youtube.com/embed/{v[0]}","contentUrl":f"https://www.youtube.com/watch?v={v[0]}","thumbnailUrl":(g_img(g, True) if i==0 and g.get("cover") else thumb(v[0])),"uploadDate":iso_upload_date((v[2] if len(v)>2 else g["date"]), v[0]),"description":f"Fridge's Roblox video: {v[1]}"} for i,v in enumerate(g["videos"]) if len(v)<3 or v[2]] + \
               [{"@type":"VideoObject","name":v[1],"embedUrl":f"https://www.youtube.com/embed/{v[0]}","contentUrl":f"https://www.youtube.com/shorts/{v[0]}","thumbnailUrl":thumb(v[0]),"uploadDate":iso_upload_date(v[2], v[0]),"description":f"Fridge's Roblox YouTube Short: {v[1]}"} for v in g.get("shorts",[]) if len(v)>2 and v[2]]
-    ld_post = {"@context":"https://schema.org","@type":g.get("ld_type") or "BlogPosting","headline":g["h1"],"description":g["desc"],"image":[g_img(g, True)],
+    ld_post = {"@context":"https://schema.org","@type":g.get("ld_type") or "BlogPosting","headline":g["h1"],"description":g["desc"],"image":[g_img(g, True)] + SHOTS.image_urls(g["slug"], BASE),
       "datePublished":g["date"],"dateModified":g_mod(g),"author":PERSON,"publisher":ORG,"mainEntityOfPage":{"@type":"WebPage","@id":url},
       "articleSection":g["cat"],"keywords":", ".join([g["kw_primary"]]+g["kw_secondary"]),"about":{"@type":"VideoGame","name":g["game"],"gamePlatform":"Roblox"},
       **({} if not vids_ld else {"video":vids_ld})}
