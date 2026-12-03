@@ -6,8 +6,9 @@ YT = "https://www.youtube.com/@Fridgetherealone"
 SUB = YT + "?sub_confirmation=1"
 TODAY = "2026-11-16"
 MOD_HUMAN = "November 16, 2026"
+CODES_CHECKED_HUMAN = "December 3, 2026"  # every codes page rechecked on this date; TODAY/MOD_HUMAN stay the site-wide baseline for pages not edited since
 CATS = {
- "Codes": ("tag-codes.html", "Roblox Codes", "Working Roblox codes for November 2026 for the top 20 games by players (Steal an Egg, Blox Fruits, RIVALS, Fisch, Steal a Brainrot, Anime Adventures and more) plus The Forge, Dress To Impress, King Legacy, Blade Ball, Bee Swarm Simulator, Arise Crossover, Anime Dice, Huzz Valley and more, all collected in the November 2026 codes hub. Each code is checked against at least two live sources, and games with no codes say so."),
+ "Codes": ("tag-codes.html", "Roblox Codes", "Working Roblox codes for December 2026 for the top 20 games by players (Steal an Egg, Blox Fruits, RIVALS, Fisch, Steal a Brainrot, Anime Adventures and more) plus The Forge, Dress To Impress, King Legacy, Blade Ball, Bee Swarm Simulator, Arise Crossover, Anime Dice, Huzz Valley and more, all collected in the December 2026 codes hub. Each code is checked against at least two live sources, and games with no codes say so."),
  "Guides": ("tag-guides.html", "Roblox Guides", "Step-by-step Roblox walkthroughs: uploading audio, voice chat, Trusted Friends, appearing offline, parental controls, gift cards, account status and accessories, free items, leveling, pets, reporting players, Communities, age checks and username changes, plus The Forge (races, pickaxes and money), Scrooms, Bloxstrap, account recovery and more."),
  "Events": ("tag-events.html", "Roblox Events", "Roblox event guides: a November 2026 leak about a Twin Atlas test place named Slippers that trackers tie to a possible Christmas or winter event, the Hollow 2026 recap, and the Steal an Egg Halloween Dimension, Candy Corn and the Phantom Express."),
 "Tips": ("tag-tips.html", "Roblox Tips", "Fast Roblox tips: beginner guides for Throw Food For Animals and 99 Nights in the Forest, avatar outfit ideas, emotes, Steal an Egg Speed and Scrooms leveling, plus safe ways to unlock FPS, fix lag and AFK."),
@@ -660,11 +661,11 @@ def page(path, title, desc, crumbs_items, body, active=None, og_type="website", 
     return head(title, desc, path, og_type, image, image_alt, ld, robots=robots or "index,follow,max-image-preview:large") + header(active or path) + body.replace("{CRUMBS}", bc_html(crumbs_items)) + footer()
 
 # working-code counts per codes page (from each page's verified table); None = game has no code system
-CODE_COUNTS = {"steal-an-egg-codes":None,"blox-fruits-codes":24,"rivals-codes":8,"99-nights-in-the-forest-codes":3,"jujutsu-shenanigans-codes":1,
+CODE_COUNTS = {"steal-an-egg-codes":None,"blox-fruits-codes":24,"rivals-codes":6,"99-nights-in-the-forest-codes":3,"jujutsu-shenanigans-codes":1,
  "murder-mystery-2-codes":0,"adopt-me-codes":0,"brookhaven-codes":None,"throw-food-for-animals-codes":None,"break-and-steal-an-egg-codes":None,
- "anime-adventures-codes":5,"forsaken-codes":None,"dandys-world-codes":2,"fisch-codes":3,"survive-your-ideas-codes":4,"fish-it-codes":3,
- "violence-district-codes":None,"dont-splash-codes":0,"steal-a-brainrot-codes":1,"catalog-avatar-creator-codes":0,"the-strongest-battlegrounds-codes":None,
- "anime-dice-codes":24,"huzz-valley-codes":4}
+ "anime-adventures-codes":6,"forsaken-codes":None,"dandys-world-codes":2,"fisch-codes":2,"survive-your-ideas-codes":2,"fish-it-codes":2,
+ "violence-district-codes":None,"dont-splash-codes":2,"steal-a-brainrot-codes":1,"catalog-avatar-creator-codes":0,"the-strongest-battlegrounds-codes":None,
+ "anime-dice-codes":24,"huzz-valley-codes":10}
 def codes_table():
     for x in guides:
         if "code_count" in x: CODE_COUNTS[x["slug"]] = x["code_count"]
@@ -673,7 +674,7 @@ def codes_table():
         c=CODE_COUNTS[x["slug"]]
         cnt = "No code system" if c is None else (f"{c} working" if c else "0 confirmed right now")
         rows.append(f'<tr><td>{esc(x["game"])}</td><td>{cnt}</td><td><a href="{x["slug"]}.html">{esc(x["game"])} codes</a></td></tr>')
-    return '<div class="table-wrap"><table><caption>Every Fridge codes page, sorted by working codes (checked '+MOD_HUMAN+')</caption><thead><tr><th scope="col">Game</th><th scope="col">Working codes</th><th scope="col">Page</th></tr></thead><tbody>'+"".join(rows)+'</tbody></table></div>'
+    return '<div class="table-wrap"><table><caption>Every Fridge codes page, sorted by working codes (checked '+CODES_CHECKED_HUMAN+')</caption><thead><tr><th scope="col">Game</th><th scope="col">Working codes</th><th scope="col">Page</th></tr></thead><tbody>'+"".join(rows)+'</tbody></table></div>'
 report = []
 # ---------- popular guides (from Google Analytics views, last 28 days to December 2, 2026) ----------
 # Ordered by views. The Forge ores list is a wiki page, so it is linked as text next to the cards.
@@ -880,7 +881,7 @@ write("guides.html", page("guides.html", "Roblox Guides, Codes & Walkthroughs (2
 
 # ---------- tag pages ----------
 TAGMETA = {
- "Codes": ("Roblox Codes November 2026 – Working Codes | Fridge", "Working Roblox codes for November 2026: Anime Dice rerolls, Huzz Valley free spins and the truth about Steal an Egg codes. Copy them and redeem today!"),
+ "Codes": ("Roblox Codes December 2026 – Working Codes | Fridge", "Working Roblox codes for December 2026: Anime Dice rerolls, Huzz Valley free spins and the truth about Steal an Egg codes. Copy them and redeem today!"),
  "Guides": ("Roblox Game Guides & Walkthroughs | Fridge", "Step-by-step Roblox guides from Fridge: how to play Scrooms, every Scrooms statue, and all 9 Monkey Escape shards. Pick a walkthrough and start now!"),
  "Events": ("Roblox Event Guides 2026 – Hollow & Christmas Leak | Fridge", "Roblox event guides for 2026: the Slippers Christmas leak, the Hollow recap, and Steal an Egg Halloween Dimension guides. See what is confirmed!"),
  "Tips": ("Roblox Tips: Speed, XP & Racing Tricks | Fridge", "Quick Roblox tips from Fridge: how to get speed in Steal an Egg, level up fast in Scrooms, and win every race. Use these tricks to progress faster today!"),

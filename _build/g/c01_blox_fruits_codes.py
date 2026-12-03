@@ -2,27 +2,27 @@ _C = [("EASTEREXP","2x EXP for 20 minutes (newest, added March 2026)"),("SUB2GAM
 _rows = "".join(f"<tr><td><code>{c}</code></td><td>{r}</td><td>Working</td></tr>" for c,r in _C)
 G = dict(
 slug="blox-fruits-codes",
-title="Blox Fruits Codes (November 2026) – 24 Working Codes",
-h1="Blox Fruits Codes (November 2026): All 24 Working Codes",
-desc='Blox Fruits codes for November 2026: 24 working codes for 2x EXP, stat resets and Beli, checked across trackers, plus expired codes and redeem steps. Claim now!',
-cat="Codes", game="Blox Fruits", date="2026-11-11", videos=[],
+title='Blox Fruits Codes (December 2026) – 24 Working Codes',
+h1='Blox Fruits Codes (December 2026): All 24 Working Codes',
+desc='Blox Fruits codes for December 2026: 24 working codes for 2x EXP, stat resets and Beli, checked across trackers, plus expired codes and redeem steps. Claim now!',
+cat="Codes", game="Blox Fruits", date="2026-11-11", modified="2026-12-03", videos=[],
 kw_primary="blox fruits codes",
 kw_secondary=["blox fruits codes 2026","blox fruits codes reset stats","blox fruits codes 2x exp","how to redeem blox fruits codes","blox fruits halloween code"],
 related=["rivals-codes","99-nights-in-the-forest-codes","jujutsu-shenanigans-codes","fix-roblox-lag"],
 chapters=[("0:00","Intro: what Blox Fruits codes give","active"),("0:20","All working codes","active"),("1:10","How to redeem (gear menu)","redeem"),("1:40","Best order: resets, then 2x EXP","order"),("2:20","Codes that may not work","unconfirmed"),("2:45","Expired codes + Halloween","expired")],
-sources=[("Blox Fruits on Roblox (official game page)","https://www.roblox.com/games/2753915549/Blox-Fruits"),("Gaming Route: Blox Fruits codes (checked Nov 11, 2026)","https://gamingroute.com/blox-fruits-codes/"),("Radio Times: Blox Fruits codes (Nov 2, 2026)","https://www.radiotimes.com/technology/gaming/blox-fruits-codes-full-list/"),("Roblox Den: Blox Fruits codes","https://robloxden.com/game-codes/blox-fruits")],
+sources=[("Blox Fruits on Roblox (official game page)","https://www.roblox.com/games/2753915549/Blox-Fruits"),("Gaming Route: Blox Fruits codes (re-checked Nov 24, 2026)","https://gamingroute.com/blox-fruits-codes/"),("Radio Times: Blox Fruits codes (Dec 1, 2026)","https://www.radiotimes.com/technology/gaming/blox-fruits-codes-full-list/"),("Roblox Den: Blox Fruits codes","https://robloxden.com/game-codes/blox-fruits")],
 body="""
-<p class="lead">These are all the working <strong>Blox Fruits codes</strong> for November 2026. We <strong>last checked on <time datetime="2026-11-11">November 11, 2026</time></strong>, and a code is only listed as working when several dated code trackers agree. Right now there are <strong>24 working codes</strong>: mostly 2x EXP boosts, three free stat resets, a title and a little Beli. No working code gives a free fruit, and Gamer Robot hasn't released a Halloween 2026 code.</p>
+<p class="lead">These are all the working <strong>Blox Fruits codes</strong> for December 2026. We <strong>last checked on <time datetime="2026-12-03">December 3, 2026</time></strong>, and a code is only listed as working when at least two dated sources agree. Right now there are <strong>24 working codes</strong>: mostly 2x EXP boosts, three free stat resets, a title and a little Beli. No working code gives a free fruit, and no new code has appeared since EASTEREXP.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
-<h2 id="active">All Working Blox Fruits Codes (November 2026)</h2>
+<h2 id="active">All Working Blox Fruits Codes (December 2026)</h2>
 <p>Codes are case-sensitive in practice, so copy them exactly, including underscores. EXP times differ slightly between trackers (some list 15 minutes, most list 20), so we show a range where they disagree.</p>
 <div class="table-wrap"><table>
-<caption>Working Blox Fruits codes – last checked November 11, 2026</caption>
+<caption>Working Blox Fruits codes – last checked December 3, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Status</th></tr></thead>
 <tbody>""" + _rows + """</tbody></table></div>
-<p class="small">Verification: each code above is listed as active by at least five of six dated sources compared by Gaming Route on November 11, 2026 (Roblox Den, Destructoid, TechWiser, Beebom, PC Gamer and the Blox Fruits wiki), and Radio Times' November 2 list agrees. Codes can expire without warning.</p>
+<p class="small">Verification: each code above is listed as active on Roblox Den (re-checked December 3, 2026) and in Radio Times' December 1 list, and Gaming Route's November 24 comparison of Roblox Den and Beebom found the same 24 codes. Codes can expire without warning.</p>
 
 <h2 id="redeem">How to Redeem Blox Fruits Codes</h2>
 <ol class="steps">
@@ -49,20 +49,20 @@ body="""
 <caption>Conflicting codes – try these last</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Why it's not in the main list</th></tr></thead>
 <tbody>
-<tr><td><code>LIGHTNINGABUSE</code></td><td>2x EXP</td><td>Some trackers list it active; Roblox Den, Beebom and the wiki list it expired</td></tr>
+<tr><td><code>LIGHTNINGABUSE</code></td><td>2x EXP</td><td>Some trackers list it active; Roblox Den lists it expired</td></tr>
 <tr><td><code>1LOSTADMIN</code></td><td>2x EXP</td><td>Only a minority of trackers still list it; most mark it expired</td></tr>
 </tbody></table></div>
 
 <h2 id="expired">Expired Blox Fruits Promo Codes</h2>
 <p>These no longer work on any tracker we checked: <code>UPD16</code>, <code>3BVISITS</code>, <code>THIRDSEA</code>, <code>XmasExp</code>, <code>ADMINFIGHT</code>, <code>GIFTING_HOURS</code> and <code>pleasezakineedthis</code>.</p>
 <h3 id="halloween">Is there a Blox Fruits Halloween code?</h3>
-<p>Not as of November 11. The Halloween 2026 event listing runs until <strong>November 14 at 8:00 PM ET</strong> (November 15, 01:00 UTC), and no official code has appeared. New codes usually come from Gamer Robot's official channels (the @BloxFruits X account and the official Discord) first.</p>
+<p>Not as of December 3. The Halloween 2026 event is over and no official Halloween code appeared. New codes usually come from Gamer Robot's official channels (the @BloxFruits X account and the official Discord) first.</p>
 
 <h2 id="more">More Codes and Roblox Guides</h2>
 <p>Want more free rewards? Check today's <a href="rivals-codes.html">RIVALS codes</a> for free Keys and our <a href="99-nights-in-the-forest-codes.html">99 Nights in the Forest codes</a> for Diamonds. Fighting-game fans can also grab the <a href="jujutsu-shenanigans-codes.html">Jujutsu Shenanigans codes</a>. All of these Blox Fruits promo codes are rechecked whenever the trackers change.</p>
 """,
 faq=[
-("What are the newest Blox Fruits promo codes?","The newest working code is EASTEREXP, added in March 2026, which gives 20 minutes of 2x EXP. No new code has been confirmed since, including for Halloween 2026."),
+("What are the newest Blox Fruits promo codes?","The newest working code is EASTEREXP, added in March 2026, which gives 20 minutes of 2x EXP. No new code has been confirmed since, including for Halloween 2026, as of December 3, 2026."),
 ("Are there Blox Fruits promo codes for free fruits?","No. Working Blox Fruits promo codes only give 2x EXP, stat resets, small amounts of Beli and a title. Sites promising fruit codes are fake."),
 ("How do I redeem Blox Fruits promo codes?","Open Settings with the gear icon on the left, choose Redeem DLC Code, type the code exactly and press Redeem."),
 ("Do Blox Fruits 2x EXP codes stack?","Code trackers report that 2x EXP time stacks, so redeeming several EXP codes back to back extends your boost."),

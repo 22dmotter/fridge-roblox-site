@@ -5,22 +5,21 @@ def _tbl(cap, head, rows):
     return f'<div class="table-wrap"><table><caption>{cap}</caption><thead><tr>{h}</tr></thead><tbody>{r}</tbody></table></div>'
 
 def make(slug, game, short, kw, title, h1, desc, kw2, related, place_url, universe, rd_slug, extra_sources,
-         players, rank_note, active, disputed, expired, redeem, req, expiry, about, tips, newcodes, links_html, faq_extra=()):
+         players, rank_note, active, disputed, expired, redeem, req, expiry, about, tips, newcodes, links_html, faq_extra=(), checked="2026-12-03", chk_human="December 3, 2026", month="December 2026", pub="2026-11-11"):
     n=len(active)
     act_rows=[(f"<code>{c}</code>", r, v) for c,r,v in active]
     dis_rows=[(f"<code>{c}</code>", r, w) for c,r,w in disputed]
     sources=[(f"{game} on Roblox (official game page)", place_url)]+list(extra_sources)+[
-        (f"Roblox Den: {game} codes", f"https://robloxden.com/game-codes/{rd_slug}"),
-        (f"RBLXSTAT: {game} codes", f"https://rblxstat.com/games/{universe}/codes")]
+        (f"Roblox Den: {game} codes", f"https://robloxden.com/game-codes/{rd_slug}")]
     newest = active[0][0] if active else ""
     body=f"""
-<p class="lead">Here are the working <strong>{kw}</strong> for November 2026, <strong>last checked <time datetime="2026-11-11">November 11, 2026</time></strong>. There {'is' if n==1 else 'are'} <strong>{n} working code{'s' if n!=1 else ''}</strong> right now, each confirmed by at least two dated sources. {rank_note}</p>
+<p class="lead">Here are the working <strong>{kw}</strong> for {month}, <strong>last checked <time datetime="{checked}">{chk_human}</time></strong>. There {'is' if n==1 else 'are'} <strong>{n} working code{'s' if n!=1 else ''}</strong> right now, each confirmed by at least two dated sources. {rank_note}</p>
 <p class="small"><strong>Refreshed regularly:</strong> we re-check this list against live trackers and the official game page whenever a new update drops, so bookmark it.</p>
 {{CHAPTERS}}
 {{VIDEO_PLACEHOLDER}}
 
-<h2 id="active">All Working {short} Codes (November 2026)</h2>
-{_tbl("Working codes – last checked November 11, 2026", ["Code","Reward","Confirmed by"], act_rows)}
+<h2 id="active">All Working {short} Codes ({month})</h2>
+{_tbl("Working codes – last checked {chk_human}", ["Code","Reward","Confirmed by"], act_rows)}
 <p class="small">We only list a code as working when at least two dated sources agree, or the developer posted it. Copy codes exactly, including capitals, numbers and symbols.</p>
 
 <h2 id="expiry">{short} Code Expiry Notes</h2>
@@ -35,7 +34,7 @@ def make(slug, game, short, kw, title, h1, desc, kw2, related, place_url, univer
 <p>Disputed codes cost nothing to try, but don't be surprised if they fail.</p>
 
 <h2 id="expired">Expired {short} Codes</h2>
-<p>These no longer work, according to Roblox Den's expired list and the other trackers we checked: {', '.join(f'<code>{c}</code>' for c in expired)}. If a code says invalid or expired, it's gone for good.</p>
+<p>These no longer work, according to Roblox Den's expired list and the other sources we checked: {', '.join(f'<code>{c}</code>' for c in expired)}. If a code says invalid or expired, it's gone for good.</p>
 
 <h2 id="fix">Code Not Working? Quick Fixes</h2>
 <ul>
@@ -57,16 +56,16 @@ def make(slug, game, short, kw, title, h1, desc, kw2, related, place_url, univer
 
 <h2 id="new">Where to Find New {short} Codes</h2>
 <p>{newcodes}</p>
-<p>{links_html} Every game we track is listed in our <a href="roblox-codes-november-2026.html">Roblox codes hub for November 2026</a>.</p>
+<p>{links_html} Every game we track is listed in our <a href="roblox-codes-november-2026.html">Roblox codes hub for {month}</a>.</p>
 """
     body=_tune(body, kw, short, faq_extra)
-    faq=[(f"How many {short} codes are working?", f"{n} working code{'s' if n!=1 else ''} as of November 11, 2026, each confirmed by at least two sources."),
+    faq=[(f"How many {short} codes are working?", f"{n} working code{'s' if n!=1 else ''} as of {chk_human}, each confirmed by at least two sources."),
          (f"What is the newest {short} code?", f"{newest} is the newest working code on our list." if newest else "There is no working code right now."),
          (f"How do you redeem {short} codes?", " ".join(re.sub('<[^>]+>','',x) for x in redeem[:4])),
          (f"Why is my {short} code not working?", "It has probably expired, was typed wrong, was already used on your account, or needs a requirement you haven't met yet.")]+list(faq_extra)
     chapters=[("0:00",f"Intro: free {short} rewards","active"),("0:15",f"All {n} working codes","active"),("0:45","When codes expire","expiry"),("1:00","How to redeem","redeem"),("1:25","Disputed codes","disputed"),("1:45","Safety warnings","safety")]
     howto=(f"How to redeem {short} codes", [(f"Step {i+1}", re.sub('<[^>]+>','',x), "redeem") for i,x in enumerate(redeem)])
-    return dict(slug=slug, title=title, h1=h1, desc=desc, cat="Codes", game=game, date="2026-11-11", videos=[],
+    return dict(slug=slug, title=title, h1=h1, desc=desc, cat="Codes", game=game, date=pub, modified=checked, videos=[],
         kw_primary=kw, kw_secondary=kw2, related=related, chapters=chapters, howto=howto, sources=sources, body=body, faq=faq,
         code_count=n)
 import re
