@@ -263,6 +263,21 @@ nav.main .nav-dd-panel{position:absolute;top:calc(100% + 6px);left:0;min-width:1
 nav.main .nav-dd:hover>.nav-dd-panel,nav.main .nav-dd:focus-within>.nav-dd-panel,nav.main .nav-dd.is-open>.nav-dd-panel{display:block}
 }
 
+/* Fisch wiki: rods use portrait icons and their own in-game name color (Fisch rods have no rarity tiers) */
+.fisch-rod-art{display:flex;flex-direction:column;align-items:center;padding-top:12px}
+.fisch-rod-art img{width:auto;max-width:100%;height:360px;aspect-ratio:auto;object-fit:contain;box-shadow:none!important}
+.wiki-art.fisch-rod-art img{box-shadow:none!important}
+.fisch-rod-art{border-top:4px solid var(--rarity)}
+@media(max-width:899px){.fisch-rod-art img{height:240px}}
+.rod-tile{max-width:120px;aspect-ratio:3/4}
+.rod-tile img{object-fit:contain!important;padding:6px;box-sizing:border-box}
+.rod-swatch{display:inline-block;width:.8em;height:.8em;border-radius:3px;background:var(--rarity);box-shadow:0 0 6px var(--rarity-glow);margin-right:7px;vertical-align:-1px}
+.best-list{list-style:none;padding:0;margin:12px 0 20px;display:grid;gap:12px}
+.best-step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--r);padding:12px 14px}
+.best-step h3{margin:0 0 4px;font-size:1.05rem}
+.best-step p{margin:4px 0}
+.best-ic{flex:0 0 56px;height:96px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#0e1620;border:2px solid var(--rarity)}
+.best-ic img{max-height:88px;width:auto;object-fit:contain}
 /* The Forge wiki pilot */
 .wiki-page{padding-bottom:40px}
 .wiki-page h2[id]{scroll-margin-top:11rem}
@@ -1208,9 +1223,9 @@ _WIKI_PATHS, _WIKI_CHECKED = forgewikilib.write_pages(page, write, BASE, ORG, PE
 # ---------- Fisch hub and wiki scaffold (data-driven from fisch_data.json) ----------
 import fischwikilib
 _FISCH_WIKI_PATHS, _FISCH_CHECKED = fischwikilib.write_pages(page, write, BASE, ORG, PERSON)
-_FISCH_CHECKED_HUMAN = "November 16, 2026"
-_fisch_title = "Roblox Fisch Hub | Wiki and Guides"
-_fisch_desc = "Roblox Fisch hub: a fishing adventure by the Fisching group, with two-source checked codes, the AFK macro video guide and the official game link. Open it!"
+_FISCH_CHECKED_HUMAN = "November 16, 2026"  # hub sources (Roblox API, wiki nav); rod data uses fischwikilib.CHECKED_HUMAN
+_fisch_title = "Roblox Fisch Hub: Rods, Bait, Codes & Guides"
+_fisch_desc = "Roblox Fisch hub: every rod with two-source stats, the best rods progression list, bait list, working codes and the AFK macro guide. Open the Fisch hub!"
 if not (140 <= len(_fisch_desc) <= 160) or len(_fisch_title) > 60:
     raise SystemExit(f"Fisch hub SEO T {len(_fisch_title)} D {len(_fisch_desc)}")
 _fisch_icon = BASE + _file_ver("assets/game-icons/fisch.webp")
@@ -1230,15 +1245,17 @@ _fisch_body = f"""<div class="wrap">{{CRUMBS}}
 <p>Play the official experience on <a href="https://www.roblox.com/games/16732694052/Fisch" rel="noopener" target="_blank">Roblox: Fisch</a>. This page is the Fisch hub on <a href="games.html">Roblox Guides</a>.</p>
 <p class="small">Game icon © Fisching, via Roblox. We do not hotlink the live CDN file; the copy on this site was downloaded from the official 512×512 Roblox thumbnail.</p>
 <h2 id="wiki">Fisch Wiki</h2>
-<p>Fisch pages on this site so far are the checked codes list, the macro guide and a page on Fisch's macro rules. Categories follow the Official Fisch Wiki (fischipedia.org) navigation, checked {_FISCH_CHECKED_HUMAN}.</p>
+<p>Our Fisch wiki covers every obtainable <a href="fisch-rods.html">fishing rod</a> with two-source stats, a <a href="fisch-best-rods.html">best rods progression list</a> and the <a href="fisch-bait.html">bait list</a>, alongside the checked codes list, the macro guide and a page on Fisch's macro rules. Stats were last checked {fischwikilib.CHECKED_HUMAN}.</p>
 {fischwikilib.wiki_cats_html()}
-<p class="small">Planned: {", ".join(fischwikilib.planned_names())}. Each will be added only when its entries can be checked against two sources.</p>
+<h2 id="rods">Fisch Rods</h2>
+<p>Start with the <a href="fisch-best-rods.html">best Fisch rods (2026)</a> progression list if you want to know what to buy next, or open the <a href="fisch-rods.html">full Fisch rods list</a> to sort every rod by Luck, Lure Speed, Control, Resilience and max weight. Popular rod guides: {fischwikilib.popular_links_html()}.</p>
 <p>Working codes are on the <a href="fisch-codes.html">Fisch codes</a> guide, last updated {human(g_mod(BY["fisch-codes"])) if "fisch-codes" in BY else "November 16, 2026"}. The <a href="fisch-macro.html">Fisch macro</a> page pairs Fridge's November 16, 2026 AFK macro video with unofficial auto-fishing tools and the ban risk; it is not an official Fisch feature. Wondering whether you can macro at all? <a href="is-macroing-allowed-in-fisch.html">Is macroing allowed in Fisch?</a> sums up what Fisch's rules say and why memory-reading tools are treated differently.</p>
 <div class="grid">{_fisch_codes_card}{_fisch_macro_card}{_fisch_rules_card}</div>
 <h2 id="src-h">Sources</h2>
 <ul>
 <li><a href="https://www.roblox.com/games/16732694052/Fisch" rel="noopener" target="_blank">Official Roblox game page: Fisch</a> (place 16732694052, universe 5750914919; publisher listed as the Fisching group; description and genre fetched from the Roblox games API on {_FISCH_CHECKED_HUMAN})</li>
 <li><a href="https://fischipedia.org/wiki/Fisch_Wiki" rel="noopener" target="_blank">Official Fisch Wiki (fischipedia.org)</a> and the <a href="https://fischipedia.org/wiki/Fisch" rel="noopener" target="_blank">Fisch</a> article (checked {_FISCH_CHECKED_HUMAN}), including the main-page category navigation and Popular sidebar</li>
+<li>Rod and bait stats: the Official Fisch Wiki cross-checked with Bloxodes, Pocket Tactics, game.guide and BloxGuidesGG on {fischwikilib.CHECKED_HUMAN}; each rod page lists its own sources</li>
 </ul>
 </article>
 </div>"""

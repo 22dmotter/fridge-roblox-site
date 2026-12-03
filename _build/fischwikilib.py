@@ -1,21 +1,52 @@
-"""Data-driven Fisch wiki pages.
+"""Data-driven Fisch wiki pages (rods first, then bait).
 
-Add items in fisch_data.json (same general shape as forge_data.json items:
-id, name, slug, title, h1, desc, category, lead, how_to_get, uses, image,
-image_credit, sources, unverified, plus any stat fields). This module writes
-list and item HTML when a category has at least one item. Empty categories stay
-coming-soon cards on the hub. Do not invent items here.
+Data: fisch_data.json (hub categories), fisch_rods.json (rods, every stat checked against the
+Official Fisch Wiki plus at least one other source), fisch_rod_guides.py (hand-written text for
+rods that get full indexed guides), fisch_baits.json (bait). Nothing here invents data: a stat
+without two agreeing sources is stored as null and rendered as a dash with a note.
 """
-import json, os, html, datetime
+import json, os, html, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(HERE, "fisch_data.json")
-CHECKED = "2026-11-16"
-CHECKED_HUMAN = "November 16, 2026"
+RODS_PATH = os.path.join(HERE, "fisch_rods.json")
+BAITS_PATH = os.path.join(HERE, "fisch_baits.json")
+CHECKED = "2026-12-03"
+CHECKED_HUMAN = "December 3, 2026"
+INDEX_MIN_PROSE = 250
+HUB = "roblox-fisch.html"
+RODS_LIST = "fisch-rods.html"
+BEST = "fisch-best-rods.html"
+BAIT_LIST = "fisch-bait.html"
+
+GROUPS = [
+    ("shop", "Shop Rods (Buy with C$)", "Shop rods", "Rods you buy outright with C$ from a shop, stand or NPC once you reach their island (and level, where one is listed)."),
+    ("crafted", "Crafted Rods (Ancient Archives and More)", "Crafted rods", "Rods made at a crafting station from materials, usually with a level requirement and sometimes a C$ fee."),
+    ("bestiary", "Bestiary Reward Rods", "Bestiary rods", "Rods that unlock after you complete one or more Bestiaries, usually plus a C$ price and a level gate."),
+    ("quest", "Quest and NPC Rods", "Quest rods", "Rods handed out by NPC questlines, puzzles and hidden areas rather than a shop."),
+    ("other", "Level, Code and Other Rods", "Other rods", "Rods from levelling up, codes, treasure, NPC sales outside normal shops and other one-off sources."),
+]
+SRC = {
+    "wiki": ("Official Fisch Wiki (fischipedia.org)", "https://fischipedia.org/wiki/Fishing_Rods"),
+    "Bloxodes": ("Bloxodes: All Fisch Rods (updated November 17, 2026)", "https://bloxodes.com/wiki/fisch/rods"),
+    "Pocket Tactics": ("Pocket Tactics: All Fisch rods and how to get them", "https://www.pockettactics.com/fisch-rods"),
+    "game.guide": ("game.guide: Fisch Rods", "https://www.game.guide/fisch-rods"),
+    "BloxGuidesGG": ("BloxGuidesGG: All 279 Fisch Rods (December 2026)", "https://bloxguidesgg.com/games/fisch/wiki/rods"),
+    "Fisch Calculator": ("Fisch Calculator: Best Rod and Progression (checked October 29, 2026)", "https://fischcalculator.com/tools/rod-advisor/"),
+    "How to Fisch": ("How to Fisch: Rod Progression (September 2026)", "https://howtofisch.wiki/guides/rod-progression/"),
+    "Progression": ("Official Fisch Wiki: Progression Guide", "https://fischipedia.org/wiki/Progression_Guide"),
+}
+ICON_CREDIT = ('Rod icons: <a href="https://fischipedia.org/wiki/Fishing_Rods" rel="noopener" target="_blank">Official Fisch Wiki (fischipedia.org)</a>, '
+               'CC BY-NC-SA 4.0; game artwork © Fisching')
+
+try:
+    from fisch_rod_guides import GUIDES, PATH
+except Exception:  # pragma: no cover
+    GUIDES, PATH = {}, []
 
 
 def esc(s):
-    return html.escape(s, quote=True)
+    return html.escape(str(s), quote=True)
 
 
 def _ver(rel):
@@ -27,17 +58,26 @@ def _ver(rel):
         return rel
 
 
-def _bust(o):
-    if isinstance(o, dict):
-        return {k: (_ver(v) if k == "image" and isinstance(v, str) and v.startswith("assets/") else _bust(v)) for k, v in o.items()}
-    if isinstance(o, list):
-        return [_bust(x) for x in o]
-    return o
-
-
 def load_data():
     with open(DATA_PATH, encoding="utf-8") as f:
-        return _bust(json.load(f))
+        return json.load(f)
+
+
+def load_rods():
+    if not os.path.exists(RODS_PATH):
+        return []
+    with open(RODS_PATH, encoding="utf-8") as f:
+        rods = json.load(f)
+    for r in rods:
+        r["img"] = _ver(r["image"])
+    return rods
+
+
+def load_baits():
+    if not os.path.exists(BAITS_PATH):
+        return []
+    with open(BAITS_PATH, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def _check_seo(title, desc, path):
@@ -47,138 +87,828 @@ def _check_seo(title, desc, path):
         raise SystemExit(f"SEO desc length {len(desc)} for {path}: {desc}")
 
 
+# ---------- formatting helpers ----------
+def _num(v):
+    if v is None:
+        return None
+    s = str(v).replace(",", "")
+    if s in ("inf", "infinite"):
+        return float("inf")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def fmt_pct(v):
+    if v is None:
+        return "—"
+    n = _num(v)
+    if n is None:
+        return esc(v)
+    if abs(n) >= 1e6:
+        return f"{n:,.0f}%"
+    return f"{n:g}%"
+
+
+def fmt_ctrl(v):
+    if v is None:
+        return "—"
+    n = _num(v)
+    return f"{n:g}" if n is not None else esc(v)
+
+
+def fmt_kg(v):
+    if v is None:
+        return "—"
+    s = str(v)
+    if s.lower() in ("inf", "infinite"):
+        return "No limit (∞)"
+    n = _num(v)
+    if n is None:
+        return esc(v)
+    if n == int(n):
+        return f"{int(n):,} kg"
+    return f"{n:g} kg"
+
+
+def fmt_c(v, cur="C$"):
+    if v is None:
+        return None
+    return f"{int(v):,} {cur or 'C$'}"
+
+
+def cost_text(r):
+    if r.get("price_short"):
+        return r["price_short"]
+    p = r.get("price")
+    lvl = r.get("level")
+    parts = []
+    if p:
+        parts.append(fmt_c(p, r.get("currency")))
+    elif p == 0 and r["group"] in ("other",) and r["name"] == "Flimsy Rod":
+        parts.append("Free (starter rod)")
+    if lvl:
+        parts.append(f"Level {lvl}")
+    if not parts:
+        if r["group"] == "quest":
+            return "Quest reward"
+        if r["group"] == "crafted":
+            return "Crafted"
+        return r.get("source") or "—"
+    return " · ".join(parts)
+
+
+def how_short(r):
+    g = r["group"]
+    src = (r.get("source") or "").strip()
+    loc = r.get("location") or ""
+    if r["name"] == "Flimsy Rod":
+        return "Given to every new player"
+    if g == "shop":
+        return f"Buy at {loc}" if loc and loc not in ("Ocean", "Regionless") else "Buy from a shop or merchant"
+    if g == "crafted":
+        return "Craft at a crafting station"
+    if g == "bestiary":
+        return src if src and len(src) < 70 else "Complete the listed Bestiaries"
+    if g == "quest":
+        return f"Quest in {loc}" if loc and loc not in ("Regionless",) else "NPC quest"
+    return src if src and len(src) < 70 else "Special unlock"
+
+
+def _rod_style(r):
+    c = r.get("color") or "#9aaabe"
+    return f'--rarity:{esc(c)};--rarity-glow:{esc(c)}66'
+
+
+def _short_passive(r):
+    if r.get("passive"):
+        t = r["passive"][0]
+        t = re.sub(r"\s+", " ", t)
+        return t if len(t) <= 70 else t[:67].rstrip() + "…"
+    return "None confirmed" if r.get("passive_unverified") else "No passive"
+
+
+def slug_for(name, rods):
+    for r in rods:
+        if r["name"] == name:
+            return r["slug"]
+    return None
+
+
+def is_full(r):
+    return r["name"] in GUIDES
+
+
+def prose_words(r):
+    g = GUIDES.get(r["name"])
+    if not g:
+        return 0
+    txt = " ".join([g.get("intro", ""), " ".join(g.get("steps", [])), g.get("passive", ""), g.get("who", ""), g.get("fit", ""), " ".join(g.get("tips", []))])
+    txt = html.unescape(re.sub(r"<[^>]+>", " ", txt))
+    return len(re.findall(r"[A-Za-z0-9][\w'’.-]*", txt))
+
+
+def rod_title(r):
+    n = r["name"]
+    for t in (f"{n} Fisch: How to Get, Stats & Passive (2026)",
+              f"{n} Fisch: How to Get & Stats (2026)",
+              f"{n} in Fisch: Stats & How to Get",
+              f"{n} Fisch Guide (2026)"):
+        if len(t) <= 60:
+            return t
+    return n[:52] + " (Fisch)"
+
+
+def rod_desc(r):
+    n = r["name"]
+    s = r["stats"]
+    c = cost_text(r)
+    luck = f"{fmt_pct(s.get('luck'))} Luck" if s.get("luck") is not None else "its Luck"
+    lure = f"{fmt_pct(s.get('lure'))} Lure" if s.get("lure") is not None else "Lure"
+    cands = [
+        f"How to get the {n} in Fisch ({c}), its {luck} and {lure} stats, the passive explained and who it's for. Read the full guide!",
+        f"How to get the {n} in Fisch ({c}), its {luck} and {lure} stats and the passive explained. Read the guide!",
+        f"How to get the {n} in Fisch, its {luck} and {lure} stats and the passive explained, checked with two sources. Read the guide!",
+        f"How to get the {n} in Fisch, its {luck} stat and passive, checked with two sources. Read the guide!",
+        f"{n} in Fisch: how to get it, {luck}, {lure}, Control, Resilience and passive, checked with two sources. See it!",
+        f"{n} in Fisch: how to get it, stats and passive, checked with two sources. See it!",
+    ]
+    for d in cands:
+        if 140 <= len(d) <= 160:
+            return d
+    for d in cands:
+        if len(d) < 140:
+            pad = d.replace(" Read the full guide!", "").replace(" Read the guide!", "").replace(" See it!", "")
+            for extra in (" Stats checked December 2026.", " Checked December 2026 with two sources.", " Updated for Fisch in December 2026 with two sources."):
+                for cta in (" Read the guide!", " See the full guide!", " Open the guide!"):
+                    t = pad + extra + cta
+                    if 140 <= len(t) <= 160:
+                        return t
+    d = cands[-1]
+    return d[:157].rstrip() + "..."
+
+
+# ---------- shared blocks ----------
+def _infobox(r):
+    s = r["stats"]
+    rows = [
+        ("How to get", how_short(r)),
+        ("Cost", cost_text(r)),
+        ("Location", r.get("location") or "—"),
+        ("Lure Speed", fmt_pct(s.get("lure"))),
+        ("Luck", fmt_pct(s.get("luck"))),
+        ("Control", fmt_ctrl(s.get("control"))),
+        ("Resilience", fmt_pct(s.get("resilience"))),
+        ("Max weight", fmt_kg(s.get("max_weight"))),
+    ]
+    if r.get("durability"):
+        rows.append(("Durability", str(r["durability"])))
+    dl = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in rows)
+    return f"""<aside class="wiki-infobox" aria-label="{esc(r['name'])} facts">
+<figure class="wiki-art fisch-rod-art rarity-rod" style="{_rod_style(r)}">
+<img src="{esc(r['img'])}" width="239" height="450" alt="{esc(r['name'])} rod icon from Fisch">
+<figcaption>Icon: <a href="{esc(r['image_file_page'])}" rel="noopener" target="_blank">Official Fisch Wiki</a>, CC BY-NC-SA 4.0; game artwork © Fisching</figcaption>
+</figure>
+<div class="wiki-ibox-body">
+<p class="wiki-ibox-kicker">Fisch · Fishing rod</p>
+<p class="wiki-ibox-name"><span class="rod-swatch" style="{_rod_style(r)}" aria-hidden="true"></span>{esc(r['name'])}</p>
+<dl>{dl}</dl>
+</div>
+</aside>"""
+
+
+def _stat_table(r):
+    s = r["stats"]
+    rows = [("Lure Speed", fmt_pct(s.get("lure"))), ("Luck", fmt_pct(s.get("luck"))), ("Control", fmt_ctrl(s.get("control"))),
+            ("Resilience", fmt_pct(s.get("resilience"))), ("Max weight", fmt_kg(s.get("max_weight")))]
+    if r.get("durability"):
+        rows.append(("Durability", str(r["durability"])))
+    body = "".join(f"<tr><th scope='row'>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in rows)
+    return ('<div class="table-wrap"><table>'
+            f"<caption>{esc(r['name'])} stats (checked {CHECKED_HUMAN})</caption>"
+            "<thead><tr><th scope='col'>Stat</th><th scope='col'>Value</th></tr></thead>"
+            f"<tbody>{body}</tbody></table></div>")
+
+
+def _neighbors(r, rods):
+    by = {x["name"]: x for x in rods}
+    if r["name"] in PATH:
+        i = PATH.index(r["name"])
+        prev = by.get(PATH[i - 1]) if i > 0 else None
+        nxt = by.get(PATH[i + 1]) if i + 1 < len(PATH) else None
+        return prev, nxt, True
+    grp = sorted([x for x in rods if x["group"] == r["group"]], key=_sort_key)
+    i = grp.index(r)
+    return (grp[i - 1] if i > 0 else None), (grp[i + 1] if i + 1 < len(grp) else None), False
+
+
+def _sort_key(x):
+    return ((x.get("price") or 0), (x.get("level") or 0), _num(x["stats"].get("luck")) or 0, x["name"])
+
+
+def _compare(r, rods):
+    prev, nxt, on_path = _neighbors(r, rods)
+    cols = [x for x in (prev, r, nxt) if x]
+    head = "".join(f"<th scope='col'>{'<a href=\"' + esc(x['slug']) + '.html\">' + esc(x['name']) + '</a>' if x is not r else esc(x['name']) + ' (this rod)'}</th>" for x in cols)
+    def row(label, fn):
+        return f"<tr><th scope='row'>{esc(label)}</th>" + "".join(f"<td>{esc(fn(x))}</td>" for x in cols) + "</tr>"
+    body = "".join([
+        row("Cost", cost_text),
+        row("Lure Speed", lambda x: fmt_pct(x["stats"].get("lure"))),
+        row("Luck", lambda x: fmt_pct(x["stats"].get("luck"))),
+        row("Control", lambda x: fmt_ctrl(x["stats"].get("control"))),
+        row("Resilience", lambda x: fmt_pct(x["stats"].get("resilience"))),
+        row("Max weight", lambda x: fmt_kg(x["stats"].get("max_weight"))),
+    ])
+    basis = ("the rods just before and after it on the community progression path (Official Fisch Wiki Progression Guide, Fisch Calculator and How to Fisch agree on this order)"
+             if on_path else f"the next cheaper and next pricier rods in the same group ({dict((g[0], g[2]) for g in GROUPS)[r['group']].lower()})")
+    sentences = []
+    def diff(a, b, key, label):
+        va, vb = _num(a["stats"].get(key)), _num(b["stats"].get(key))
+        if va is None or vb is None or va in (float("inf"),) or vb in (float("inf"),):
+            return None
+        if va == vb:
+            return None
+        return f"{label} {'+' if vb > va else ''}{vb - va:g}{'' if key == 'control' else ' points'}"
+    for other, word in ((prev, "Compared with the"), (nxt, "Moving up to the")):
+        if not other:
+            continue
+        a, b = (other, r) if word.startswith("Compared") else (r, other)
+        ds = [d for d in (diff(a, b, "luck", "Luck"), diff(a, b, "lure", "Lure Speed"), diff(a, b, "control", "Control"), diff(a, b, "resilience", "Resilience")) if d]
+        if ds:
+            subj = f"the {r['name']}" if word.startswith("Compared") else f"the {other['name']}"
+            sentences.append(f"{word} {other['name']}, {subj} changes {', '.join(ds)}.")
+    return (f"<p>This table compares the {esc(r['name'])} with {basis}.</p>"
+            f'<div class="table-wrap"><table><caption>{esc(r["name"])} compared with nearby rods</caption>'
+            f"<thead><tr><th scope='col'>Stat</th>{head}</tr></thead><tbody>{body}</tbody></table></div>"
+            + (f"<p>{esc(' '.join(sentences))}</p>" if sentences else ""))
+
+
+def _sources_list(r):
+    names = ["wiki"] + [s for s in ("Bloxodes", "Pocket Tactics", "game.guide", "BloxGuidesGG") if s in set(r.get("stat_sources") or []) | set(r.get("price_sources") or []) | {o[0] for o in r.get("passive_other") or []}]
+    lis = [f'<li><a href="{esc(r["wiki_url"])}" rel="noopener" target="_blank">Official Fisch Wiki: {esc(r["name"])}</a></li>']
+    for s in names[1:]:
+        t, u = SRC[s]
+        lis.append(f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(t)}</a></li>')
+    if r["name"] in PATH:
+        for s in ("Progression", "Fisch Calculator", "How to Fisch"):
+            t, u = SRC[s]
+            lis.append(f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(t)}</a></li>')
+    return "<ul>" + "".join(lis) + "</ul>"
+
+
+def _verify_block(r):
+    agree = ", ".join(sorted(set(r.get("stat_sources") or [])))
+    items = []
+    for n in r.get("stat_notes") or []:
+        items.append(f"<li>{esc(n)} We show the value most sources agree on.</li>")
+    for t in r.get("passive_unverified") or []:
+        items.append(f"<li>Passive detail listed only by the Official Fisch Wiki (no second source matched it): {esc(t)}</li>")
+    other = r.get("passive_other") or []
+    if r.get("passive_unverified") and other:
+        for nm, t in other:
+            items.append(f"<li>For comparison, {esc(nm)} describes the passive as: “{esc(t[:400])}{'…' if len(t) > 400 else ''}”</li>")
+    if r.get("recipe") and r["recipe"].get("items") and r["name"] not in ("Wisdom Rod",):
+        items.append(f"<li>Crafting recipe ({esc(', '.join(r['recipe']['items']))}) is as listed by the Official Fisch Wiki; we did not find a second source that lists the ingredient counts.</li>")
+    unv = ("<h3>Unverified or disputed</h3><ul>" + "".join(items) + "</ul>") if items else "<p>No disputed values for this rod: every source we checked that lists it agrees.</p>"
+    return (f"<h3>Confirmed</h3><p>Lure Speed, Luck, Control, Resilience and max weight were checked on {CHECKED_HUMAN} against the Official Fisch Wiki and {esc(agree) or 'other trackers'}. "
+            "A stat is shown only when the Official Fisch Wiki and at least one other source agree; otherwise it is a dash (—). "
+            "Passive lines in the passive section were matched in at least one source besides the wiki.</p>" + unv)
+
+
+def _faq(r, rods):
+    n = r["name"]
+    s = r["stats"]
+    g = GUIDES.get(n, {})
+    how = " ".join(g["steps"]) if g.get("steps") else _auto_steps_text(r)
+    faqs = [(f"How do you get the {n} in Fisch?", how)]
+    c = cost_text(r)
+    faqs.append((f"How much does the {n} cost in Fisch?",
+                 f"The {n} costs {c}." if r.get("price") else f"The {n} is not bought with C$ from a shop: {c}."))
+    stat_bits = []
+    for key, lab, f in (("lure", "Lure Speed", fmt_pct), ("luck", "Luck", fmt_pct), ("control", "Control", fmt_ctrl), ("resilience", "Resilience", fmt_pct), ("max_weight", "max weight", fmt_kg)):
+        if s.get(key) is not None:
+            stat_bits.append(f"{lab} {f(s.get(key))}")
+    faqs.append((f"What are the {n} stats in Fisch?", f"The {n} has " + ", ".join(stat_bits) + ", checked against two or more sources on " + CHECKED_HUMAN + "."))
+    if r.get("passive"):
+        faqs.append((f"What does the {n} passive do?", g.get("passive") or ("Confirmed effects: " + "; ".join(r["passive"][:6]) + ".")))
+    else:
+        faqs.append((f"Does the {n} have a passive?", "No confirmed passive. " + ("The Official Fisch Wiki lists ability details that we could not match in a second source." if r.get("passive_unverified") else "Sources list no passive ability for it.")))
+    prev, nxt, on_path = _neighbors(r, rods)
+    if on_path:
+        faqs.append((f"Is the {n} good in Fisch?",
+                     f"It is a step on the community rod progression path" + (f", after the {prev['name']}" if prev else "") + (f" and before the {nxt['name']}" if nxt else "") + ". " + (g.get("who") or "")))
+    return faqs
+
+
+def _auto_steps(r):
+    g = r["group"]
+    loc = r.get("location")
+    steps = []
+    if r.get("level"):
+        steps.append(f"Reach Level {r['level']}.")
+    if g == "shop":
+        if loc and loc not in ("Ocean", "Regionless"):
+            steps.append(f"Travel to {loc}.")
+        if r.get("hint"):
+            steps.append(f"Find the seller. The in-game Rod Journal hint says: “{r['hint']}”")
+        if r.get("price"):
+            steps.append(f"Buy it for {fmt_c(r['price'], r.get('currency'))}.")
+    elif g == "crafted":
+        if r.get("recipe") and r["recipe"].get("items"):
+            steps.append("Collect the crafting materials. The Official Fisch Wiki lists: " + ", ".join(r["recipe"]["items"]) + ".")
+        steps.append("Use the crafting station" + (f" (this rod is listed under {loc})" if loc else "") + ".")
+        if r.get("price"):
+            steps.append(f"Pay the {fmt_c(r['price'], r.get('currency'))} crafting fee.")
+    elif g == "bestiary":
+        if r.get("source"):
+            steps.append(f"Complete the requirement: {r['source']}.")
+        if loc:
+            steps.append(f"Go to {loc}.")
+        if r.get("price"):
+            steps.append(f"Buy it for {fmt_c(r['price'], r.get('currency'))}.")
+    else:
+        if loc and loc not in ("Regionless",):
+            steps.append(f"Go to {loc}.")
+        if r.get("source"):
+            steps.append(f"Obtain it from: {r['source']}.")
+        if r.get("hint"):
+            steps.append(f"The in-game Rod Journal hint says: “{r['hint']}”")
+        if r.get("price"):
+            steps.append(f"Pay {fmt_c(r['price'], r.get('currency'))}.")
+    if not steps:
+        steps.append("See the Official Fisch Wiki page linked below for the full unlock.")
+    return steps
+
+
+def _auto_steps_text(r):
+    return " ".join(_auto_steps(r))
+
+
+def rod_body(r, rods):
+    n = r["name"]
+    s = r["stats"]
+    g = GUIDES.get(n)
+    steps = g["steps"] if g else _auto_steps(r)
+    steps_html = "<ol>" + "".join(f"<li>{esc(x)}</li>" for x in steps) + "</ol>"
+    if g:
+        intro = esc(g["intro"])
+    else:
+        bits = [f"{fmt_pct(s.get('luck'))} Luck" if s.get("luck") is not None else None,
+                f"{fmt_pct(s.get('lure'))} Lure Speed" if s.get("lure") is not None else None,
+                f"{fmt_ctrl(s.get('control'))} Control" if s.get("control") is not None else None,
+                f"{fmt_pct(s.get('resilience'))} Resilience" if s.get("resilience") is not None else None,
+                f"a max weight of {fmt_kg(s.get('max_weight'))}" if s.get("max_weight") is not None else None]
+        bits = [b for b in bits if b]
+        grp = dict((x[0], x[2]) for x in GROUPS)[r["group"]]
+        intro = esc(f"The {n} is one of the {grp.lower()} in Fisch" + (f", listed under {r['location']}" if r.get("location") else "") +
+                    f". It has {', '.join(bits)}. Cost: {cost_text(r)}.")
+    if r.get("ingame_desc"):
+        intro += f'</p><p class="small">In-game description: “{esc(r["ingame_desc"])}”'
+    cost_p = (f"The {esc(n)} costs <strong>{esc(fmt_c(r['price'], r.get('currency')))}</strong>" + (f" and needs <strong>Level {esc(r['level'])}</strong>" if r.get("level") else "") + "."
+              if r.get("price") else (esc(r["price_text"]) + "." if r.get("price_text") else f"The {esc(n)} is not sold for a fixed C$ price in a shop. Requirement: <strong>{esc(cost_text(r))}</strong>."))
+    if r.get("currency") and r["currency"] != "C$" and r.get("price"):
+        cost_p += f" Note the price is in {esc(r['currency'])}, not C$; the Official Fisch Wiki, Bloxodes and Pocket Tactics all list it that way."
+    if r.get("price_sources"):
+        cost_p += f" The price matches across the Official Fisch Wiki and {esc(', '.join(r['price_sources']))}."
+    if r.get("passive"):
+        plist = "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in r["passive"]) + "</ul>"
+    else:
+        plist = "<p>No passive effect could be confirmed with two sources." + (" The details the Official Fisch Wiki lists are in the unverified section below." if r.get("passive_unverified") else " Sources list no passive ability for this rod.") + "</p>"
+    passive_p = f"<p>{esc(g['passive'])}</p>" if g else ""
+    who = (f'<h2 id="who">Is the {esc(n)} Good? Who It\'s For</h2><p>{esc(g["who"])}</p>' + (f'<h3>Where the {esc(n)} fits in progression</h3><p>{esc(g["fit"])}</p>' if g.get("fit") else "")) if g else ""
+    tips = ('<h2 id="tips">' + esc(n) + ' Tips</h2><ul>' + "".join(f"<li>{esc(t)}</li>" for t in g["tips"]) + "</ul>") if g and g.get("tips") else ""
+    faq = _faq(r, rods)
+    faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
+    related = f"""<ul>
+<li><a href="{RODS_LIST}">All Fisch rods list with stats</a></li>
+<li><a href="{BEST}">Best Fisch rods (2026): progression tier list</a></li>
+<li><a href="fisch-codes.html">Fisch codes (December 2026)</a></li>
+<li><a href="fisch-macro.html">Fisch macro guide</a> and <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a></li>
+<li><a href="{HUB}">Fisch hub</a></li>
+</ul>"""
+    return f"""<div class="wrap wiki-page">{{CRUMBS}}
+<article>
+<div class="wiki-item">
+<header class="wiki-head">
+<p class="wiki-kicker"><a href="{RODS_LIST}">Fisch rods</a></p>
+<h1>{esc(n)} in Fisch: How to Get It, Stats and Passive</h1>
+<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+</header>
+<div class="wiki-main">
+<p class="lead">{intro}</p>
+<h2 id="get">How Do You Get the {esc(n)} in Fisch?</h2>
+{steps_html}
+<h2 id="cost">How Much Does the {esc(n)} Cost?</h2>
+<p>{cost_p}</p>
+<h2 id="stats">What Are the {esc(n)} Stats?</h2>
+<p>Stats are shown only where the Official Fisch Wiki and at least one other source agree. A dash (—) means they did not.</p>
+{_stat_table(r)}
+<h2 id="passive">What Does the {esc(n)} Passive Do?</h2>
+{passive_p}
+{plist}
+{who}
+<h2 id="compare">{esc(n)} vs Nearby Rods</h2>
+{_compare(r, rods)}
+{tips}
+<h2 id="verify">Confirmed and Unverified Info</h2>
+{_verify_block(r)}
+<h2 id="related">Related Fisch Pages</h2>
+{related}
+<h2 id="src-h">Sources</h2>
+{_sources_list(r)}
+<section class="faq" id="faq" aria-labelledby="faq-h">
+<h2 id="faq-h">{esc(n)} FAQ</h2>
+{faq_html}
+</section>
+</div>
+{_infobox(r)}
+</div>
+</article>
+</div>"""
+
+
+def _rod_ld(r, rods, BASE, ORG, PERSON):
+    url = BASE + r["slug"] + ".html"
+    return [
+        {"@context": "https://schema.org", "@type": "Article", "headline": f"{r['name']} in Fisch: How to Get It, Stats and Passive",
+         "description": rod_desc(r), "image": [BASE + r["img"]], "datePublished": CHECKED, "dateModified": CHECKED,
+         "author": PERSON, "publisher": ORG, "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+         "articleSection": "Fisch Wiki", "keywords": f"{r['name'].lower()} fisch, how to get {r['name'].lower()} fisch, {r['name'].lower()} stats",
+         "about": {"@type": "VideoGame", "name": "Fisch", "gamePlatform": "Roblox"}},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _faq(r, rods)]},
+    ]
+
+
+# ---------- list page ----------
+def _tiles(group):
+    out = []
+    for x in group:
+        out.append(f'<a class="wiki-icon" href="{esc(x["slug"])}.html">'
+                   f'<span class="wiki-icon-art rod-tile rarity-rod" style="{_rod_style(x)}"><img src="{esc(x["img"])}" width="239" height="450" alt="{esc(x["name"])} rod icon" loading="lazy"></span>'
+                   f'<span class="wiki-icon-name">{esc(x["name"])}</span>'
+                   f'<span class="wiki-icon-sub">{esc(cost_text(x))}</span></a>')
+    return '<div class="wiki-icons wiki-icons-lg">' + "".join(out) + "</div>"
+
+
+def _rod_table(group, caption):
+    rows = []
+    for x in group:
+        s = x["stats"]
+        rows.append("<tr>"
+                    f'<th scope="row"><span class="rod-swatch" style="{_rod_style(x)}" aria-hidden="true"></span><a href="{esc(x["slug"])}.html">{esc(x["name"])}</a></th>'
+                    f'<td data-sort="{x.get("price") or 0}">{esc(cost_text(x))}</td>'
+                    f'<td>{esc(how_short(x))}</td>'
+                    f'<td>{esc(x.get("location") or "—")}</td>'
+                    f'<td data-sort="{_num(s.get("lure")) if s.get("lure") is not None else ""}">{esc(fmt_pct(s.get("lure")))}</td>'
+                    f'<td data-sort="{_num(s.get("luck")) if s.get("luck") is not None else ""}">{esc(fmt_pct(s.get("luck")))}</td>'
+                    f'<td data-sort="{_num(s.get("control")) if s.get("control") is not None else ""}">{esc(fmt_ctrl(s.get("control")))}</td>'
+                    f'<td data-sort="{_num(s.get("resilience")) if s.get("resilience") is not None else ""}">{esc(fmt_pct(s.get("resilience")))}</td>'
+                    f'<td data-sort="{(1e30 if str(s.get("max_weight")).lower() in ("inf","infinite") else _num(s.get("max_weight"))) if s.get("max_weight") is not None else ""}">{esc(fmt_kg(s.get("max_weight")))}</td>'
+                    f'<td>{esc(_short_passive(x))}</td>'
+                    "</tr>")
+    heads = ["Rod", "Cost", "How to get", "Location", "Lure", "Luck", "Control", "Resil.", "Max kg", "Passive (confirmed)"]
+    th = "".join(f'<th scope="col"><button type="button">{h}</button></th>' for h in heads)
+    return (f'<div class="table-wrap"><table class="wiki-sort"><caption>{caption}</caption>'
+            f"<thead><tr>{th}</tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
+
+
+def _grouped(rods):
+    out = []
+    for gid, heading, short, blurb in GROUPS:
+        chunk = sorted([x for x in rods if x["group"] == gid], key=_sort_key)
+        if chunk:
+            out.append((gid, heading, short, blurb, chunk))
+    return out
+
+
+def list_faq(rods):
+    n = len(rods)
+    by = {x["name"]: x for x in rods}
+    return [
+        ("What is the best rod in Fisch?", "The Official Fisch Wiki's progression guide ends with the Olympian Godbreaker and the Stellarwave Melody as the two best all-round rods, and Fisch Calculator gives the same two. Both are long-term endgame goals; see our best rods page for every step before them."),
+        ("How many rods are in Fisch?", f"This list covers {n} currently obtainable Fisch rods whose stats we could confirm with two or more sources. Limited, event-only and unobtainable rods are left out because players cannot get them right now."),
+        ("What is the best early rod in Fisch?", "Most guides go Flimsy Rod, then the free Magma Rod from the Orc at Roslit Bay (one Pufferfish), then the Midas Rod from the Travelling Merchant for 55,000 C$."),
+        ("Which Fisch rod has the most Luck?", "Sort the Luck column in the tables above. Among obtainable rods, extreme values such as the Tryhard Rod, Cinder Block Rod and Random Rod come with big drawbacks or unusual requirements, so check each rod's page before buying."),
+        ("Do Fisch rods have rarities?", "No. Fisch does not give rods rarity tiers. Each rod has its own name color in the in-game rod menu, and we use that color for its swatch and icon border on this site."),
+    ]
+
+
+def list_body(rods):
+    groups = _grouped(rods)
+    nav = '<nav class="wiki-world-nav" aria-label="Jump to a rod group">' + "".join(
+        f'<a class="wiki-world-jump" href="#{gid}" title="{esc(heading)} ({len(chunk)} rods)">{esc(short)}</a>' for gid, heading, short, blurb, chunk in groups) + \
+        f'<a class="wiki-world-jump" href="{BEST}">Best rods</a></nav>'
+    counts = ", ".join(f"{short.lower()} ({len(chunk)})" for gid, heading, short, blurb, chunk in groups)
+    disputed = sum(1 for x in rods if x.get("stat_notes"))
+    secs = []
+    for gid, heading, short, blurb, chunk in groups:
+        secs.append(f'<h2 id="{gid}">{esc(heading)}</h2><p>{esc(blurb)}</p>{_tiles(chunk)}'
+                    f'{_rod_table(chunk, esc(heading) + " in Fisch (checked " + CHECKED_HUMAN + "). Tap a column to sort.")}')
+    faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in list_faq(rods))
+    full = [x for x in rods if is_full(x)]
+    popular = " · ".join(f'<a href="{esc(x["slug"])}.html">{esc(x["name"])}</a>' for x in sorted(full, key=_sort_key))
+    return f"""<div class="wrap wiki-page">{{CRUMBS}}
+<article>
+<header>
+<p class="wiki-kicker"><a href="{HUB}">Fisch</a></p>
+<h1>All Fisch Rods: Stats, Passives and How to Get Each</h1>
+<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+</header>
+<p class="lead">Every obtainable rod in Roblox Fisch, grouped by how you get it, with its cost, location, Lure Speed, Luck, Control, Resilience, max weight and confirmed passive. Each stat was checked on {CHECKED_HUMAN} against the Official Fisch Wiki and at least one other tracker (Bloxodes, Pocket Tactics, game.guide or BloxGuidesGG). Tap any rod for a full page with how to get it step by step.</p>
+{nav}
+<div class="callout"><strong>{len(rods)} obtainable rods:</strong> {esc(counts)}. Limited, event-only and unobtainable rods are not listed. Fisch has no rod rarity tiers, so each swatch and icon border uses the rod's own name color from the in-game rod menu. For {disputed} rods one tracker (almost always Pocket Tactics) lists an older figure for a stat; those notes are on each rod's page, and we show the value the other sources agree on.</div>
+<p><strong>Popular rod guides:</strong> {popular}</p>
+{''.join(secs)}
+<p class="small wiki-credit" id="icon-credit">{ICON_CREDIT}. Daniel Motter (Fridge) is not affiliated with Fisching or the wiki.</p>
+<h2 id="choose">How Do You Choose a Rod in Fisch?</h2>
+<p>Lure Speed decides how fast fish bite, Luck shifts catches toward rarer fish, Control widens the reeling bar, Resilience calms the fish while you reel, and max weight caps how heavy a fish you can land. Early on, a rod's passive (for example the Midas Rod's guaranteed Midas mutation) often matters more than raw Luck. Our <a href="{BEST}">best Fisch rods page</a> walks through the progression order that the Official Fisch Wiki, Fisch Calculator and How to Fisch agree on.</p>
+<h2 id="related">Related Fisch Guides</h2>
+<ul>
+<li><a href="{BEST}">Best Fisch rods (2026): progression tier list</a></li>
+<li><a href="{BAIT_LIST}">Fisch bait list</a></li>
+<li><a href="fisch-codes.html">Fisch codes (December 2026)</a></li>
+<li><a href="fisch-macro.html">Fisch macro guide</a> and <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a></li>
+<li><a href="{HUB}">Fisch hub</a></li>
+</ul>
+<h2 id="src-h">Sources</h2>
+<ul>
+<li><a href="https://fischipedia.org/wiki/Fishing_Rods" rel="noopener" target="_blank">Official Fisch Wiki: Fishing Rods</a> and each rod's page (rod data read {CHECKED_HUMAN})</li>
+<li><a href="{SRC['Bloxodes'][1]}" rel="noopener" target="_blank">{esc(SRC['Bloxodes'][0])}</a></li>
+<li><a href="{SRC['Pocket Tactics'][1]}" rel="noopener" target="_blank">{esc(SRC['Pocket Tactics'][0])}</a></li>
+<li><a href="{SRC['game.guide'][1]}" rel="noopener" target="_blank">{esc(SRC['game.guide'][0])}</a></li>
+<li><a href="{SRC['BloxGuidesGG'][1]}" rel="noopener" target="_blank">{esc(SRC['BloxGuidesGG'][0])}</a></li>
+</ul>
+<p class="small">Several trackers appear to draw on the Official Fisch Wiki, so agreement mainly protects against typos and stale numbers. Pocket Tactics often lists older stats from before rod rebalances; where it disagrees with every other source, the note sits on that rod's page.</p>
+<section class="faq" id="faq" aria-labelledby="faq-h">
+<h2 id="faq-h">Fisch Rods FAQ</h2>
+{faq_html}
+</section>
+</article>
+</div>"""
+
+
+# ---------- best rods page ----------
+def best_body(rods):
+    by = {x["name"]: x for x in rods}
+    stages = [("Early game", PATH[0:4]), ("Mid game", PATH[4:6]), ("Late game", PATH[6:11]), ("Endgame", PATH[11:])]
+    secs = []
+    n = 0
+    for label, names in stages:
+        cards = []
+        for nm in names:
+            r = by.get(nm)
+            if not r:
+                continue
+            n += 1
+            s = r["stats"]
+            note = GUIDES.get(nm, {}).get("path_note", "")
+            cards.append(f"""<li class="best-step"><a class="best-ic rarity-rod" style="{_rod_style(r)}" href="{esc(r['slug'])}.html"><img src="{esc(r['img'])}" width="239" height="450" alt="{esc(nm)} icon" loading="lazy"></a>
+<div><h3><a href="{esc(r['slug'])}.html">{n}. {esc(nm)}</a></h3>
+<p class="small">{esc(cost_text(r))} · Luck {esc(fmt_pct(s.get('luck')))} · Lure {esc(fmt_pct(s.get('lure')))} · Control {esc(fmt_ctrl(s.get('control')))} · Max {esc(fmt_kg(s.get('max_weight')))}</p>
+<p>{esc(note)}</p></div></li>""")
+        secs.append(f'<h2 id="{label.lower().replace(" ", "-")}">{label} Rods</h2><ol class="best-list">' + "".join(cards) + "</ol>")
+    rows = []
+    for i, nm in enumerate(PATH, 1):
+        r = by.get(nm)
+        if not r:
+            continue
+        s = r["stats"]
+        rows.append(f"<tr><td>{i}</td><th scope='row'><a href='{esc(r['slug'])}.html'>{esc(nm)}</a></th><td>{esc(cost_text(r))}</td><td>{esc(fmt_pct(s.get('luck')))}</td><td>{esc(fmt_pct(s.get('lure')))}</td><td>{esc(fmt_ctrl(s.get('control')))}</td><td>{esc(fmt_pct(s.get('resilience')))}</td><td>{esc(fmt_kg(s.get('max_weight')))}</td></tr>")
+    table = ('<div class="table-wrap"><table><caption>Fisch rod progression at a glance (stats checked ' + CHECKED_HUMAN + ')</caption>'
+             "<thead><tr><th scope='col'>Step</th><th scope='col'>Rod</th><th scope='col'>Cost</th><th scope='col'>Luck</th><th scope='col'>Lure</th><th scope='col'>Control</th><th scope='col'>Resil.</th><th scope='col'>Max kg</th></tr></thead><tbody>"
+             + "".join(rows) + "</tbody></table></div>")
+    faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in best_faq(rods))
+    return f"""<div class="wrap wiki-page">{{CRUMBS}}
+<article>
+<header>
+<p class="wiki-kicker"><a href="{RODS_LIST}">Fisch rods</a></p>
+<h1>Best Fisch Rods (2026): Rod Progression Tier List</h1>
+<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+</header>
+<p class="lead">The best rod in Fisch right now is the Olympian Godbreaker or the Stellarwave Melody, the two endgame picks the Official Fisch Wiki's progression guide ends with. Until you can reach them, the best rod for you is the next one on the path below. This order is the one that the Official Fisch Wiki Progression Guide, Fisch Calculator (checked October 29, 2026) and How to Fisch (September 2026) agree on, and every stat comes from our two-source <a href="{RODS_LIST}">Fisch rods list</a>.</p>
+<nav class="wiki-world-nav" aria-label="Jump to a stage"><a class="wiki-world-jump" href="#early-game">Early</a><a class="wiki-world-jump" href="#mid-game">Mid</a><a class="wiki-world-jump" href="#late-game">Late</a><a class="wiki-world-jump" href="#endgame">Endgame</a><a class="wiki-world-jump" href="{RODS_LIST}">All rods</a></nav>
+<h2 id="quick">What Is the Best Rod in Fisch Right Now?</h2>
+<p>For money and everyday fishing, aim for the <a href="{esc(slug_for('Olympian Godbreaker', rods) or '')}.html">Olympian Godbreaker</a> (50,000,000 C$, Level 981, six full bestiaries) or the <a href="{esc(slug_for('Stellarwave Melody', rods) or '')}.html">Stellarwave Melody</a> (Lyren's questline during a Celestial Congregation). This is a progression list rather than a ranking of every rod: each step is the one guides recommend next because it unlocks faster money, XP or the area you need for the step after.</p>
+{table}
+{''.join(secs)}
+<h2 id="why">Why This Order?</h2>
+<p>Early rods are about getting out of Moosewood and earning C$: the Magma Rod is free, and the Midas Rod's guaranteed Midas mutation raises every sale. The Wisdom Rod is an XP rod for level gates. Mid-game rods open the deep sea (Fallen Rod in Tidefall, Rod Of The Depths in The Depths maze). Late-game rods add big Luck and passives with slashes or extra fish, and endgame rods need high levels, multiple bestiaries and millions of C$. Skipping steps usually means grinding with a weaker rod for longer.</p>
+<h2 id="tips">Rod Progression Tips</h2>
+<ul>
+<li>Save Enchant Relics for the Midas Rod and later; enchanting starter rods slows you down.</li>
+<li>If a step needs a Bestiary you have not finished, finish that island before buying a random merchant rod.</li>
+<li>Keep an XP rod (Wisdom Rod, Great Rod of Oscar or Pinion's Aria) for level gates and a money rod for C$.</li>
+<li>Check <a href="fisch-codes.html">Fisch codes</a> for free rewards that speed up the early steps.</li>
+</ul>
+<h2 id="related">Related Fisch Guides</h2>
+<ul>
+<li><a href="{RODS_LIST}">All Fisch rods with stats</a></li>
+<li><a href="{BAIT_LIST}">Fisch bait list</a></li>
+<li><a href="fisch-codes.html">Fisch codes</a> · <a href="fisch-macro.html">Fisch macro guide</a> · <a href="is-macroing-allowed-in-fisch.html">Is macroing allowed in Fisch?</a></li>
+<li><a href="{HUB}">Fisch hub</a></li>
+</ul>
+<h2 id="src-h">Sources</h2>
+<ul>
+<li><a href="{SRC['Progression'][1]}" rel="noopener" target="_blank">{esc(SRC['Progression'][0])}</a> (rod progression summary, read {CHECKED_HUMAN})</li>
+<li><a href="{SRC['Fisch Calculator'][1]}" rel="noopener" target="_blank">{esc(SRC['Fisch Calculator'][0])}</a></li>
+<li><a href="{SRC['How to Fisch'][1]}" rel="noopener" target="_blank">{esc(SRC['How to Fisch'][0])}</a> (lists the same order but skips the optional Celestial Rod step)</li>
+<li>Stats: see the sources on the <a href="{RODS_LIST}">Fisch rods list</a>.</li>
+</ul>
+<section class="faq" id="faq" aria-labelledby="faq-h">
+<h2 id="faq-h">Best Fisch Rods FAQ</h2>
+{faq_html}
+</section>
+</article>
+</div>"""
+
+
+def best_faq(rods):
+    return [
+        ("What is the best rod in Fisch in 2026?", "The Olympian Godbreaker and the Stellarwave Melody. The Official Fisch Wiki's progression guide ends with both and recommends them for money-making and general use, and Fisch Calculator agrees."),
+        ("What is the best beginner rod in Fisch?", "The Magma Rod. It is free from the Orc at Roslit Bay in exchange for one Pufferfish, beats the starter Flimsy Rod in every stat and can fish in lava."),
+        ("What is the best money rod in Fisch early on?", "The Midas Rod from the Travelling Merchant (55,000 C$). Every fish it catches gets the Midas mutation, which raises its sell value."),
+        ("What is the best XP rod in Fisch?", "Early on, the Wisdom Rod (crafted at Level 50) rewards perfect-catch streaks with extra XP. Later, the Great Rod of Oscar (1.35× XP) and Pinion's Aria are the XP picks on the progression path."),
+        ("What level do you need for the best Fisch rods?", "The Olympian Godbreaker needs Level 981 and the Verdant Oath needs Level 1000. The Stellarwave Melody comes from a questline rather than a level gate."),
+    ]
+
+
+# ---------- bait ----------
+BAIT_RARITY_ORDER = ["Trash", "Common", "Uncommon", "Unusual", "Rare", "Legendary", "Mythical", "Exotic", "Secret", "Limited", "Special"]
+
+
+def _rc(color):
+    c = color or "inherit"
+    if c.startswith("linear-gradient"):
+        return f"background:{c};-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:800"
+    return f"color:{c};font-weight:800"
+
+
+def bait_list_body(baits):
+    if not baits:
+        return ""
+    by = {}
+    for b in baits:
+        by.setdefault(b["rarity"], []).append(b)
+    order = [r for r in BAIT_RARITY_ORDER if r in by] + [r for r in by if r not in BAIT_RARITY_ORDER]
+    nav = '<nav class="wiki-world-nav" aria-label="Jump to a bait rarity">' + "".join(
+        f'<a class="wiki-world-jump" href="#{esc(r.lower())}">{esc(r)}</a>' for r in order) + "</nav>"
+    secs = []
+    for r in order:
+        rows = []
+        for b in sorted(by[r], key=lambda x: x["name"]):
+            st = lambda k: ("—" if b.get(k) is None else f"{b[k]:g}%")
+            rows.append("<tr>"
+                        f'<th scope="row"><span class="bait-name" style="{esc(_rc(b.get("color")))}">{esc(b["name"])}</span></th>'
+                        f'<td data-sort="{b.get("pref_luck") if b.get("pref_luck") is not None else ""}">{st("pref_luck")}</td>'
+                        f'<td data-sort="{b.get("univ_luck") if b.get("univ_luck") is not None else ""}">{st("univ_luck")}</td>'
+                        f'<td data-sort="{b.get("lure") if b.get("lure") is not None else ""}">{st("lure")}</td>'
+                        f'<td data-sort="{b.get("resilience") if b.get("resilience") is not None else ""}">{st("resilience")}</td>'
+                        f'<td>{esc(b.get("where") or "—")}</td>'
+                        f'<td>{esc(b.get("note") or "")}</td>'
+                        "</tr>")
+        heads = ["Bait", "Preferred Luck", "Universal Luck", "Lure", "Resilience", "Where to get (wiki)", "Notes"]
+        th = "".join(f'<th scope="col"><button type="button">{h}</button></th>' for h in heads)
+        color = by[r][0].get("color") or "inherit"
+        secs.append(f'<h2 id="{esc(r.lower())}"><span style="{esc(_rc(color))}">{esc(r)}</span> Bait</h2>'
+                    f'<div class="table-wrap"><table class="wiki-sort"><caption>{esc(r)} bait in Fisch (checked {CHECKED_HUMAN})</caption><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+    faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in bait_faq(baits))
+    return f"""<div class="wrap wiki-page">{{CRUMBS}}
+<article>
+<header>
+<p class="wiki-kicker"><a href="{HUB}">Fisch</a></p>
+<h1>Fisch Bait List: Every Bait, Stats and Where to Get It</h1>
+<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+</header>
+<p class="lead">All {len(baits)} non-limited Fisch baits we could confirm, grouped by their in-game rarity with the rarity colors the game uses. Each stat was checked on {CHECKED_HUMAN} against the Official Fisch Wiki and at least one other source; a dash means the sources did not agree.</p>
+{nav}
+<div class="callout"><strong>How bait works:</strong> Preferred Luck only applies to fish that prefer that bait, Universal Luck applies to every fish, Lure changes how fast fish bite and Resilience calms fish during reeling. Bait stacks with your <a href="{RODS_LIST}">rod's stats</a>. Limited (seasonal event) bait is left out of this list. Stats were matched between the Official Fisch Wiki and Bloxodes; the Where to get column comes from the Official Fisch Wiki only.</div>
+{''.join(secs)}
+<h2 id="related">Related Fisch Guides</h2>
+<ul><li><a href="{RODS_LIST}">All Fisch rods</a></li><li><a href="{BEST}">Best Fisch rods (2026)</a></li><li><a href="fisch-codes.html">Fisch codes</a></li><li><a href="{HUB}">Fisch hub</a></li></ul>
+<h2 id="src-h">Sources</h2>
+<ul>
+<li><a href="https://fischipedia.org/wiki/Bait" rel="noopener" target="_blank">Official Fisch Wiki: Bait</a> (read {CHECKED_HUMAN})</li>
+<li><a href="https://bloxodes.com/wiki/fisch/baits" rel="noopener" target="_blank">Bloxodes: Fisch baits</a></li>
+</ul>
+<section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Fisch Bait FAQ</h2>{faq_html}</section>
+</article>
+</div>"""
+
+
+def bait_faq(baits):
+    return [
+        ("What is the difference between Preferred and Universal Luck in Fisch?", "Preferred Luck only boosts fish that prefer that bait. Universal Luck boosts every fish, but the Official Fisch Wiki notes it does not apply to a fish that already prefers that bait."),
+        ("How do you get bait in Fisch?", "Most bait comes from Bait Crates, the Personal Aquarium and specific shops or NPCs. The Where to get column lists the sources the Official Fisch Wiki gives for each bait; Bloxodes confirms the stats but does not list sources, so treat that column as single-source."),
+        ("What bait helps with Resilience in Fisch?", "Sort the Resilience column in the tables above. Resilience bait is the usual fix for rods with low or negative Resilience, such as the Midas Rod."),
+    ]
+
+
+# ---------- hub helpers ----------
 def categories(data=None):
     data = data or load_data()
     return list(data.get("categories") or [])
 
 
-def items_for(data, category_id):
-    return [it for it in (data.get("items") or []) if it.get("category") == category_id]
-
-
 def wiki_cats_html(data=None):
-    """Hub category cards for categories that have a live page. Empty categories are not shown as cards."""
-    data = data or load_data()
+    rods = load_rods()
+    baits = load_baits()
     cards = []
-    for cat in categories(data):
-        n = len(items_for(data, cat["id"]))
-        name = esc(cat["name"])
-        if n:
-            path = cat["slug"] + ".html"
-            label = f"{n} page" if n == 1 else f"{n} pages"
-            cards.append(f'<a class="wiki-cat" role="listitem" href="{esc(path)}">{name}<small>{esc(label)}</small></a>')
-        elif cat.get("id") == "codes":
-            cards.append(f'<a class="wiki-cat" role="listitem" href="fisch-codes.html">{name}<small>Working codes</small></a>')
+    if rods:
+        cards.append(f'<a class="wiki-cat" role="listitem" href="{RODS_LIST}">Fishing Rods<small>{len(rods)} rods</small></a>')
+        cards.append(f'<a class="wiki-cat" role="listitem" href="{BEST}">Best Rods<small>Progression</small></a>')
+    if baits:
+        cards.append(f'<a class="wiki-cat" role="listitem" href="{BAIT_LIST}">Bait<small>{len(baits)} baits</small></a>')
+    cards.append('<a class="wiki-cat" role="listitem" href="fisch-codes.html">Codes<small>Working codes</small></a>')
+    cards.append('<a class="wiki-cat" role="listitem" href="fisch-macro.html">Macro<small>AFK guide</small></a>')
     return '<div class="wiki-cats" role="list">\n' + "\n".join(cards) + "\n</div>"
 
 
+def popular_links_html():
+    rods = load_rods()
+    full = sorted([x for x in rods if is_full(x)], key=_sort_key)
+    return ", ".join(f'<a href="{esc(x["slug"])}.html">{esc(x["name"])}</a>' for x in full)
+
+
 def planned_names(data=None):
-    """Names of official-wiki categories that have no page on this site yet."""
-    data = data or load_data()
-    return [c["name"] for c in categories(data) if not items_for(data, c["id"]) and c.get("id") != "codes"]
-
-
-def _item_ld(item, BASE, ORG, PERSON):
-    path = item["slug"] + ".html"
-    return {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": item.get("h1") or item["name"],
-        "description": item.get("desc") or "",
-        "url": BASE + path,
-        "datePublished": item.get("checked") or CHECKED,
-        "dateModified": CHECKED,
-        "publisher": ORG,
-        "about": {"@type": "VideoGame", "name": "Fisch", "gamePlatform": "Roblox"},
-    }
+    return []
 
 
 def write_pages(page, write, BASE, ORG, PERSON):
-    """Write Fisch wiki list/item pages. Returns (paths, checked_date). No pages when items is empty."""
-    data = load_data()
-    items = data.get("items") or []
+    rods = load_rods()
     paths = []
-    if not items:
-        print("wiki fisch scaffold: 0 items, hub categories only")
-        return paths, data.get("checked") or CHECKED
+    noindex = []
+    if not rods:
+        return paths, CHECKED
+    hub_crumb = [("Home", "index.html"), ("Games", "games.html"), ("Fisch", HUB)]
 
-    hub = data.get("hub_path") or "roblox-fisch.html"
-    for cat in categories(data):
-        chunk = items_for(data, cat["id"])
-        if not chunk:
-            continue
-        list_path = cat["slug"] + ".html"
-        list_title = cat.get("title") or f"{cat['name']} in Roblox Fisch"
-        list_desc = cat.get("desc") or (
-            f"Confirmed {cat['name'].lower()} in Roblox Fisch, checked against two or more sources. "
-            "Open the list!"
-        )
-        # Keep generated fallbacks in range if a category later omits custom SEO.
-        if not (140 <= len(list_desc) <= 160) or len(list_title) > 60:
-            raise SystemExit(f"SEO needed on Fisch category {cat['id']}: T {len(list_title)} D {len(list_desc)}")
-        _check_seo(list_title, list_desc, list_path)
-        crumbs = [
-            ("Home", "index.html"),
-            ("Games", "games.html"),
-            ("Fisch", hub),
-            (cat["name"], list_path),
-        ]
-        body = f"""<div class="wrap wiki-page">{{CRUMBS}}
-<article>
-<p class="wiki-kicker"><a href="{esc(hub)}">Fisch</a></p>
-<h1>{esc(list_title)}</h1>
-<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
-<p class="lead">This list will grow as entries in this category are confirmed with two or more sources.</p>
-<div class="wiki-icons wiki-icons-lg">
-{''.join(
-    f'<a class="wiki-icon" href="{esc(it["slug"])}.html"><span class="wiki-icon-name">{esc(it["name"])}</span></a>'
-    for it in chunk
-)}
-</div>
-</article>
-</div>"""
-        write(list_path, page(
-            list_path, list_title, list_desc, crumbs, body,
-            active="roblox-fisch.html", og_type="website",
-            ld=[{"@context": "https://schema.org", "@type": "CollectionPage",
-                 "name": list_title, "url": BASE + list_path, "dateModified": CHECKED, "publisher": ORG,
-                 "about": {"@type": "VideoGame", "name": "Fisch", "gamePlatform": "Roblox"}}],
-        ))
-        paths.append(list_path)
-        print("wiki", list_path, "T", len(list_title), "D", len(list_desc), "n", len(chunk))
+    # rods list
+    t = "Fisch Rods List (2026): Stats, Passives & How to Get"
+    d = f"All {len(rods)} obtainable Fisch rods with Lure, Luck, Control, Resilience, max weight, passives and how to get each, checked with two sources. See the list!"
+    _check_seo(t, d, RODS_LIST)
+    item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": "Fisch fishing rods", "numberOfItems": len(rods),
+                 "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["name"], "url": BASE + x["slug"] + ".html"}
+                                     for i, x in enumerate([y for g in _grouped(rods) for y in g[4]])]}
+    write(RODS_LIST, page(RODS_LIST, t, d, hub_crumb + [("Rods", RODS_LIST)], list_body(rods), active=HUB, og_type="website",
+                          image=BASE + _ver("assets/fisch/rods-og.webp"), image_alt="Fisch rods list: rod icons from the Official Fisch Wiki",
+                          ld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": t, "description": d, "url": BASE + RODS_LIST,
+                               "datePublished": CHECKED, "dateModified": CHECKED, "publisher": ORG,
+                               "about": {"@type": "VideoGame", "name": "Fisch", "gamePlatform": "Roblox"}},
+                              item_list,
+                              {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                                  {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in list_faq(rods)]}]))
+    paths.append(RODS_LIST)
+    print("fisch", RODS_LIST, "T", len(t), "D", len(d))
 
-    for item in items:
-        path = item["slug"] + ".html"
-        _check_seo(item["title"], item["desc"], path)
-        cat_name = item.get("category")
-        cat = next((c for c in categories(data) if c["id"] == cat_name), None)
-        crumbs = [
-            ("Home", "index.html"),
-            ("Games", "games.html"),
-            ("Fisch", hub),
-        ]
-        if cat:
-            crumbs.append((cat["name"], cat["slug"] + ".html"))
-        crumbs.append((item["name"], path))
-        body = f"""<div class="wrap wiki-page">{{CRUMBS}}
-<article>
-<p class="wiki-kicker"><a href="{esc(hub)}">Fisch</a></p>
-<h1>{esc(item['h1'])}</h1>
-<p class="updated">Last checked: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
-<p class="lead">{item.get('lead') or ''}</p>
-{item.get('how_to_get') or ''}
-{item.get('uses') or ''}
-<p class="small">{esc(item.get('image_credit') or 'Game artwork © the game\'s developer.')}</p>
-</article>
-</div>"""
-        img = item.get("image")
-        write(path, page(
-            path, item["title"], item["desc"], crumbs, body,
-            active="roblox-fisch.html", og_type="article",
-            image=(BASE + img) if img else None,
-            image_alt=f"{item['name']} icon",
-            ld=[_item_ld(item, BASE, ORG, PERSON)],
-        ))
-        paths.append(path)
-        print("wiki", path, "T", len(item["title"]), "D", len(item["desc"]))
-    return paths, data.get("checked") or CHECKED
+    # best rods
+    t = "Best Fisch Rods (2026): Rod Progression Tier List"
+    d = "The best rods in Fisch for 2026 in progression order, from the free Magma Rod to the Olympian Godbreaker, with costs and two-source stats. See the list!"
+    _check_seo(t, d, BEST)
+    by = {x["name"]: x for x in rods}
+    best_items = [by[n] for n in PATH if n in by]
+    write(BEST, page(BEST, t, d, hub_crumb + [("Rods", RODS_LIST), ("Best rods", BEST)], best_body(rods), active=HUB, og_type="article",
+                     image=BASE + _ver("assets/fisch/rods-og.webp"), image_alt="Best Fisch rods progression",
+                     ld=[{"@context": "https://schema.org", "@type": "Article", "headline": "Best Fisch Rods (2026): Rod Progression Tier List", "description": d,
+                          "image": [BASE + _ver("assets/fisch/rods-og.webp")], "datePublished": CHECKED, "dateModified": CHECKED, "author": PERSON, "publisher": ORG,
+                          "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + BEST}, "about": {"@type": "VideoGame", "name": "Fisch", "gamePlatform": "Roblox"}},
+                         {"@context": "https://schema.org", "@type": "ItemList", "name": "Fisch rod progression", "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                          "numberOfItems": len(best_items),
+                          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["name"], "url": BASE + x["slug"] + ".html"} for i, x in enumerate(best_items)]},
+                         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in best_faq(rods)]}]))
+    paths.append(BEST)
+    print("fisch", BEST, "T", len(t), "D", len(d))
+
+    # rod pages
+    for r in rods:
+        path = r["slug"] + ".html"
+        t, d = rod_title(r), rod_desc(r)
+        _check_seo(t, d, path)
+        indexable = prose_words(r) >= INDEX_MIN_PROSE
+        write(path, page(path, t, d, hub_crumb + [("Rods", RODS_LIST), (r["name"], path)], rod_body(r, rods), active=HUB, og_type="article",
+                         image=BASE + r["img"], image_alt=f"{r['name']} rod icon from Fisch", ld=_rod_ld(r, rods, BASE, ORG, PERSON),
+                         robots=None if indexable else "noindex,follow"))
+        (paths if indexable else noindex).append(path)
+    print(f"fisch rods: {len(rods)} rod pages, {len(paths) - 2} indexed, {len(noindex)} noindex (prose < {INDEX_MIN_PROSE} words)")
+    for r in rods:
+        if is_full(r) and prose_words(r) < INDEX_MIN_PROSE:
+            print("  full guide under threshold:", r["name"], prose_words(r))
+
+    baits = load_baits()
+    if baits:
+        t = "Fisch Bait List (2026): All Bait Stats & Where to Get"
+        d = f"All {len(baits)} Fisch baits by rarity with Preferred Luck, Universal Luck, Lure and Resilience, plus where to get each, checked with two sources. See the list!"
+        _check_seo(t, d, BAIT_LIST)
+        write(BAIT_LIST, page(BAIT_LIST, t, d, hub_crumb + [("Bait", BAIT_LIST)], bait_list_body(baits), active=HUB, og_type="website",
+                              ld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": t, "description": d, "url": BASE + BAIT_LIST,
+                                   "datePublished": CHECKED, "dateModified": CHECKED, "publisher": ORG,
+                                   "about": {"@type": "VideoGame", "name": "Fisch", "gamePlatform": "Roblox"}},
+                                  {"@context": "https://schema.org", "@type": "ItemList", "name": "Fisch bait", "numberOfItems": len(baits),
+                                   "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": b["name"], "url": BASE + BAIT_LIST + "#" + b["rarity"].lower()} for i, b in enumerate(baits)]},
+                                  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                                      {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in bait_faq(baits)]}]))
+        paths.append(BAIT_LIST)
+        print("fisch", BAIT_LIST, "T", len(t), "D", len(d))
+    return paths, CHECKED

@@ -72,7 +72,7 @@ G = make(
 <tr><td>Memory-reading "macro"</td><td>Reported as treated like an exploit (unconfirmed)</td><td>Cheating and exploiting can lead to account deletion</td><td>High</td></tr>
 <tr><td>Injected script or executor</td><td>Bannable (Discord FAQ)</td><td>Exploiting; frequent malware source</td><td>Highest</td></tr>
 </tbody></table></div>
-<p>If you would rather not take the risk at all, fish the session yourself and use the developers' own rewards, starting with our checked <a href="fisch-codes.html">Fisch codes</a> and the <a href="roblox-fisch.html">Roblox Fisch hub</a>.</p>"""),
+<p>If you would rather not take the risk at all, fish the session yourself and use the developers' own rewards, starting with our checked <a href="fisch-codes.html">Fisch codes</a> and the <a href="roblox-fisch.html">Roblox Fisch hub</a>. Picking gear? The <a href="fisch-best-rods.html">best Fisch rods (2026)</a> list shows which rod to get next, and the <a href="fisch-rods.html">Fisch rods list</a> has every rod's stats and passive.</p>"""),
     ],
     faq=[
         ("Is macroing allowed in Fisch?",
