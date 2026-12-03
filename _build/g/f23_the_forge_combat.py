@@ -23,3 +23,7 @@ G = F.make(slug="the-forge-combat-guide", order=23, kw="block and parry in the f
       ("When does the Golem boss spawn?","The Colossal Gate at The Peak opens from XX:00 to XX:15 and from XX:30 to XX:45 each hour.")],
  sources=[("The Spike: How to block and parry in The Forge","https://www.thespike.gg/roblox/the-forge/how-to-block-and-parry"),("esports.gg: How to parry in The Forge","https://esports.gg/guides/roblox/how-to-parry-in-the-forge/"),F.wiki("Golem","Golem boss"),F.wiki("Races"),F.wiki("Items","Items (Health Potions)")],
  howto=("How to parry in The Forge",[("Equip a weapon","Switch from your pickaxe to a weapon.","block"),("Turn on Shift-Lock","On PC, press Ctrl.","block"),("Time it","Press F right as the attack connects.","parry"),("Counter","Hit the stunned enemy.","parry")]))
+
+# Dec 2026 quality pass: under ~600 words of original text, no further two-source facts available,
+# zero Search Console impressions Sep-Dec 2026. Kept live for readers, removed from the index.
+G["robots"] = "noindex,follow"

@@ -27,3 +27,24 @@ G = F.make(slug="the-forge-goblin-cave", order=9, kw="unlock the goblin cave",
       ("Can Zombies enter the Goblin Village?","No. Pro Game Guides reports that the goblin guards turn away Zombie-race players.")],
  sources=[F.wiki("Goblin_King%27s_Questline","Goblin King's Questline"),F.wiki("Goblin_King_1","Goblin King 1–4 quests"),F.wiki("Forgotten_Kingdom","Forgotten Kingdom"),F.wiki("Guide","Community guide: quest priority"),("Allthings.how: Galaxite and the Goblin Cave","https://allthings.how/galaxite-in-the-forge-how-the-1-in-a-million-ore-actually-works/"),("Pro Game Guides: Forgotten Kingdom map","https://progameguides.com/roblox/the-forge-map-all-islands-locations-level-requirements/")],
  howto=("How to unlock the Goblin Cave in The Forge",[("Find the Goblin King","Follow the lower path on the Forgotten Kingdom to the Goblin Village.","where"),("Pay the quests","Bring the Gold and ores for each Goblin King quest in order.","quests"),("Get the key","Collect the Goblin Cave key after the final quest.","unlock"),("Enter the cave","Use the key on the entrance beside the Goblin King.","unlock")]))
+
+# --- Dec 2026 depth pass: verified ore data from forge_data.json (two-source rule applied there) ---
+import forgeores as O
+_gc = O.at("Goblin Cave")
+G = O.add_sections(G, [
+ ("crystals", "Every Goblin Cave Crystal Ore, With Stats", O.table(_gc, f"Goblin Cave ores (two-source stats, checked {O.CHECKED})") + """
+<p>All seven ores come from the same five crystal rocks inside the cave: Light, Earth, Violet, Crimson and Cyan Crystals. Any crystal you break can drop any of them, so you don't need to hunt for one color.</p>
+<ul>
+<li><strong>The five colored crystal ores are a ladder.</strong> Orange, Magenta, Green, Crimson and Blue all share the same Epic rarity and the same 1 in 255 chance. Their multipliers climb in 0.1x steps from 3x (Orange) to 3.4x (Blue). Blue Crystal Ore is the best of the five for forging, and it also sells for the most at $51.</li>
+<li><strong>Rainbow Crystal is the realistic jackpot.</strong> At 1 in 5,000 it is about 20 times rarer than any single colored crystal ore. Its 5.25x multiplier beats every ore in the Forgotten Kingdom except the two Mythics, Demonite and Darkryte.</li>
+<li><strong>Arcane Crystal is the long shot.</strong> Two sources agree on a 1 in 100,000 drop chance, a 7.5x multiplier and a $112.50 sell price. The official Forge Wiki lists different numbers (9x and $135), and sources split between Mythic and Epic for its rarity, so the rarity shows a dash.</li>
+</ul>""" + '<details><summary>Source notes for these numbers</summary>' + O.note_list(_gc) + '</details>'),
+ ("farm", "How to Farm the Goblin Cave Efficiently", """<ol class="steps">
+<li><strong>Bring your best pickaxe.</strong> Crystal rocks are tougher than Forgotten Kingdom rocks. Our <a href="the-forge-pickaxe-progression.html">pickaxe progression guide</a> shows which pickaxe to own before you start.</li>
+<li><strong>Break every crystal you pass.</strong> All five crystal types share one drop table, so the fastest route is the one with the most crystals, not a specific color.</li>
+<li><strong>Keep Blue and Crimson Crystal Ores for forging.</strong> They have the highest multipliers of the five (3.4x and 3.3x). Sell Orange and Magenta first if your bag fills up.</li>
+<li><strong>Never sell a Rainbow Crystal or Arcane Crystal by accident.</strong> Check your inventory before using a sell-all option.</li>
+<li><strong>Combine the trip with quests.</strong> The <a href="the-forge-goblin-lord-quest.html">Goblin Lord questline</a> and the <a href="the-forge-galaxite.html">Galaxite guide</a> both send you through goblin territory.</li>
+</ol>
+<p>Selling tip from the table: in the Goblin Cave, every ore's sell price is exactly 15 times its multiplier, from $45 for 3x Orange to $112.50 for 7.5x Arcane. A higher-multiplier ore is always worth more to sell here, so there's no hidden "sell this one" trick.</p>"""),
+], O.SRC)

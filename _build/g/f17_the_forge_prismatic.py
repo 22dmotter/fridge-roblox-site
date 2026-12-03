@@ -23,3 +23,14 @@ G = F.make(slug="the-forge-prismatic-pickaxe", order=17, kw="get the prismatic p
       ("Why can't I get the Prismatic Pickaxe?","You need at least 1 Mosasaursit in your inventory, and a Frost Pickaxe or better to break the barrier.")],
  sources=[F.wiki("Prismatic_Pickaxe","Prismatic Pickaxe"),F.wiki("Mosasaursit"),F.wiki("Frostspire_Expanse","Frostspire Expanse"),("Pro Game Guides: Frostspire Expanse hidden pickaxes","https://progameguides.com/roblox/the-forge-map-all-islands-locations-level-requirements/")],
  howto=("How to get the Prismatic Pickaxe in The Forge",[("Go to The Peak","Travel up to The Peak cave entrance on the Frostspire Expanse.","where"),("Find the frozen lake","Head left to the hidden lake and jump through the hole.","where"),("Break the barrier","Use a Frost Pickaxe or better.","where"),("Mine Mosasaursit","Keep at least 1 in your inventory and claim the pickaxe.","req")]))
+
+# --- Dec 2026 depth pass: verified ore data from forge_data.json ---
+import forgeores as O
+_mo = O.named(["Mosasaursit"])
+_top = O.named(["Velchire", "Sanctis", "Snowite", "Iceite", "Prismatic Heart"])
+G = O.add_sections(G, [
+ ("mosasaursit", "Mosasaursit: The Ore You Need First", O.table(_mo, f"Mosasaursit (two-source, checked {O.CHECKED})", cols=("rarity","chance","multiplier","price","trait","obtained_from")) + """
+<p>Mosasaursit is an Exotic ore that drops from the Iceberg every time (1 in 1). The real cost is reaching and breaking the Iceberg, not luck. On armor it's a trade-off: +35% max health for −25% movement speed. That suits a tank build, but the speed loss hurts on a mining route. Our suggestion is to keep one for the pickaxe requirement and decide on the rest based on your build.</p>""" + '<details><summary>Source notes</summary>' + O.note_list(_mo) + '</details>'),
+ ("targets", "What to Mine Once You Own It", O.table(_top, "Best Island 3 ores to farm with the Prismatic Pickaxe", cols=("rarity","multiplier","price","obtained_from")) + """
+<p>The Prismatic Pickaxe is a Frostspire Expanse tool, so its value comes from that island's top ores. Velchire and Sanctis drop from Icy Boulders and every Ice Crystal size. Iceite drops from Icy Rocks up through Floating Crystals, and the Prismatic Heart drops from Prismarine Spiders. The Prismatic Heart is also one of the three hearts for the <a href="the-forge-dragon-head-pickaxe.html">Dragon Head Pickaxe</a>. The full island list is in our <a href="the-forge-island-3.html">Island 3 guide</a>.</p>"""),
+], O.SRC)

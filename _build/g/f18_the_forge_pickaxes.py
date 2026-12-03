@@ -26,3 +26,28 @@ G = F.make(slug="the-forge-pickaxe-progression", order=18, kw="best pickaxe in t
       ("What pickaxe should I buy first in The Forge?","The Iron Pickaxe, then the Stonewake's Pickaxe in the Stonewake's Cross Inner Cave for 3,333 Gold."),
       ("What level do you need for Island 3 in The Forge?","Level 70 or higher, according to Pro Game Guides.")],
  sources=[F.wiki("Pickaxe","Pickaxes"),F.wiki("Guide","Community guide: pickaxe progression"),F.wiki("Stonewake%27s_Pickaxe","Stonewake's Pickaxe"),F.wiki("Arcane_Pickaxe","Arcane Pickaxe"),F.wiki("Demonic_Pickaxe","Demonic Pickaxe"),("Pro Game Guides: The Forge island level requirements","https://progameguides.com/roblox/the-forge-map-all-islands-locations-level-requirements/")])
+
+# --- Dec 2026 depth pass: verified ore data from forge_data.json ---
+import forgeores as O
+_areas = [("Stonewake's Cross","Island 1"),("Forgotten Kingdom","Island 2"),("Goblin Cave","Island 2 cave"),("Frostspire Expanse","Island 3"),("The Peak","Island 3, The Peak"),("Raven Cave","Island 3 cave"),("Bamboo Forest","Bamboo Forest"),("Holy Tree","Holy Tree")]
+def _row(loc, label):
+    it = O.at(loc)
+    ms = [O.mult(i) for i in it if O.mult(i) is not None and O.mult(i) > 0.15]
+    ps = [O.price(i) for i in it if O.price(i)]
+    top = max(it, key=lambda i: O.mult(i) or 0) if ms else None
+    best_m = f"{max(ms):g}x ({top['name']})" if ms and len(ms) * 2 >= len(it) else "—"
+    best_p = f"${max(ps):,.2f}" if ps and len(ps) * 2 >= len(it) else "—"
+    return f"<tr><td>{label}</td><td>{loc}</td><td>{len(it)}</td><td>{best_m}</td><td>{best_p}</td></tr>"
+G = O.add_sections(G, [
+ ("ore-value", "Why Each Upgrade Matters: Ore Value by Area", """<p>A new pickaxe matters because it lets you mine the next area's rocks, and each area's ores are worth much more. This table summarizes our <a href="the-forge-ores.html">two-source ores list</a> by area:</p>
+<div class="table-wrap"><table><caption>Ore value by area (computed from the two-source ores list, checked """ + O.CHECKED + """)</caption><thead><tr><th scope="col">Stage</th><th scope="col">Area</th><th scope="col">Ores listed</th><th scope="col">Best confirmed multiplier</th><th scope="col">Top confirmed sell price</th></tr></thead><tbody>""" +
+ "".join(_row(a, b) for a, b in _areas) + """</tbody></table></div>
+<p class="small">A dash means fewer than half of that area's ores have a confirmed number. Sources disagree on most multipliers at The Peak and in the Raven Cave, and on sell prices at the Holy Tree, so we don't pick a "best" there. Quest-only Grass (0.1x) and the 0x Fichillium are ignored for multipliers.</p>
+<p>The jump from Island 1 to Island 2 is the biggest relative upgrade. The best Island 1 multiplier is 1.2x (Poopite), while Volcanic Rocks on Island 2 drop Mythics at 5.5x and 6.3x. That's why the first pickaxe upgrades should come before almost anything else you buy.</p>"""),
+ ("checklist", "Pickaxe Upgrade Checklist", """<ol class="steps">
+<li><strong>Island 1:</strong> sell Commons to fund your first upgrade, and move on once you can mine Island 2 rocks.</li>
+<li><strong>Island 2:</strong> farm Volcanic Rocks for Fireite, Magmaite, Demonite and Darkryte (see our <a href="the-forge-volcanic-depths.html">Volcanic Depths guide</a>), and unlock the <a href="the-forge-goblin-cave.html">Goblin Cave</a> for crystal ores.</li>
+<li><strong>Island 3:</strong> the Frostspire Expanse ores start at 1.95x. Work toward the <a href="the-forge-prismatic-pickaxe.html">Prismatic</a>, <a href="the-forge-heavenly-pickaxe.html">Heavenly</a> and <a href="the-forge-dragon-head-pickaxe.html">Dragon Head</a> pickaxes for The Peak's crystals.</li>
+<li><strong>Later areas:</strong> Bamboo Forest ores start at 4x and Holy Tree ores at 9.5x, so endgame pickaxes pay for themselves quickly there.</li>
+</ol>"""),
+], O.SRC)

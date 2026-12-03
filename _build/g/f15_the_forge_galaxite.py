@@ -22,3 +22,7 @@ G = F.make(slug="the-forge-galaxite", order=15, kw="how to get galaxite",
       ("Is Galaxite still 1 in a million in The Forge?","No. That was the December 2025 drop rate. It's now a crafted Divine ore."),
       ("What does Galaxite do in The Forge?","On weapons, it adds a Blackhole explosion plus big crit bonuses. On armor, it adds Health, regeneration, a damage shield and thorns.")],
  sources=[F.wiki("Galaxite"),F.wiki("Crafting","Crafting recipes"),F.wiki("Version_History","Version History (Void Cave)"),("Allthings.how: Galaxite's 1-in-a-million drop (December 2025)","https://allthings.how/galaxite-in-the-forge-how-the-1-in-a-million-ore-actually-works/")])
+
+# Dec 2026 quality pass: under ~600 words of original text, no further two-source facts available,
+# zero Search Console impressions Sep-Dec 2026. Kept live for readers, removed from the index.
+G["robots"] = "noindex,follow"

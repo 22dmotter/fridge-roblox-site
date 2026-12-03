@@ -26,3 +26,7 @@ G = F.make(slug="the-forge-updates", order=24, kw="the forge update",
       ("Is The Forge dying?","It's smaller than at launch but still active, with about 22,800 players online on November 11, 2026, and regular updates."),
       ("When did The Forge come out?","Version 1.00 released on November 27, 2025, according to the Forge Wiki's version history.")],
  sources=[F.wiki("Version_History","Version History"),F.wiki("Races"),("Roblox games API: The Forge live stats","https://games.roblox.com/v1/games?universeIds=7671049560")])
+
+# Dec 2026 quality pass: under ~600 words of original text, no further two-source facts available,
+# zero Search Console impressions Sep-Dec 2026. Kept live for readers, removed from the index.
+G["robots"] = "noindex,follow"

@@ -25,3 +25,7 @@ G = F.make(slug="the-forge-christmas-event", order=20, kw="the forge christmas e
       ("How many Xmas Tickets did the Christmas Pickaxe cost?","3,600 Xmas Tickets."),
       ("Where was Santa in The Forge?","On a festive boat behind the Frostspire Expanse spawn, by the harbor.")],
  sources=[F.wiki("Santa"),F.wiki("Christmas_Pickaxe","Christmas Pickaxe"),F.wiki("Items","Items (Christmas Potion)"),F.wiki("Version_History","Version History"),("Pro Game Guides: Frostspire Expanse POIs","https://progameguides.com/roblox/the-forge-map-all-islands-locations-level-requirements/")])
+
+# Dec 2026 quality pass: under ~600 words of original text, no further two-source facts available,
+# zero Search Console impressions Sep-Dec 2026. Kept live for readers, removed from the index.
+G["robots"] = "noindex,follow"

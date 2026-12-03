@@ -25,3 +25,16 @@ G = F.make(slug="the-forge-heavenly-pickaxe", order=16, kw="get the heavenly pic
       ("How do you unlock the maze in The Forge?","Take the Ferry on the Frostspire Expanse to the Secret Maze entrance. It was added on January 11, 2026.")],
  sources=[F.wiki("Heavenly_Pickaxe","Heavenly Pickaxe"),F.wiki("Maze_Quest_1","Maze Quests 1–3"),F.wiki("Zachariel"),F.wiki("Frostspire_Expanse","Frostspire Expanse"),F.wiki("Heavenite"),F.wiki("Version_History","Version History")],
  howto=("How to get the Heavenly Pickaxe in The Forge",[("Take the Ferry","Ride the Ferry to the Secret Maze entrance.","maze"),("Cross the maze","Make your way to Zachariel and Zarall at the end.","maze"),("Finish 3 quests","Defeat the Skeleton Pirates and Cthulhu for all three Maze quests.","quests"),("Buy the pickaxe","Pay 2,000,000 Gold, or 1,760,000 as a Goblin.","stats")]))
+
+# --- Dec 2026 depth pass: verified ore data from forge_data.json ---
+import forgeores as O
+_hv = O.named(["Heavenite", "Gargantuan"])
+G = O.add_sections(G, [
+ ("targets", "What the Heavenly Pickaxe's Luck Is For", O.table(_hv, f"The Peak's two Divine rock ores (two-source, checked {O.CHECKED})", cols=("rarity","chance","multiplier","price","obtained_from","trait")) + """
+<p>The Heavenly Pickaxe's main advantage over the Dragon Head is Luck, and Luck matters most on very rare drops. The two Divine ores you can mine from rocks at The Peak are the best use for it:</p>
+<ul>
+<li><strong>Heavenite</strong> sells for $468.75 and only drops from Floating Crystals. Its weapon trait has a 40% chance to call down Smite for 25% of base weapon damage.</li>
+<li><strong>Gargantuan</strong> sells for $624.38, the highest confirmed sell price of any ore on our list. It drops from Large Ice Crystals and Floating Crystals. Its weapon trait combines a Burn chance with a 35% chance of an AoE explosion.</li>
+</ul>
+<p>Drop chances and multipliers show dashes because two groups of sources publish very different numbers. For Gargantuan, one group lists 1 in 55,555 and another 1 in 333,333. Either way, these are long farms, which is exactly where extra Luck pays off. Route tips are in our <a href="the-forge-afk-farming.html">AFK farming guide</a>.</p>""" + '<details><summary>Source notes for these numbers</summary>' + O.note_list(_hv) + '</details>'),
+], O.SRC)

@@ -25,3 +25,7 @@ G = F.make(slug="the-forge-goblin-lord-quest", order=10, kw="goblin lord quest",
       ("What do the Goblin Lord's quests unlock?","New forging recipes, including the Goblin's Crown heavy helmet, which also needs level 75."),
       ("Is the Goblin's Crown good?","It gives +26% Health, but the Forge Wiki rates it low priority because other helmets match or beat it.")],
  sources=[F.wiki("Goblin_Lord%27s_Questline","Goblin Lord's Questline"),F.wiki("Goblin_Lord_1","Goblin Lord 1–4 quests"),F.wiki("Goblin%27s_Crown","Goblin's Crown"),F.wiki("Crafting"),F.wiki("Guide","Community guide: quest priority")])
+
+# Dec 2026 quality pass: under ~600 words of original text, no further two-source facts available,
+# zero Search Console impressions Sep-Dec 2026. Kept live for readers, removed from the index.
+G["robots"] = "noindex,follow"

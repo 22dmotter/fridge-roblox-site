@@ -306,6 +306,8 @@ a.wiki-cat:hover,a.wiki-cat:focus-visible{border-color:var(--acc);color:var(--ac
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 """
+import templatelib as TL
+CSS += TL.CSS_EXTRA
 def minify_css(c):
     c = re.sub(r"/\*.*?\*/", "", c, flags=re.S); c = re.sub(r"\s+", " ", c)
     c = re.sub(r"\s*([{};,>])\s*", r"\1", c); c = re.sub(r";}", "}", c)
@@ -423,6 +425,7 @@ tables.forEach(function(table){
 })();
 """""
 
+JS += "\n" + TL.JS_EXTRA
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides icon</title><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="#0a0f14"/><rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#g)" stroke-width="4"/><text x="32" y="43" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="28" fill="url(#g)">RG</text></svg>"""
 LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Fridge logo</title><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect x="12" y="3" width="40" height="58" rx="9" fill="url(#g)"/><rect x="12" y="24" width="40" height="3" fill="#0a0f14"/><rect x="18" y="10" width="4" height="10" rx="2" fill="#0a0f14"/><rect x="18" y="32" width="4" height="14" rx="2" fill="#0a0f14"/><path d="M38 38l3-5 3 5-3 5z" fill="#fff" opacity=".9"/><path d="M33 13l2-3 2 3-2 3z" fill="#fff" opacity=".8"/></svg>"""
 
@@ -589,14 +592,16 @@ SHORT_PLACEHOLDER = """<!-- YOUTUBE SHORTS EMBED SLOT (9:16): no matching Fridge
 <!-- Short placeholder hidden until a real Short ID is added to this guide. -->
 <!-- /YOUTUBE SHORTS EMBED SLOT -->"""
 
-def card(g, lvl="h3"):
+def _card_mod(g):
+    return g_mod(g) if "g_mod" in globals() else max(TODAY, g["date"])
+def card(g, lvl="h3", excerpt=False, updated=False):
     cat = g["cat"]
     search = " ".join([g["title"], g["h1"], g["desc"], g["game"], cat, g["kw_primary"], " ".join(g["kw_secondary"])]).lower()
     return f"""<article class="card" data-cat="{cat}" data-search="{esc(search)}">
 <a class="thumb" href="{g['slug']}.html" tabindex="-1" aria-hidden="true"><img src="{g_img(g)}" alt="{esc(g_img_alt(g))}" loading="lazy" width="480" height="270"></a>
-<div class="bd"><div class="meta"><a class="tag" href="{CATS[cat][0]}">{cat}</a><time datetime="{g['date']}">{human(g['date'])}</time></div>
+<div class="bd"><div class="meta"><a class="tag" href="{CATS[cat][0]}">{cat}</a>{(f'<span>Updated <time datetime="{_card_mod(g)}">{human(_card_mod(g))}</time></span>') if updated else f'<time datetime="{g["date"]}">{human(g["date"])}</time>'}<span class="rt">{TL.read_time(g)} min read</span></div>
 <{lvl}><a href="{g['slug']}.html">{esc(g['h1'])}</a></{lvl}>
-<p>{esc(g['desc'])}</p><a class="more" href="{g['slug']}.html" aria-label="Read: {esc(g['h1'])}">Read guide →</a></div></article>"""
+<p{' class="excerpt"' if excerpt else ''}>{esc(TL.excerpt(g) if excerpt else g['desc'])}</p><a class="more" href="{g['slug']}.html" aria-label="Read: {esc(g['h1'])}">Read guide →</a></div></article>"""
 
 def video_embed(vid, title, game, poster=None):
     src = poster or thumb(vid)
@@ -666,11 +671,12 @@ for g in guides:
     h2s = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
     toc = "".join(f'<li><a href="#{i}">{re.sub("<[^>]+>","",t)}</a></li>' for i,t in h2s) + '<li><a href="#faq">FAQ</a></li>'
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q,a in g["faq"])
-    rel = [BY[s] for s in g["related"] if s in BY][:3]
+    rel = TL.related_list(g, guides, BY, 6)
     sources_html = ""
     if g.get("sources"):
         sources_html = '<section class="side-box" aria-labelledby="src-h" style="margin-top:28px"><h2 id="src-h" style="margin-top:0">Sources</h2><ul>' + "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n,u in g["sources"]) + '</ul></section>'
     rel_html = "".join(card(r) for r in rel)
+    body_out = TL.insert_after_lead(body, TL.takeaways_html(g) + TL.inline_toc(h2s))
     catp, catn, _ = CATS[g["cat"]]
     items = [("Home","index.html"),(catn,catp),(g["h1"].split(":")[0], g["slug"]+".html")]
     url = BASE + g["slug"] + ".html"
@@ -692,15 +698,16 @@ for g in guides:
 <header>
 <a class="tag" href="{catp}">{g['cat']}</a>
 <h1>{esc(g['h1'])}</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Published <time datetime="{g['date']}">{human(g['date'])}</time> · <strong>Last updated: <time datetime="{max(TODAY, g['date'])}">{human(max(TODAY, g['date']))}</time></strong></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Published <time datetime="{g['date']}">{human(g['date'])}</time> · <span class="rt">{TL.read_time(g)} min read</span> · <strong>Last updated: <time datetime="{max(TODAY, g['date'])}">{human(max(TODAY, g['date']))}</time></strong></p>
 </header>
-{body}
+{body_out}
 {sources_html}
 <section class="faq" id="faq" aria-labelledby="faq-h">
 <h2 id="faq-h">{esc(g['game'])} FAQ</h2>
 {faq_html}
 </section>
 <p class="callout">Found this helpful? <a class="yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe to Fridge on YouTube</a> for new {esc(g['game'])} videos. {"This guide is updated with every new upload." if (g["videos"] or g.get("shorts")) else "This guide is re-checked against official Roblox sources when things change."}</p>
+{TL.AUTHOR_BOX}
 </article>
 <aside>
 <nav class="toc" aria-label="Table of contents"><strong>On this page</strong><ol>{toc}</ol></nav>
@@ -710,7 +717,7 @@ for g in guides:
 <section class="related" aria-labelledby="rel-h"><div class="sec-h"><h2 id="rel-h">Related Guides</h2><a href="guides.html">All guides →</a></div><div class="grid">{rel_html}</div></section>
 </div>"""
     write(g["slug"]+".html", page(g["slug"]+".html", g["title"], g["desc"], items, content, active="guides.html", og_type="article",
-        image=g_img(g, True), image_alt=g_img_alt(g), ld=lds_extra))
+        image=g_img(g, True), image_alt=g_img_alt(g), ld=lds_extra, robots=g.get("robots")))
     # stats
     text = re.sub(r"<!--.*?-->", " ", body, flags=re.S); text = re.sub(r"<[^>]+>", " ", text)
     fq = " ".join(q+" "+a for q,a in g["faq"])
@@ -774,20 +781,55 @@ write("index.html", page("index.html", "Fridge – Roblox Codes & Guides Hub (No
  "Fridge's Roblox hub: working codes for the top 10 games, Steal an Egg and Scrooms guides, plus voice chat, Trusted Friends and parental control help. Dive in!",
  [("Home","index.html")], idx_body, active="index.html", ld=idx_ld))
 
-# ---------- guides listing ----------
-all_cards = "".join(card(g, "h2") for g in guides)
+# ---------- guides listing (content hub, Dec 2026) ----------
 filt = '<button type="button" data-cat="all" aria-pressed="true">All</button>' + "".join(f'<button type="button" data-cat="{k}" aria-pressed="false">{k}</button>' for k in CATS)
 list_ld = [{"@context":"https://schema.org","@type":"CollectionPage","name":"All Fridge Roblox Guides","url":BASE+"guides.html","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+g["slug"]+".html","name":g["h1"]} for i,g in enumerate(guides)]}}]
+HUB_SECTIONS = [
+ ("Guides", "guides-sec", "Walkthroughs and how-tos", "Step-by-step walkthroughs for specific games, such as The Forge quests, pickaxes and armor, Scrooms and Snipe For Animals, plus Roblox account help: voice chat, parental controls, gift cards, reporting players and username changes."),
+ ("Codes", "codes-sec", "Codes pages", "Every codes page lists a code as working only when two independent sources agree, keeps disputed and expired codes in separate lists, and says plainly when a game has no code system."),
+ ("Tips", "tips-sec", "Tips and fixes", "Shorter, practical pages: beginner tips for popular games, safe ways to unlock FPS and fix lag, AFK rules, and Steal an Egg and Scrooms progression tricks."),
+ ("Events", "events-sec", "Event guides", "Coverage of Roblox and in-game events, with confirmed details separated from leaks and rumors. That includes the Sol's RNG x Ado collaboration, the Hollow and Steal an Egg's Halloween events."),
+ ("Macro", "macro-sec", "Macro and automation guides", "What Roblox macros and auto clickers are, the ban risk, and game-specific notes. Every page carries a Roblox Terms of Use warning and a malware warning, and Fridge is not affiliated with any macro vendor."),
+]
+_pop_slugs = [x for x in (globals().get("POPULAR") or ["unlock-fps-roblox","the-forge-armor-guide","blox-fruits-codes","murder-mystery-2-codes","equip-multiple-accessories-roblox","the-forge-races-guide"]) if x in BY][:6]
+_trend_slugs = [x for x in globals().get("TRENDING", []) if x in BY][:3]
+def _pinned(slugs):
+    return "".join(card(BY[x], "h3", excerpt=True, updated=True).replace(' data-search="', ' data-pin-search="', 1) for x in slugs)
+_n_codes = sum(1 for g in guides if g["cat"] == "Codes")
+_n_games = len({g["game"] for g in guides if g["game"] != "Roblox"})
+_hub_mod = max([TODAY] + [_card_mod(g) for g in guides])
+_sec_html = ""
+for _k, _id, _h, _intro in HUB_SECTIONS:
+    _gs = sorted([g for g in guides if g["cat"] == _k], key=lambda g: (_card_mod(g), g["date"]), reverse=True)
+    if not _gs:
+        continue
+    _sec_html += (f'<section class="hub-sec" data-hub="{_k}" aria-labelledby="{_id}"><div class="sec-h"><h2 id="{_id}">{_h} ({len(_gs)})</h2><a href="{CATS[_k][0]}">{CATS[_k][1]} →</a></div>'
+                  f'<p>{_intro}</p><div class="grid">{"".join(card(g, "h3", excerpt=True, updated=True) for g in _gs)}</div></section>')
+_jump = "".join(f'<a href="#{_id}">{_h}</a>' for _k, _id, _h, _ in HUB_SECTIONS if any(g["cat"] == _k for g in guides))
 gl_body = f"""<div class="wrap">{{CRUMBS}}
-<h1>All Roblox Guides &amp; Codes</h1>
-<p class="updated"><strong>Last updated: <time datetime="{TODAY}">{MOD_HUMAN}</time></strong> · {len(guides)} guides</p>
-<p>Every Fridge guide in one place: Roblox codes, beginner walkthroughs, event guides and quick tips. Search by game or keyword, or filter by category.</p>
-<div class="searchbox" role="search"><label class="skip" for="guide-search">Search guides</label><input id="guide-search" type="search" placeholder="Search guides, e.g. Steal an Egg speed, Scrooms, codes…" autocomplete="off"><div class="filters" aria-label="Filter by category">{filt}</div></div>
-<p class="empty" role="status">No guides match that search. Try a game name like "Scrooms" or "Steal an Egg".</p>
-<div class="grid">{all_cards}</div>
+<div class="hub-intro">
+<h1>Roblox Guides, Codes and Walkthroughs</h1>
+<p class="updated"><strong>Last updated: <time datetime="{_hub_mod}">{human(_hub_mod)}</time></strong> · By <a href="about.html" rel="author">Daniel Motter (Fridge)</a></p>
+<p class="lead">This is the full library behind the Fridge YouTube channel: {len(guides)} written guides covering {_n_games} Roblox games plus general Roblox help. Use it when you want the steps, numbers and tables from a video without scrubbing through it, or when there's no video yet for the thing you're stuck on.</p>
+<p>Every page follows the same rules. A code, stat or date is published as fact only when two independent sources agree. Disagreements are shown with a dash and an explanation instead of a guess. Each guide lists its sources and has a visible last-updated date. Codes pages are rechecked against live trackers, and game guides are checked again when the game updates. Read more about <a href="about.html">how we research and update guides</a>.</p>
+<ul class="hub-stats"><li><strong>{len(guides)}</strong> guides</li><li><strong>{_n_codes}</strong> codes pages</li><li><strong>{_n_games}</strong> games covered</li><li>Sources listed on every guide</li></ul>
+<nav class="hub-jump" aria-label="Jump to a section"><a href="#popular-sec">Popular</a><a href="#trending-sec">Trending</a>{_jump}<a href="games.html">Browse by game</a></nav>
+</div>
+<div class="searchbox" role="search"><label class="skip" for="guide-search">Search guides</label><input id="guide-search" type="search" placeholder="Search guides, e.g. The Forge armor, Fisch, codes…" autocomplete="off"><div class="filters" aria-label="Filter by category">{filt}</div></div>
+<p class="empty" role="status">No guides match that search. Try a game name like "The Forge" or "Fisch".</p>
+<section class="hub-sec hub-pinned" aria-labelledby="popular-sec"><div class="sec-h"><h2 id="popular-sec">Most popular guides</h2></div><p>The pages readers open most, from the site's own analytics over the last four weeks.</p><div class="grid">{_pinned(_pop_slugs)}</div></section>
+<section class="hub-sec hub-pinned" aria-labelledby="trending-sec"><div class="sec-h"><h2 id="trending-sec">Trending on Roblox this week</h2><a href="games.html">All games →</a></div><p>New guides for the games climbing Roblox's Top Trending and Top Playing Now charts, checked on December 3, 2026.</p><div class="grid">{_pinned(_trend_slugs)}</div></section>
+{_sec_html}
+<section class="hub-sec" aria-labelledby="how-sec"><h2 id="how-sec">How to use this library</h2>
+<ul>
+<li><strong>Start with your game.</strong> The <a href="games.html">Games page</a> shows every game we cover. The Forge and Fisch have full hubs: <a href="roblox-the-forge.html">The Forge hub</a> and <a href="roblox-fisch.html">the Fisch hub</a>.</li>
+<li><strong>Looking for codes?</strong> The <a href="roblox-codes-november-2026.html">Roblox codes hub</a> lists every codes page with its working-code count.</li>
+<li><strong>Check the date.</strong> Every card shows when the guide was last updated, and every guide lists the sources it was checked against.</li>
+<li><strong>Spotted something out of date?</strong> <a href="contact.html">Send a correction</a> and we'll recheck it.</li>
+</ul></section>
 </div>"""
-write("guides.html", page("guides.html", "All Roblox Guides & Codes (2026) | Fridge",
- "Browse every Fridge Roblox guide: Steal an Egg, Scrooms, Anime Dice and Huzz Valley codes, Hollow event guides and tips. Search or filter to find yours now!",
+write("guides.html", page("guides.html", "Roblox Guides, Codes & Walkthroughs (2026) | Fridge",
+ "Every Fridge Roblox guide in one place: The Forge, Fisch and trending game walkthroughs, two-source codes pages, events and tips. Search or browse a section!",
  [("Home","index.html"),("All Guides","guides.html")], gl_body, active="guides.html", ld=list_ld))
 
 # ---------- tag pages ----------

@@ -108,3 +108,13 @@ tables.forEach(function(table){
   });
 });
 })();
+
+(function(){
+var input=document.getElementById('guide-search');if(!input)return;
+var secs=[].slice.call(document.querySelectorAll('.hub-sec[data-hub]'));var pop=document.querySelectorAll('.hub-pinned');
+function sync(){var q=input.value.trim();var act=document.querySelector('.filters button[aria-pressed="true"]');var filtering=q||(act&&act.dataset.cat!=='all');
+pop.forEach(function(p){p.hidden=!!filtering;});
+secs.forEach(function(s){var any=s.querySelector('.card[data-search]:not([hidden])');s.hidden=!any;});}
+input.addEventListener('input',sync);[].slice.call(document.querySelectorAll('.filters button')).forEach(function(b){b.addEventListener('click',function(){setTimeout(sync,0);});});
+setTimeout(sync,0);
+})();

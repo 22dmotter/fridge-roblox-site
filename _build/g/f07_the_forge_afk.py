@@ -21,3 +21,12 @@ G = F.make(slug="the-forge-afk-farming", order=7, kw="afk in the forge",
       ("Is using a macro in The Forge allowed?","Third-party macros and auto-clickers can break Roblox's rules. Fridge's methods don't use them."),
       ("Where do you farm Divine ores in The Forge?","At The Peak on the Frostspire Expanse. Heavenite comes from Floating Crystals and Golem Heart from the Golem boss.")],
  sources=[F.wiki("Heavenite"),F.wiki("Golem_Heart","Golem Heart"),F.wiki("World_Events","World Events"),F.wiki("Runes"),F.wiki("Gamepass","Gamepasses"),("Pro Game Guides: Frostspire Expanse locations","https://progameguides.com/roblox/the-forge-map-all-islands-locations-level-requirements/")])
+
+# --- Dec 2026 depth pass: verified ore data from forge_data.json ---
+import forgeores as O
+_div = [i for i in O.ITEMS if i.get("rarity") == "Divine"]
+G = O.add_sections(G, [
+ ("divine-table", "Every Divine Ore and Where It Comes From", O.table(_div, f"Divine ores (two-source, checked {O.CHECKED})", cols=("chance","multiplier","price","obtained_from")) + """
+<p>Only two Divine ores come from rocks you can stand next to and mine on a loop. Heavenite drops from Floating Crystals, and Gargantuan drops from Large Ice Crystals and Floating Crystals. The other three come from elsewhere: Golem Heart from the Golem boss, Kyubite from Asura's Incarnate, and Stolen Heart from Large Red Crystals in the <a href="the-forge-raven-cave.html">Raven Cave</a>. That's why Fridge's AFK route focuses on The Peak's crystals.</p>
+<p>Most Divine drop chances show a dash because sources publish two different sets of odds. The exception is Kyubite, where sources agree on 1 in 100. Plan for very long sessions and remember the 20-minute idle kick above.</p>""" + '<details><summary>Source notes for these numbers</summary>' + O.note_list(_div) + '</details>'),
+], O.SRC)
