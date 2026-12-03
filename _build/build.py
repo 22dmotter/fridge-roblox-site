@@ -353,8 +353,10 @@ a.wiki-cat:hover,a.wiki-cat:focus-visible{border-color:var(--acc);color:var(--ac
 """
 import templatelib as TL
 import homelib as HL
+import codeshublib as CBL
 CSS += TL.CSS_EXTRA
 CSS += HL.CSS
+CSS += CBL.CSS
 def minify_css(c):
     c = re.sub(r"/\*.*?\*/", "", c, flags=re.S); c = re.sub(r"\s+", " ", c)
     c = re.sub(r"\s*([{};,>])\s*", r"\1", c); c = re.sub(r";}", "}", c)
@@ -507,7 +509,7 @@ def nav(active):
 
 def _asset_ver():
     import hashlib
-    return hashlib.md5((minify_css(CSS)+JS).encode()).hexdigest()[:8]
+    return hashlib.md5((minify_css(CSS)+JS+CBL.JS).encode()).hexdigest()[:8]
 
 def head(title, desc, path, og_type="website", image=None, image_alt=None, extra_ld=None, prefix="", robots="index,follow,max-image-preview:large"):
     url = BASE + ("" if path=="index.html" else path)
@@ -880,6 +882,8 @@ TAGMETA = {
  "Macro": ("Roblox Macro Guides: Every Macro Page | Fridge", "Every Roblox macro guide on Fridge: auto clickers, TinyTask and AutoHotkey, plus Fisch, Bee Swarm and Grow a Garden pages with ban-risk notes. Browse them now!"),
 }
 for k,(p,n,intro) in CATS.items():
+    if k == "Codes":
+        continue   # written after the game catalog exists (see the codes index block below)
     gs = [g for g in guides if g["cat"]==k]
     t, d = TAGMETA[k]
     ld = [{"@context":"https://schema.org","@type":"CollectionPage","name":n,"description":d,"url":BASE+p,"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+g["slug"]+".html","name":g["h1"]} for i,g in enumerate(gs)]}}]
@@ -895,7 +899,7 @@ for k,(p,n,intro) in CATS.items():
     b = f"""<div class="wrap">{{CRUMBS}}
 <h1>{n} by Fridge</h1>
 <p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{max([TODAY]+[g_mod(x) for x in gs])}">{human(max([TODAY]+[g_mod(x) for x in gs]))}</time></strong> · {len(gs)} guides</p>
-<p>{intro}</p>{(' <p>Want one list of working codes? The <a href="roblox-codes-november-2026.html">Roblox codes roundup</a> shows the working-code count for every game on one page; this category page is the full library of codes guides.</p>') if k == "Codes" else ""}
+<p>{intro}</p>
 {extra}
 {(f'<section aria-labelledby="tp-h"><h2 id="tp-h">Most Popular {n}</h2><div class="grid">' + popular_cards(only=lambda x: x["cat"]==k) + '</div></section>') if any(BY[x]["cat"]==k for x in POPULAR) else ""}
 <div class="side-box" style="margin:18px 0"><strong>Popular across the site</strong><ul>{popular_links(exclude=[x for x in POPULAR if BY[x]["cat"]==k])}</ul></div>
@@ -1163,6 +1167,50 @@ write("index.html", (lambda h: h.replace("<body>", '<body class="home">', 1))(pa
  "Fridge's Roblox hub: working codes for the top 10 games, Steal an Egg and Scrooms guides, plus voice chat, Trusted Friends and parental control help. Dive in!",
  [("Home","index.html")], idx_body, active="index.html", ld=idx_ld)))
 
+# ---------- codes hub (layout lives in codeshublib.py; overwrites the plain guide render above) ----------
+_hub = BY[CBL.HUB_SLUG]
+_hub_body, _hub_games, _hub_trend, _hub_az, _hub_none = CBL.build_hub(dict(esc=esc, human=human, g_mod=g_mod, BY=BY, guides=guides, all_games=_all_games,
+    code_counts=_home_counts, game_of=_game_name_for, BASE=BASE, HL=HL, codes_checked=CODES_CHECKED_HUMAN, asset_ver=_asset_ver), _hub)
+_hub_url = BASE + _hub["slug"] + ".html"
+_hub_ld = [
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":_hub["h1"],"description":_hub["desc"],"image":[g_img(_hub, True)],
+   "datePublished":_hub["date"],"dateModified":g_mod(_hub),"author":PERSON,"publisher":ORG,"mainEntityOfPage":{"@type":"WebPage","@id":_hub_url},
+   "articleSection":"Codes","keywords":", ".join([_hub["kw_primary"]]+_hub["kw_secondary"]),"about":{"@type":"VideoGame","name":"Roblox","gamePlatform":"Roblox"}},
+  {"@context":"https://schema.org","@type":"ItemList","name":"Roblox codes by game","numberOfItems":len(_hub_games),
+   "itemListElement":[{"@type":"ListItem","position":i+1,"name":r["name"]+" codes","url":BASE+r["slug"]+".html"} for i,r in enumerate(_hub_trend+_hub_az+_hub_none)]},
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in _hub["faq"]]},
+]
+if _hub.get("howto"):
+    _hn, _hsteps = _hub["howto"]
+    _hub_ld.append({"@context":"https://schema.org","@type":"HowTo","name":_hn,"description":_hub["desc"],"image":g_img(_hub, True),
+      "step":[{"@type":"HowToStep","position":i+1,"name":n,"text":t,"url":_hub_url+"#"+a} for i,(n,t,a) in enumerate(_hsteps)]})
+write(_hub["slug"]+".html", (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page(_hub["slug"]+".html", _hub["title"], _hub["desc"],
+    [("Home","index.html"),(CATS["Codes"][1],CATS["Codes"][0]),(_hub["h1"].split(":")[0], _hub["slug"]+".html")], _hub_body, active="tag-codes.html",
+    og_type="article", image=g_img(_hub, True), image_alt=g_img_alt(_hub), ld=_hub_ld)))
+
+# ---------- codes index (tag-codes.html): the pages, as opposed to the hub that holds the codes ----------
+_ck = "Codes"; _cp, _cn, _cintro = CATS[_ck]
+_cgs = sorted([g for g in guides if g["cat"]==_ck], key=lambda x: (x["slug"] != CBL.HUB_SLUG, x["game"].lower()))
+_ct, _cd = TAGMETA[_ck]
+_cmod = max([TODAY]+[g_mod(x) for x in _cgs])
+_cw = [CBL.parse_codes(x["body"])[0] for x in _cgs if x["slug"] != CBL.HUB_SLUG]
+_c_hc, _c_grid = HL.make_cards(dict(esc=esc, human=human, BY=BY, all_games=_all_games, code_counts=_home_counts, g_img=g_img, g_img_alt=g_img_alt, game_of=_game_name_for, card_mod=_card_mod))
+_cld = [{"@context":"https://schema.org","@type":"CollectionPage","name":_cn,"description":_cd,"url":BASE+_cp,"dateModified":_cmod,"author":PERSON,"publisher":ORG,
+         "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+g["slug"]+".html","name":g["h1"]} for i,g in enumerate(_cgs)]}}]
+_cothers = " · ".join(f'<a href="{v[0]}">{v[1]}</a>' for kk,v in CATS.items() if kk!=_ck)
+_cb = f"""<div class="wrap">{{CRUMBS}}
+<h1>{_cn} by Fridge</h1>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{_cmod}">{human(_cmod)}</time></strong> · {len(_cgs)} pages</p>
+<p>{_cintro}</p>
+{CBL.index_intro(sum(1 for w in _cw if w), sum(len(w) for w in _cw))}
+<h2 id="all-h">All {_cn}</h2>
+<div class="hgrid" id="all-codes">{"".join(_c_hc(g["slug"], search=True) for g in _cgs)}</div>
+<p class="cx-index-find-none cx-empty" id="cx-empty">No codes page matches that search. Try a shorter game name.</p>
+<p style="margin-top:28px">More categories: {_cothers} · <a href="guides.html">All guides</a></p>
+</div>
+<script src="assets/codes-hub.js?v={_asset_ver()}" defer></script>"""
+write(_cp, page(_cp, _ct, _cd, [("Home","index.html"),(_cn,_cp)], _cb, active=_cp, ld=_cld))
+
 # ---------- Games placeholder hubs ----------
 _forge_hub_desc = "Roblox The Forge hub: a two-source ores list with 114 ores, a codes page, and walkthroughs for forging, races, pickaxes and money. Open the hub now!"
 _forge_cards = []
@@ -1331,6 +1379,7 @@ google.com, pub-6703417075646187, DIRECT, f08c47fec0942fa0
 os.makedirs(os.path.join(OUT,"assets"), exist_ok=True)
 write("assets/style.min.css", minify_css(CSS))
 write("assets/site.js", JS)
+write("assets/codes-hub.js", CBL.JS)
 write("assets/logo.svg", LOGO_SVG)
 write("assets/favicon.svg", FAVICON_SVG)
 write("site.webmanifest", '{"name":"Roblox Guides","short_name":"Roblox Guides","icons":[{"src":"/assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#ffb020","background_color":"#0a0f14","display":"browser","start_url":"/"}')

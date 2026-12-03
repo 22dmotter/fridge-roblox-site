@@ -170,6 +170,49 @@ body.home .game-icons{grid-template-columns:repeat(8,1fr);gap:22px 16px}
 @media(prefers-reduced-motion:reduce){.hc,.tile,.hc-m>img,.sx-all span{transition:none}.hc:hover,.tile:hover{transform:none}}
 """.replace("HERO_SHOT", HERO_SHOT)
 
+def make_cards(env):
+    """The homepage card component, shared with the codes index. Returns (hc, grid)."""
+    esc, human = env["esc"], env["human"]
+    BY, all_games, counts = env["BY"], env["all_games"], env["code_counts"]
+    g_img, g_img_alt, game_of, card_mod = env["g_img"], env["g_img_alt"], env["game_of"], env["card_mod"]
+    icons = {i["name"]: i for i in all_games}
+
+    def flag(slug):
+        g = BY[slug]
+        if g["cat"] != "Codes" or slug == CODES_HUB:
+            return ""
+        c = counts.get(slug, g.get("code_count"))
+        if c is None:
+            return ""
+        return f'<span class="ok">{c} working code{"s" if c != 1 else ""}</span>' if c else '<span class="no">No active codes</span>'
+
+    def media(g):
+        src = g_img(g)
+        generated = (src == f"assets/thumbs/{g['slug']}.png") and not g.get("cover")
+        if not generated:
+            return f'<img src="{src}" alt="{esc(g_img_alt(g))}" loading="lazy" width="480" height="270">'
+        it = icons.get(game_of(g))
+        if it and it.get("img"):
+            return (f'<span class="hc-art"><img class="bg" src="{esc(it["img"])}" alt="" width="64" height="64" loading="lazy">'
+                    f'<img class="fg" src="{esc(it["img"])}" alt="" width="96" height="96" loading="lazy"></span>')
+        svg = _ICONS.get(g["cat"], _ICONS["Guides"])
+        return f'<span class="hc-art ic"><svg viewBox="0 0 24 24" aria-hidden="true">{svg}</svg></span>'
+
+    def hc(slug, row=False, search=False):
+        g = BY[slug]
+        m = card_mod(g)
+        sa = f' data-search="{esc(" ".join([g["title"], g["h1"], g["game"], g["cat"]]).lower())}"' if search else ""
+        return (f'<article class="hc{" hc--row" if row else ""}"{sa}><div class="hc-m" aria-hidden="true">{media(g)}</div>'
+                f'<div class="hc-b"><div class="hc-k"><span>{esc(g["cat"])}</span>{flag(slug)}</div>'
+                f'<h3><a href="{slug}.html">{esc(g["h1"])}</a></h3>'
+                f'<p class="hc-d">{esc(g["desc"])}</p>'
+                f'<span class="hc-u">Updated <time datetime="{m}">{human(m)}</time></span></div></article>')
+
+    def grid(slugs, row=False):
+        return f'<div class="hgrid{" rows" if row else ""}">' + "".join(hc(s, row) for s in slugs if s in BY) + '</div>'
+    return hc, grid
+
+
 def build_home(env):
     esc, human, game_icon = env["esc"], env["human"], env["game_icon"]
     BY, guides, all_games, counts = env["BY"], env["guides"], env["all_games"], env["code_counts"]
@@ -193,38 +236,7 @@ def build_home(env):
                 out.append(f'<a href="{u}">{esc(t)}</a>')
         return sep.join(out)
 
-    def flag(slug):
-        g = BY[slug]
-        if g["cat"] != "Codes" or slug == CODES_HUB:
-            return ""
-        c = counts.get(slug, g.get("code_count"))
-        if c is None:
-            return ""
-        return f'<span class="ok">{c} working code{"s" if c != 1 else ""}</span>' if c else '<span class="no">No active codes</span>'
-
-    def media(g):
-        src = g_img(g)
-        generated = (src == f"assets/thumbs/{g['slug']}.png") and not g.get("cover")
-        if not generated:
-            return f'<img src="{src}" alt="{esc(g_img_alt(g))}" loading="lazy" width="480" height="270">'
-        it = icons.get(game_of(g))
-        if it and it.get("img"):
-            return (f'<span class="hc-art"><img class="bg" src="{esc(it["img"])}" alt="" width="64" height="64" loading="lazy">'
-                    f'<img class="fg" src="{esc(it["img"])}" alt="" width="96" height="96" loading="lazy"></span>')
-        svg = _ICONS.get(g["cat"], _ICONS["Guides"])
-        return f'<span class="hc-art ic"><svg viewBox="0 0 24 24" aria-hidden="true">{svg}</svg></span>'
-
-    def hc(slug, row=False):
-        g = BY[slug]
-        m = card_mod(g)
-        return (f'<article class="hc{" hc--row" if row else ""}"><div class="hc-m" aria-hidden="true">{media(g)}</div>'
-                f'<div class="hc-b"><div class="hc-k"><span>{esc(g["cat"])}</span>{flag(slug)}</div>'
-                f'<h3><a href="{slug}.html">{esc(g["h1"])}</a></h3>'
-                f'<p class="hc-d">{esc(g["desc"])}</p>'
-                f'<span class="hc-u">Updated <time datetime="{m}">{human(m)}</time></span></div></article>')
-
-    def grid(slugs, row=False):
-        return f'<div class="hgrid{" rows" if row else ""}">' + "".join(hc(s, row) for s in slugs if s in BY) + '</div>'
+    hc, grid = make_cards(env)
 
     def sec(sid, title, intro, body, more_href=None, after=""):
         right = f'<a class="sx-all" href="{more_href[0]}">{more_href[1]} <span aria-hidden="true">→</span></a>' if more_href else ""

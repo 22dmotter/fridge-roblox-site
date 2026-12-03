@@ -1,0 +1,388 @@
+"""Codes hub (roblox-codes-november-2026.html) layout and the small bits shared with tag-codes.html.
+
+Everything on the hub is read from the codes pages themselves at build time (the first table under
+each page's "active" heading, and the codes named in its expired section), so the hub can never list a
+code that its game page does not. build.py calls build_hub(env) once the game catalog exists."""
+import re, html as _html
+
+# --- wording knobs -------------------------------------------------------------------------------
+# Recheck cadence. Leave as None until a real recurring recheck exists; the page then says "rechecked
+# regularly". Set e.g. "every week" and every sentence below switches to "rechecked every week".
+CODES_RECHECK_CADENCE = None
+
+def recheck_phrase():
+    return f"rechecked {CODES_RECHECK_CADENCE}" if CODES_RECHECK_CADENCE else "rechecked regularly"
+
+HUB_SLUG = "roblox-codes-november-2026"      # slug kept so the live URL does not change
+FEATURED_MAX_SHOWN = 6                        # codes shown per game before "Show all"
+EXPIRED_MAX_SHOWN = 10
+
+CSS = r"""
+/* ===== Codes hub (body.cxp) and the codes index filter ===== */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body.cxp .hh{padding:34px 0 30px}
+body.cxp .hh .crumbs{margin:0 0 18px}
+body.cxp .hh h1{font-size:clamp(1.8rem,5.4vw,2.7rem)}
+.cx-stats{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0 0 18px;padding:0}
+.cx-stats li{background:rgba(10,15,20,.65);border:1px solid var(--hl2);border-radius:10px;padding:8px 14px;font-size:.84rem;color:var(--mut);line-height:1.25}
+.cx-stats b{display:block;font-size:1.25rem;color:#fff;font-weight:800;letter-spacing:-.01em}
+.cx-note{margin:0 0 18px;max-width:64ch;font-size:.95rem;color:#cbd8e3;border-left:3px solid var(--acc);padding:2px 0 2px 14px}
+.cx-note a{color:#fff;font-weight:700}
+/* sticky jump bar */
+.cx-bar{position:sticky;top:calc(var(--hh,60px) - var(--cxs,0px));z-index:4;background:rgba(10,15,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--hl)}
+.cx-bar .wrap{padding-top:0;padding-bottom:0}
+.cx-find{display:flex;align-items:center;gap:10px;height:var(--cxs,0px);overflow:hidden}
+.cx-find label{position:absolute;left:-999px}
+.cx-find input{flex:1;min-width:0;height:40px;background:var(--bg2);border:1px solid var(--hl2);color:var(--txt);border-radius:10px;padding:0 14px;font:inherit;font-size:.95rem}
+.cx-find input::placeholder{color:#8ea3b5}
+.cx-find input:focus{outline:2px solid var(--acc);border-color:transparent}
+.cx-count{font-size:.8rem;color:var(--mut);white-space:nowrap}
+.cx-chips{display:flex;gap:8px;list-style:none;margin:0;padding:8px 0 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent 100%)}
+.cx-chips::-webkit-scrollbar{display:none}
+.cx-chips li{flex:none;scroll-snap-align:start}
+.cx-chips li.cx-sep{width:1px;background:var(--hl2);margin:4px 2px}
+.cx-chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px 0 6px;background:var(--bg2);border:1px solid var(--hl);border-radius:999px;color:#cbd8e3;font-size:.84rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.cx-chip:hover,.cx-chip:focus-visible{color:#fff;border-color:var(--hl2);background:#16212c}
+.cx-chip[aria-current=true]{color:#fff;border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.cx-chip small{color:var(--mut);font-weight:700;font-size:.74rem}
+.cx-chip .ic{width:22px;height:22px;border-radius:7px;flex:none}
+.cx-chip.is-text{padding:0 14px}
+.cx-ic{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;overflow:hidden;flex:none;background:linear-gradient(135deg,var(--ph,var(--acc)),var(--accd));color:var(--ink);font-weight:800;letter-spacing:.03em}
+.cx-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.cx-ic.s{width:22px;height:22px;font-size:.58rem;border-radius:7px}
+.cx-ic.m{width:46px;height:46px;font-size:.9rem;border-radius:12px;box-shadow:var(--sh)}
+.cx-ic.r{width:34px;height:34px;font-size:.72rem;border-radius:9px}
+[hidden]{display:none!important}
+/* sections reuse .sx / .sx-h from the homepage */
+body.cxp main .sx{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px)}
+.sx-top{font-size:.84rem;font-weight:700;color:var(--mut);text-decoration:none;white-space:nowrap}
+.sx-top:hover{color:#fff}.sx-top span{color:var(--acc)}
+/* game cards */
+.cg-grid{display:grid;gap:14px;grid-template-columns:1fr;align-items:start}
+.cg{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px);background:var(--card);border:1px solid var(--hl);border-radius:14px;box-shadow:var(--sh);padding:16px 16px 14px;display:flex;flex-direction:column;min-width:0}
+.cg:target{border-color:rgba(255,176,32,.55)}
+.cg-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.cg-h>div{min-width:0;flex:1}
+.cg h3{margin:0;font-size:1.05rem;line-height:1.25;font-weight:700}
+.cg h3 a{color:var(--txt);text-decoration:none}.cg h3 a:hover{color:#fff;text-decoration:underline}
+.cg-m{margin:2px 0 0;font-size:.8rem;color:var(--mut)}
+.cg-m .ok{color:var(--ok);font-weight:700}
+.cg-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cg-code{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 10px;padding:8px 10px;background:var(--bg2);border:1px solid var(--hl);border-radius:10px}
+.cg-code .rw{font-size:.86rem;color:#b3c4d2;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.cx-pill{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.cx-pill.ok{color:var(--ok);background:rgba(95,214,138,.12)}
+.cx-pill.old{color:var(--mut);background:rgba(255,255,255,.06)}
+.cx-code{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:#0b1118;border:1px solid var(--hl2);border-radius:8px;padding:0 0 0 10px;color:#fff;font:inherit}
+.cx-code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;font-weight:700;color:#fff;background:none;padding:6px 0;overflow-wrap:anywhere;user-select:all}
+.cx-copy{border:0;border-left:1px solid var(--hl2);background:transparent;color:var(--mut);font:inherit;font-size:.74rem;font-weight:700;padding:0 10px;align-self:stretch;cursor:pointer;border-radius:0 8px 8px 0}
+.cx-copy:hover,.cx-copy:focus-visible{color:var(--ink);background:var(--acc)}
+.cx-copy.done{color:var(--ink);background:var(--ok)}
+.cx-copy[hidden]{display:none}
+.cx-code.is-old{border-style:dashed;padding-right:10px}.cx-code.is-old code{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(159,179,196,.6);user-select:text}
+.cg details{margin-top:10px}
+.cg summary{cursor:pointer;font-size:.84rem;font-weight:700;color:#cbd8e3;list-style:none;padding:4px 0}
+.cg summary::-webkit-details-marker{display:none}
+.cg summary:before{content:"+ ";color:var(--acc)}.cg details[open]>summary:before{content:"– "}
+.cg summary:hover{color:#fff}
+.cg details .cg-list{margin-top:8px}
+.cg-exp-list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.cg-exp-list li{display:block}
+.cg-exp-note{margin:8px 0 0;font-size:.8rem;color:var(--mut)}
+.cg-f{margin-top:auto;padding-top:12px;font-size:.86rem}
+.cg-f a{font-weight:700;color:#e6eef5;text-decoration:none;border-bottom:1px solid var(--hl2)}.cg-f a:hover{color:var(--acc);border-color:var(--acc)}
+/* games with no working codes */
+.cx-none{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:1fr}
+.cx-none li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--hl);border-radius:12px;padding:10px 12px;min-width:0}
+.cx-none a{font-weight:700;color:var(--txt);text-decoration:none}.cx-none a:hover{color:#fff;text-decoration:underline}
+.cx-none small{display:block;color:var(--mut);font-size:.8rem;margin-top:1px}
+.cx-empty{display:none;margin:24px 0;padding:18px;border:1px dashed var(--hl2);border-radius:12px;color:var(--mut);text-align:center}
+.cx-empty.show{display:block}
+/* promo + method */
+.cx-promo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--card);border:1px solid var(--hl);border-radius:14px;box-shadow:var(--sh);padding:16px 18px}
+.cx-promo p{margin:0;flex:1;min-width:230px;color:#b3c4d2;font-size:.92rem}
+.cx-how{display:grid;gap:14px;grid-template-columns:1fr;margin:0;padding:0;list-style:none;counter-reset:how}
+.cx-how li{counter-increment:how;position:relative;background:var(--card);border:1px solid var(--hl);border-radius:14px;padding:16px 16px 14px 56px;box-shadow:var(--sh)}
+.cx-how li:before{content:counter(how);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:rgba(255,176,32,.14);color:var(--acc);font-weight:800;text-align:center;line-height:28px;font-size:.88rem}
+.cx-how h3{margin:0 0 4px;font-size:1rem}
+.cx-how p{margin:0;color:#b3c4d2;font-size:.92rem;line-height:1.55}
+.cx-prose{max-width:74ch}.cx-prose p,.cx-prose li{color:#cfe0ec}
+.cx-prose ol.steps{counter-reset:s;list-style:none;padding:0}.cx-prose ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 50px;margin:8px 0;background:var(--bg2);border:1px solid var(--hl);border-radius:10px}
+.cx-prose ol.steps>li:before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:rgba(255,176,32,.14);color:var(--acc);font-weight:800;text-align:center;line-height:26px;font-size:.85rem}
+body.cxp .faq details{border-color:var(--hl);background:var(--card)}
+.cx-top{position:fixed;right:14px;bottom:16px;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--hl2);background:rgba(19,29,40,.95);color:#fff;font-size:1.1rem;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:var(--sh);text-decoration:none}
+.cx-top.show{display:inline-flex}.cx-top:hover{background:var(--acc);color:var(--ink)}
+/* codes index (tag-codes) */
+.cx-index-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:var(--card);border:1px solid var(--hl);border-radius:14px;box-shadow:var(--sh);padding:16px 18px;margin:18px 0}
+.cx-index-cta p{margin:0;flex:1;min-width:240px;color:#cfe0ec}
+.cx-index-cta .btn{margin:0}
+.cx-index-find{display:flex;align-items:center;gap:12px;margin:18px 0 6px;max-width:520px}
+.cx-index-find input{flex:1;min-width:0;height:44px;background:var(--bg2);border:1px solid var(--hl2);color:var(--txt);border-radius:10px;padding:0 14px;font:inherit}
+.cx-index-find input:focus{outline:2px solid var(--acc);border-color:transparent}
+@media(min-width:760px){
+.cx-bar{top:var(--hh,60px)}
+.cx-bar .wrap{display:flex;align-items:center;gap:16px}
+.cx-find{height:auto;flex:0 0 280px;overflow:visible}
+.cx-find .cx-count{display:none}
+.cx-chips{flex:1;min-width:0;padding:10px 0}
+.cg-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+.cx-none{grid-template-columns:repeat(2,1fr)}
+.cx-how{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1040px){.cx-none{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:759px){
+body.cxp{--hh:0px}
+body.cxp header.top{position:static}
+.cx-bar{--cxs:56px}.cx-find{padding-top:8px;padding-bottom:0}
+.cg-code{grid-template-columns:minmax(0,1fr) auto}.cg-code .rw{grid-column:1/-1;order:3}.cg-code .cx-pill{order:2;padding:2px 7px;font-size:.64rem}
+.cx-code code{font-size:.82rem}
+.cg{padding:14px 12px 12px}
+}
+"""
+
+JS = r"""(function(){
+var d=document,$=function(s,r){return (r||d).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))};
+var hdr=$('header.top'),bar=$('.cx-bar');
+function metrics(){var r=d.documentElement.style;if(hdr)r.setProperty('--hh',hdr.offsetHeight+'px');if(bar){var f=$('.cx-find',bar),chips=$('.cx-chips',bar);var h=chips?chips.offsetHeight:0;if(window.innerWidth>=760&&f)h=Math.max(h,f.offsetHeight);r.setProperty('--bh',h+'px')}}
+metrics();window.addEventListener('resize',metrics);
+/* copy buttons */
+function flash(b,ok){var t=b.textContent;b.textContent=ok?'Copied':'Press Ctrl+C';b.classList.toggle('done',ok);setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1400)}
+function legacy(text){var a=d.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';d.body.appendChild(a);a.select();var ok=false;try{ok=d.execCommand('copy')}catch(e){}d.body.removeChild(a);return ok}
+$$('.cx-copy').forEach(function(b){b.hidden=false;b.addEventListener('click',function(){var text=b.getAttribute('data-copy');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){flash(b,true)},function(){flash(b,legacy(text))})}else flash(b,legacy(text))})});
+/* filter */
+var input=$('[data-cx-filter]');
+if(input){
+ var items=$$(input.getAttribute('data-items')),secs=$$('[data-cx-sec]'),empty=$('#cx-empty'),count=$('#cx-count');
+ var total=items.filter(function(e){return e.hasAttribute('data-card')}).length||items.length;
+ function run(){var q=input.value.trim().toLowerCase(),terms=q?q.split(/\s+/):[],shown=0;
+  items.forEach(function(e){var s=e.getAttribute('data-search')||'',ok=terms.every(function(t){return s.indexOf(t)>-1});e.hidden=!ok;if(ok&&(e.hasAttribute('data-card')||!d.querySelector('[data-card]')))shown++});
+  secs.forEach(function(s){var any=$$('[data-card]',s).some(function(e){return !e.hidden});s.hidden=!any&&!!q});
+  if(empty)empty.classList.toggle('show',!!q&&shown===0);
+  if(count)count.textContent=q?(shown+' of '+total+' games'):'';
+ }
+ input.addEventListener('input',run);run();
+ var form=input.form;if(form)form.addEventListener('submit',function(e){e.preventDefault()});
+}
+/* scroll spy: highlight the chip for the game card under the bar and keep it visible in the bar */
+var chips=$$('.cx-chip[data-for]');
+if(chips.length&&bar){
+ var byId={};chips.forEach(function(c){byId[c.getAttribute('data-for')]=c});
+ var cards=$$('[data-card]').filter(function(e){return e.id&&byId[e.id]}),cur=null,list=$('.cx-chips'),busy=false,lock=0;
+ function mark(c){if(c===cur)return;if(cur)cur.removeAttribute('aria-current');cur=c;if(!c)return;c.setAttribute('aria-current','true');
+  if(list&&list.scrollWidth>list.clientWidth){var l=c.parentNode.offsetLeft-list.offsetLeft-24;list.scrollTo({left:Math.max(0,l),behavior:'smooth'})}}
+ chips.forEach(function(c){c.addEventListener('click',function(){lock=Date.now()+1800;mark(c)})});
+ function spy(){busy=false;if(Date.now()<lock)return;var line=bar.getBoundingClientRect().bottom+28,best=null,bt=-1e9;
+  if(bar.getBoundingClientRect().top>(parseFloat(getComputedStyle(d.body).getPropertyValue("--hh"))||0)+2){mark(null);return}
+  cards.forEach(function(e){if(e.hidden)return;var t=e.getBoundingClientRect().top;if(t<=line&&t>bt){bt=t;best=e}});
+  mark(best?byId[best.id]:null)}
+ window.addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(spy)}},{passive:true});spy();
+}
+/* back to top */
+var top=$('.cx-top');
+if(top){var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){top.classList.toggle('show',window.scrollY>700);tick=false})},{passive:true})}
+})();
+"""
+
+# --- parsing the codes pages ---------------------------------------------------------------------
+_ROW = re.compile(r'<tr>\s*<td><code>(.*?)</code></td>\s*<td>(.*?)</td>', re.S)
+
+def _txt(s):
+    return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+def parse_codes(body):
+    """Return (working, expired, table_rows). working = [(code, reward)] from the first table under
+    id="active". expired = unique codes named in the expired section (before its first h3) plus any
+    table captioned Expired inside the active section. table_rows counts data rows in that first table."""
+    m = re.search(r'<h2 id="active">.*?</h2>(.*?)(?=<h2 )', body, re.S)
+    working, rows = [], 0
+    act = m.group(1) if m else ""
+    t = re.search(r"<table>(.*?)</table>", act, re.S)
+    if t:
+        rows = max(0, len(re.findall(r"<tr>", t.group(1))) - 1)
+        for code, reward in _ROW.findall(t.group(1)):
+            working.append((_txt(code), _txt(reward)))
+    expired = []
+    e = re.search(r'<h2 id="expired">.*?</h2>(.*?)(?=<h2 )', body, re.S)
+    parts = [re.split(r"<h3", e.group(1))[0]] if e else []
+    for tb in re.findall(r"<table>(.*?)</table>", act, re.S):
+        cap = re.search(r"<caption>(.*?)</caption>", tb, re.S)
+        if cap and _txt(cap.group(1)).lower().startswith("expired"):
+            parts.append(tb)
+    seen = {c for c, _ in working}
+    for p in parts:
+        for c in re.findall(r"<code>(.*?)</code>", p, re.S):
+            c = _txt(c)
+            if c and c not in seen:
+                seen.add(c); expired.append(c)
+    return working, expired, rows
+
+NO_CODE_REASON = {None: "No code system in the game", 0: "No working codes confirmed right now"}
+
+def build_hub(env, g):
+    esc, human, g_mod = env["esc"], env["human"], env["g_mod"]
+    BY, guides, all_games, counts = env["BY"], env["guides"], env["all_games"], env["code_counts"]
+    game_of, base, HL = env["game_of"], env["BASE"], env["HL"]
+    checked = env["codes_checked"]
+    icons = {i["name"]: i for i in all_games}
+
+    games = []
+    for x in guides:
+        if x["cat"] != "Codes" or x["slug"] == HUB_SLUG:
+            continue
+        working, expired, rows = parse_codes(x["body"])
+        c = counts.get(x["slug"], x.get("code_count"))
+        if working:
+            if c is not None and c != len(working):
+                raise SystemExit(f"codes hub: {x['slug']} parsed {len(working)} codes, page count says {c}")
+            if rows != len(working):
+                raise SystemExit(f"codes hub: {x['slug']} has {rows} table rows but {len(working)} parsed codes")
+        elif c:
+            raise SystemExit(f"codes hub: {x['slug']} says {c} working codes but none parsed")
+        name = game_of(x)
+        games.append(dict(g=x, slug=x["slug"], name=name, short=name, working=working, expired=expired, count=c,
+                          date=g_mod(x), icon=icons.get(name)))
+    games.sort(key=lambda r: r["name"].lower())
+
+    def ic(r, size):
+        it = r["icon"] or {}
+        if it.get("img"):
+            return f'<span class="cx-ic {size}"><img src="{esc(it["img"])}" alt="" width="64" height="64" loading="lazy"></span>'
+        return f'<span class="cx-ic {size}" style="--ph:{it.get("color", "#ffb020")}" aria-hidden="true">{esc(it.get("initials", r["name"][:2].upper()))}</span>'
+
+    def code_chip(code, old=False):
+        c = esc(code)
+        if old:
+            return f'<span class="cx-code is-old"><code>{c}</code></span>'
+        return (f'<span class="cx-code"><code>{c}</code><button type="button" class="cx-copy" data-copy="{c}" aria-label="Copy code {c}" hidden>Copy</button></span>')
+
+    def code_row(code, reward):
+        return (f'<li class="cg-code">{code_chip(code)}<span class="rw">{esc(reward) if reward else "Reward listed on the game page"}</span>'
+                f'<span class="cx-pill ok">Working</span></li>')
+
+    def card(r):
+        n = len(r["working"])
+        shown, rest = r["working"][:FEATURED_MAX_SHOWN], r["working"][FEATURED_MAX_SHOWN:]
+        lst = "".join(code_row(c, w) for c, w in shown)
+        more = (f'<details><summary>Show all {n} working codes</summary><ul class="cg-list">{"".join(code_row(c, w) for c, w in rest)}</ul></details>'
+                if rest else "")
+        exp = ""
+        if r["expired"]:
+            ex = r["expired"]
+            chips = "".join(f'<li>{code_chip(c, True)}</li>' for c in ex[:EXPIRED_MAX_SHOWN])
+            tail = (f'<p class="cg-exp-note">Showing {EXPIRED_MAX_SHOWN} of {len(ex)}. The full expired list is on the <a href="{r["slug"]}.html#expired">{esc(r["name"])} codes page</a>.</p>'
+                    if len(ex) > EXPIRED_MAX_SHOWN else "")
+            exp = (f'<details><summary>Expired codes ({len(ex)})</summary><ul class="cg-exp-list">{chips}</ul>{tail}</details>')
+        search = (r["name"] + " " + " ".join(c for c, _ in r["working"])).lower()
+        return (f'<article class="cg" id="g-{r["slug"]}" data-card data-search="{esc(search)}">'
+                f'<header class="cg-h">{ic(r, "m")}<div><h3><a href="{r["slug"]}.html">{esc(r["name"])} codes</a></h3>'
+                f'<p class="cg-m"><span class="ok">{n} working code{"s" if n != 1 else ""}</span> · Last checked <time datetime="{r["date"]}">{human(r["date"])}</time></p></div></header>'
+                f'<ul class="cg-list">{lst}</ul>{more}{exp}'
+                f'<p class="cg-f"><a href="{r["slug"]}.html">Requirements, sources and expired list →</a></p></article>')
+
+    def none_row(r):
+        why = NO_CODE_REASON.get(r["count"], NO_CODE_REASON[0])
+        search = (r["name"] + " no codes").lower()
+        return (f'<li id="g-{r["slug"]}" data-card data-search="{esc(search)}">{ic(r, "r")}<div><a href="{r["slug"]}.html">{esc(r["name"])} codes</a>'
+                f'<small>{why} · checked <time datetime="{r["date"]}">{human(r["date"])}</time></small></div></li>')
+
+    trend_slugs = [s for s in HL.TRENDING_CARDS + HL.TRENDING_MORE if s in BY and BY[s]["cat"] == "Codes"]
+    with_codes = [r for r in games if r["working"]]
+    trending = [r for s in trend_slugs for r in with_codes if r["slug"] == s]
+    az = [r for r in with_codes if r not in trending]
+    nocodes = [r for r in games if not r["working"]]
+    total_codes = sum(len(r["working"]) for r in with_codes)
+
+    def chip(r, group=None):
+        n = len(r["working"])
+        return (f'<li data-card-chip data-search="{esc(r["name"].lower())}"><a class="cx-chip" href="#g-{r["slug"]}" data-for="g-{r["slug"]}">'
+                f'{ic(r, "s")}{esc(r["name"])}{f" <small>{n}</small>" if n else ""}</a></li>')
+
+    chip_items = "".join(chip(r) for r in trending) + ('<li class="cx-sep" aria-hidden="true"></li>' if trending else "") + \
+        "".join(chip(r) for r in az) + ('<li class="cx-sep" aria-hidden="true"></li>' if nocodes else "") + "".join(chip(r) for r in nocodes)
+
+    def sec(sid, title, intro, body, extra="", filt=False):
+        return (f'<section class="sx" id="{sid}" aria-labelledby="{sid}-h"{" data-cx-sec" if filt else ""}><div class="sx-h"><h2 id="{sid}-h">{title}</h2>'
+                f'<a class="sx-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></div>'
+                + (f'<p class="sx-intro">{intro}</p>' if intro else "") + body + extra + '</section>')
+
+    phrase = recheck_phrase()
+    hero = f"""<section class="hh" id="top"><div class="wrap">{{CRUMBS}}<div class="hh-in" style="max-width:720px">
+<p class="hh-kicker">Codes hub · December 2026</p>
+<h1>{esc(g["h1"])}</h1>
+<p class="hh-lede">Copy working codes for {len(with_codes)} Roblox games in one place. Codes are updated frequently, and every one is confirmed by at least two sources before it appears here.</p>
+<ul class="cx-stats"><li><b>{total_codes}</b>working codes</li><li><b>{len(with_codes)}</b>games with codes</li><li><b>{len(games)}</b>games tracked</li><li><b><time datetime="2026-12-03">{checked}</time></b>latest check</li></ul>
+<p class="cx-note"><strong>How current is this?</strong> Codes here are {phrase}, and each game shows the date we last checked it. Expired codes move to that game's expired list. <a href="#how">How we check and update codes</a></p>
+<p class="hh-meta">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Published <time datetime="{g["date"]}">{human(g["date"])}</time> · <strong>Last updated: <time datetime="{g_mod(g)}">{human(g_mod(g))}</time></strong></p>
+</div></div></section>"""
+
+    bar = f"""<div class="cx-bar" role="navigation" aria-label="Jump to a game"><div class="wrap">
+<form class="cx-find" role="search" onsubmit="return false"><label for="cx-q">Search games or codes</label><input id="cx-q" type="search" placeholder="Search a game or a code" autocomplete="off" data-cx-filter data-items="[data-card],[data-card-chip]"><span class="cx-count" id="cx-count" aria-live="polite"></span></form>
+<ul class="cx-chips">{chip_items}</ul></div></div>"""
+
+    sections = ""
+    if trending:
+        sections += sec("trending", "Trending now",
+            f"Games on Roblox's trending charts when we checked on {HL.TRENDING_CHECKED_HUMAN}, with codes that are working today.",
+            f'<div class="cg-grid">{"".join(card(r) for r in trending)}</div>', filt=True)
+    sections += sec("games", "All games, A to Z",
+        f"{len(az)} more games with working codes, in alphabetical order. Each card links to the game's own codes page.",
+        f'<div class="cg-grid">{"".join(card(r) for r in az)}</div>', filt=True)
+    sections += sec("nocodes", "No working codes right now",
+        "These games either have no code system or have no code that two sources confirm today. They stay listed so you can check back.",
+        f'<ul class="cx-none">{"".join(none_row(r) for r in nocodes)}</ul>', filt=True)
+
+    empty = '<p class="cx-empty" id="cx-empty">No game or code matches that search. Try a shorter name, or <a href="tag-codes.html">browse every codes page</a>.</p>'
+
+    spider = ('<div class="cx-promo"><span class="cx-code"><code>SPIDERCOLA</code><button type="button" class="cx-copy" data-copy="SPIDERCOLA" aria-label="Copy code SPIDERCOLA" hidden>Copy</button></span>'
+              '<span class="cx-pill ok">Working</span><p>Spider Cola shoulder accessory. Redeem it at <strong>roblox.com/redeem</strong> in a browser, not inside a game.</p></div>')
+    promo = sec("promo", "Roblox promo codes for Roblox itself",
+        None, spider + '<div class="cx-prose"><p>Platform promo codes are different from game codes. As of December 3, 2026 only one works: <code>SPIDERCOLA</code>. CodesHub and AppsAPK (both December 2026) list it as the only working site-wide code. See <a href="how-to-get-free-items-in-roblox.html">how to get free items in Roblox</a> for more freebies.</p></div>')
+
+    steps = [
+        ("Collect", "We read each game's official channels, such as its Roblox page, Discord and X account, plus several public code trackers. The sources we used are listed on every game's own page."),
+        ("Confirm with two sources", "A code goes in the working list only when at least two independent sources agree it works, or the developer posted it. Codes only one source lists, or that sources disagree on, are kept off the working list."),
+        ("Recheck", f"Codes pages are {phrase}, and again when a game ships an update that usually brings new codes. We don't promise a fixed schedule, because developers release and retire codes on their own timing."),
+        ("Move expired codes", "When sources mark a code expired, or the game rejects it, it moves out of the working list and into that game's expired list so nobody wastes time on it."),
+        ("Show the date", "The \"Last checked\" date on each game card is the date that page was last reviewed. We never show a made-up timer."),
+        ("Take corrections", 'Spotted a dead code or a new one? <a href="contact.html">Send us a correction</a> and we will check it against our two-source rule before changing a page.'),
+    ]
+    how = sec("how", "How we check and update codes",
+        f"Every code on this page comes from the same process. The most recent full check was on {checked}.",
+        '<ol class="cx-how">' + "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in steps) + "</ol>")
+
+    redeem = sec("redeem", "How to redeem Roblox game codes", None, """<div class="cx-prose"><ol class="steps">
+<li><strong>Open the game</strong> the code is for. Game codes only work in their own game.</li>
+<li><strong>Find the code box.</strong> Look for a Codes, Rewards, gift or X (Twitter) button, a Shop tab, or a code area in the lobby. A few games use chat commands instead.</li>
+<li><strong>Enter the code exactly.</strong> Use the Copy button, and remove trailing spaces. Some games are case-sensitive.</li>
+<li><strong>Redeem</strong> and check your inventory or currency.</li>
+</ol>
+<p>Each game's page has the exact steps for that game, including level requirements. Gift card PINs are different again; see <a href="redeem-roblox-gift-card.html">how to redeem a Roblox gift card</a>.</p></div>""")
+
+    new = sec("new", "Where new Roblox codes come from", None, """<div class="cx-prose"><ul>
+<li><strong>Game updates and milestones</strong> (likes, favorites, visits) are the most common trigger.</li>
+<li><strong>Official Discord servers, X accounts and Roblox communities</strong> of the developer.</li>
+<li><strong>The game's description or title</strong> on Roblox, which often mentions a new update.</li>
+<li><strong>Public code trackers</strong>, which we use only as one of the two sources a code needs.</li>
+</ul></div>""")
+
+    expired = sec("expired", "Why codes expire", None, """<div class="cx-prose"><p>Most codes last days or weeks, some only hours (Fisch's November 7 codes expired by November 9 and its Thanksgiving and Advent codes ended on December 1, per the Fisch Wiki). Some have limited stock: the Steal a Brainrot wiki notes limited-stock codes during Admin Abuse events. If a code says invalid, it has usually expired; open that game's card and check its expired list before assuming you typed it wrong.</p></div>""")
+
+    safety = sec("safety", "Safety warnings", None, """<div class="callout warn"><strong>Stay safe:</strong> no code gives free Robux; Roblox says free Robux codes don't exist. Never use code generators, never log in to any site except roblox.com, never download "code tools" or scripts, and never paste anything into your browser console. Real codes are typed into the game itself.</div>""")
+
+    faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in g["faq"])
+    faq = f'<section class="sx faq" id="faq" aria-labelledby="faq-h"><div class="sx-h"><h2 id="faq-h">Roblox codes FAQ</h2><a class="sx-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></div>{faq_html}</section>'
+    srcs = '<section class="sx" aria-labelledby="src-h"><div class="sx-h"><h2 id="src-h">Sources</h2></div><ul>' + "".join(
+        f'<li><a href="{u}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in g["sources"]) + "</ul></section>"
+    more = ('<p class="sx-also" style="margin-top:28px">Want pages instead of codes? <a href="tag-codes.html">Roblox Codes by Game</a> lists every codes page and walkthrough. '
+            'Looking for more? Browse <a href="guides.html">all guides</a> or <a href="games.html">every game</a>.</p>')
+
+    main = f'<main class="wrap" id="cx-main">{empty}{sections}{promo}{how}{redeem}{new}{expired}{safety}{faq}{srcs}{more}</main>'
+    top = '<a class="cx-top" href="#top" aria-label="Back to top">↑</a>'
+    return hero + bar + main + top + f'<script src="assets/codes-hub.js?v={env["asset_ver"]()}" defer></script>', games, trending, az, nocodes
+
+def index_intro(n_games_codes, total_codes):
+    """Block placed at the top of tag-codes.html: makes the hub vs index split explicit and adds a filter."""
+    return (f'<div class="cx-index-cta"><p><strong>Looking for the codes themselves?</strong> The codes hub lists every working code, with copy buttons, for {n_games_codes} games ({total_codes} codes in total). This page is the index of every codes page and walkthrough.</p>'
+            f'<a class="btn" href="{HUB_SLUG}.html">Open the codes hub</a></div>'
+            '<form class="cx-index-find" role="search" onsubmit="return false"><label class="skip" for="cxi-q">Filter codes pages</label><input id="cxi-q" type="search" placeholder="Filter by game" autocomplete="off" data-cx-filter data-items="#all-codes .hc"></form>')
