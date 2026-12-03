@@ -475,8 +475,8 @@ tables.forEach(function(table){
 """""
 
 JS += "\n" + TL.JS_EXTRA
-FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides icon</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g transform="translate(32 32) scale(0.78) translate(-35.6 -32)" fill="#0a0f14"><path fill-rule="evenodd" d="M11 16h14.2c7.6 0 11 3.4 11 9.2 0 5-3 8-8.6 8.6L36.6 48H28.4L21.2 34.2H18V48h-7V16zm7 6.4h6.1c3.5 0 5.1 1.4 5.1 4s-1.8 4-5.1 4H18v-8zM47 16c8.6 0 13.2 5.2 13.2 12.6v6.8C60.2 42.8 55.6 48 47 48c-8.6 0-13.2-5.2-13.2-12.6v-6.8C33.8 21.2 38.4 16 47 16zm0 6.6c-4.6 0-6.4 2.6-6.4 6.4v6c0 3.8 1.8 6.4 6.4 6.4s6.4-2.6 6.4-6.4v-1.8H46.2v-5.6h7.2V29c0-3.8-1.8-6.4-6.4-6.4z"/></g></svg>"""
-LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g transform="translate(32 32) scale(0.78) translate(-35.6 -32)" fill="#0a0f14"><path fill-rule="evenodd" d="M11 16h14.2c7.6 0 11 3.4 11 9.2 0 5-3 8-8.6 8.6L36.6 48H28.4L21.2 34.2H18V48h-7V16zm7 6.4h6.1c3.5 0 5.1 1.4 5.1 4s-1.8 4-5.1 4H18v-8zM47 16c8.6 0 13.2 5.2 13.2 12.6v6.8C60.2 42.8 55.6 48 47 48c-8.6 0-13.2-5.2-13.2-12.6v-6.8C33.8 21.2 38.4 16 47 16zm0 6.6c-4.6 0-6.4 2.6-6.4 6.4v6c0 3.8 1.8 6.4 6.4 6.4s6.4-2.6 6.4-6.4v-1.8H46.2v-5.6h7.2V29c0-3.8-1.8-6.4-6.4-6.4z"/></g></svg>"""
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides icon</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g fill="#0a0f14"><path transform="translate(3.942 44.920) scale(0.019356 -0.019356)" d="M96 0V1490H738Q904 1490 1028.5 1429.5Q1153 1369 1222.5 1255.5Q1292 1142 1292 984Q1292 824 1221.0 714.0Q1150 604 1022.0 548.0Q894 492 724 492H340V806H642Q714 806 765.0 824.0Q816 842 843.0 881.0Q870 920 870 984Q870 1048 843.0 1088.0Q816 1128 765.0 1147.0Q714 1166 642 1166H500V0ZM902 0 538 684H968L1342 0Z"/><path transform="translate(29.747 44.920) scale(0.019356 -0.019356)" d="M800 -20Q583 -20 418.5 72.5Q254 165 162.0 336.0Q70 507 70 742Q70 988 168.5 1159.5Q267 1331 432.0 1420.5Q597 1510 798 1510Q930 1510 1043.5 1472.5Q1157 1435 1245.0 1366.0Q1333 1297 1386.5 1203.5Q1440 1110 1452 998H1044Q1035 1036 1014.5 1066.0Q994 1096 963.5 1116.5Q933 1137 893.5 1147.5Q854 1158 806 1158Q705 1158 633.0 1109.5Q561 1061 523.5 969.0Q486 877 486 748Q486 617 522.0 524.0Q558 431 628.5 381.5Q699 332 804 332Q896 332 957.5 359.0Q1019 386 1049.5 435.5Q1080 485 1080 552L1150 544H810V832H1470V626Q1470 422 1384.0 277.5Q1298 133 1146.5 56.5Q995 -20 800 -20Z"/></g></svg>"""
+LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g fill="#0a0f14"><path transform="translate(4.824 44.085) scale(0.018503 -0.018503)" d="M96 0V1490H738Q904 1490 1028.5 1429.5Q1153 1369 1222.5 1255.5Q1292 1142 1292 984Q1292 824 1221.0 714.0Q1150 604 1022.0 548.0Q894 492 724 492H340V806H642Q714 806 765.0 824.0Q816 842 843.0 881.0Q870 920 870 984Q870 1048 843.0 1088.0Q816 1128 765.0 1147.0Q714 1166 642 1166H500V0ZM902 0 538 684H968L1342 0Z"/><path transform="translate(30.200 44.085) scale(0.018503 -0.018503)" d="M800 -20Q583 -20 418.5 72.5Q254 165 162.0 336.0Q70 507 70 742Q70 988 168.5 1159.5Q267 1331 432.0 1420.5Q597 1510 798 1510Q930 1510 1043.5 1472.5Q1157 1435 1245.0 1366.0Q1333 1297 1386.5 1203.5Q1440 1110 1452 998H1044Q1035 1036 1014.5 1066.0Q994 1096 963.5 1116.5Q933 1137 893.5 1147.5Q854 1158 806 1158Q705 1158 633.0 1109.5Q561 1061 523.5 969.0Q486 877 486 748Q486 617 522.0 524.0Q558 431 628.5 381.5Q699 332 804 332Q896 332 957.5 359.0Q1019 386 1049.5 435.5Q1080 485 1080 552L1150 544H810V832H1470V626Q1470 422 1384.0 277.5Q1298 133 1146.5 56.5Q995 -20 800 -20Z"/></g></svg>"""
 
 NAV_TRENDING = [("snipe-for-animals-guide.html","Snipe For Animals"),("anime-crusaders-x-codes.html","Anime Crusaders X"),("sols-rng-ado-event-guide.html","Sol's RNG x Ado")]
 GAME_PAGES = {"games.html", "roblox-the-forge.html", "roblox-fisch.html"}
@@ -545,9 +545,9 @@ def head(title, desc, path, og_type="website", image=None, image_alt=None, extra
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{image}">
 <meta name="twitter:image:alt" content="{esc(image_alt)}">
-<link rel="icon" href="{prefix}assets/favicon.svg?v=rg2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png?v=rg2">
-<link rel="icon" href="{prefix}favicon.ico?v=rg2" sizes="any">
+<link rel="icon" href="{prefix}assets/favicon.svg?v=rg3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png?v=rg3">
+<link rel="icon" href="{prefix}favicon.ico?v=rg3" sizes="any">
 <link rel="manifest" href="{prefix}site.webmanifest">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="{prefix}assets/style.min.css?v={_asset_ver()}">
@@ -564,7 +564,7 @@ def header(active, prefix=""):
     n = nav(active)
     if prefix: n = re.sub(r'href="', f'href="{prefix}', n)
     return f"""<header class="top"><div class="wrap bar">
-<a class="brand" href="{prefix}index.html" aria-label="Roblox Guides home"><img src="{prefix}assets/logo.svg?v=rg2" width="34" height="34" alt=""><span><b>Roblox</b> Guides</span></a>
+<a class="brand" href="{prefix}index.html" aria-label="Roblox Guides home"><img src="{prefix}assets/logo.svg?v=rg3" width="34" height="34" alt=""><span><b>Roblox</b> Guides</span></a>
 <nav class="main" aria-label="Main"><ul>{n}</ul></nav>
 <form class="hs" action="{prefix}guides.html" method="get" role="search"><label class="skip" for="hs-q">Search guides</label><input id="hs-q" name="q" type="search" placeholder="Search guides…" autocomplete="off"></form>
 </div></header>
@@ -576,7 +576,7 @@ def footer(prefix=""):
     cats = "".join(f'<li><a href="{prefix}{v[0]}">{v[1]}</a></li>' for v in CATS.values())
     return f"""</main>
 <footer class="site"><div class="wrap cols">
-<div><div class="foot-brand"><img src="{prefix}assets/logo.svg?v=rg2" width="28" height="28" alt=""><h2>Fridge</h2></div><p>Roblox codes, guides and event coverage from the Fridge YouTube channel. Guides are updated with new videos and re-checked for accuracy.</p><p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a></p></div>
+<div><div class="foot-brand"><img src="{prefix}assets/logo.svg?v=rg3" width="28" height="28" alt=""><h2>Fridge</h2></div><p>Roblox codes, guides and event coverage from the Fridge YouTube channel. Guides are updated with new videos and re-checked for accuracy.</p><p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a></p></div>
 <div><h2>Latest guides</h2><ul>{latest}</ul></div>
 <div><h2>Categories</h2><ul>{cats}<li><a href="{prefix}games.html">Games</a></li><li><a href="{prefix}about.html">About Fridge</a></li><li><a href="{prefix}sitemap.xml">Sitemap</a></li></ul></div>
 </div><div class="wrap legal">
