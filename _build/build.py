@@ -824,7 +824,7 @@ idx_body = f"""<section class="hero"><div class="wrap">{{CRUMBS}}
 <div><a class="btn" href="{YT}/videos" rel="noopener" target="_blank">Watch Fridge's videos</a><a class="btn ghost" href="about.html">About Fridge</a></div></section>
 <section aria-labelledby="help-h"><h2 id="help-h">More Roblox Help Guides</h2><div class="grid">{help_feat}</div></section>
 </div>"""
-write("index.html", page("index.html", "Fridge – Roblox Codes & Guides Hub (November 2026)",
+write("index.html", page("index.html", "Fridge – Roblox Codes & Guides Hub (December 2026)",
  "Fridge's Roblox hub: working codes for the top 10 games, Steal an Egg and Scrooms guides, plus voice chat, Trusted Friends and parental control help. Dive in!",
  [("Home","index.html")], idx_body, active="index.html", ld=idx_ld))
 
