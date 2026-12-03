@@ -1155,11 +1155,12 @@ _home_counts.update(CODE_COUNTS)
 idx_ld = [{"@context":"https://schema.org","@type":"WebSite","name":"Roblox Guides","url":BASE,"potentialAction":{"@type":"SearchAction","target":BASE+"guides.html?q={search_term_string}","query-input":"required name=search_term_string"}},
           dict({"@context":"https://schema.org"}, **ORG),
           {"@context":"https://schema.org","@type":"CollectionPage","name":"Roblox Codes & Guides by Fridge","url":BASE,"dateModified":HL.HOME_MOD,"author":PERSON,"publisher":ORG}]
-idx_body = HL.build_home(dict(esc=esc, human=human, card=card, game_icon=game_icon, BY=BY, guides=guides, all_games=_all_games,
-    code_counts=_home_counts, SUB=SUB, YT=YT, email_link=email_link, codes_checked=CODES_CHECKED_HUMAN))
-write("index.html", page("index.html", "Fridge – Roblox Codes & Guides Hub (December 2026)",
+idx_body = HL.build_home(dict(esc=esc, human=human, game_icon=game_icon, BY=BY, guides=guides, all_games=_all_games,
+    code_counts=_home_counts, SUB=SUB, YT=YT, email_link=email_link, codes_checked=CODES_CHECKED_HUMAN,
+    g_img=g_img, g_img_alt=g_img_alt, game_of=_game_name_for, card_mod=_card_mod))
+write("index.html", (lambda h: h.replace("<body>", '<body class="home">', 1))(page("index.html", "Fridge – Roblox Codes & Guides Hub (December 2026)",
  "Fridge's Roblox hub: working codes for the top 10 games, Steal an Egg and Scrooms guides, plus voice chat, Trusted Friends and parental control help. Dive in!",
- [("Home","index.html")], idx_body, active="index.html", ld=idx_ld))
+ [("Home","index.html")], idx_body, active="index.html", ld=idx_ld)))
 
 # ---------- Games placeholder hubs ----------
 _forge_hub_desc = "Roblox The Forge hub: a two-source ores list with 114 ores, a codes page, and walkthroughs for forging, races, pickaxes and money. Open the hub now!"

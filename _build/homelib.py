@@ -1,5 +1,4 @@
-"""Homepage (index.html) layout: one hero, then six sections that each use the same heading, intro
-and card styles. build.py calls build_home(env) after the guides, codes and games data exist.
+"""Homepage (index.html) layout: one hero, then six sections that share one heading, intro and card style. build.py calls build_home(env) after the guides, codes and games data exist.
 Slug lists live here so the page can be re-curated without touching build.py."""
 
 HOME_MOD = "2026-12-03"              # last time the homepage layout/content was edited (ISO, shown as Last updated)
@@ -9,81 +8,174 @@ TRENDING_CHECKED_HUMAN = "December 3, 2026"   # date the trending picks were che
 TRENDING_CARDS = ["snipe-for-animals-guide", "snipe-for-animals-codes", "anime-crusaders-x-codes"]
 TRENDING_MORE = ["sols-rng-ado-event-guide", "sols-rng-codes"]
 CODES_CARDS = ["anime-dice-codes", "huzz-valley-codes", "rivals-codes", "the-forge-codes", "fisch-codes", "99-nights-in-the-forest-codes"]
+HERO_SHOT = "shots/steal-an-egg-race-rally-lineup.webp"   # frame from Fridge's own Steal an Egg video (path relative to assets/style.min.css)
 POPULAR_CARDS = ["unlock-fps-roblox", "the-forge-armor-guide", "blox-fruits-codes", "murder-mystery-2-codes",
                  "equip-multiple-accessories-roblox", "the-forge-races-guide"]
 POPULAR_MORE = ["roblox-shaders", "fisch-macro", "the-forge-ores"]
-GAMES_VISIBLE = 24
+GAMES_VISIBLE = 16
 CODES_HUB = "roblox-codes-november-2026"   # slug kept so the live URL does not change
 
-# (tag page, heading, blurb, pick-links). Blurbs only state what each page type does.
+# (tag page, heading, blurb). Blurbs only state what each page type does.
 TOPICS = [
-    ("tag-codes.html", "Codes", "Every codes page lists a code as working only when two sources agree, and says so when a game has no codes.",
-     [CODES_HUB, "steal-an-egg-codes", "adopt-me-codes"]),
-    ("tag-guides.html", "Guides", "Step-by-step walkthroughs, from The Forge and Scrooms to Roblox account, safety and voice chat settings.",
-     ["how-to-turn-on-voice-chat-roblox", "roblox-parental-controls-guide", "bloxstrap-guide"]),
-    ("tag-events.html", "Events", "Event coverage that separates confirmed details from leaks and rumors.",
-     ["roblox-christmas-event-2026-leak", "roblox-hollow-event-guide", "steal-an-egg-candy-corn"]),
-    ("tag-tips.html", "Tips", "Short, practical pages: speed and leveling tricks, beginner tips, and safe ways to fix FPS and lag.",
-     ["steal-an-egg-speed-guide", "fix-roblox-lag", "how-to-afk-in-roblox"]),
-    ("tag-macro.html", "Macros", "What macros and auto clickers are and the ban risk. Every page carries a Roblox Terms of Use and malware warning, and Fridge is not affiliated with any macro vendor.",
-     ["what-is-a-roblox-macro", "fisch-exopanda-macro", "is-macroing-allowed-in-fisch"]),
-    ("guides.html", "All guides", "Search and filter the whole library by game, topic or keyword.",
-     ["games.html", "about.html"]),
+    ("tag-codes.html", "Codes", "Every codes page lists a code as working only when two sources agree."),
+    ("tag-guides.html", "Guides", "Step-by-step walkthroughs, from The Forge and Scrooms to Roblox account and safety settings."),
+    ("tag-events.html", "Events", "Event coverage that separates confirmed details from leaks and rumors."),
+    ("tag-tips.html", "Tips", "Short, practical pages: speed and leveling tricks and safe ways to fix FPS and lag."),
+    ("tag-macro.html", "Macros", "What macros are and the ban risk. Every page carries a Terms of Use and malware warning."),
+    ("guides.html", "All guides", "Search and filter the whole library by game, topic or keyword."),
 ]
 TOPIC_CAT = {"Codes": "Codes", "Guides": "Guides", "Events": "Events", "Tips": "Tips", "Macros": "Macro"}
 
+# Inline stroke icons for guides that have neither a video thumbnail nor a game icon.
+_ICONS = {
+ "Tips": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ "Guides": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/>',
+ "Codes": '<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
+ "Events": '<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+ "Macro": '<path d="m5 3 14 8-6 1.5L10 19z"/>',
+}
+
 CSS = r"""
-/* Homepage: one hero + six sections sharing the same heading, intro and card styles */
-.home-hero{padding:26px 0 4px}
-.home-hero h1{font-size:clamp(1.85rem,5.6vw,2.7rem);margin:.3em 0 .25em}
-.home-hero .home-lede{color:#cfe0ec;font-size:1.05rem;max-width:62ch;margin:0 0 6px}
-.home-hero .home-byline{color:var(--mut);font-size:.88rem;margin:0 0 16px;max-width:none}
-.home-hero .home-byline a{color:var(--acc2)}.home-hero .home-byline strong{color:var(--acc)}
-.home-search{display:flex;gap:8px;max-width:620px;margin:0 0 12px}
-.home-search input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:11px 18px;font:inherit}
-.home-search input:focus{outline:2px solid var(--acc);border-color:transparent}
-.home-search button{border:0;cursor:pointer;border-radius:999px;background:var(--acc);color:var(--ink);font:inherit;font-weight:800;padding:0 20px}
-.home-search button:hover{background:var(--accd)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.chips a{display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:600;text-decoration:none;color:var(--txt)}
-.chips a:hover,.chips a:focus-visible{border-color:var(--acc);color:var(--acc)}
-.home-hero .home-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:16px 0 4px}
-.home-hero .home-cta .btn{margin:0;font-size:1rem;padding:10px 20px}
-.home-hero .hub-stats{margin:0}
-.home-sec{margin:44px 0 0}
-.home-sec .sec-h{margin:0 0 8px}
-.home-sec .sec-h h2{margin:0;font-size:1.5rem;padding-left:12px;border-left:4px solid var(--acc)}
-.home-sec .sec-intro{margin:0 0 16px;color:var(--mut);max-width:80ch;font-size:.95rem}
-.home-sec .also{margin:14px 0 0;font-size:.9rem;color:var(--mut)}
-.home-sec .also a{font-weight:600;text-decoration:none}.home-sec .also a:hover{text-decoration:underline}
-.card .flag{font-size:.8rem;font-weight:800;color:var(--acc);margin-bottom:-2px}
-.home-sec .game-icons{margin:0}
-.more-games{margin-top:14px}
-.more-games summary{cursor:pointer;display:inline-block;font-weight:700;color:var(--acc);padding:6px 0}
-.more-games .game-icons{margin-top:14px}
-.topics{display:grid;gap:14px;margin-top:14px;grid-template-columns:1fr}
-.topic{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s}
-.topic:hover{border-color:var(--accd)}
-.topic h3{margin:0;font-size:1.08rem}.topic h3 a{color:var(--txt);text-decoration:none}.topic h3 a:hover{color:var(--acc)}
-.topic h3 small{color:var(--mut);font-weight:600;font-size:.8rem;margin-left:6px}
-.topic p{margin:0;color:var(--mut);font-size:.93rem}
-.topic ul{margin:auto 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem}
-.topic ul a{font-weight:600;text-decoration:none}.topic ul a:hover{text-decoration:underline}
-.home-about{display:grid;gap:18px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.home-about .ha-head{display:flex;gap:14px;align-items:center}.home-about .ha-head img{flex:0 0 56px;border-radius:14px}
-.home-about h2{margin:0;font-size:1.5rem}
-.home-about p{margin:0 0 10px;color:#cfe0ec}
-.home-about .trust{margin:0;padding-left:20px;color:var(--mut);font-size:.93rem}.home-about .trust li{margin:4px 0}
-.home-about .ha-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.home-about .ha-cta .btn{margin:0}
-@media(min-width:640px){.topics{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:900px){.topics{grid-template-columns:repeat(3,1fr)}.home-hero{padding-top:36px}
-.home-about{grid-template-columns:1.5fr 1fr;gap:28px;padding:26px;align-items:start}}
-"""
+/* ===== Homepage polish (scoped to body.home unless noted) ===== */
+:root{--hl:rgba(255,255,255,.07);--hl2:rgba(255,255,255,.12);--ok:#5fd68a;--sh:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.18)}
+/* shared header and footer: quieter, less orange (applies site-wide) */
+header.top{background:rgba(10,15,20,.88);border-bottom:1px solid var(--hl)}
+header.top .bar{padding:10px 16px}
+nav.main a{border-radius:8px;font-weight:600;font-size:.93rem;padding:7px 11px}
+nav.main a:hover,nav.main a[aria-current=page]{color:#fff;background:var(--hl)}
+nav.main a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--acc)}
+nav.main .nav-dd-label{border-radius:8px}
+nav.main a.nav-dd-link{border-radius:8px 0 0 8px}nav.main .nav-dd-btn{border-radius:0 8px 8px 0}
+nav.main .nav-dd-label:hover,nav.main .nav-dd:hover>.nav-dd-label,nav.main .nav-dd:focus-within>.nav-dd-label,nav.main .nav-dd.is-open>.nav-dd-label,nav.main .nav-dd-label.is-current{color:#fff;background:var(--hl)}
+nav.main .nav-dd-panel a:hover,nav.main .nav-dd-panel a:focus-visible,nav.main .nav-dd-panel a[aria-current=page]{color:#fff;background:var(--hl2)}
+form.hs input{border-radius:10px;border-color:var(--hl2);background:rgba(255,255,255,.04)}
+footer.site{margin-top:72px;background:#0c1218;border-top:1px solid var(--hl);padding:44px 0 34px}
+footer.site .cols{gap:32px}
+footer.site h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);font-weight:700;margin:0 0 12px}
+footer.site li{margin:6px 0}footer.site a{text-decoration:none}footer.site a:hover{text-decoration:underline;color:#fff}
+footer.site .legal-nav a{text-decoration:none}
+footer.site .wrap.legal{border-top:0;margin-top:26px;padding-top:0}
+footer.site .wrap.legal:before{content:"";display:block;border-top:1px solid var(--hl);margin-bottom:20px}
+footer.site .btn.yt-sub{font-size:.92rem;padding:8px 18px;border-width:1.5px}
+/* hide the animated particle canvas on the homepage */
+body.home .bg-fx{display:none}
+body.home{line-height:1.6}
+/* hero */
+.hh{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--hl);padding:44px 0 36px;background:#0a0f14}
+.hh:before{content:"";position:absolute;inset:-12px;z-index:-2;background:url(HERO_SHOT) center 40%/cover no-repeat;filter:blur(5px) saturate(1.15);opacity:.5}
+.hh:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,15,20,.97) 0,rgba(10,15,20,.88) 48%,rgba(10,15,20,.55) 100%),linear-gradient(0deg,#0a0f14 0,rgba(10,15,20,0) 40%)}
+.hh .wrap{max-width:var(--max)}
+.hh-in{max-width:640px}
+.hh-kicker{margin:0 0 14px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.hh h1{font-size:clamp(2rem,6vw,3rem);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:0 0 14px}
+.hh h1 b{color:var(--acc)}
+.hh-lede{margin:0 0 24px;color:#cbd8e3;font-size:1.08rem;line-height:1.6;max-width:56ch}
+.hh-search{display:flex;gap:8px;max-width:540px;margin:0 0 16px}
+.hh-search input{flex:1;min-width:0;height:48px;background:rgba(10,15,20,.7);border:1px solid var(--hl2);color:var(--txt);border-radius:10px;padding:0 16px;font:inherit}
+.hh-search input::placeholder{color:#8ea3b5}
+.hh-search input:focus{outline:2px solid var(--acc);border-color:transparent}
+.hh-search button{height:48px;border:0;cursor:pointer;border-radius:10px;background:var(--acc);color:var(--ink);font:inherit;font-weight:800;padding:0 22px}
+.hh-search button:hover{background:var(--acc2)}
+.hh-links{margin:0 0 26px;font-size:.92rem;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 18px}
+.hh-links a{color:#e6eef5;text-decoration:none;font-weight:600}.hh-links a:hover{color:var(--acc)}
+.hh-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.hh .btn.yt-sub{margin:0;font-size:.92rem;padding:8px 18px;border-width:1.5px}
+.hh-meta{margin:0;font-size:.84rem;color:var(--mut)}.hh-meta a{color:#cbd8e3}.hh-meta strong{color:#cbd8e3;font-weight:600}
+/* sections */
+.sx{margin:44px 0 0}
+.sx-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--hl)}
+.sx-h h2{margin:0;font-size:1.35rem;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.sx-all{font-size:.88rem;font-weight:700;color:var(--mut);text-decoration:none;white-space:nowrap}
+.sx-all span{color:var(--acc);display:inline-block;transition:transform .15s}
+.sx-all:hover{color:#fff}.sx-all:hover span{transform:translateX(3px)}
+.sx-intro{margin:-2px 0 16px;color:var(--mut);font-size:.93rem;max-width:70ch}
+.sx-also{margin:18px 0 0;font-size:.9rem;color:var(--mut)}.sx-also a{color:#cbd8e3;font-weight:600;text-decoration:none;border-bottom:1px solid var(--hl2)}.sx-also a:hover{color:var(--acc);border-color:var(--acc)}
+/* cards: one component, row layout on phones, stacked from 640px */
+.hgrid{display:grid;gap:12px;grid-template-columns:1fr}
+.hc{position:relative;display:flex;align-items:stretch;gap:14px;background:var(--card);border:1px solid var(--hl);border-radius:14px;padding:10px;box-shadow:var(--sh);transition:transform .18s,border-color .18s,box-shadow .18s}
+.hc:hover,.hc:focus-within{transform:translateY(-2px);border-color:rgba(255,176,32,.4);box-shadow:0 2px 4px rgba(0,0,0,.4),0 14px 32px rgba(0,0,0,.3)}
+.hc-m{position:relative;flex:0 0 112px;align-self:flex-start;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#0b1118;display:block}
+.hc-m>img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.hc:hover .hc-m>img{transform:scale(1.04)}
+.hc-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1118}
+.hc-art .bg{position:absolute;inset:-20%;width:140%;height:140%;object-fit:cover;filter:blur(14px) brightness(.5) saturate(1.3)}
+.hc-art .fg{position:relative;height:72%;width:auto;aspect-ratio:1;border-radius:18%;box-shadow:0 4px 14px rgba(0,0,0,.5);object-fit:cover}
+.hc-art.ic{background:linear-gradient(135deg,#16222e,#0e1620)}
+.hc-art.ic svg{width:34%;height:auto;fill:none;stroke:#9fb3c4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.hc-b{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1;padding:2px 4px 2px 0}
+.hc-k{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.hc-k .ok{color:var(--ok)}.hc-k .no{color:var(--mut)}
+.hc h3{margin:0;font-size:.98rem;line-height:1.3;font-weight:700;letter-spacing:-.005em}
+.hc h3 a{color:var(--txt);text-decoration:none}
+.hc h3 a:after{content:"";position:absolute;inset:0;border-radius:14px}
+.hc h3 a:hover{color:#fff}
+.hc-d,.hc-u{display:none}
+.hc-u{font-size:.78rem;color:var(--mut);margin-top:auto}
+.hc-d{margin:0;font-size:.88rem;line-height:1.5;color:#b3c4d2;display:none;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hc--row{flex-direction:row}
+.hc--row .hc-d{display:none}
+/* games */
+body.home .game-icons{margin:0;grid-template-columns:repeat(4,1fr);gap:18px 12px}
+body.home .game-icon-art{border-radius:16px;border-color:var(--hl);box-shadow:var(--sh)}
+body.home .game-icon-meta{display:none}
+body.home .game-icon-name{font-weight:600;font-size:.8rem;color:#cbd8e3}
+.more-games{margin-top:18px}
+.more-games summary{cursor:pointer;display:inline-block;font-weight:700;font-size:.9rem;color:var(--mut);padding:8px 0;list-style:none}
+.more-games summary::-webkit-details-marker{display:none}
+.more-games summary:hover{color:#fff}.more-games summary:before{content:"+ ";color:var(--acc)}
+.more-games[open] summary:before{content:"– "}
+.more-games .game-icons{margin-top:16px}
+.credit{margin:18px 0 0;font-size:.78rem;color:#7f93a4}
+/* topics */
+.tiles{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.tile{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--hl);border-radius:14px;padding:16px 16px 14px;text-decoration:none;color:var(--txt);box-shadow:var(--sh);transition:transform .18s,border-color .18s}
+.tile:hover,.tile:focus-visible{transform:translateY(-2px);border-color:rgba(255,176,32,.4)}
+.tile h3{margin:0;font-size:1rem;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tile h3 small{white-space:nowrap;font-size:.74rem;font-weight:600;color:var(--mut)}
+.tile p{display:none;margin:0;font-size:.86rem;line-height:1.5;color:#b3c4d2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* about */
+.about{display:grid;gap:22px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid var(--hl);border-radius:16px;padding:24px 20px}
+.about h2{margin:0;font-size:1.35rem;font-weight:800;letter-spacing:-.015em}
+.about .ab-h{display:flex;align-items:center;gap:14px;margin-bottom:12px}.about .ab-h img{border-radius:12px;flex:none}
+.about p{margin:0 0 16px;color:#cbd8e3;font-size:.96rem}
+.about .ab-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.about .ab-cta .btn{margin:0;font-size:.92rem;padding:9px 18px}
+.about .btn.ghost{color:#e6eef5;border-color:var(--hl2)}.about .btn.ghost:hover{color:#fff;border-color:var(--acc);background:transparent}
+.about ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:.9rem;color:#b3c4d2}
+.about li{padding-left:22px;position:relative}.about li:before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.about li a{color:#e6eef5}
+@media(min-width:640px){
+.hgrid{grid-template-columns:repeat(3,1fr);gap:18px}
+.hc:not(.hc--row){flex-direction:column;gap:0;padding:0;overflow:hidden}
+.hc:not(.hc--row) .hc-m{flex:none;width:100%;border-radius:0;align-self:stretch}
+.hc:not(.hc--row) .hc-b{padding:16px 18px 18px;gap:8px}
+.hc:not(.hc--row) h3{font-size:1.05rem}
+.hc:not(.hc--row) .hc-d{display:-webkit-box}
+.hc:not(.hc--row) .hc-u{display:block}
+.hc:not(.hc--row) h3 a:after{border-radius:14px}
+.hgrid.rows{grid-template-columns:repeat(2,1fr);gap:14px}
+.hc--row .hc-m{flex-basis:152px}
+.hc--row h3{font-size:1rem}
+body.home .game-icons{grid-template-columns:repeat(4,1fr)}
+.tiles{grid-template-columns:repeat(3,1fr);gap:16px}
+.tile p{display:-webkit-box}
+.about{padding:30px 32px}
+}
+@media(min-width:900px){
+.hh{padding:60px 0 52px}
+.hh:after{background:linear-gradient(90deg,rgba(10,15,20,.97) 0,rgba(10,15,20,.82) 42%,rgba(10,15,20,.35) 100%),linear-gradient(0deg,#0a0f14 0,rgba(10,15,20,0) 35%)}
+.sx{margin-top:64px}
+body.home .game-icons{grid-template-columns:repeat(8,1fr);gap:22px 16px}
+.about{grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){.hc,.tile,.hc-m>img,.sx-all span{transition:none}.hc:hover,.tile:hover{transform:none}}
+""".replace("HERO_SHOT", HERO_SHOT)
 
 def build_home(env):
-    esc, human, card, game_icon = env["esc"], env["human"], env["card"], env["game_icon"]
+    esc, human, game_icon = env["esc"], env["human"], env["game_icon"]
     BY, guides, all_games, counts = env["BY"], env["guides"], env["all_games"], env["code_counts"]
     SUB, YT, email_link, codes_checked = env["SUB"], env["YT"], env["email_link"], env["codes_checked"]
+    g_img, g_img_alt, game_of, card_mod = env["g_img"], env["g_img_alt"], env["game_of"], env["card_mod"]
+    icons = {i["name"]: i for i in all_games}
 
     def link(slug):
         if slug.endswith(".html"):
@@ -94,84 +186,100 @@ def build_home(env):
     def links(slugs, sep=" · "):
         out = []
         for s in slugs:
-            if s.endswith(".html") or s in BY:
+            if s == "the-forge-ores":
+                out.append('<a href="the-forge-ores.html">The Forge ores list (114 ores)</a>')
+            elif s.endswith(".html") or s in BY:
                 u, t = link(s)
                 out.append(f'<a href="{u}">{esc(t)}</a>')
-            elif s == "the-forge-ores":
-                out.append('<a href="the-forge-ores.html">The Forge ores list (114 ores)</a>')
         return sep.join(out)
 
-    def badge(slug):
+    def flag(slug):
         g = BY[slug]
-        c = counts.get(slug, g.get("code_count"))
         if g["cat"] != "Codes" or slug == CODES_HUB:
-            return None
+            return ""
+        c = counts.get(slug, g.get("code_count"))
         if c is None:
-            return None
-        return f"{c} working code{'s' if c != 1 else ''}" if c else "No active codes"
+            return ""
+        return f'<span class="ok">{c} working code{"s" if c != 1 else ""}</span>' if c else '<span class="no">No active codes</span>'
 
-    def cards(slugs):
-        return "".join(card(BY[s], "h3", excerpt=True, updated=True, extra=badge(s)) for s in slugs if s in BY)
+    def media(g):
+        src = g_img(g)
+        generated = (src == f"assets/thumbs/{g['slug']}.png") and not g.get("cover")
+        if not generated:
+            return f'<img src="{src}" alt="{esc(g_img_alt(g))}" loading="lazy" width="480" height="270">'
+        it = icons.get(game_of(g))
+        if it and it.get("img"):
+            return (f'<span class="hc-art"><img class="bg" src="{esc(it["img"])}" alt="" width="64" height="64" loading="lazy">'
+                    f'<img class="fg" src="{esc(it["img"])}" alt="" width="96" height="96" loading="lazy"></span>')
+        svg = _ICONS.get(g["cat"], _ICONS["Guides"])
+        return f'<span class="hc-art ic"><svg viewBox="0 0 24 24" aria-hidden="true">{svg}</svg></span>'
 
-    def sec(sid, title, intro, body, more_href=None, more_text=None, after=""):
-        right = f'<a href="{more_href}">{more_text} →</a>' if more_href else ""
-        return (f'<section class="home-sec" aria-labelledby="{sid}"><div class="sec-h"><h2 id="{sid}">{title}</h2>{right}</div>'
-                + (f'<p class="sec-intro">{intro}</p>' if intro else "") + body + after + '</section>')
+    def hc(slug, row=False):
+        g = BY[slug]
+        m = card_mod(g)
+        return (f'<article class="hc{" hc--row" if row else ""}"><div class="hc-m" aria-hidden="true">{media(g)}</div>'
+                f'<div class="hc-b"><div class="hc-k"><span>{esc(g["cat"])}</span>{flag(slug)}</div>'
+                f'<h3><a href="{slug}.html">{esc(g["h1"])}</a></h3>'
+                f'<p class="hc-d">{esc(g["desc"])}</p>'
+                f'<span class="hc-u">Updated <time datetime="{m}">{human(m)}</time></span></div></article>')
+
+    def grid(slugs, row=False):
+        return f'<div class="hgrid{" rows" if row else ""}">' + "".join(hc(s, row) for s in slugs if s in BY) + '</div>'
+
+    def sec(sid, title, intro, body, more_href=None, after=""):
+        right = f'<a class="sx-all" href="{more_href[0]}">{more_href[1]} <span aria-hidden="true">→</span></a>' if more_href else ""
+        return (f'<section class="sx" aria-labelledby="{sid}"><div class="sx-h"><h2 id="{sid}">{title}</h2>{right}</div>'
+                + (f'<p class="sx-intro">{intro}</p>' if intro else "") + body + after + '</section>')
 
     n_codes = sum(1 for g in guides if g["cat"] == "Codes")
     n_games = len({g["game"] for g in guides if g["game"] != "Roblox"})
 
-    hero = f"""<section class="hero home-hero"><div class="wrap">
-<p class="tag">Roblox codes · guides · events</p>
+    hero = f"""<section class="hh"><div class="wrap"><div class="hh-in">
+<p class="hh-kicker">Roblox codes · guides · events</p>
 <h1>Roblox Codes &amp; Guides by <b>Fridge</b></h1>
-<p class="home-lede">Working Roblox codes, step-by-step guides and event coverage from the Fridge YouTube channel. Every code and stat is checked against at least two sources.</p>
-<p class="home-byline">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{HOME_MOD}">{HOME_MOD_HUMAN}</time></strong></p>
-<form class="home-search" action="guides.html" method="get" role="search"><label class="skip" for="home-q">Search all guides</label><input id="home-q" name="q" type="search" placeholder="Search guides, e.g. Fisch rods, Blox Fruits codes…" autocomplete="off"><button type="submit">Search</button></form>
-<ul class="chips" aria-label="Quick links"><li><a href="{CODES_HUB}.html">All codes</a></li><li><a href="roblox-the-forge.html">The Forge</a></li><li><a href="roblox-fisch.html">Fisch</a></li><li><a href="tag-macro.html">Macros</a></li><li><a href="guides.html">All guides</a></li><li><a href="games.html">All games</a></li></ul>
-<div class="home-cta"><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a>
-<ul class="hub-stats"><li><strong>{len(guides)}</strong> guides</li><li><strong>{n_codes}</strong> codes pages</li><li><strong>{n_games}</strong> games</li></ul></div>
-</div></section>"""
+<p class="hh-lede">Working Roblox codes, step-by-step guides and event coverage from the Fridge YouTube channel. Every code and stat is checked against at least two sources.</p>
+<form class="hh-search" action="guides.html" method="get" role="search"><label class="skip" for="home-q">Search all guides</label><input id="home-q" name="q" type="search" placeholder="Search guides, e.g. Fisch rods or Blox Fruits codes" autocomplete="off"><button type="submit">Search</button></form>
+<p class="hh-links"><a href="{CODES_HUB}.html">All codes</a><a href="roblox-the-forge.html">The Forge</a><a href="roblox-fisch.html">Fisch</a><a href="tag-macro.html">Macros</a><a href="guides.html">All guides</a><a href="games.html">All games</a></p>
+<div class="hh-foot"><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a>
+<p class="hh-meta">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · {len(guides)} guides · {n_codes} codes pages · {n_games} games · <strong>Last updated: <time datetime="{HOME_MOD}">{HOME_MOD_HUMAN}</time></strong></p></div>
+</div></div></section>"""
 
     trending = sec("trend-h", "Trending this week",
         f"Guides for the games climbing Roblox's Top Trending and Top Playing Now charts, checked on {TRENDING_CHECKED_HUMAN}.",
-        f'<div class="grid">{cards(TRENDING_CARDS)}</div>', "games.html", "All games",
-        after=f'<p class="also">Also trending: {links(TRENDING_MORE)}</p>')
+        grid(TRENDING_CARDS), ("games.html", "View all games"),
+        after=f'<p class="sx-also">Also trending: {links(TRENDING_MORE)}</p>')
 
     latest_codes = sec("codes-h", "Latest codes",
-        f"Codes pages rechecked on {codes_checked}. Each one lists a code as working only when two sources agree.",
-        f'<div class="grid">{cards(CODES_CARDS)}</div>', CODES_HUB + ".html", "Codes hub",
-        after=f'<p class="also">The <a href="{CODES_HUB}.html">Roblox codes hub</a> lists every codes page with its working-code count. <a href="tag-codes.html">Browse all codes pages</a>. Blox Fruits and Murder Mystery 2 codes are under Most popular below.</p>')
+        f"Codes pages rechecked on {codes_checked}. A code is listed as working only when two sources agree.",
+        grid(CODES_CARDS, row=True), (CODES_HUB + ".html", "Codes hub"),
+        after='<p class="sx-also"><a href="tag-codes.html">Browse all codes pages</a>. Blox Fruits and Murder Mystery 2 codes are listed under Most popular.</p>')
 
     popular = sec("pop-h", "Most popular guides",
         "The pages readers open most, from this site's own analytics over the last four weeks.",
-        f'<div class="grid">{cards(POPULAR_CARDS)}</div>', "guides.html", "All guides",
-        after=f'<p class="also">Also popular: {links(POPULAR_MORE)}</p>')
+        grid(POPULAR_CARDS), ("guides.html", "View all guides"),
+        after=f'<p class="sx-also">Also popular: {links(POPULAR_MORE)}</p>')
 
-    vis = all_games[:GAMES_VISIBLE]
-    rest = all_games[GAMES_VISIBLE:]
+    vis, rest = all_games[:GAMES_VISIBLE], all_games[GAMES_VISIBLE:]
     games_body = f'<div class="game-icons">{"".join(game_icon(i) for i in vis)}</div>'
     if rest:
         games_body += (f'<details class="more-games"><summary>Show the other {len(rest)} games</summary>'
                        f'<div class="game-icons">{"".join(game_icon(i) for i in rest)}</div></details>')
-    games_body += '<p class="also small">Game icons © their Roblox developers. Not affiliated with Roblox Corporation or any game studio.</p>'
-    by_game = sec("game-h", "Browse by game",
-        f"{len(all_games)} games, each with a hub, a walkthrough or a codes page. The Forge and Fisch have full hubs.",
-        games_body, "games.html", "All games")
+    games_body += '<p class="credit">Game icons © their Roblox developers. Not affiliated with Roblox Corporation or any game studio.</p>'
+    by_game = sec("game-h", "Browse by game", f"{len(all_games)} games, each with a hub, a walkthrough or a codes page.",
+                  games_body, ("games.html", "View all games"))
 
     tiles = ""
-    for href, name, blurb, picks in TOPICS:
+    for href, name, blurb in TOPICS:
         cat = TOPIC_CAT.get(name)
         n = sum(1 for g in guides if g["cat"] == cat and not g.get("robots")) if cat else len(guides)
-        tiles += (f'<div class="topic"><h3><a href="{href}">{name}</a><small>{n} pages</small></h3><p>{blurb}</p>'
-                  f'<ul>' + "".join(f'<li>{links([p])}</li>' for p in picks) + '</ul></div>')
-    topics = sec("topic-h", "Browse by topic", None, f'<div class="topics">{tiles}</div>')
+        tiles += f'<a class="tile" href="{href}"><h3>{name}<small>{n} pages</small></h3><p>{blurb}</p></a>'
+    topics = sec("topic-h", "Browse by topic", None, f'<div class="tiles">{tiles}</div>')
 
-    about = f"""<section class="home-sec" aria-labelledby="about-h"><div class="home-about">
-<div><div class="ha-head"><img src="assets/logo.svg" alt="Fridge logo" width="56" height="56" loading="lazy"><h2 id="about-h">About Fridge</h2></div>
+    about = f"""<section class="sx" aria-labelledby="about-h"><div class="about">
+<div><div class="ab-h"><img src="assets/logo.svg" alt="Fridge logo" width="48" height="48" loading="lazy"><h2 id="about-h">About Fridge</h2></div>
 <p>Fridge is Daniel Motter's Roblox YouTube channel (<a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>). He has been an independent Roblox creator since August 2025, and the channel passed 30,000 subscribers in October 2026. This site is the written companion to the videos, so you can copy codes, check tables and skim steps without scrubbing through a video.</p>
-<div class="ha-cta"><a class="btn yt-sub" href="{YT}/videos" rel="noopener" target="_blank">Watch Fridge's videos</a><a class="btn ghost" href="about.html">How we research guides</a></div></div>
-<ul class="trust"><li>A code, stat or date is published as fact only when two independent sources agree.</li><li>Every guide shows a last-updated date and lists its sources.</li><li>Found something out of date? <a href="contact.html">Send a correction</a> or email {email_link()}.</li><li>Fridge is not affiliated with Roblox Corporation. Read the <a href="disclaimer.html">disclaimer</a>.</li></ul>
+<div class="ab-cta"><a class="btn yt-sub" href="{YT}/videos" rel="noopener" target="_blank">Watch Fridge's videos</a><a class="btn ghost" href="about.html">How we research guides</a></div></div>
+<ul><li>A code, stat or date is published as fact only when two independent sources agree.</li><li>Every guide shows a last-updated date and lists its sources.</li><li>Found something out of date? <a href="contact.html">Send a correction</a> or email {email_link()}.</li><li>Fridge is not affiliated with Roblox Corporation. Read the <a href="disclaimer.html">disclaimer</a>.</li></ul>
 </div></section>"""
 
-    body = hero + '<div class="wrap">' + trending + latest_codes + popular + by_game + topics + about + '</div>'
-    return body
+    return hero + '<div class="wrap">' + trending + latest_codes + popular + by_game + topics + about + '</div>'
