@@ -20,7 +20,7 @@ G = make(
     h1="Is Macroing Allowed in Fisch? What the Rules Say in 2026",
     desc="Is macroing allowed in Fisch? What Fisch's Discord rules say, why memory-reading macros get flagged, and how to check a tool before you AFK. Read the rules!",
     kw2=["are fisch macros bannable", "does fisch allow macros", "safe fisch macros", "is exopanda bannable in fisch", "fisch macro rules", "is deepfish macro bannable", "is fischmate safe"],
-    related=["fisch-macro", "is-exopanda-safe", "fisch-codes", "what-is-a-roblox-macro", "roblox-auto-clicker", "tag-macro"],
+    related=["fisch-macro", "fisch-exopanda-macro", "is-exopanda-safe", "fisch-codes", "what-is-a-roblox-macro", "roblox-auto-clicker", "tag-macro"],
     game="Fisch",
     date="2026-12-03",
     lead=("Short answer: <strong>Fisch's own Discord rules allow macros in the game but ban sharing them</strong>, and players report that macros which read Roblox's memory are treated as exploits and can get you banned. "
@@ -48,7 +48,7 @@ G = make(
 <li><strong>What ExoPanda says:</strong> its {a(EXO_TOS, "Terms of Service")} (last updated July 25, 2026) describe screen, color and AI detection with simulated mouse and keyboard input, say the core automation does not inject into Roblox, and say you are responsible for following Roblox's terms and for any bans. Its {a(EXO_FISCH, "Fisch guide")} (modified October 9, 2026) lists auto cast, perfect cast, auto shake and auto reel.</li>
 <li><strong>What others report:</strong> the third-party site {a(RM_EXO, "RobloxMacros.com")} and players on {a(R_EXO, "r/FischRoblox")} say ExoPanda's Fisch macro has an optional <em>memory mode</em> that reads game data directly. ExoPanda's own Fisch guide does not mention it. If that mode exists, it is the kind of tool players say Fisch now treats as an exploit.</li>
 </ul>
-<p>Fridge cannot verify how ExoPanda works internally and is not affiliated with it. Our full write-up is <a href="is-exopanda-safe.html">Is ExoPanda safe?</a></p>"""),
+<p>Fridge cannot verify how ExoPanda works internally and is not affiliated with it. Our full write-up is <a href="is-exopanda-safe.html">Is ExoPanda safe?</a>, and if you decide to use it, the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro setup guide</a> covers features, settings and fixes.</p>"""),
         ("others", "What about DeepFish, Fischmate and other Fisch macros?",
          f"""<ul>
 <li><strong>DeepFish:</strong> {a(ATH, "All Things How")} describes DeepFish ALPHA as an AutoHotkey script on GitHub that reacts to pixels and sends keystrokes and does not read game memory. Players in the {a(R_DEEP, "October 2026 Reddit thread")} said it is not one of the memory readers. That points to the lower-risk input-only type, but it is still automation under Roblox's rules, and no one can promise it will not get you banned.</li>

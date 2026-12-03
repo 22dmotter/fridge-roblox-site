@@ -809,7 +809,7 @@ GENERAL_NEW = ["roblox-codes-november-2026","how-to-get-free-items-in-roblox","h
 general_feat = "".join(card(BY[s]) for s in GENERAL_NEW)
 NEW_CODES = ["the-forge-codes","dress-to-impress-codes","king-legacy-codes","arise-crossover-codes","blade-ball-codes","bee-swarm-simulator-codes","anime-vanguards-codes","volleyball-legends-codes","grow-a-garden-codes","basketball-zero-codes","driving-empire-codes"]
 newcodes_feat = "".join(card(BY[s]) for s in NEW_CODES if s in BY)
-MACRO = ["what-is-a-roblox-macro","fisch-macro","is-macroing-allowed-in-fisch","is-exopanda-safe","roblox-auto-clicker","bee-swarm-simulator-macro","best-roblox-macros","grow-a-garden-macro","roblox-macros-windows-mac"]
+MACRO = ["what-is-a-roblox-macro","fisch-macro","fisch-exopanda-macro","is-macroing-allowed-in-fisch","is-exopanda-safe","roblox-auto-clicker","bee-swarm-simulator-macro","best-roblox-macros","grow-a-garden-macro","roblox-macros-windows-mac"]
 macro_feat = "".join(card(BY[s]) for s in MACRO if s in BY)
 help_feat = "".join(card(g) for g in [x for x in guides if not x["videos"] and x["slug"] not in TOP10_CODES+HOWTO_NEW+MORE_CODES+GENERAL_NEW+NEW_CODES+FORGE+MACRO][:4])
 cats_html = "".join(f'<a href="{v[0]}">{v[1]}<small>{sum(1 for g in guides if g["cat"]==k)} guides</small></a>' for k,v in CATS.items())
@@ -913,7 +913,7 @@ for k,(p,n,intro) in CATS.items():
         extra = ('<section class="callout" aria-labelledby="macro-short-h"><h2 id="macro-short-h" style="margin-top:0">Are macros allowed in Roblox?</h2>'
                  '<p>Not as a platform feature. Roblox has no official macro, and its Terms of Use and Cheating and Exploiting policy apply to anything that plays for you, so a macro or auto clicker can get you kicked, game-banned or actioned on your account. '
                  'Some games set their own rules on top: Fisch\'s Discord rules allow macros in-game but ban sharing them, and players report that Bee Swarm Simulator\'s developer allows gathering macros. Neither makes a tool safe for your Roblox account. '
-                 'Start with <a href="what-is-a-roblox-macro.html">are macros bannable in Roblox?</a>, then read <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a>, <a href="is-exopanda-safe.html">is ExoPanda safe?</a> and the <a href="roblox-auto-clicker.html">auto clicker guide</a>.</p></section>'
+                 'Start with <a href="what-is-a-roblox-macro.html">are macros bannable in Roblox?</a>, then read <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a>, the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a>, <a href="is-exopanda-safe.html">is ExoPanda safe?</a> and the <a href="roblox-auto-clicker.html">auto clicker guide</a>.</p></section>'
                  + DISCLAIMER + MALWARE)
     b = f"""<div class="wrap">{{CRUMBS}}
 <h1>{n} by Fridge</h1>
@@ -1236,7 +1236,8 @@ _fisch_macro_card = ""
 if "fisch-macro" in BY:
     _fisch_macro_card = card(BY["fisch-macro"], "h2")
 _fisch_rules_card = card(BY["is-macroing-allowed-in-fisch"], "h2") if "is-macroing-allowed-in-fisch" in BY else ""
-_FISCH_HUB_MOD = max([_FISCH_CHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch") if x in BY])
+_fisch_exo_card = card(BY["fisch-exopanda-macro"], "h2") if "fisch-exopanda-macro" in BY else ""
+_FISCH_HUB_MOD = max([_FISCH_CHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch","fisch-exopanda-macro") if x in BY])
 _fisch_body = f"""<div class="wrap">{{CRUMBS}}
 <article>
 <h1>Roblox Fisch</h1>
@@ -1249,8 +1250,8 @@ _fisch_body = f"""<div class="wrap">{{CRUMBS}}
 {fischwikilib.wiki_cats_html()}
 <h2 id="rods">Fisch Rods</h2>
 <p>Start with the <a href="fisch-best-rods.html">best Fisch rods (2026)</a> progression list if you want to know what to buy next, or open the <a href="fisch-rods.html">full Fisch rods list</a> to sort every rod by Luck, Lure Speed, Control, Resilience and max weight. Popular rod guides: {fischwikilib.popular_links_html()}.</p>
-<p>Working codes are on the <a href="fisch-codes.html">Fisch codes</a> guide, last updated {human(g_mod(BY["fisch-codes"])) if "fisch-codes" in BY else "November 16, 2026"}. The <a href="fisch-macro.html">Fisch macro</a> page pairs Fridge's November 16, 2026 AFK macro video with unofficial auto-fishing tools and the ban risk; it is not an official Fisch feature. Wondering whether you can macro at all? <a href="is-macroing-allowed-in-fisch.html">Is macroing allowed in Fisch?</a> sums up what Fisch's rules say and why memory-reading tools are treated differently.</p>
-<div class="grid">{_fisch_codes_card}{_fisch_macro_card}{_fisch_rules_card}</div>
+<p>Working codes are on the <a href="fisch-codes.html">Fisch codes</a> guide, last updated {human(g_mod(BY["fisch-codes"])) if "fisch-codes" in BY else "November 16, 2026"}. The <a href="fisch-macro.html">Fisch macro</a> page pairs Fridge's November 16, 2026 AFK macro video with unofficial auto-fishing tools and the ban risk; it is not an official Fisch feature. Wondering whether you can macro at all? <a href="is-macroing-allowed-in-fisch.html">Is macroing allowed in Fisch?</a> sums up what Fisch's rules say and why memory-reading tools are treated differently. If you do decide to automate, the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a> covers setup, documented settings and fixes.</p>
+<div class="grid">{_fisch_codes_card}{_fisch_macro_card}{_fisch_exo_card}{_fisch_rules_card}</div>
 <h2 id="src-h">Sources</h2>
 <ul>
 <li><a href="https://www.roblox.com/games/16732694052/Fisch" rel="noopener" target="_blank">Official Roblox game page: Fisch</a> (place 16732694052, universe 5750914919; publisher listed as the Fisching group; description and genre fetched from the Roblox games API on {_FISCH_CHECKED_HUMAN})</li>

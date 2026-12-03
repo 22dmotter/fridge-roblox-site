@@ -7,7 +7,7 @@ G = make(
     h1="Fisch Macro for Roblox: Auto Fishing and Ban Risk",
     desc="Fisch macro guide: Fridge's AFK video, what Fisch's rules say about macros, why memory-reading tools like ExoPanda get flagged, and the ban risk. Watch it now!",
     kw2=["fisch auto fish", "fisch roblox macro", "fisch auto clicker", "afk fisch macro", "is macroing allowed in fisch", "safe fisch macros"],
-    related=["is-macroing-allowed-in-fisch", "is-exopanda-safe", "fisch-codes", "what-is-a-roblox-macro", "best-roblox-macros", "bee-swarm-simulator-macro", "tag-macro"],
+    related=["fisch-exopanda-macro", "is-macroing-allowed-in-fisch", "is-exopanda-safe", "fisch-codes", "what-is-a-roblox-macro", "best-roblox-macros", "bee-swarm-simulator-macro", "tag-macro"],
     videos=[("oY9ruH_KAlI", "Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch)", "2026-11-16T10:25:13-08:00")],
     cover="assets/thumbs/fisch-macro.webp",
     image_alt="Thumbnail from Fridge's video Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch)",
@@ -32,7 +32,7 @@ G = make(
 </tbody></table></div>"""),
         ("exo", "What ExoPanda lists for Fisch",
          """<p><a href="https://exopanda.com/" rel="noopener" target="_blank">ExoPanda</a> includes Fisch on its <a href="https://exopanda.com/guides" rel="noopener" target="_blank">guides index</a> and publishes a dedicated page at <a href="https://exopanda.com/guides/fisch" rel="noopener" target="_blank">exopanda.com/guides/fisch</a>. As of this writing the vendor marks that Fisch material as ready. Fridge is not affiliated with ExoPanda, does not republish its fishing steps, and cannot confirm that the tool is allowed, hidden or safe for your account.</p>
-<p>Third-party sites and Fisch players also report that ExoPanda's Fisch macro has an optional memory mode, which ExoPanda's own Fisch guide does not mention. That matters because memory readers are the tools players say Fisch bans. See <a href="is-exopanda-safe.html">is ExoPanda safe?</a> for what its terms say.</p>
+<p>Third-party sites and Fisch players also report that ExoPanda's Fisch macro has an optional memory mode, which ExoPanda's own Fisch guide does not mention. That matters because memory readers are the tools players say Fisch bans. See <a href="is-exopanda-safe.html">is ExoPanda safe?</a> for what its terms say, or the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro setup guide</a> for features, settings and fixes if you decide to use it.</p>
 <p>A "ready" badge on a macro site only means the seller says the profile works on their product. It is not approval from Roblox or from Fisch's developers. Read the vendor's own terms, which generally leave Roblox enforcement to you, before you treat any download as low risk.</p>"""),
         ("risk", "Can you get banned for a Fisch macro?",
          """<p>Yes. Auto fishing is automated gameplay. The <a href="https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use" rel="noopener" target="_blank">Roblox Terms of Use</a> and the <a href="https://en.help.roblox.com/hc/en-us/articles/203312450-Cheating-and-Exploiting" rel="noopener" target="_blank">Cheating and Exploiting</a> policy apply, and Fisch can also enforce its own rules. Other players can report a character that fishes perfectly for hours.</p>

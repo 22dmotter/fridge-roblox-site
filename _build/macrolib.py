@@ -12,6 +12,22 @@ EXO_FISCH = "https://exopanda.com/guides/fisch"
 EXO_BSS = "https://exopanda.com/guides/bee-swarm"
 EXO_PS99 = "https://exopanda.com/guides/pet-simulator-99-macro"
 
+# ---- ExoPanda call-to-action (single place to change) ----
+# To switch to an affiliate link: set EXO_CTA_URL to the affiliate URL and EXO_CTA_IS_AFFILIATE = True.
+# That flips the link rel to "sponsored nofollow noopener" and swaps the on-page disclosure text.
+EXO_CTA_URL = "https://exopanda.com/downloads"
+EXO_CTA_IS_AFFILIATE = False
+EXO_CTA_REL = "sponsored nofollow noopener" if EXO_CTA_IS_AFFILIATE else "nofollow noopener"
+EXO_CTA_DISCLOSURE = (
+    "Disclosure: this link is an affiliate link. If you download ExoPanda through it, Fridge may earn a commission at no cost to you. It does not change what this page says about ban risk."
+    if EXO_CTA_IS_AFFILIATE else
+    "Disclosure: this is a plain link to ExoPanda's official downloads page. As of December 3, 2026, Fridge has no affiliate or sponsorship deal with ExoPanda and earns nothing if you click it."
+)
+def exo_cta(label="Get ExoPanda (official site)"):
+    return (f'<p class="exo-cta"><a class="btn" href="{EXO_CTA_URL}" rel="{EXO_CTA_REL}" target="_blank">{label}</a> '
+            f'<a class="btn ghost" href="#risk">Read the ban risk first</a></p>'
+            f'<p class="small">{EXO_CTA_DISCLOSURE}</p>')
+
 DISCLAIMER = f'''<div class="callout warn"><strong>Roblox Terms of Use and ban risk:</strong> Using a macro, auto clicker, record-and-replay tool or bot to play Roblox for you can break the <a href="{TOS}" rel="noopener" target="_blank">Roblox Terms of Use</a> and a game's own rules. Roblox's <a href="{CHEAT}" rel="noopener" target="_blank">Cheating and Exploiting</a> policy says exploiting or cheating can lead to account deletion, and unofficial programs are a common way to steal passwords. Marketing that says a tool is "external," "no injection," "undetectable" or "safe" does not make it allowed, and Fridge cannot verify any safety or ban-risk claim. You can be kicked, banned from a game or actioned on your account. Use third-party software at your own risk. Fridge is not affiliated with Roblox Corporation or with any macro vendor.</div>'''
 
 MALWARE = '''<div class="callout warn"><strong>Malware warning:</strong> A large share of "free Roblox macro" and "auto clicker" downloads on random websites, Discord servers and YouTube descriptions are malware or password stealers. Only install software you can trace to a real official site, scan the file, and never type your Roblox password into a macro tool. If a download asks you to turn off antivirus, run an executor or paste a script into Roblox, close it.</div>'''

@@ -17,7 +17,7 @@ G = make(
     h1="Is ExoPanda Safe? Ban Risk, Memory Mode and Download Safety",
     desc="Is ExoPanda safe? What its terms say, the memory mode players flag in Fisch, the bootstrapper that edits Roblox files, and safe download habits. Check it first!",
     kw2=["is exopanda bannable", "is exopanda bannable in fisch", "is exo panda macro safe", "exopanda macro", "exopanda virus", "is exopanda allowed in fisch"],
-    related=["is-macroing-allowed-in-fisch", "fisch-macro", "best-roblox-macros", "grow-a-garden-macro", "roblox-auto-clicker", "tag-macro"],
+    related=["fisch-exopanda-macro", "is-macroing-allowed-in-fisch", "fisch-macro", "best-roblox-macros", "grow-a-garden-macro", "roblox-auto-clicker", "tag-macro"],
     game="Roblox",
     date="2026-12-03",
     lead=("<strong>ExoPanda</strong> is a free third-party macro hub for Roblox. Whether it is \"safe\" depends on which risk you mean: the file on your PC, or your Roblox account. "
@@ -29,7 +29,7 @@ G = make(
 <div class="table-wrap"><table><caption>ExoPanda game macros and the status ExoPanda shows (checked December 3, 2026)</caption>
 <thead><tr><th scope="col">Game</th><th scope="col">ExoPanda's label</th><th scope="col">Fridge page</th></tr></thead>
 <tbody>
-<tr><td>Fisch</td><td>Ready</td><td><a href="fisch-macro.html">Fisch macro</a> and <a href="is-macroing-allowed-in-fisch.html">Fisch macro rules</a></td></tr>
+<tr><td>Fisch</td><td>Ready</td><td><a href="fisch-macro.html">Fisch macro</a>, <a href="fisch-exopanda-macro.html">ExoPanda Fisch setup</a> and <a href="is-macroing-allowed-in-fisch.html">Fisch macro rules</a></td></tr>
 <tr><td>Grow a Garden 2</td><td>Ready</td><td><a href="grow-a-garden-macro.html">Grow a Garden macro</a></td></tr>
 <tr><td>Bee Swarm Simulator</td><td>Coming Soon</td><td><a href="bee-swarm-simulator-macro.html">Bee Swarm macro</a></td></tr>
 <tr><td>Sailor Piece</td><td>Ready</td><td>None yet</td></tr>

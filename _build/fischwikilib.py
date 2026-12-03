@@ -485,7 +485,7 @@ def rod_body(r, rods):
 <li><a href="{RODS_LIST}">All Fisch rods list with stats</a></li>
 <li><a href="{BEST}">Best Fisch rods (2026): progression tier list</a></li>
 <li><a href="fisch-codes.html">Fisch codes (December 2026)</a></li>
-<li><a href="fisch-macro.html">Fisch macro guide</a> and <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a></li>
+<li><a href="fisch-macro.html">Fisch macro guide</a>, <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro setup</a> and <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a></li>
 <li><a href="{HUB}">Fisch hub</a></li>
 </ul>"""
     return f"""<div class="wrap wiki-page">{{CRUMBS}}
@@ -630,7 +630,7 @@ def list_body(rods):
 <li><a href="{BEST}">Best Fisch rods (2026): progression tier list</a></li>
 <li><a href="{BAIT_LIST}">Fisch bait list</a></li>
 <li><a href="fisch-codes.html">Fisch codes (December 2026)</a></li>
-<li><a href="fisch-macro.html">Fisch macro guide</a> and <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a></li>
+<li><a href="fisch-macro.html">Fisch macro guide</a>, <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro setup</a> and <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a></li>
 <li><a href="{HUB}">Fisch hub</a></li>
 </ul>
 <h2 id="src-h">Sources</h2>
