@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-runes-guide", order=13, kw="runes in the forge",
  title="How to Use Runes in The Forge: Best Pickaxe Runes",
  h1="How to Equip and Use Runes in The Forge (Best Runes for Your Pickaxe)",
- desc="How to equip and use runes in The Forge: the Runemaker, rune slots, every Miner Shard trait for pickaxes, the best weapon runes and fast Island 3 mining.",
+ desc="How to equip runes in The Forge: the Runemaker, rune slots, every Miner Shard pickaxe trait, the best weapon runes and quick Island 3 mining. Learn how!",
  kw2=["the forge runes","the forge best pickaxe runes","how to equip runes the forge","the forge miner shard","the forge runemaker"],
  related=["the-forge-pickaxe-progression","the-forge-forging-guide","the-forge-afk-farming","the-forge-island-3-guide"],
  ids=["zomSBP0a5-A","Uke5ESZ07Hc","d1TMm1cBdyY"],

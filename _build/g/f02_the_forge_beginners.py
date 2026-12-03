@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-beginners-guide", order=2, kw="the forge beginner guide",
  title="The Forge Beginner Guide (2026): Mine, Forge, Level Up",
  h1="The Forge Beginner Guide: How to Mine, Forge and Progress Fast",
- desc="The Forge beginner guide for Roblox: the mine, forge and sell loop, first quests, which pickaxes to buy, when to go to Island 2, and mistakes to avoid.",
+ desc="A Forge beginner guide for Roblox: the mine-forge-sell loop, first quests, pickaxes worth buying, when to move to Island 2 and mistakes to skip. Start here!",
  kw2=["how to play the forge roblox","the forge tutorial","the forge tips for beginners","the forge first pickaxe","the forge progression"],
  related=["the-forge-pickaxe-progression","the-forge-money-guide","the-forge-codes","the-forge-race-reroll-guide"],
  ids=["ApLgUdMN0ss","lN_eH1LwhhA"],

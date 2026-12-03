@@ -62,7 +62,7 @@ body="""
 """,
 faq=[
 ("Are there any Violence District codes?","No. We checked on December 3, 2026: the game has no code box, and no developer has released a code."),
-("Does VIOLENCE10 work in Violence District?","No. VIOLENCE10, KILLERBOOST and ESCAPEPLAN were posted by an unofficial copycat site. The game has nowhere to enter them."),
+("Does VIOLENCE10 work in Violence District?","No. Those three (VIOLENCE10, KILLERBOOST and ESCAPEPLAN) came from an unofficial look-alike site, and the game has no box to type them into."),
 ("How do you get Screws fast in Violence District?","Repair generators, stun the killer with pallets, survive chases and escape as a survivor, or spike and kill survivors as the killer."),
 ("Where would Violence District codes be posted?","Most likely in the official VIOLENCE DISTRICT Discord and the verified Roblox group."),
 ("How much does The Butcher cost in Violence District?","150,000 Screws, according to the community wiki."),

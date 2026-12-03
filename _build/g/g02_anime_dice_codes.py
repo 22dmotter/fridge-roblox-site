@@ -15,7 +15,7 @@ _codes=[('BIOMES', '2 Harvest Jackpots', 'New · GamesRadar+, Roblox Den, Bloxod
 ('30KCCU', '2 Lucky Spins, 10 Trait Rerolls, 10 Gems', 'GamesRadar+, Roblox Den, RBX Radar, Bloxodes'),
 ('20KCCU', '2 Lucky Spins, 10 Trait Rerolls, 10 Gems', 'GamesRadar+, Roblox Den, RBX Radar, Bloxodes'),
 ('10KCCU', '2 Lucky Spins, 10 Trait Rerolls, 10 Gems', 'GamesRadar+, Roblox Den, RBX Radar, Bloxodes'),
-('UPDATE4', '3 Lucky Spins, 10 Trait Rerolls, 10 Gems, 10 Tickets', 'GamesRadar+, Roblox Den, RBX Radar, Bloxodes'),
+('UPDATE4', '10 Gems, 10 Tickets, 10 Trait Rerolls and 3 Lucky Spins', 'GamesRadar+, Roblox Den, RBX Radar, Bloxodes'),
 ('UPDATE3', '2 Lucky Spins, 7 Trait Rerolls, 7 Gems', 'GamesRadar+, Roblox Den, RBX Radar, Bloxodes'),
 ('5KCCU', '2 Lucky Spins, 5 Trait Rerolls, 5 Gems', 'GamesRadar+, Roblox Den, RBX Radar, Bloxodes'),
 ('1KCCU', '2 Lucky Spins, 5 Trait Rerolls, 5 Gems', 'GamesRadar+, Roblox Den, RBX Radar, Bloxodes'),
@@ -68,7 +68,7 @@ body="""
 <h2 id="redeem">How to Redeem Codes in Anime Dice</h2>
 <ol class="steps">
 <li><strong>Open Anime Dice</strong> on Roblox. If you're brand new, finish the short tutorial first.</li>
-<li><strong>Click the Shop button</strong> on the left side of the screen.</li>
+<li><strong>Open the Shop</strong> using the button along the left edge.</li>
 <li><strong>Scroll to the Codes section</strong> at the bottom of the Shop menu.</li>
 <li><strong>Paste a code</strong> into the "Enter Code" box. Copy it exactly from the table above.</li>
 <li><strong>Press Redeem</strong> and your rewards drop straight into your inventory.</li>

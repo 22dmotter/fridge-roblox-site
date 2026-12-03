@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-prismatic-pickaxe", order=17, kw="get the prismatic pickaxe",
  title="How to Get the Prismatic Pickaxe in The Forge (2026)",
  h1="How to Get the Prismatic Pickaxe in The Forge: Iceberg Location and Stats",
- desc="How to get the Prismatic Pickaxe in The Forge: the hidden Iceberg location, the Mosasaursit you need in your inventory, its 1.5M Gold price, and its stats.",
+ desc="How to get the Prismatic Pickaxe in The Forge: the hidden Iceberg spot, the Mosasaursit you must carry, its 1.5M Gold price and stats. See how to get it!",
  kw2=["the forge prismatic pickaxe","where is the prismatic pickaxe the forge","the forge iceberg","the forge mosasaursit","the forge island 3 pickaxe"],
  related=["the-forge-heavenly-pickaxe","the-forge-dragon-head-pickaxe","the-forge-pickaxe-progression","the-forge-island-3-guide"],
  ids=["vEtKp-xo0CI","7-ifYeJKWr8","5_W69QZagy8"],

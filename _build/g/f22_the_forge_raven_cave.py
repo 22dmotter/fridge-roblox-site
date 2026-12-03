@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-raven-cave", order=22, kw="crimson depths",
  title="How to Unlock Crimson Depths (Raven Cave) in The Forge",
  h1="How to Unlock the Crimson Depths (Raven Cave) in The Forge: Every Raven Quest",
- desc="How to unlock the Crimson Depths (Raven Cave) in The Forge: all three Raven quests and objectives, the Stolen Heart recipe, Raven armor and what's inside.",
+ desc="How to unlock the Crimson Depths (Raven Cave) in The Forge: the three Raven quests, the Stolen Heart recipe, Raven armor and the loot inside. Read the guide!",
  kw2=["the forge crimson depths","the forge raven quests","the forge raven cave","the forge stolen heart","the forge raven armor"],
  related=["the-forge-dragon-head-pickaxe","the-forge-island-3-guide","the-forge-armor-guide","the-forge-combat-guide"],
  ids=["taeQncP7cgQ","9l6FhNJgxiA"],

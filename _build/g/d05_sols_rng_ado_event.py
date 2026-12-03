@@ -104,7 +104,7 @@ faq=[
 ("What are the odds of the Ado auras in Sol's RNG?","In their own biomes: Usseewa 1 in 43,000, Show 1 in 28,000, Odo 1 in 24,000, Vivarium 1 in 20,500 and Monstruo 1 in 19,000. With a Miracle Rose: Usseewa 1 in 100, Show 1 in 75, and Odo, Vivarium and Monstruo 1 in 50."),
 ("Does luck affect the Ado auras in Sol's RNG?","No. All five Ado auras have fixed odds that Luck doesn't change, according to the Sol's RNG Wiki and every guide we checked."),
 ("How do you get Miracle Roses in Sol's RNG?","From the code AdominAbuse (3 Roses), Lime's event quests, the event's daily login rewards and the TAKEOVER packages. Gamezebo also lists the Season Pass, but no second source confirms that."),
-("Can you buy the Ado auras in Sol's RNG?","Yes. Lime's event shop sells them for Ado's Fan Points: Usseewa 2,000, Show 1,500, and Odo, Vivarium and Monstruo 1,000 each."),
+("Are the Ado auras purchasable in Sol's RNG?","Yes, in Lime's event shop, paid for with Ado's Fan Points: 2,000 for Usseewa, 1,500 for Show, and 1,000 each for Odo, Vivarium and Monstruo."),
 ("When does the Sol's RNG Ado event end?","Two sources give January 23, 2027. The game's wiki hasn't confirmed an end date yet, so plan to finish by mid-January."),
 ("What is the rarest Ado aura?","Usseewa: 1 in 43,000 in its biome, 1 in 100 with a Miracle Rose, and 2,000 Fan Points in Lime's shop."),
 ],

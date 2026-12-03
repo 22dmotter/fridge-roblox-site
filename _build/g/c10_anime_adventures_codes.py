@@ -44,7 +44,7 @@ body="""
 <h2 id="spend">What to Spend Your Free Rewards On</h2>
 <ul>
 <li><strong>Gems:</strong> summon new units from the banner. Save up rather than rolling one at a time.</li>
-<li><strong>Star Remnants:</strong> Gaming Route suggests using them on trait rerolls for your best Mythic or Secret unit. Each reroll costs 5.</li>
+<li><strong>Star Remnants:</strong> Gaming Route recommends spending them on trait rerolls for your top Mythic or Secret unit, at 5 per reroll.</li>
 <li><strong>Celestial Compass:</strong> an Update 21 item, so check the new Update 21 content before you use it.</li>
 </ul>
 <p>Into anime tower defense and dice games? Our <a href="anime-dice-codes.html">Anime Dice codes page</a> has free rolls, and our <a href="jujutsu-shenanigans-codes.html">Jujutsu Shenanigans codes</a> give free emotes.</p>
@@ -64,6 +64,6 @@ faq=[
 ("Where do you redeem codes in Anime Adventures?","Walk into the Codes circle near the spawn area in the lobby, type the code and press Redeem."),
 ("What is the newest Anime Adventures code?","SWORDSMITH, which needs level 20+ and gives free rewards (no source lists the amounts). The newest code with listed rewards is 2MILLIONFAVES: a Star Remnant and 2,000 Gems at level 20+."),
 ("Are there Update 21 codes?","Yes. SUMMERCOMEBACK and CELESTIALCOMPASSU21 launched with Update 21 on November 1, 2026."),
-('Does CELESTIALCOMPASSU21 have extra requirements?','Roblox Den says you must like and favorite the game and join the Gomu Roblox community before it redeems. It works once per account.'),
+('Does CELESTIALCOMPASSU21 have extra requirements?','Per Roblox Den, redeeming needs a like and favorite on the game plus membership of the Gomu Roblox community, and each account can use it once.'),
 ],
 )

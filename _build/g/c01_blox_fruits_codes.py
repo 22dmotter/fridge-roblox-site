@@ -27,9 +27,9 @@ body="""
 <h2 id="redeem">How to Redeem Blox Fruits Codes</h2>
 <ol class="steps">
 <li>Launch <strong>Blox Fruits</strong> on Roblox and choose Pirates or Marines.</li>
-<li>Click the <strong>gear (Settings) icon</strong> on the left side of the screen.</li>
+<li>Press the <strong>gear (Settings) icon</strong> along the left edge.</li>
 <li>Choose <strong>Redeem DLC Code</strong> (older guides call it the Redeem button).</li>
-<li>Type or paste one code into the box exactly as written.</li>
+<li>Enter one code in the box, copied exactly.</li>
 <li>Press <strong>Redeem</strong>. Rewards apply instantly. Repeat for the next code.</li>
 </ol>
 <div class="callout"><strong>Code not working?</strong> Check for a stray space at the end, match the capital letters and underscores, then try once more. If it still fails, it has probably expired. Never enter your Roblox password on a site that promises "secret" Blox Fruits codes or free fruits.</div>
@@ -40,7 +40,7 @@ body="""
 <li><strong>Use a stat reset first</strong> if you want to move points, for example when you switch from sword to fruit builds. You get three resets from codes: SUB2GAMERROBOT_RESET1, KITT_RESET and Sub2UncleKizaru.</li>
 <li><strong>Get to a good grinding quest</strong> before you touch the EXP codes.</li>
 <li><strong>Stack the EXP codes.</strong> Trackers report that 2x EXP time stacks, so all 17 EXP codes together add roughly 4.5 to 5.8 hours of double EXP.</li>
-<li><strong>Grab the small ones any time.</strong> BIGNEWS, fudd10, fudd10_V2 and Chandler give tiny rewards.</li>
+<li><strong>Redeem the minor ones whenever convenient.</strong> BIGNEWS, fudd10, fudd10_V2 and Chandler only pay out small rewards.</li>
 </ol>
 <p>Long grind sessions are much smoother at a stable frame rate. Our <a href="unlock-fps-roblox.html">how to unlock FPS in Roblox guide</a> shows the official 240 FPS setting, and our <a href="fix-roblox-lag.html">fix Roblox lag guide</a> helps in crowded servers.</p>
 

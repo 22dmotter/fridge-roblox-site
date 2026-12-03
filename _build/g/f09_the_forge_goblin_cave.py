@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-goblin-cave", order=9, kw="unlock the goblin cave",
  title="How to Unlock the Goblin Cave in The Forge (Quest Guide)",
  h1="How to Unlock the Goblin Cave in The Forge: Every Goblin King Quest",
- desc="How to unlock the Goblin Cave in The Forge: every Goblin King quest and its gold and ore cost, where the cave is, the crystal ores inside, and if it's worth it.",
+ desc="How to unlock the Goblin Cave in The Forge: each Goblin King quest and cost, where the cave sits, the crystal ores inside and whether it pays off. See it!",
  kw2=["the forge goblin cave","the forge goblin king quest","how to unlock goblin cave the forge","the forge crystal ores","the forge goblin village"],
  related=["the-forge-goblin-lord-quest","the-forge-galaxite","the-forge-volcanic-depths","the-forge-bard-quest"],
  ids=["DvczuG8-rXA"],

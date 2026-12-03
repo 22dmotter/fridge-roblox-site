@@ -1,7 +1,7 @@
 G = dict(
 slug="run-multiple-roblox-accounts",
-title="How to Run Multiple Roblox Accounts at Once (2026)",
-h1="How to Run Multiple Roblox Accounts at Once (2026 Guide)",
+title="Multiple Roblox Accounts at Once: Safe Ways (2026)",
+h1="Multiple Roblox Accounts at Once: Switcher, Error 264 and Ban Risks",
 desc="How to run multiple Roblox accounts at once in 2026: the official Account Switcher, one account per device, Error 264 and real ban risks. Read first!",
 cat="Tips", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="how to run multiple roblox accounts at once",

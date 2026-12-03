@@ -29,9 +29,9 @@ body="""
 <li><strong>RBX Radar</strong> (December 3): 0 active codes; the official game page and the developer group mention none.</li>
 <li><strong>BloxStatus</strong> (December 3): no working codes.</li>
 <li><strong>Bloxodes</strong> (December 3): 0 active codes.</li>
-<li><strong>Beebom</strong> (checked November 11, 2026): no active codes and "no proper code redemption system yet."</li>
+<li><strong>Beebom</strong> (checked November 11, 2026): it found no active codes and no working redemption system so far.</li>
 <li><strong>Timesaver</strong> (November 5): 0 active and 0 expired codes, and no code box.</li>
-<li><strong>UrGameTips</strong>: the game "does not have a public code redemption feature."</li>
+<li><strong>UrGameTips</strong>: it says the game offers no public way to redeem codes.</li>
 </ul>
 
 <h2 id="planned">Is a Code System Coming?</h2>
@@ -62,7 +62,7 @@ body="""
 """,
 faq=[
 ("Are there any Forsaken codes?","No. When we checked on December 3, 2026, Forsaken had no code box and no released codes."),
-("How do you redeem codes in Forsaken?","You can't yet. There's no Codes button or redeem box in the game."),
+("How do you redeem codes in Forsaken?","Not yet. Forsaken currently has no Codes button and no redeem field."),
 ("Will Forsaken get codes?","The fan wiki lists a code system as an upcoming feature, but there's no release date and it hasn't been officially confirmed."),
 ("Are Forsaken codes on YouTube real?","No. With no redeem box in the game, any code shown is fake or belongs to a different game."),
 ("How do I get currency in Forsaken without codes?","Win rounds and complete objectives. That's currently the only free way to earn."),

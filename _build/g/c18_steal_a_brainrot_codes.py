@@ -52,7 +52,7 @@ body="""
 faq=[
 ("What Steal a Brainrot promo codes work right now?","As of December 3, 2026, only BLINGBLINGBLING is listed as working, for \"Freebies.\" BESTBRAINROTEVER has expired."),
 ("Does a Steal a Brainrot code give the brainrot for free?","Past codes did not. BESTBRAINROTEVER spawned La Vacca Saturno Saturnita on the red carpet, and you still had to buy it ($80M) before other players did. No source says what BLINGBLINGBLING gives beyond \"Freebies.\""),
-("Where is the codes button in Steal a Brainrot?","On the left side of the screen. Type the code in the box and press Submit."),
+("Where is the codes button in Steal a Brainrot?","Along the left edge. Enter the code in the field and hit Submit."),
 ("Why did my Steal a Brainrot code say expired?","Most codes have limited stock and run out within hours. Only BLINGBLINGBLING is listed as working now, and it may be limited too."),
 ("Are Steal a Brainrot promo codes case-sensitive?","No, according to GamesRadar+."),
 ('How much does La Vacca Saturno Saturnita earn?',"About $325K per second, according to GamesRadar+. It was the brainrot spawned by the now-expired BESTBRAINROTEVER code."),

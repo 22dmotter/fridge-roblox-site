@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-christmas-event", order=20, kw="the forge christmas event",
  title="The Forge Christmas Event Guide: Santa Quests & Tickets",
  h1="The Forge Christmas Event: Santa's Quests, Xmas Tickets and the Christmas Pickaxe",
- desc="The Forge Christmas event explained: Santa's three daily quests, Xmas Tickets per quest, the Christmas Pickaxe and Potion, and what to do now it's over.",
+ desc="The Forge Christmas event explained: Santa's three daily quests, Xmas Tickets per quest, the Christmas Pickaxe and Potion, and what to do now. Read the recap!",
  kw2=["the forge christmas event","the forge santa quests","the forge xmas tickets","the forge christmas pickaxe","the forge winter event"],
  related=["the-forge-island-3-guide","the-forge-updates","the-forge-codes","the-forge-prismatic-pickaxe"],
  ids=["fq-Tw4FcJpU","Hkcg3XtcwiM","2vAt7hl2krU"],

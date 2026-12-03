@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-galaxite", order=15, kw="how to get galaxite",
  title="How to Get Galaxite in The Forge (Void Cave Recipe 2026)",
  h1="How to Get Galaxite in The Forge: Then and Now",
- desc="How to get Galaxite in The Forge in 2026: the Void Cave crafting recipe, its Blackhole and crit traits, and how it changed from the old 1-in-a-million drop.",
+ desc="How to get Galaxite in The Forge in 2026: the Void Cave recipe, its Blackhole and crit traits, and how it changed from the old 1-in-a-million drop. Learn how!",
  kw2=["the forge galaxite","how to get galaxite the forge","the forge galaxy ore","the forge void cave","the forge divine ores"],
  related=["the-forge-goblin-cave","the-forge-forging-guide","the-forge-volcanic-depths","the-forge-afk-farming"],
  ids=["UsKAjRogEMs"],

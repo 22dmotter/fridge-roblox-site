@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-goblin-lord-quest", order=10, kw="goblin lord quest",
  title="The Forge Goblin Lord Quest: Unlock the Goblin's Crown",
  h1="The Forge Goblin Lord Quest: How to Unlock the Goblin's Crown Recipe",
- desc="The Forge Goblin Lord quest on Island 3: all four steps with gold and ore costs, the Goblin's Crown recipe it unlocks, its stats, and whether it's worth doing.",
+ desc="The Forge Goblin Lord quest on Island 3: all four steps and their costs, the Goblin's Crown recipe it unlocks, its stats and if it pays off. Read the guide!",
  kw2=["the forge goblin quest island 3","the forge goblin crown","the forge goblin lord","the forge crown recipe","the forge frostspire quests"],
  related=["the-forge-goblin-cave","the-forge-armor-guide","the-forge-island-3-guide","the-forge-forging-guide"],
  ids=["C-mgWhS2Vr8","ZC18Zhrpb7w"],

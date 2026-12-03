@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-pickaxe-progression", order=18, kw="best pickaxe in the forge",
  title="Best Pickaxe in The Forge: Upgrade Order, Island 1 to 4",
  h1="Best Pickaxe in The Forge: The Full Upgrade Path from Island 1 to Island 3 (and Beyond)",
- desc="The best pickaxe in The Forge at every stage: the community upgrade order from Iron to Yin-Yang, which pickaxes to skip, and stats and prices for the top ones.",
+ desc="The best Forge pickaxe at each stage: the community upgrade path from Iron to Yin-Yang, which pickaxes to skip and stats for the top picks. Plan your upgrades!",
  kw2=["the forge pickaxe order","the forge pickaxe tier list","the forge pickaxe upgrade guide","how to get to island 3 fast the forge","the forge pickaxes"],
  related=["the-forge-prismatic-pickaxe","the-forge-heavenly-pickaxe","the-forge-dragon-head-pickaxe","the-forge-runes-guide"],
  ids=["y-wxdCsdJEg"],

@@ -251,7 +251,7 @@ GUIDES = {
 "Verdant Oath": dict(
  intro="The Verdant Oath is a Level 1000 endgame rod sold in the Verdant Pocket for 12,500,000 C$. It has 300% Luck, 95% Lure Speed, 0.1 Control, 75% Resilience, 150 Durability and no weight limit.",
  steps=["Reach Level 1000.",
-        "Complete 100% of the Toxic Grove, Living Garden and Nectar Den Bestiaries.",
+        "At 100%, finish the Nectar Den, Living Garden and Toxic Grove bestiaries.",
         "Save 12,500,000 C$.",
         "Buy the Verdant Oath in the Verdant Pocket."],
  passive="It gives +35% Progress Speed and +15% Forced Progress Speed, a 40% chance for the Blossomed mutation and a guaranteed Verdant mutation on perfect catches. At the start of each catch the bar breaks in half and a green bar grows from the middle; keep the fish inside it, because touching the broken sides costs 20% progress.",
@@ -262,8 +262,8 @@ GUIDES = {
  path_note="12,500,000 C$ in the Verdant Pocket at Level 1000, after three full bestiaries."),
 "Olympian Godbreaker": dict(
  intro="The Olympian Godbreaker is one of the two best rods in Fisch according to the Official Fisch Wiki's progression guide. It costs 50,000,000 C$ in the Olympian Fissure, needs Level 981 and six full bestiaries, and has 98.1% Lure Speed, 265% Luck, 0.18 Control, 19.81% Resilience, 200 Durability and no weight limit.",
- steps=["Reach Level 981 and save 50,000,000 C$.",
-        "Complete 100% of six bestiaries: Bellona's Frenzy of War, Apollo's Song of Light, Poseidon's Storm of Floods, Zeus's Thunder of Chaos, Hades' Underworld of Indefinite and Olympian Fissure.",
+ steps=["Get to Level 981 and set aside 50,000,000 C$.",
+        "Six bestiaries must be fully done, each at 100%: Olympian Fissure, Hades' Underworld of Indefinite, Zeus's Thunder of Chaos, Poseidon's Storm of Floods, Apollo's Song of Light and Bellona's Frenzy of War.",
         "Go to the Olympian Fissure. A portal opens after anyone in the server catches an Olympian Devil.",
         "Go through the portal and buy the Olympian Godbreaker."],
  passive="Fish have a 30% chance each for the Gravitas and Cragged mutations, and the rod gives +35% Progress Speed. Every 1.25 seconds it has a 50% chance to pull the fish toward the bar for extra progress. A 30% Starcaller Cry trigger can open a black hole that grants 2 to 5 extra fish, and a 5% Meteor Shower adds 12 progress-granting meteor strikes.",

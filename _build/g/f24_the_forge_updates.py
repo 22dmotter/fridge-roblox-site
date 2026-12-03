@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-updates", order=24, kw="the forge update",
  title="The Forge Update History & Is The Forge Dying? (2026)",
  h1="The Forge Update History: Every Major Update, and Is The Forge Dying?",
- desc="The Forge update history from launch to Halloween & Guilds 2026, the Orc update Fridge predicted, player counts today, and whether The Forge is really dying.",
+ desc="The Forge update history from launch to Halloween and Guilds 2026, the Orc update Fridge predicted and today's player counts. See where the game stands!",
  kw2=["the forge new update","is the forge dying","the forge update log","the forge next update","the forge player count"],
  related=["the-forge-codes","the-forge-races-guide","the-forge-island-3-guide","the-forge-beginners-guide"],
  ids=["ACN2Qh7ivf4","CxDkYNxtfHY"],

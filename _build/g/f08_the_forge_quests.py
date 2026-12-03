@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-bard-quest", order=8, kw="bard quest",
  title="The Forge Bard Quest: Lost Guitar & Secret Quests",
  h1="The Forge Bard Quest: Find the Lost Guitar (Plus the Best Secret Quests)",
- desc="The Forge Bard quest walkthrough: where the Lost Guitar is, the Unknown Key reward, the Arcane Pickaxe it unlocks, and other secret quests worth doing first.",
+ desc="The Forge Bard quest walkthrough: where the Lost Guitar is, the Unknown Key reward, the Arcane Pickaxe it unlocks and other secret quests to try first. Read on!",
  kw2=["the forge lost guitar","the forge bard guitar location","the forge secret quests","the forge arcane pickaxe","the forge best quests"],
  related=["the-forge-pickaxe-progression","the-forge-beginners-guide","the-forge-goblin-cave","the-forge-money-guide"],
  ids=["s62LkUlDC2c","Q79dFbN6q6w","X1J3NEcd7As","QDf0FbMN_2I"],

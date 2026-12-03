@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-dragon-head-pickaxe", order=19, kw="get the dragon head pickaxe",
  title="How to Get the Dragon Head Pickaxe in The Forge",
  h1="How to Get the Dragon Head Pickaxe in The Forge: Full Quest Guide",
- desc="How to get the Dragon Head Pickaxe in The Forge: the Raven quests that open the cave, the three hearts for Auron, Mjelatkhan and Morveth, and its 2.2M price.",
+ desc="How to get the Dragon Head Pickaxe in The Forge: Raven quests that open the cave, three hearts for Auron, Mjelatkhan and Morveth, and the 2.2M price. See how!",
  kw2=["the forge dragon head pickaxe","how to get dragon head pickaxe","the forge corruption's heart","the forge golem heart","the forge yeti heart"],
  related=["the-forge-raven-cave","the-forge-heavenly-pickaxe","the-forge-prismatic-pickaxe","the-forge-combat-guide"],
  ids=["mZTDwprWZAw","4m_6hZugwCw"],

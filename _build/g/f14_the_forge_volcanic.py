@@ -1,8 +1,8 @@
 import forgelib as F
 G = F.make(slug="the-forge-volcanic-depths", order=14, kw="volcanic depths",
  title="How to Get to Volcanic Depths in The Forge (+ Farming)",
- h1="How to Get to the Volcanic Depths in The Forge and Farm Darkryte and Demonite",
- desc="How to get to the Volcanic Depths in The Forge step by step, the pickaxe you need, the best way to farm Volcanic Rocks, and Darkryte and Demonite odds.",
+ h1="Reaching the Volcanic Depths in The Forge: Route, Pickaxe and Darkryte/Demonite Farming",
+ desc="How to reach the Volcanic Depths in The Forge: the route, the pickaxe you need, farming Volcanic Rocks and the Darkryte and Demonite odds. Read the guide!",
  kw2=["the forge volcanic depths","how to get to volcanic depths the forge","the forge darkryte","the forge demonite","the forge volcanic rock"],
  related=["the-forge-forging-guide","the-forge-armor-guide","the-forge-money-guide","the-forge-pickaxe-progression"],
  ids=["SVb-UKmj5eM","G3srORSAIxY"],

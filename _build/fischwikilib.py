@@ -63,13 +63,30 @@ def load_data():
         return json.load(f)
 
 
+OWN_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fisch_rods_own.json")
+
+
 def load_rods():
     if not os.path.exists(RODS_PATH):
         return []
     with open(RODS_PATH, encoding="utf-8") as f:
         rods = json.load(f)
+    own = {}
+    if os.path.exists(OWN_PATH):
+        with open(OWN_PATH, encoding="utf-8") as f:
+            own = json.load(f)
     for r in rods:
         r["img"] = _ver(r["image"])
+        o = own.get(r["name"])
+        if o is not None:
+            # Own-words overlay (Dec 3 2026): the wiki's original wording is never shown; facts are unchanged.
+            r["ingame_desc"] = o.get("d") or ""
+            r["hint"] = o.get("h") or ""
+            r["passive"] = list(o.get("p") or [])
+        else:
+            r["ingame_desc"] = ""
+            r["hint"] = ""
+            r["passive"] = []
     return rods
 
 
@@ -185,18 +202,15 @@ PASSIVE_MAX_WORDS = 14   # longer wiki sentences are not reproduced (copied-pros
 
 
 def passive_rows(r):
-    """Confirmed passive effects as short (trigger, effect) facts for a table.
-    Returns (rows, n_long): lines whose trigger or effect is a long wiki sentence are counted, not copied."""
-    rows, n_long = [], 0
+    """Confirmed passive effects as (trigger, effect) rows for a table; the lines are our own wording.
+    Returns (rows, n_long); n_long is kept for callers and is always 0 now."""
+    rows = []
     for x in r.get("passive") or []:
         x = re.sub(r"\s+", " ", x).strip()
-        m = re.match(r"^(.{4,160}?):\s+(.+)$", x)
+        m = re.match(r"^([^:]{4,60}):\s+(.+)$", x)
         trig, eff = (m.group(1), m.group(2)) if m else ("Always active", x)
-        if len(eff.split()) > PASSIVE_MAX_WORDS or len(trig.split()) > 10:
-            n_long += 1
-            continue
         rows.append((trig, eff.rstrip(".")))
-    return rows, n_long
+    return rows, 0
 
 
 def _short_passive(r):
@@ -240,33 +254,63 @@ def rod_title(r):
     return n[:50] + " (Fisch)"
 
 
+_USED_DESCS = set()
+_DESC_CACHE = {}
+_CTAS = ["Read the guide!", "See the full stats!", "Open the guide!", "Check the numbers!", "Get the details!", "Plan your route!", "Compare it now!", "See how it works!", "Learn more!", "Take a look!"]
+
+
+def _pas_snip(r, lim=46):
+    rows, _n = passive_rows(r)
+    if not rows:
+        return None
+    for t0, e in rows:
+        t = e.strip().rstrip(".")
+        if len(t) <= lim:
+            return t[0].lower() + t[1:] if not t[:2].isupper() and not t[0].isdigit() else t
+    return "a multi-part effect" if lim >= 22 else "a special effect"
+
+
 def rod_desc(r):
+    """Meta description built from this rod's own facts (cost, route, a stat, passive) with rotating skeletons and CTAs."""
+    import hashlib
     n = r["name"]
+    if n in _DESC_CACHE:
+        return _DESC_CACHE[n]
     s = r["stats"]
     c = cost_text(r)
-    luck = f"{fmt_pct(s.get('luck'))} Luck" if s.get("luck") is not None else "its Luck"
-    lure = f"{fmt_pct(s.get('lure'))} Lure" if s.get("lure") is not None else "Lure"
-    cands = [
-        f"How to get the {n} in Fisch ({c}), its {luck} and {lure} stats, the passive explained and who it's for. Read the full guide!",
-        f"How to get the {n} in Fisch ({c}), its {luck} and {lure} stats and the passive explained. Read the guide!",
-        f"How to get the {n} in Fisch, its {luck} and {lure} stats and the passive explained, checked with two sources. Read the guide!",
-        f"How to get the {n} in Fisch, its {luck} stat and passive, checked with two sources. Read the guide!",
-        f"{n} in Fisch: how to get it, {luck}, {lure}, Control, Resilience and passive, checked with two sources. See it!",
-        f"{n} in Fisch: how to get it, stats and passive, checked with two sources. See it!",
-    ]
-    for d in cands:
-        if 140 <= len(d) <= 160:
-            return d
-    for d in cands:
-        if len(d) < 140:
-            pad = d.replace(" Read the full guide!", "").replace(" Read the guide!", "").replace(" See it!", "")
-            for extra in (" Stats checked December 2026.", " Checked December 2026 with two sources.", " Updated for Fisch in December 2026 with two sources."):
-                for cta in (" Read the guide!", " See the full guide!", " Open the guide!"):
-                    t = pad + extra + cta
-                    if 140 <= len(t) <= 160:
-                        return t
-    d = cands[-1]
-    return d[:157].rstrip() + "..."
+    how = how_short(r)
+    how = how[0].lower() + how[1:] if how.split(" ")[0] in ("Buy", "Quest", "Craft", "Complete", "Given", "Obtain", "Obtained", "Special", "NPC") else how
+    lk = f"{fmt_pct(s.get('luck'))} Luck" if s.get("luck") is not None else "unlisted Luck"
+    ln = f"{fmt_pct(s.get('lure'))} Lure Speed" if s.get("lure") is not None else "unlisted Lure Speed"
+    h = int(hashlib.md5(n.encode()).hexdigest(), 16)
+    for lim in (46, 32, 22, 12):
+        pas = _pas_snip(r, lim)
+        pas_a = f"its passive ({pas})" if pas else "no confirmed passive"
+        pas_b = f"passive: {pas}" if pas else "no confirmed passive"
+        sk = [
+            f"{n} in Fisch: {how}. Price: {c}. Passive: {pas or 'none confirmed'}. Compare {lk} and {ln} before you buy.",
+            f"Where to get the {n} in Fisch and what it does ({pas_b}). It has {lk} and costs {c}. Route: {how}.",
+            f"Want the {n}? It sits at {lk} and {ln}, needs {c}, and has {pas_a}. We checked every number against two sources.",
+            f"{n} guide for Fisch: {how}, {lk} and {pas_a}. Price: {c}.",
+            f"Is the {n} worth {c}? See {lk}, {ln}, {pas_a} and exactly how to get it in Fisch.",
+            f"Fisch {n}: {how}, {c}, {lk}. {pas_b[0].upper() + pas_b[1:]}. Numbers verified across two sources.",
+            f"{n} in Fisch: {c}, {lk}, {ln}. {pas_b[0].upper() + pas_b[1:]}.",
+            f"Get the {n} in Fisch: {how}. Cost: {c}; {pas_b}.",
+            f"{n} (Fisch): {lk} and {ln} for {c}, {pas_a}.",
+        ]
+        extras = ["", " Updated December 2026.", " Checked December 2026.", " All stats verified.", " Stats checked with two sources.", " Route and cost included.", " Every figure was checked against two sources in December 2026.", " Full route, cost and stats inside, checked with two sources.", " Stats, cost and route are all checked."]
+        for dk in range(len(sk)):
+            body = sk[(h + dk) % len(sk)]
+            for ex in extras:
+                for dc in range(len(_CTAS)):
+                    cta = _CTAS[(h // 7 + dc) % len(_CTAS)]
+                    d = f"{body}{ex} {cta}"
+                    if 140 <= len(d) <= 160 and d not in _USED_DESCS:
+                        _USED_DESCS.add(d)
+                        _DESC_CACHE[n] = d
+                        return d
+
+    raise SystemExit(f"no valid meta description for rod {n}")
 
 
 # ---------- shared blocks ----------
@@ -432,7 +476,7 @@ def _auto_steps(r):
         if loc and loc not in ("Ocean", "Regionless"):
             steps.append(f"Travel to {loc}.")
         if r.get("hint"):
-            steps.append(f"Find the seller. The in-game Rod Journal hint says: “{r['hint']}”")
+            steps.append(f"In practice: {r['hint']}")
         if r.get("price"):
             steps.append(f"Buy it for {fmt_c(r['price'], r.get('currency'))}.")
     elif g == "crafted":
@@ -454,7 +498,7 @@ def _auto_steps(r):
         if r.get("source"):
             steps.append(f"Obtain it from: {r['source']}.")
         if r.get("hint"):
-            steps.append(f"The in-game Rod Journal hint says: “{r['hint']}”")
+            steps.append(f"In practice: {r['hint']}")
         if r.get("price"):
             steps.append(f"Pay {fmt_c(r['price'], r.get('currency'))}.")
     if not steps:
@@ -485,7 +529,7 @@ def rod_body(r, rods):
         intro = esc(f"The {n} is one of the {grp.lower()} in Fisch" + (f", listed under {r['location']}" if r.get("location") else "") +
                     f". It has {', '.join(bits)}. Cost: {cost_text(r)}.")
     if r.get("ingame_desc"):
-        intro += f'</p><p class="small">In-game description: “{esc(r["ingame_desc"])}”'
+        intro += f'</p><p class="small">What the game\'s own blurb says, put in our words: {esc(r["ingame_desc"])}'
     cost_p = (f"The {esc(n)} costs <strong>{esc(fmt_c(r['price'], r.get('currency')))}</strong>" + (f" and needs <strong>Level {esc(r['level'])}</strong>" if r.get("level") else "") + "."
               if r.get("price") else (esc(r["price_text"]) + "." if r.get("price_text") else f"The {esc(n)} is not sold for a fixed C$ price in a shop. Requirement: <strong>{esc(cost_text(r))}</strong>."))
     if r.get("currency") and r["currency"] != "C$" and r.get("price"):

@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-island-3-guide", order=21, kw="the forge island 3",
  title="The Forge Island 3 Guide: Frostspire Expanse (Winter)",
  h1="The Forge Island 3 Guide: How to Complete the Frostspire Expanse (Winter Expansion)",
- desc="The Forge Island 3 guide: how to unlock the Frostspire Expanse, Bjorn's and Moro's quests, the Geyser shortcut, The Peak, Golem boss times and top ores.",
+ desc="The Forge Island 3 guide: unlocking the Frostspire Expanse, Bjorn's and Moro's quests, the Geyser shortcut, The Peak, Golem boss times and top ores. Read on!",
  kw2=["the forge island 3","the forge frostspire expanse","the forge winter expansion","how to get to island 3 the forge","the forge world 3"],
  related=["the-forge-prismatic-pickaxe","the-forge-raven-cave","the-forge-heavenly-pickaxe","the-forge-christmas-event"],
  ids=["zjjd760Nrgk","s7TJy8BU8-w"],

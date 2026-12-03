@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-race-reroll-guide", order=3, kw="reroll race in the forge",
  title="How to Reroll Race in The Forge (Free Rerolls 2026)",
  h1="How to Reroll Your Race in The Forge (and Get Free Rerolls)",
- desc="How to reroll race in The Forge: where the Wizard's Tower is on each island, how the Race Menu works, the odds for every rarity, and 45 free rerolls from codes.",
+ desc="How to reroll your race in The Forge: Wizard's Tower spots on each island, the Race Menu, odds per rarity and 45 free rerolls from codes. Start rolling!",
  kw2=["the forge reroll race","the forge free rerolls","the forge wizard tower","the forge race menu","how to get rerolls in the forge"],
  related=["the-forge-codes","the-forge-races-guide","the-forge-archangel-race","the-forge-beginners-guide"],
  ids=["spukO-e4X3I","so5h2Z_odXI","ap6TlIsKHWE","APELI3KKolk","gmYPCLg-q9U","ol9sMpzbyMc","8Rx3uOjRhJU","Fxsnep5Hwho","z2SYTq_Ka0U"],
@@ -11,9 +11,9 @@ G = F.make(slug="the-forge-race-reroll-guide", order=3, kw="reroll race in the f
  sections=[
  ("where","Where to Reroll Your Race","""<p>According to the Forge Wiki, you change race in the <strong>Wizard's Tower</strong> by talking to the <strong>Wizard</strong>, or from the <strong>Race Menu</strong>. The Wizard opens the Race Menu for you. Here's where he stands on each island:</p>
 <div class="table-wrap"><table><caption>Wizard locations in The Forge</caption><thead><tr><th scope="col">Island</th><th scope="col">Where to find the Wizard</th></tr></thead><tbody>
-<tr><td>Stonewake's Cross</td><td>Up the hill to the left of the cave, past Tomo, in a tower on the left</td></tr>
-<tr><td>Forgotten Kingdom</td><td>Up the hill to the right of spawn, past Line, through a castle gate, in the tower straight ahead</td></tr>
-<tr><td>Frostspire Expanse</td><td>Straight from spawn, past Wo, in a hut on the right</td></tr></tbody></table></div>"""),
+<tr><td>Stonewake's Cross</td><td>Climb the slope left of the cave, pass Tomo, and look for the tower on your left</td></tr>
+<tr><td>Forgotten Kingdom</td><td>Climb the slope right of spawn, pass Line, go through a castle gate, and the tower is dead ahead</td></tr>
+<tr><td>Frostspire Expanse</td><td>Head straight out from spawn, pass Wo, and find the hut on the right</td></tr></tbody></table></div>"""),
  ("steps","How to Reroll, Step by Step","""<ol class="steps"><li>Walk to the Wizard's Tower on your island, or open the Race Menu.</li><li>Talk to the <strong>Wizard</strong> to open the race screen.</li><li>Press <strong>Reroll</strong>. Each press uses one reroll and gives you a random race based on the odds below.</li><li>Keep rolling until you land a race you want. Rerolls are spent even if you get a worse race.</li></ol>
 <p>The <strong>Fast Roll</strong> gamepass (239 Robux) only makes the spin animation quicker. It doesn't change the odds.</p>"""),
  ("free","How to Get Free Rerolls","""<p>The wiki lists two ways to get rerolls: <strong>Robux</strong> purchases or <strong>codes</strong>. Codes are the only free source. Right now four codes work, for <strong>45 free rerolls</strong> in total:</p>

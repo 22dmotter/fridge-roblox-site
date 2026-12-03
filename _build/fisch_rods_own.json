@@ -1,0 +1,1257 @@
+{
+"Flimsy Rod": {
+"d": "The starter rod every new player owns; it is underpowered, but it is enough to begin fishing.",
+"h": "Every new player starts with it.",
+"p": null
+},
+"Training Rod": {
+"d": "A beginner-friendly rod meant for practising, with a reminder to keep your cool.",
+"h": null,
+"p": null
+},
+"Plastic Rod": {
+"d": "Built from ABS plastic, so it should hold up for a long time.",
+"h": null,
+"p": null
+},
+"Kings Rod": {
+"d": "Every fish you catch comes out 30% heavier.",
+"h": null,
+"p": [
+"Fish weigh 30% more"
+]
+},
+"Destiny Rod": {
+"d": "A luck-focused rod. Shiny and Sparkling mutations are 10% more likely with it.",
+"h": "Caleia hands it out, down under The Arch.",
+"p": [
+"10% extra chance of the Shiny mutation",
+"10% extra chance of the Sparkling mutation"
+]
+},
+"Carbon Rod": {
+"d": "A stiff, sturdy rod that handles better than most, though it is a little short.",
+"h": null,
+"p": null
+},
+"Fast Rod": {
+"d": "An early shop rod built around quick catches, and styled with racing stripes.",
+"h": null,
+"p": null
+},
+"Lucky Rod": {
+"d": "An early shop rod that tends to turn up uncommon fish more than you would expect.",
+"h": null,
+"p": null
+},
+"Long Rod": {
+"d": "Not the strongest rod, but the longest, which raises the question of whether that matters.",
+"h": null,
+"p": null
+},
+"Magma Rod": {
+"d": "A rod that stays hot and burns with the urge to fish. It can fish in lava, and 35% of fish pick up the Ember mutation.",
+"h": "Handed out by the Orc.",
+"p": [
+"35% chance of the Ember mutation"
+]
+},
+"Fungal Rod": {
+"d": "A mushroom-themed rod: 30% of catches turn Fungal, and spores sometimes grant a 45-second Luck boost after a catch (70% of the time).",
+"h": "Agaric gives it to you.",
+"p": [
+"30% chance of the Fungal mutation",
+"70% chance, after a catch, of a +50% Luck boost lasting 45 seconds"
+]
+},
+"Steady Rod": {
+"d": "A very rigid rod that makes the shake button larger and withstands strong tension.",
+"h": null,
+"p": [
+"The shake button is twice as big"
+]
+},
+"Fortune Rod": {
+"d": "A very lucky rod that tends to draw in noticeably rarer fish than normal.",
+"h": null,
+"p": null
+},
+"Rapid Rod": {
+"d": "A speed rod that reels fish in extremely quickly, drawn with wings on the sides.",
+"h": null,
+"p": null
+},
+"Magnet Rod": {
+"d": "A rod that uses magnetism to pick up crates and loot fast.",
+"h": null,
+"p": null
+},
+"Nocturnal Rod": {
+"d": "It wakes fish up as soon as the bobber lands, so both night and day fish can be caught at any hour.",
+"h": null,
+"p": [
+"Removes the Luck penalty tied to a fish's preferred time of day"
+]
+},
+"Midas Rod": {
+"d": "A gold-themed rod where every single catch comes out with the Midas mutation.",
+"h": null,
+"p": [
+"100% chance of the Midas mutation"
+]
+},
+"Mythical Rod": {
+"d": "A rod tied to The Keepers; 30% of its catches become rainbow-colored (Mythical).",
+"h": null,
+"p": [
+"30% chance of the Mythical mutation"
+]
+},
+"Reinforced Rod": {
+"d": "A tough rod whose metal withstands any damaging liquid.",
+"h": "Buy it in a small pocket near the Desolate Deep.",
+"p": null
+},
+"Trident Rod": {
+"d": "A trident-style rod. 30% of fish become Atlantean, and the rod can spear a fish mid-reel to stun it briefly and add progress.",
+"h": "Buy it near a concealed cave in the Desolate Deep; the entrance is a locked door nobody can explain.",
+"p": [
+"30% chance of the Atlantean mutation"
+]
+},
+"Aurora Rod": {
+"d": "A rod that feeds on the Aurora Borealis: 15% of fish get the Aurora mutation, and 30% while an Aurora Borealis is running.",
+"h": "Buy it in Vertigo while an Aurora Borealis is on.",
+"p": [
+"15% chance of the Aurora mutation",
+"30% chance of Aurora while an Aurora Borealis is active"
+]
+},
+"No-Life Rod": {
+"d": "A joking nod to fishing around the clock, asking whether you are all right.",
+"h": null,
+"p": [
+"50% chance of the Hexed mutation",
+"25% faster progress",
+"1.25× XP from fish"
+]
+},
+"Sunken Rod": {
+"d": "A coral-covered wreck-diving rod. It improves your odds of a Treasure Map by 25% every 10 catches, and 8% of fish become Sunken.",
+"h": "Has a small chance to drop from Treasure Chests.",
+"p": [
+"Every 10 catches: 25% chance of a Treasure Map",
+"A guaranteed Treasure Map every 230 catches",
+"8% chance of the Sunken mutation"
+]
+},
+"Scurvy Rod": {
+"d": "A pirate-ship all-rounder with no strong weakness; 15% of its catches turn Greedy.",
+"h": null,
+"p": [
+"15% chance of the Greedy mutation"
+]
+},
+"Rod Of The Depths": {
+"d": "The signature rod of the King of The Depths, whose spirit is said to drop by occasionally with a reward.",
+"h": "Found in a maze hidden in The Depths.",
+"p": [
+"30% chance of the Abyssal mutation",
+"10% faster progress",
+"Every 3 catches you get an extra fish from the current pool, and that fish has a 10% chance to be an Enchant Relic"
+]
+},
+"Stone Rod": {
+"d": "A rock rod, and the stone makes it noticeably heavy.",
+"h": null,
+"p": null
+},
+"Phoenix Rod": {
+"d": "A fire-bird rod: 40% of fish catch fire on the way in.",
+"h": null,
+"p": [
+"40% chance of the Scorched mutation",
+"10% chance of the Solarblaze mutation"
+]
+},
+"Voyager Rod": {
+"d": "A relic of an old civilization. 40% of fish become fossilized, and the rod can fire an orbital laser at the fish.",
+"h": null,
+"p": null
+},
+"The Lost Rod": {
+"d": "After a Perfect Catch, the current catch and the one after it each carry a 36% chance of the Lost mutation.",
+"h": null,
+"p": null
+},
+"Celestial Rod": {
+"d": "A burst rod: after 15 catches you get 2 minutes of +100% Luck, +60% Lure Speed and +50% XP, and catches pick up the Celestial mutation.",
+"h": null,
+"p": [
+"After 15 fish, a 2-minute Celestial effect starts",
+"During it: +60% Lure Speed",
+"During it: +100% Luck",
+"During it: catches get the Celestial mutation",
+"During it: +50% XP"
+]
+},
+"Precision Rod": {
+"d": "The sturdier twin of the Rapid Rod, with far more resilience.",
+"h": null,
+"p": null
+},
+"Resourceful Rod": {
+"d": "Doubles every bait effect and gives a 60% chance to keep the bait, so each bait lasts longer.",
+"h": null,
+"p": [
+"60% chance of Bait Preservation"
+]
+},
+"Wisdom Rod": {
+"d": "A skill-based XP rod: perfect catches in a streak each add a 5% XP bonus, up to 80%.",
+"h": null,
+"p": [
+"Each perfect catch grants a level of Wisdom, adding +0.05× XP from fish per level"
+]
+},
+"Seasons Rod": {
+"d": "Gives a large Luck boost tied to the current season, and always adds a seasonal mutation that recolors the fish with its own bonuses.",
+"h": null,
+"p": [
+"Depending on the season: +40% Luck for fish that prefer that season"
+]
+},
+"Riptide Rod": {
+"d": "Each Perfect Catch fills a third of a tide meter. At full, 5 casts run in High Tide with extra Lure Speed and Luck, plus chances at Tidal and a rare catch.",
+"h": null,
+"p": null
+},
+"Rod Of The Eternal King": {
+"d": null,
+"h": null,
+"p": [
+"60% chance of the Greedy mutation",
+"If the reel snaps, a 15% chance to hand you a higher-rarity fish instead"
+]
+},
+"Rod Of The Forgotten Fang": {
+"d": "Three perfect catches in a row trigger a mode where a Megalodon rises with a better fish that is 25–50% bigger.",
+"h": null,
+"p": [
+"After 3 Perfect Catches, a Megalodon surfaces with a higher-rarity fish that has the Tidal mutation and 25–50% more weight"
+]
+},
+"Avalanche Rod": {
+"d": "A blue, spiral-patterned ice rod that covers 25% of fish in Sleet.",
+"h": null,
+"p": [
+"25% chance of the Sleet mutation"
+]
+},
+"Heaven's Rod": {
+"d": "A halo-wearing, floating-part rod that makes 35% of fish Heavenly.",
+"h": "Sold once every crystal has been returned to the peak.",
+"p": [
+"35% chance of the Heavenly mutation",
+"20% faster progress"
+]
+},
+"Arctic Rod": {
+"d": "A frosty white rod that freezes every catch.",
+"h": "Buy it at the far end of the Northern Expedition route.",
+"p": [
+"100% chance of the Frozen mutation"
+]
+},
+"Summit Rod": {
+"d": "A snowy, refined rod: +10% progress speed, and each fish rolls 40% for Frozen, 20% for Sleet and 15% for Blighted.",
+"h": null,
+"p": [
+"10% faster progress",
+"40% chance of Frozen",
+"20% chance of Sleet",
+"15% chance of Blighted"
+]
+},
+"Crystalized Rod": {
+"d": "A yellow crystal rod that crystallizes 30% of fish.",
+"h": "Sold after you finish the Ice Puzzle.",
+"p": null
+},
+"Ice Warpers Rod": {
+"d": "An ice rod with blue particles that gives 25% of fish the Blighted mutation.",
+"h": "Sold after you flip every frozen lever.",
+"p": [
+"25% chance of the Blighted mutation"
+]
+},
+"Rod Of The Exalted One": {
+"d": "A royal rod that was lost and locked away; Exalted Relics turn up 10× more often with it.",
+"h": "Unlocked by gathering a set of relics and carrying them to a hidden spot beneath Mushgrove Swamp.",
+"p": null
+},
+"Auric Rod": {
+"d": "A gem-heavy rod whose catches sell for a random 2–4× their normal value.",
+"h": "Sunken Chests rarely contain it.",
+"p": [
+"20% chance each of the Aurous, Aurelian, Aureate and Aurulent mutations"
+]
+},
+"Champions Rod": {
+"d": "A balanced, tournament-themed rod.",
+"h": null,
+"p": null
+},
+"Depthseeker Rod": {
+"d": "A durable deep-sea-tech rod that copes well in difficult conditions.",
+"h": null,
+"p": [
+"5% faster progress"
+]
+},
+"Seraphic Rod": {
+"d": "A joke entry that just tells the player to get outside.",
+"h": null,
+"p": null
+},
+"Zeus Rod": {
+"d": "A storm rod built at Mount Olympus. It summons thunderstorms; during them 90% of fish get Electric Shock and the rest are Charred.",
+"h": "Buy it at Zeus's Sanctuary once you reach Level 250.",
+"p": [
+"Every catch has a 20% chance of summoning a thunderstorm",
+"Fishing inside the storm: +175% Luck",
+"Fishing inside the storm: 90% chance of Electric Shock",
+"Fishing inside the storm: 10% chance of Charred"
+]
+},
+"Tempest Rod": {
+"d": "A storm-born rod that is extremely fast and adds 30% progress speed.",
+"h": "Buy it in the Sunken Depths (Level 120+).",
+"p": null
+},
+"Abyssal Specter Rod": {
+"d": "A ghostly deep-trench rod with an extremely long phantom line, able to land fish that would break weaker gear. Fish are 20% bigger, with a 25% chance of Abyssal.",
+"h": "Buy it in the Ethereal Abyss (Level 170+).",
+"p": [
+"20% more weight",
+"25% chance of the Abyssal mutation"
+]
+},
+"Kraken Rod": {
+"d": "Built from a Kraken tentacle. Every 5 catches it grants a random Legendary, Mythical or Exotic fish, 20% of catches double up, and 10% get Tentacle Surge.",
+"h": "Buy it inside the Kraken Lair (Level 180+).",
+"p": [
+"After every 5 catches, a random Legendary, Mythical or Exotic fish from your bestiary collection",
+"10% chance of the Tentacle Surge mutation"
+]
+},
+"Poseidon Rod": {
+"d": "A trident-shaped rod favored by the sea god.",
+"h": "Buy it inside the Poseidon Temple (Level 100+).",
+"p": [
+"10% chance of the King's Blessing mutation",
+"On 25% of catches you gain 75% of the fish's base value as a bonus (mutations do not change it)",
+"King's Blessing fish weigh 1.75–2.50× more"
+]
+},
+"Brick Rod": {
+"d": "A tongue-in-cheek reaction of disbelief that the rod is real.",
+"h": "The clue is a trail of bricks.",
+"p": [
+"100% chance of the Studded mutation"
+]
+},
+"Volcanic Rod": {
+"d": "A lava-made rod that puts the Ashen Fortune mutation on 30% of fish.",
+"h": null,
+"p": null
+},
+"Leviathan's Fang Rod": {
+"d": "A battle-style rod designed for the Scylla fight, where it resists the monster's attacks.",
+"h": null,
+"p": [
+"While catching Scylla: +50% Resilience and +4% progress",
+"Gets past Scylla's progress-speed lock"
+]
+},
+"Challenger's Rod": {
+"d": "A frozen rod for committed players that adds 25% progress speed.",
+"h": "Buy it at Challenger's Deep (Level 110+).",
+"p": [
+"25% faster progress"
+]
+},
+"Rod Of The Zenith": {
+"d": "A top-tier challenge rod whose payoff is a 70% chance of the Wrath mutation.",
+"h": "Buy it at Abyssal Zenith (Level 150+).",
+"p": [
+"20% more fish weight",
+"20% faster progress",
+"70% chance of the Wrath mutation"
+]
+},
+"Ethereal Prism Rod": {
+"d": "A spectral, gem-studded rod that turns half of all fish Prismized.",
+"h": "Buy it in Calm Zone once the Veil of the Forsaken bestiary is finished and you reach Level 250.",
+"p": [
+"50% chance of the Prismize mutation"
+]
+},
+"Wildflower Rod": {
+"d": "A vine-and-flower rod that nature-loving fish find hard to ignore.",
+"h": null,
+"p": null
+},
+"Firefly Rod": {
+"d": "A glowing-line rod; reports say it shines brighter the quicker you reel.",
+"h": "Buy it at Castaway Cliffs once the bestiary reaches 40%.",
+"p": null
+},
+"Frog Rod": {
+"d": "An amphibian-themed rod; only steady, observant players get the frogs' help in locating elusive fish.",
+"h": "Buy it at Mushgrove Swamp once the bestiary reaches 50%.",
+"p": null
+},
+"Blazebringer Rod": {
+"d": "A fire rod that powers up with each perfect catch, adding several mutations and a Luck bonus.",
+"h": "Buy it at Roslit Volcano once the bestiary reaches 80%.",
+"p": [
+"10% faster progress",
+"After 3 Perfect Catches, Ablaze for 2 minutes: 20% chance of Ember, 5% chance of Cracked, +10% Luck",
+"After 5 more Perfect Catches during Ablaze, Ablaze for 3 minutes: 10% chance of Cracked, 5% chance of Emberflame, +25% Luck"
+]
+},
+"Verdant Shear Rod": {
+"d": "A plant-themed rod with a 20% chance of growing a tree that triples the value of the catch.",
+"h": "Buy it at Lost Jungle once the bestiary reaches 75%.",
+"p": null
+},
+"Azure Of Lagoon": {
+"d": "A slim, precise rod that can slash fish while reeling.",
+"h": "Buy it in the Lost Jungle once the bestiary reaches 85%.",
+"p": null
+},
+"Free Spirit Rod": {
+"d": "A flower-spirit rod that slashes at times and gives 30% of fish the Bloom mutation.",
+"h": "Buy it at the Mineshaft once the bestiary is complete.",
+"p": [
+"30% chance of the Bloom mutation"
+]
+},
+"Great Dreamer Rod": {
+"d": "Linked to the Dreamer, who now and then grabs a fish for you; 50% chance of Cursed Touch.",
+"h": "Buy it at Cursed Isle once the bestiary reaches 50%.",
+"p": null
+},
+"Tryhard Rod": {
+"d": "A quest rod with a challenge-and-victory motto attributed to RoReddo. The game states that a Controlled or Herculean enchant is a requirement.",
+"h": "Handed out by RoRed.",
+"p": null
+},
+"Great Rod of Oscar": {
+"d": "A Dead Mans Tale relic that raises XP gain moderately and may summon Oscar's spirits.",
+"h": "A hidden find tied to the Dead Mans Tale.",
+"p": [
+"1.35× XP from fish",
+"30% faster progress"
+]
+},
+"Carrot Rod": {
+"d": "A vegetable-themed rod with a short, joking tagline.",
+"h": null,
+"p": [
+"10% chance of creating a Carrot Pool that lasts 30 seconds",
+"15% faster progress"
+]
+},
+"Treasure Rod": {
+"d": "A gem-covered rod that can trigger the Gemstone mutation, which starts a Coinfall.",
+"h": null,
+"p": null
+},
+"Friendly Rod": {
+"d": "A social rod given out for friendship.",
+"h": "Handed out by Marlon Friend.",
+"p": [
+"One catch in ten is a Friend Fish"
+]
+},
+"Onirifalx": {
+"d": "A fast-reaping rod meant for players who can stand their ground, created as a dedication to @animepunk.",
+"h": "Handed out by Nick.",
+"p": [
+"70% faster progress",
+"Another 5% progress speed for each Perfect Catch"
+]
+},
+"Duskwire": {
+"d": "A soul-themed rod that carries a short message about shared humanity.",
+"h": "Handed out by Hollow.",
+"p": [
+"68% chance of Darkened",
+"30% chance of Chaotic",
+"2% chance of Serene",
+"25% faster progress"
+]
+},
+"Rainbow Cluster Rod": {
+"d": "A rainbow rod: 20% chance of the Rainbow mutation, which becomes 35% in Rainbow weather along with +50% progress speed.",
+"h": "Buy it in a hidden mineshaft while Rainbow weather is active.",
+"p": [
+"20% chance of the Rainbow Cluster mutation"
+]
+},
+"Spiritbinder": {
+"d": "A ghost-themed rod whose spirits sometimes leave fish behind and gently pull in rarer ones.",
+"h": null,
+"p": [
+"Every 60 seconds, a random fish from the current pool arrives with the Spirit mutation"
+]
+},
+"The Boom Ball": {
+"d": "A joke rod whose tagline asks whether this could ever be a smart idea.",
+"h": "Unlocked after an absurd number of explosion deaths.",
+"p": [
+"50% chance of the Exploded mutation",
+"While catching an Exploded fish: +100% progress speed"
+]
+},
+"Luminescent Oath": {
+"d": "A blade made from the Luminescent Cavern's crystals, with a sealed power that the text says cannot fully wake yet.",
+"h": "Buy it in the Luminescent Cavern once the bestiary is complete and you reach Level 500.",
+"p": [
+"15% chance of the Luminescent mutation",
+"5% chance of slashes that add 1% progress, with no stun, every 0.25 seconds",
+"During a Perfect Catch the control bar slowly shrinks",
+"During a Perfect Catch forced progress speed rises by 2% every second"
+]
+},
+"Evil Pitchfork": {
+"d": "A cursed trident that gambles with luck: 50% chance to win 5× the fish's base value (with occasional losses), and a 25% chance to call up Poseidon's shade for the Siren's Spite mutation and a big weight boost.",
+"h": "Craft it at Level 666 once the Crimson King has given you his reward.",
+"p": [
+"25% chance of Siren's Spite",
+"20% chance of Evil",
+"50% chance to gain 500% of the fish's base value",
+"30% chance to lose 500% of the fish's base value",
+"Siren's Spite fish weigh 2–3× more"
+]
+},
+"Ruinous Oath": {
+"d": "A crimson counterpart to the Luminescent Oath, a blade whose power is unrestrained.",
+"h": "Buy it in the Crimson Cavern once the Shiny/Sparkling bestiary is finished and you reach Level 750.",
+"p": [
+"5% chance of slashes that add 2% progress with no stun every 0.25 seconds, and the odds rise 8% each second",
+"During a Perfect Catch the control bar slowly shrinks",
+"During a Perfect Catch forced progress speed rises by 5% every second",
+"During a Perfect Catch: 100% chance of the Mastered mutation"
+]
+},
+"Scarlet Spincaster Rod": {
+"d": "A red, ominous rod with a 30% chance of the Crimson mutation.",
+"h": "Buy it in the Crimson Cavern.",
+"p": [
+"30% chance of the Crimson mutation"
+]
+},
+"Cerulean Fang Rod": {
+"d": "A fast, precise blue rod whose fang strikes land quickly and repeatedly.",
+"h": "Buy it in the Luminescent Cavern at Level 400 during Starfall weather.",
+"p": [
+"15% chance of the Nova mutation",
+"15% faster progress"
+]
+},
+"Wicked Fang Rod": {
+"d": "A slow but heavy-hitting rod whose strikes bite deep.",
+"h": "Buy it in the Crimson Cavern at Level 300 during Eclipse weather.",
+"p": [
+"30% chance of the Solarblaze mutation",
+"20% faster progress"
+]
+},
+"Wind Elemental": {
+"d": "A wind-themed rod; its tagline wishes you slashes in every color of the wind.",
+"h": "Handed out by the Wind Master.",
+"p": null
+},
+"Elder Mossripper": {
+"d": "A jungle rod whose fangs push fish weight up sharply. It can add Shrouded and Mossy, and a Mossjaw lurks nearby.",
+"h": "Craft it at Level 350 once you have caught the temple's beasts.",
+"p": [
+"45% more fish weight",
+"20% chance of Shrouded",
+"30% faster progress"
+]
+},
+"Toxic Spire Rod": {
+"d": "A poison rod that slows the fish as it struggles. A toxic strike (15% chance) fully paralyzes it for 70% faster progress, and the rod adds 20% progress speed.",
+"h": "Craft it at Level 90 once you have beaten the rising toxic water puzzle inside the forgotten temple.",
+"p": [
+"20% faster progress"
+]
+},
+"Vineweaver Rod": {
+"d": "A vine rod that pins the fish for the last 30% of the catch, with a 30% chance of the Vined mutation and +10% forced progress speed.",
+"h": "Craft it at Level 70 once you have cleared the vine puzzle inside the forgotten temple.",
+"p": [
+"30% chance of the Vined mutation",
+"10% more forced progress speed",
+"10% faster progress",
+"The fish freezes once progress passes 70%"
+]
+},
+"Cinder Block Rod": {
+"d": "It looks a bit heavy.",
+"h": "Buy it on the Oil Rig.",
+"p": [
+"70% chance of the Cement mutation",
+"Progress speed is always set to −85%"
+]
+},
+"Random Rod": {
+"d": "The game gives it no real description, only a question mark.",
+"h": "Offered by the Daily Shopkeeper, or it can be found by chance around the sea.",
+"p": [
+"50% chance to double the final weight",
+"50% chance to halve the final weight",
+"50% chance of the Jackpot mutation",
+"50% chance of the Unlucky mutation",
+"Each cast randomizes Resilience between −80% and +80%",
+"Each cast randomizes Control between −0.3 and +0.3",
+"Each cast randomizes progress speed between −77% and +100%"
+]
+},
+"Nates Blade": {
+"d": "A sword belonging to Nate the human, built by his father from Kee-Oth's blood, and written as a dedication to @Woozynate.",
+"h": "Handed out through Nate's quest.",
+"p": [
+"100% more fish weight",
+"33% chance of Lumpy",
+"33% chance of Rockstar",
+"33% chance of Bubblegum",
+"50% faster progress"
+]
+},
+"Fabulous Rod": {
+"d": "An over-the-top glamorous rod, written as a dedication to @GreenResolve.",
+"h": "Handed out by the Fabulous Deity.",
+"p": [
+"25% more fish weight",
+"Every 3 slashes: +0.2 Control and +200% forced progress speed, fading out over 3 seconds"
+]
+},
+"Nico's Yarncaster": {
+"d": "A cat companion that quietly snags bonus fish while you aren't watching, stronger with the clownfish cat toy.",
+"h": "Handed out in the Underground Music Venue.",
+"p": [
+"30% chance of Skrunkly",
+"With the Clownfish Cat Toy equipped: 30% chance of Nico's Nyantics",
+"Every 60 seconds while idle, a 33% chance that Nico the cat delivers a Nico's Nyantics fish sized at its base weight plus minimum weight, with a 5% chance of Exotic"
+]
+},
+"Lucid Rod": {
+"d": "A dream-themed rod that gives Lucid and sometimes duplicates a catch, mostly under clear skies.",
+"h": "Craft it at Level 50 once you have completed Tessael's request.",
+"p": [
+"20% chance of Lucid",
+"10% faster progress",
+"In Clear weather, 30% chance to triplicate a Lucid catch"
+]
+},
+"Eidolon Rod": {
+"d": "A phantom rod that speeds progress, draws the Phantom mutation and helps you finish the catch as the screen fades.",
+"h": "Buy it at The Sanctum (Level 350+).",
+"p": [
+"35% chance of Phantom",
+"40% faster progress",
+"After 70% progress, Control is set to 0.7"
+]
+},
+"Dreambreaker": {
+"d": "A night-fishing specialist: stronger surges and bigger fish after dark, offset by slower progress and erratic control.",
+"h": "Handed out by The Restless One.",
+"p": [
+"15% faster progress",
+"By day: −50% fish weight and 25% chance of Distraught",
+"By night: +50% fish weight, 35% chance of Distraught and −15% forced progress speed",
+"By night, 33% chance every 0.25 seconds of a slash that adds 5% progress and stuns the fish for 0.05 seconds"
+]
+},
+"Merlin's Staff": {
+"d": "A wizard staff that traps unsuspecting fish between dimensions using Merlin's rift magic.",
+"h": "Handed out by Merlin himself.",
+"p": [
+"While the fish is inside the bar, Control slowly drops to −0.2",
+"Once Control hits −0.2 you gain +30% progress (the threshold ignores other Control-changing enchants and abilities)",
+"Then Control resets to its normal value and the ability goes on cooldown"
+]
+},
+"Blade Of Glorp": {
+"d": "A blade-and-UFO companion that fires lasers (too hot to touch), written as a dedication to @uhvanni.",
+"h": null,
+"p": [
+"A laser strikes with a 20% chance every 2 seconds, after 2 warning pulses",
+"During the warning: −30% fish movement speed",
+"On strike: −66% Control for 0.3 seconds",
+"On strike: progress change rate set to 0.25% per frame, fading over 2.5 seconds",
+"If the fish stays in the bar for the 0.3 seconds, +10% progress"
+]
+},
+"Boreal Rod": {
+"d": "A pine-wood rod that adds a slow, creeping cold to the fish it catches.",
+"h": null,
+"p": null
+},
+"Cryolash": {
+"d": "A cryogenic rod that throws icicle spears at the hooked fish, trading stability for large bursts of progress.",
+"h": "Buy it at Boreal Pines once the bestiary is complete and hitting Level 650.",
+"p": [
+"Every 2–3 seconds icicles fall for +15% progress"
+]
+},
+"Tidemourner": {
+"d": "A heavy tide-forged hammer rod whose perfect strikes ring out like a bell.",
+"h": "Craft it at the Ancient Archives (Level 200) with a key component found in Tidefall.",
+"p": [
+"Starts the minigame with a head start of up to 25% progress, bigger for stronger casts",
+"A Perfect Cast stuns the fish for 5 seconds half of the time",
+"If the fish stays on the bar for 5 seconds, a hammer slams down and stuns it for 2 seconds"
+]
+},
+"Anchor n' Chain": {
+"d": "A rusty, chained anchor that reliably brings multiple fish per catch, though its weight slows reeling.",
+"h": "Craft it at the Ancient Archives (Level 25) using an anchor plus some scrap.",
+"p": [
+"10% chance of the Rusty mutation",
+"−10% progress speed",
+"Each catch gives you 2 different fish from the current pool"
+]
+},
+"Fallen Rod": {
+"d": "A bone-covered rod that gets stronger the deeper in the ocean you take it.",
+"h": null,
+"p": [
+"−25% fish weight"
+]
+},
+"Dead Man's Rod": {
+"d": "A developer rod possessed by Davy Jones's soul, created for @Johnny_D3pp.",
+"h": "Craft it at the Ancient Archives (Level 1000) from components that mostly come out of chests.",
+"p": [
+"20% chance of Sunken",
+"Catching a Wrath fish charges the Poseidon's Blessing meter by 25%",
+"While catching an Atlantean fish: 25% chance per fish movement of a slash for +6% progress that stuns the fish for 0.35 seconds",
+"Catching a Sunken fish: 20% chance of a Treasure Map, and if you already hold the maximum number of maps it reveals one instead"
+]
+},
+"Coral Rod": {
+"d": "A living reef rod with a 50% chance of the Coral mutation.",
+"h": "Buy it in the Coral Bastion once the bestiary reaches 50%.",
+"p": [
+"50% chance of the Coral mutation",
+"10% faster progress"
+]
+},
+"Requiem": {
+"d": "A solemn staff: careful, well-timed inputs are rewarded, while careless ones risk destroying the reel.",
+"h": "Craft it at the Ancient Archives (Level 1000) from essences and a core the Magical Diver gives you.",
+"p": [
+"While fishing, each start and end of an input with the fish on the bar gives +5% progress; pressing and releasing too fast snaps the reel",
+"Against a progress-locked fish at −50% forced progress speed or lower, it raises the click threshold"
+]
+},
+"Thalassar's Ruin": {
+"d": "A collapse-themed trident that strikes in violent bursts and drags up forgotten fish from the murk.",
+"h": "Buy it close to the underwater cave in Tidefall; it belongs to Thalassar's Secret.",
+"p": [
+"−25% progress speed",
+"30% chance of Ocean's Ruin (only from the fishing minigame, not from passives that grant extra fish)"
+]
+},
+"Dave Rod": {
+"d": "A shouted plea for the Dave Rod.",
+"h": "The clue is a chant of BOULDER.",
+"p": [
+"−51% forced progress speed",
+"100% chance to reel in a Rock",
+"100% chance to gift the fish to other players in the server"
+]
+},
+"Brine-Infused Rod": {
+"d": "A secret rod designed by a Brine Pool researcher who later disappeared; 50% chance of the Brined mutation.",
+"h": "Buy it high up around the Brine Pool, a spot that is very hard to get to.",
+"p": [
+"50% chance of the Brined mutation"
+]
+},
+"Masterline Rod": {
+"d": "The reward for completing everything: a masterpiece rod for the most dedicated players.",
+"h": "Unlocked by completing both the whole Fisch Bestiary and the Rod Journal.",
+"p": [
+"50% faster progress",
+"25% more forced progress speed"
+]
+},
+"Daybreaker Rod": {
+"d": "A sun rod that thrives in hot places and gets stronger as the day brightens.",
+"h": "Buy it in the town at the middle of Scoria Reach.",
+"p": [
+"Blazing while fishing in a high-temperature area: doubles stats and the chance of Solar",
+"25% chance of Solar",
+"15% faster progress",
+"During the day: 50% chance of Solar"
+]
+},
+"Igneous Rupturer": {
+"d": "A volcano-forged blade whose hits throw molten spires and sometimes brand fish as Igneous.",
+"h": "Buy it in the Volcanic Depths once the bestiary is complete and hitting Level 500.",
+"p": [
+"Spawns 4 rocks while fishing, each giving +12% progress when hit"
+]
+},
+"Pinion's Aria": {
+"d": "A music-themed rod whose tagline asks everyone to resonate again together.",
+"h": "Handed out in the Underground Music Venue.",
+"p": [
+"42% chance of Harmonized",
+"+14.2% chance of Shiny",
+"15% faster progress and 7% more forced progress speed",
+"+10% starting progress",
+"Control boosts from outside sources are halved",
+"+100% fishing bar movement speed",
+"Notes fall across the bar, every 2 seconds and speeding up to every second; catching one gives +0.025 Control (up to +0.2), +3% progress, +5% progress speed, −2.5% progress loss speed and −10% fish movement speed",
+"Missing a note or triggering a slash costs −15% Control, −10% progress and −10% progress speed, and adds +10% progress loss speed and +50% fish movement speed",
+"After 7 notes in a row you enter Resonance: the fish follows the bar and fish abilities are disabled for a while, and every second Control drops by 0.075 (down to −0.2) while forced progress speed rises 1%; missing a note ends Resonance and resets Control"
+]
+},
+"Tranquility Rod": {
+"d": "A calm, flute-like rod that releases musical notes on each catch, with a 15% chance of the Spirit mutation.",
+"h": null,
+"p": [
+"15% chance of the Spirit mutation",
+"Replaces the normal reeling minigame with a 4-lane vertical rhythm game where you gain progress by hitting notes on time",
+"About 1% of the time a special chart appears, with fixed note patterns and tighter hit windows"
+]
+},
+"Verdant Oath": {
+"d": "A blade that grows out of old roots and hallowed ground, carrying the calm will of the wilderness and a living power sworn to the forest forever.",
+"h": "Buy it in a hidden spot once every bestiary beneath the Lost Jungle is done and you reach Level 1000.",
+"p": [
+"35% faster progress",
+"15% more forced progress speed",
+"40% chance of Blossomed",
+"During a Perfect Catch: 100% chance of Verdant",
+"At the start of the minigame the bar splits in half and a green bar appears in the middle; keeping the fish in the green bar earns progress as normal",
+"The green bar starts at −0.1 Control and slowly grows to a maximum of 0.3 Control",
+"Resilience is lowered according to the bar's size, down to 0.1×",
+"If the fish touches the brown sides of the green bar you immediately lose 20% progress"
+]
+},
+"Bloomspire": {
+"d": "A flower-vine rod whose abilities depend on which blossoms are attached, so it never plays the same way twice.",
+"h": "Grown from a seed that a Flower Guardian has blessed.",
+"p": [
+"Lets you unlock unique Bloomspire variants"
+]
+},
+"Decayed Rod": {
+"d": "Built from the Toxic Grove's rotting remains; half of your catches decay.",
+"h": null,
+"p": [
+"+40% fish weight",
+"50% chance of Decayed",
+"10% chance of Withered",
+"−5% progress speed"
+]
+},
+"Sweet-Stinger": {
+"d": "Only skilled beekeepers can wield it, and bees befriend whoever holds it.",
+"h": "Buy it in the Nectar Den once the bestiary is complete.",
+"p": [
+"30% chance of Honey",
+"Every 45–90 seconds, bees give you a Comb Cluster, 3–5 Nectar and 1 minute of Pollinated"
+]
+},
+"Plaguereaver": {
+"d": null,
+"h": "Handed out by the Plagued Reaper.",
+"p": [
+"+40% progress at the start of the minigame",
+"75% faster progress",
+"2% chance per fish movement of a slash for +20% progress that stuns the fish for 5 seconds",
+"15% chance of Plagued"
+]
+},
+"Toxinburst Rod": {
+"d": "A rod made from swollen mushrooms in the corrupted grove, which leaks unstable spores and seems ready to burst.",
+"h": "Craft it at the Ancient Archives at Level 150 from parts found in the Toxic Grove.",
+"p": [
+"Every 1–2 seconds a poison burst adds +4% progress",
+"After a catch you get the Propagation effect for 1 minute",
+"While it is active, each catch adds 20 seconds and raises Propagation by 1 tier"
+]
+},
+"Gardenkeeper Rod": {
+"d": "A Living Garden relic: a vine-wrapped frame with swaying petals, and a 25% chance of the Floral mutation on caught fish.",
+"h": "Craft it at the Ancient Archives at Level 150 from flowers found in the Living Garden.",
+"p": [
+"25% chance of Floral",
+"Stuns the fish for 2.5 seconds with a 15% chance every 0.8 seconds",
+"Freezes the fish fully once progress reaches 65%"
+]
+},
+"Bloomspire: Twisted Toxins": {
+"d": "A Bloomspire variant fueled by the Toxic Lotus, in which slashes make the fish tire faster.",
+"h": "Unlocked by taking on the energy of a Toxic Lotus.",
+"p": [
+"−20% fish weight",
+"10% chance of Poisoned",
+"40% chance of Tainted",
+"Slashes from other passives give you forced progress speed worth 10% of the slash's damage"
+]
+},
+"Bloomspire: Blooming Splendor": {
+"d": null,
+"h": "Unlocked by taking on the energy of a Living Lotus.",
+"p": [
+"+25% fish weight",
+"50% chance of Vitalic"
+]
+},
+"Splitbranch Twig": {
+"d": "A fragile twig that lures in a pair of fish at once, but something lurking in the dark keeps wanting extra.",
+"h": "Sold under a tree after catching 5 fish perfectly at night.",
+"p": [
+"35% chance of Rotting"
+]
+},
+"Spirit of the Forest": {
+"d": "A forest-bound rod that grows far stronger as it learns the seasons.",
+"h": "Handed out by Thalor Virewood.",
+"p": [
+"5% chance of Forest Spirit",
+"On 5% of catches, a Spirit that matches the current season levels up (at night each Spirit instead has a 50% chance to level the Nightly Spirit, if not maxed)",
+"Per level: Winter +2 Resilience (max +30), Spring +4 Lure Speed (max +60), Summer +5 Luck (max +150), Autumn +0.005 Control (max +0.15), Night +5 progress speed (max +50)",
+"With every spirit maxed: +10% chance of Forest Spirit, 60% chance of slashes that add 1% progress every 0.3 seconds, and +50% chance of appraisable mutations"
+]
+},
+"Bellona's Waraxe": {
+"d": "A war axe that attacks the catch continuously, turning a catch into a clash of blades.",
+"h": "Handed out by Bellona's Royal Guards.",
+"p": [
+"20% chance of Bellona's Fury",
+"30% chance per fish movement of a slash for +10% progress that stuns the fish for 0.35 seconds"
+]
+},
+"Apollo's Sunshot": {
+"d": "A radiant bow that rewards accuracy; each cast stores sunlight and releases it as fiery shots that speed up progress.",
+"h": "Unlocked by solving Apollo's instrument puzzle and then passing a Solar Eclipse trial.",
+"p": [
+"A Charge Meter appears above the fishing bar and fills while you hold input",
+"Charge builds at 1.5× speed, and passively, during the day",
+"Charge builds at 0.5× speed at night",
+"At 100% charge, pressing input while the bar is over the fish adds +9% progress and gives a 40% chance to burn the fish and apply Sunlit",
+"Burned fish move 50% slower for 3 seconds"
+]
+},
+"Hades' Soul-Scythe": {
+"d": "A cursed scythe that stores soul energy from each catch and unleashes wisps and extra power once charged.",
+"h": "Unlocked by offering Wisps and following the hidden route through the Underworld.",
+"p": [
+"10% chance of +100% progress at the start of the minigame (does not trigger on a Styx Angler)",
+"+25% fish weight",
+"40% chance of Soultouched",
+"Curse Meter: +6% per perfect cast, +5% per catch, +10% per perfect catch, −10% per snapped reel",
+"When the meter is full: 100% chance of Hades' Curse, −50% Resilience and +50% fish weight",
+"Every few seconds a flurry of 4–10 Wisps swarms the fish over 1.5 seconds; higher Resilience makes the flurries come more often",
+"Each wisp adds 4% progress by day and 6% by night"
+]
+},
+"Zeus's Thundermaul": {
+"d": "A lightning hammer that fully charges every 2 minutes so a perfect cast can electrify the water, with passive bolts that add progress (doubled in rain).",
+"h": "Unlocked by finishing the Zeus section of the Wrath of Olympus event.",
+"p": [
+"10% chance of Zeus's Storm",
+"Outside Rain and Stormy weather: lightning every 3 seconds adds +2% progress",
+"In Rain or Stormy weather: lightning every 3 seconds adds +4% progress, plus +20% chance of Zeus's Storm",
+"+15% progress at the start of the minigame",
+"After a Perfect Cast, +50% progress at the start instead"
+]
+},
+"Olympian Godbreaker": {
+"d": "An endgame rod that bends gravity, brings cosmic effects and pulls prey in toward capture.",
+"h": null,
+"p": [
+"30% chance of Gravitas",
+"30% chance of Cragged",
+"35% faster progress",
+"50% chance every 1.25 seconds to pull the fish toward the bar, adding +3% progress if the fish is inside it",
+"30% chance to trigger Starcaller Cry: −0.15 Control and +5 Disturbance for the next 3 catches",
+"Starcaller Cry summons a Black Hole that grants 2–5 fish of equal or lower rarity (70% Cragged, 30% Gravitas); failing a Perfect Catch cancels it",
+"A Gravitas fish hooked during Starcaller Cry triggers Collapsing Gravity: final weight ×1.981",
+"5% chance to summon a Meteor Shower of 12 meteors, each adding +6% progress; the chance rises 5% per catch and resets after a summon",
+"Against a progress-locked fish below 0% forced progress speed: progress speed is set to −75%, the pull adds +3% (or +9% when the fish is inside the bar), slashes give half progress and do not stun, and Meteor Shower cannot be summoned"
+]
+},
+"Poseidon's Lance": {
+"d": "A tide-controlling lance that calls waves and heavy pressure down on the fish, locking even large fish in place.",
+"h": "Earned by making offerings while a Storm Flood is active.",
+"p": [
+"Each second the fish is in the highlighted middle of the bar, 35% chance to impale it, stunning it for 3 seconds and adding +2% progress",
+"Every 3–10 seconds a huge wave hits the fish for +22% progress",
+"In Rain the wave interval drops to 2–6.6 seconds, with +5% chance of Tidal Surge and +10% fish weight",
+"In Stormy weather the interval drops to 1–3.3 seconds, with +15% chance of Tidal Surge and +10% fish weight",
+"Can be switched into a spear with the Q key on PC or the matching controller button"
+]
+},
+"Moonlit Rod": {
+"d": "A moon-themed rod that powers up at night, and stays at full power throughout Moonlit Mirages.",
+"h": "The Rod Dealer sells it.",
+"p": [
+"After 10 catches at night, the Moonlit Blessing lasts 2 minutes: +25% progress speed, +75% Luck, 100% chance of Lunar",
+"In a Moonlit Mirage the blessing grows: progress speed +50%, Luck +150%, fish weight +25% and Lunar guaranteed"
+]
+},
+"Shady Rod": {
+"d": "A sketchy-looking rod that works best in the dark and occasionally pulls up dubious catches.",
+"h": "The Rod Dealer sells it.",
+"p": [
+"35% chance of Shady",
+"20% faster progress"
+]
+},
+"Crew Rod": {
+"d": "A crew-themed rod with a tagline about the people you meet on the way.",
+"h": "Sold in The Crew House.",
+"p": [
+"20% faster progress",
+"10% more forced progress speed",
+"5% more true progress speed",
+"While catching a Secret fish: +0.1 Control, +20% progress speed and +10% forced progress speed"
+]
+},
+"Marrow Rod": {
+"d": "A desert rod that is strongest among the dunes.",
+"h": "Craft it on Ancient Isle from Drylands ingredients.",
+"p": [
+"Stats are multiplied by 2.5 in the Drylands (not Bait, Time, Weather or Season effectiveness, Starting Progress or Shake button size)",
+"35% chance of Marrow",
+"Control is capped at 0.4"
+]
+},
+"Terrotrapper": {
+"d": "A rod made from the Drylands' top predator that draws on the desert's power for every catch.",
+"h": "Craft it on Ancient Isle from Drylands ingredients.",
+"p": [
+"40% chance of Terro",
+"Every 10–20 seconds a slash for +10–15% progress",
+"20% faster progress",
+"Perfect Catches give a 1.5× weight boost"
+]
+},
+"Crowbar": {
+"d": "A stand-in for a metal pipe sound effect.",
+"h": "Found at The Laboratory.",
+"p": [
+"40% faster progress",
+"50% chance of Contraband",
+"10% chance of Counterfeit",
+"A big crowbar hits the fish 3 times for 5%, 5% and 15% progress (25% total)",
+"Every 3 catches it tries to duplicate a fish from a nearby player with the Counterfeit mutation: that player must catch a fish within 32 studs during a 10-second window, only 1 fish is copied per attempt, and if none is copied the ability resets with no fish gained"
+]
+},
+"Luminous Rod": {
+"d": "Dr. Vane's preferred rod, glowing to draw deep-sea night creatures up from the trenches.",
+"h": "Dr. Vane hands it over late in his questline.",
+"p": [
+"10% chance of Bioluminescent",
+"30% chance of Luminous",
+"10% faster progress",
+"At night: +30% progress speed"
+]
+},
+"Titanium Rod": {
+"d": "A sleek, minimalist titanium rod with very high strength.",
+"h": "Craft it at the Ancient Archives from assorted Titanium components.",
+"p": [
+"75% chance of Silver",
+"25% chance of Titanium",
+"While the fish is in the bar, every 0.5 seconds a 35% chance to slash for 5% progress and stun the fish for 0.15 seconds",
+"30% faster progress"
+]
+},
+"Scalding Hook": {
+"d": "A heat-core rod from the Vesper of the Deep that scorches catches with boiling water.",
+"h": "The final reward of the Vesper of the Deep questline.",
+"p": [
+"+1.7% chance of Scalded for every 1% of forced progress speed",
+"+0.5% chance of Sparkling for every 1% of forced progress speed",
+"20% faster progress",
+"Forced progress speed rises 6% per second while the fish is in the bar (cap +35%) and falls 6% per second while it is outside",
+"15–30 seconds after a catch you get an Ashen Fortune fish from the current pool, with a 50% chance of one more",
+"Each Scalded fish you catch shortens the extra-catch timer by 5 seconds"
+]
+},
+"Cusk Purger": {
+"d": "A rod strung with Monstrous Cusk teeth that creates a vacuum to pull deep-sea predators to your line.",
+"h": "Craft it from items the Monstrous Cusk drops, along with other materials.",
+"p": [
+"+15% fish weight",
+"50% chance of Monstrous",
+"While the fish is inside the bar, every 0.45 seconds a 35% chance to slash for 5% progress",
+"+5% forced progress speed",
+"35% faster progress",
+"Every 6–12 seconds the fish follows the bar for 0.9 seconds",
+"Against a progress-locked fish, Monster Hunter activates (not on Special rarity fish): 100% chance of Monstrous and final weight ×1.35"
+]
+},
+"Halibut Harpoon": {
+"d": "A memorial entry for TotalBiscuit with a credits list for the people who built the rod (music, textures, programming, model, VFX, UI).",
+"h": null,
+"p": [
+"+20% fish weight",
+"20% chance each of Bathyal, Thalassic and Hadal",
+"10% chance, on a Perfect Catch, for Hadal to overwrite the current mutation (it respects priority and value, so it can't replace a higher-priority or higher-value mutation)",
+"When you reel in a fish, 15–35 harpoons home in on a random marked spot in the minigame; a harpoon only lands when both the fish and the marked spot are inside the control bar",
+"Each landed harpoon adds +1% progress, landing 15 multiplies final weight ×1.7, and each has a base 5% chance to crit for another +1%",
+"Against progress-locked fish, harpoons only fire after the bait's harpoon interval",
+"Every 5 seconds another volley of 15–35 harpoons comes in, and on 1% of catches only 1 harpoon is fired",
+"Bait rarity adds bonuses: Trash/Common shoots confetti, Uncommon sets the minimum harpoon count to 25, Unusual +5% chance of Shiny/Sparkling, Rare ×1.25 weight, Legendary +10% chance of Royal, Mythical +15% chance to duplicate the catch with Bathyal, Exotic/Secret +1% extra progress per landed harpoon on progress-locked fish",
+"Bait rarity also scales harpoon crit chance, minimum count, progress and interval",
+"10% chance of Bait Preservation"
+]
+},
+"Scavenger Rod": {
+"d": "A treasure-hunting rod built around rare finds.",
+"h": null,
+"p": [
+"3× chance of Rare Finds"
+]
+},
+"Meteoric Rod": {
+"d": "A promise to tap the real strength of meteors.",
+"h": null,
+"p": null
+},
+"Rod of the Singularity": {
+"d": "Two worlds colliding.",
+"h": null,
+"p": [
+"While the fish is inside the control bar: +1% forced progress speed per second, and fishing bar movement speed drops by 90%"
+]
+},
+"Stellarwave Melody": {
+"d": "Stars, constellations and zodiacs circling endlessly, with a credits line for the team behind its concept, VFX and animation.",
+"h": null,
+"p": [
+"Each catch activates the Zodiac Wheel, showing 12 zodiac signs above and on the fishing bar",
+"Activating the 12th sign grants the Stellar status effect for 2 minutes",
+"24% faster progress"
+]
+},
+"Breeze Caster": {
+"d": "Wind helps haul the catch in, pulling it your way while the line shakes throughout.",
+"h": "Handed out by Aero at Skycrest.",
+"p": [
+"+80% fishing bar movement speed",
+"The fish always drifts slowly toward the bar",
+"The minigame shakes constantly"
+]
+},
+"Abaia's Spite": {
+"d": "A rod where the creature Abaia fights alongside you, biting your hooked fish and keeping the remainder for later.",
+"h": "Craft it from the drops Abaia leaves behind.",
+"p": [
+"25% chance of Abaia's Spite",
+"On a Perfect Catch, 25% chance for Abaia's Spite to overwrite the current mutation (respecting priority and value)",
+"Squall: 30% chance at the start of the minigame of +60% progress over 1.5 seconds",
+"Chomp: a bite for +10% progress every 5–8 seconds, rising to +15% in Tropical Squall and +25% in Raging Squall"
+]
+},
+"Artisan Rod": {
+"d": "A craftsman's rod that wears down the fish with a regular beat of small cuts.",
+"h": "Sold by Kaito at Skycrest.",
+"p": [
+"25% chance of Kaito's Blessing",
+"Every 0.8 seconds, a 50% chance to slash for +2% progress"
+]
+},
+"Ancient Idol Rod": {
+"d": "Carved from a fallen idol; its stone keeps judging your catch and either rewards or curses it.",
+"h": "Made for you by Forgemaster Torin in Skycrest.",
+"p": [
+"A Petrification Bar sits above the fishing bar during the minigame",
+"Every 2–4 seconds there's a 50% chance of switching into one state: Idol's Judgment 50%, Idol's Curse 25% or Golden Blessing 25%",
+"The minigame starts in Idol's Judgment, which changes nothing",
+"Idol's Curse (3.25 seconds): 0.5× Control, 1.55× fish movement speed, reversed progress; 3% of the progress lost goes into the Petrification Bar, and progress gained during it does not fill the bar",
+"Golden Blessing (3.25 seconds): 0.65× Control, 12× progress gain, 0.8× fish movement speed; keeping the fish over the bar fills the Petrification Bar, 3% of the progress gained goes into it, and the Petrification stays after the blessing ends",
+"Up to 60% chance of Idol's Spirit, scaling with the Petrification Bar",
+"When the bar fills, Control is set to 1.0 and Petrified is applied"
+]
+},
+"Chasm-Stalker": {
+"d": "A trench rod that ties your line to the deep and builds a whirlpool with every steady pull, trapping fish that bite.",
+"h": null,
+"p": [
+"Per Perfect Catch streak: +8% chance of Myriapodic (max +40%)",
+"Per Perfect Catch streak: ×1.06 final fish weight (max ×1.30)"
+]
+},
+"Black Fairy": {
+"d": "A short, nature-themed tagline.",
+"h": "Handed out by Draven.",
+"p": [
+"30% chance of Guiltbound",
+"25% chance of Otherworldly",
+"20% chance of Purgatorial"
+]
+},
+"Xorcist": {
+"d": "A static-building rod: static rises as the fish struggles, slashes in an X when full, and a right click converts static into a stronger slash.",
+"h": "Handed out by Ken Carson.",
+"p": null
+},
+"Oppressor": {
+"d": "A chaos-and-precision rod with a music credit to DM Dokuro.",
+"h": "Handed out by Tormentor.",
+"p": [
+"If you catch a fish without missing any parries: 40% chance of Suppression, 25% chance of Despotism, 20% chance of Oppressed",
+"At the start of the minigame a projectile flies to a random spot for +25% progress"
+]
+},
+"D.R.E.D.": {
+"d": "The Dimensional Retrieval & Extraction Device, a gadget rod for players who like pushing tech and fishing to their limits.",
+"h": null,
+"p": [
+"25% chance of Reality-Torn"
+]
+},
+"Record Breaker": {
+"d": "A vinyl-themed rod: match the notch on the spinning record to charge and enter Locked In, which buffs you and nearby anglers.",
+"h": "Handed out by Tryce.",
+"p": [
+"50% chance of Rewind",
+"27% chance of Wired",
+"A check starts 1.5 seconds into the minigame and you interact with it by pressing the prompt key: up to 7 Flowstate Energy can build, a Crit! gives +2 Flowstate Energy and +15% progress, and the energy carries over between catches",
+"While Locked In, every 4th check is a Rest where check speed is halved for 2 checks, and missing 3 checks returns you to normal"
+]
+},
+"Hammyshork": {
+"d": "A shark emoji stands in for a description.",
+"h": "Handed out by Hammi.",
+"p": [
+"35% chance of Feeding Frenzy"
+]
+},
+"Fangsplitter": {
+"d": "A bat emoji stands in for a description.",
+"h": null,
+"p": null
+},
+"Soulseamed Felina": {
+"d": "A companion-themed rod whose text welcomes a once-lonely friend.",
+"h": "Handed out by Felina.",
+"p": null
+}
+}

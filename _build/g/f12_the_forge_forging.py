@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-forging-guide", order=12, kw="forge in the forge",
  title="How to Forge in The Forge: Masterwork and Best Katana",
  h1="How to Forge in The Forge: Better Quality, Masterwork and the Best Katana",
- desc="How to forge in The Forge for better results: ore counts, Lock Forge, molds, the Masterwork glitch from Fridge's Short, and the full recipe for the best katana.",
+ desc="How to forge better gear in The Forge: ore counts, Lock Forge, molds, Fridge's Masterwork glitch and the full recipe for the best katana. Read the guide!",
  kw2=["the forge masterwork","the forge best katana","the forge perfect forge","the forge lock forge","the forge weapon recipes"],
  related=["the-forge-armor-guide","the-forge-runes-guide","the-forge-heavenly-pickaxe","the-forge-volcanic-depths"],
  ids=["SCgecwSY5yY","UR3EydGUBWo"],

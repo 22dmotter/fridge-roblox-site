@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-archangel-race", order=5, kw="archangel race",
  title="How to Get Archangel Race in The Forge (Odds & Traits)",
  h1="How to Get the Archangel Race in The Forge: Odds, Traits and Free Rolls",
- desc="How to get the Archangel race in The Forge: the 0.1% Relic odds, every Archangel trait, how many rerolls you really need, and how to roll it with free codes.",
+ desc="How to get the Archangel race in The Forge: the 0.1% Relic odds, every trait, how many rerolls you need and rolling it with free codes. Read the guide!",
  kw2=["the forge archangel","archangel the forge roblox","the forge relic race","how to get archangel for free the forge","the forge kitsune race"],
  related=["the-forge-race-reroll-guide","the-forge-races-guide","the-forge-codes","the-forge-combat-guide"],
  ids=["CLd2VbIK8M0","Lz10mlEkm_0"],
@@ -17,11 +17,11 @@ G = F.make(slug="the-forge-archangel-race", order=5, kw="archangel race",
 <tr><td>45 (all current codes)</td><td>about 4.4%</td></tr><tr><td>100</td><td>about 9.5%</td></tr><tr><td>500</td><td>about 39%</td></tr><tr><td>1,000</td><td>about 63%</td></tr><tr><td>2,300</td><td>about 90%</td></tr></tbody></table></div>
 <p>So free codes alone give you a small shot. Most players will land a Legendary or Mythical long before a Relic.</p>"""),
  ("traits","What the Archangel Race Does","""<ul>
-<li><strong>Wings:</strong> -35% Dash Cooldown, +75% Dash Distance, +15% longer dash invincibility, +25% Movement Speed, +25% Jump Boost and +25% Stamina.</li>
+<li><strong>Wings:</strong> a 35% shorter dash cooldown, a 75% longer dash, 15% longer dash invincibility, plus 25% each to movement speed, jump boost and stamina.</li>
 <li><strong>Demonic Powers:</strong> +20% Attack Speed and +20% Physical Damage.</li>
 <li><strong>Mighty Clover:</strong> +30% Luck Boost, which helps with mining rare ores.</li>
 <li><strong>Trial of Judgement:</strong> a 50% chance when dashing to create a Holy Circle that deals 45% of base weapon damage per second for 3 seconds (3-second cooldown).</li>
-<li><strong>Archangel's Smite:</strong> a 33% chance to call down 3 beams of light, each dealing 50% of base weapon damage (150% total, 10-second cooldown).</li>
+<li><strong>Archangel's Smite:</strong> 33% chance to drop 3 light beams, each worth 50% of base weapon damage (150% in all), with a 10-second cooldown.</li>
 <li><strong>Heaven's Invincibility:</strong> taking physical damage below 20% Health gives 10 seconds of invincibility and restores Health to 25% (5-minute cooldown).</li></ul>
 <p>It mixes the Angel's mobility and luck with the Demon's damage, which is why the Forge Wiki's guide names it the best race overall.</p>"""),
  ("alt","Good Races to Keep While You Roll","""<p>Don't throw away a strong race chasing a 1-in-1,000 roll. Angel (0.25%) already gives +30% Luck and Smite. Demon (0.25%) gives +20% Movement Speed, Attack Speed and Physical Damage. Golem and Dragonborn are solid Legendaries. Compare them all in our <a href="the-forge-races-guide.html">races guide</a>, and learn where to roll in the <a href="the-forge-race-reroll-guide.html">reroll guide</a>.</p>""")],

@@ -72,7 +72,7 @@ body="""
 faq=[
 ("Are there any Throw Food For Animals codes?","No. As of December 3, 2026, Throw Food For Animals has no confirmed working codes and no code redemption box."),
 ("Does Throw Food For Animals have a code box?","No. The official Roblox description does not mention one, and current trackers including RBX Radar (December 3, 2026) still report no codes."),
-("How do I redeem Throw Food For Animals codes?","You can't yet. There is no Codes button or redeem box in the game. When the developer adds one, we will publish the real in-game steps here."),
+("How do I redeem Throw Food For Animals codes?","Not yet. The game has no Codes button and no redeem field. When the developer adds one, we will publish the real in-game steps here."),
 ("Have any Throw Food For Animals codes expired?","No. Because no code has been released, there is no expired list either."),
 ("Where will new Throw Food For Animals codes be announced?","On the official Roblox game page and the developer's Goofy Chupacabra group. We will add a code only when the developer posts it or two independent sources confirm the same code and reward."),
 ("Did the November 14, 2026 update add codes?","A NEXT UPDATE! event was listed for November 14, 2026 at 14:00 UTC. We re-checked that day and again on December 3: no tracker reports a code and no redeem step has appeared."),

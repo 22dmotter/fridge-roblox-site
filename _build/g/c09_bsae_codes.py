@@ -24,7 +24,7 @@ body="""
 <h2 id="speed">Free +10,000 Speed</h2>
 <ol class="steps">
 <li>On the game's Roblox page, <strong>like</strong> the game (thumbs up) and <strong>favorite</strong> it (star).</li>
-<li>Join the game and go to the <strong>Free Rewards</strong> area to the right of the Trails Shop.</li>
+<li>Enter the game and head to the <strong>Free Rewards</strong> spot just right of the Trails Shop.</li>
 <li>Claim the <strong>+10,000 Speed</strong> reward.</li>
 </ol>
 
@@ -67,7 +67,7 @@ body="""
 faq=[
 ("Are there Break and Steal an Egg promo codes?","No. As of December 3, 2026, the game has no codes and no code redemption box."),
 ("How do I get the free Sabertooth Egg?","Join the ILGames x Eggs community, then open the Shop, go to Community Rewards, type your exact username and press Verify."),
-("How do I get free Speed in Break and Steal an Egg?","Like and favorite the game, then claim the +10,000 Speed reward at the Free Rewards area next to the Trails Shop."),
+("How do I get free Speed in Break and Steal an Egg?","Like and favorite the game, then collect the +10,000 Speed reward from the Free Rewards spot beside the Trails Shop."),
 ("Is Break and Steal an Egg the same as Steal an Egg?","No. They're separate games by different creators, and progress doesn't transfer."),
 ('What do you type in the Community Rewards box?',"Your exact Roblox username, after joining the ILGames x Eggs community. It verifies membership and gives the free Sabertooth Egg. Never type your password."),
 ('Is Break and Steal an Egg the same game as Steal an Egg?','No. They are separate games made by different creators, so progress, pets and rewards do not carry over between them.'),

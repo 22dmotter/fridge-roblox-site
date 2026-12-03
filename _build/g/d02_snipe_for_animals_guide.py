@@ -43,7 +43,7 @@ body="""
 <h2 id="start">Step 1: Fill Your Pen in the Starting Area</h2>
 <ol class="steps">
 <li>Follow the tutorial to your pen and walk down the shooting lane.</li>
-<li>Aim at an animal. The view zooms into a scope with <strong>SHOOT AN ANIMAL!</strong> across the top. Each animal shows its rarity above its head, so pick before you fire.</li>
+<li>Line up an animal. Your view switches to a scope with a <strong>SHOOT AN ANIMAL!</strong> banner on top, and a rarity tag floats over each animal so you can choose your target first.</li>
 <li>Hit it to catch it. The catch follows you back to base.</li>
 <li>Open <strong>My Animals</strong> and press <strong>Equip Best</strong> to put your highest earners on the plot.</li>
 <li>Repeat until every slot is earning. An empty slot earns nothing while you train.</li>

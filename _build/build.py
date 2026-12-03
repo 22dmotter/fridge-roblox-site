@@ -911,6 +911,7 @@ write("tag-the-forge.html", f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Forge Guides moved | Fridge</title>
+<meta name="description" content="This old Forge tag page moved to the Roblox Guides category, where every Forge walkthrough, quest guide and ore page is listed. Follow the link and browse them!">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="{BASE}tag-guides.html">
 <meta http-equiv="refresh" content="0;url=tag-guides.html">

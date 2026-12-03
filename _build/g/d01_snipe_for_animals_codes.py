@@ -20,7 +20,7 @@ sources=[
 ],
 howto=("How to redeem Snipe For Animals codes", [
     ("Launch the game", "Open Snipe For Animals by Marde Studios on Roblox.", "redeem"),
-    ("Open the Shop", "Press the Shop button on the left side of the screen.", "redeem"),
+    ("Open the Shop", "Tap the Shop button along the left edge of the screen.", "redeem"),
     ("Scroll to the code box", "Scroll to the bottom of the Shop window to the Enter code here box.", "redeem"),
     ("Paste the code", "Paste the code exactly as written. Codes are case-sensitive.", "redeem"),
     ("Press REDEEM", "Press the green REDEEM button. The boost timer starts right away.", "redeem"),
@@ -50,7 +50,7 @@ body="""
 <h2 id="redeem">How to Redeem Snipe For Animals Codes</h2>
 <ol class="steps">
 <li>Launch <strong>Snipe For Animals</strong> on Roblox.</li>
-<li>Press the <strong>Shop</strong> button on the left side of the screen.</li>
+<li>Tap the <strong>Shop</strong> button along the left edge of the screen.</li>
 <li>Scroll to the bottom of the Shop window to find the <strong>Enter code here</strong> box.</li>
 <li>Paste one code. Codes are case-sensitive, so copy them from the table above.</li>
 <li>Press the green <strong>REDEEM</strong> button. The boost starts immediately.</li>
@@ -95,8 +95,8 @@ body="""
 </ul>
 """,
 faq=[
-("What are the working Snipe For Animals codes?","As of December 3, 2026, two codes are confirmed by at least two sources: WINTERISCOMING (2x Money for 5 minutes) and R4NG3 (2x Training for 5 minutes)."),
-("How do you redeem codes in Snipe For Animals?","Press the Shop button on the left side of the screen, scroll to the bottom of the Shop window, paste the code into the Enter code here box and press the green REDEEM button."),
+("What are the working Snipe For Animals codes?","Two codes are backed by at least two sources as of December 3, 2026: WINTERISCOMING gives 2x Money for 5 minutes and R4NG3 gives 2x Training for 5 minutes."),
+("How do you redeem codes in Snipe For Animals?","Tap the Shop button along the left edge, scroll to the bottom of the Shop window, paste the code into the Enter code here box and press the green REDEEM button."),
 ("Does 100KCCU still work in Snipe For Animals?","It is disputed. Destructoid listed 100KCCU (1 Lucky Snipe) as active on December 3, 2026, while Beebom listed it as expired the same day."),
 ("When should I use the R4NG3 code?","Use it while standing at your training dummy, ready to shoot for the full 5 minutes. It doubles training, which raises your Range and unlocks new zones faster."),
 ("Are Snipe For Animals codes case-sensitive?","Yes. Copy and paste them exactly. R4NG3 uses the numbers 4 and 3."),

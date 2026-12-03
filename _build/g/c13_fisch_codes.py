@@ -20,7 +20,7 @@ sources=[
 ],
 howto=("How to redeem Fisch codes", [
     ("Launch Fisch", "Open the Fisch experience on Roblox.", "redeem"),
-    ("Open the Menu", "Press the Menu button at the top of the screen to open the settings.", "redeem"),
+    ("Open the Menu", "Tap the Menu button along the top of the screen to reach settings.", "redeem"),
     ("Find the Codes section", "Scroll to the bottom of the menu to find the Codes section.", "redeem"),
     ("Enter the code", "Click the Type Code Here box and enter the code with no trailing space.", "redeem"),
     ("Press Enter", "Press Enter to claim the reward. Codes are not case-sensitive.", "redeem"),
@@ -51,7 +51,7 @@ body="""
 <h2 id="redeem">How to Redeem Fisch Codes</h2>
 <ol class="steps">
 <li>Launch <strong>Fisch</strong> on Roblox.</li>
-<li>Press the <strong>Menu</strong> button at the top of the screen.</li>
+<li>Tap the <strong>Menu</strong> button along the top edge of the screen.</li>
 <li>Scroll all the way down to the <strong>Codes</strong> section.</li>
 <li>Click the <strong>Type Code Here</strong> box and enter the code.</li>
 <li>Press <strong>Enter</strong> to claim it.</li>

@@ -32,7 +32,7 @@ body="""
 
 <h2 id="steps">How to Change Your Roblox Username (Step by Step)</h2>
 <ol class="steps">
-<li><strong>Log in</strong> to your account. If you can't, <a href="recover-roblox-account.html">recover your account</a> first.</li>
+<li><strong>Sign in</strong> to the account you plan to rename. If sign-in fails, <a href="recover-roblox-account.html">recover your account</a> first.</li>
 <li><strong>Open Settings.</strong> Browser: the gear icon at the upper right. Mobile app: <strong>More (…)</strong>, then Settings.</li>
 <li><strong>Select Account Info.</strong></li>
 <li><strong>Select Change Username</strong> (the pencil icon).</li>
@@ -44,7 +44,7 @@ body="""
 <h2 id="rules">Roblox Username Rules</h2>
 <ul>
 <li>3 to 20 characters.</li>
-<li>Letters and numbers only (A–Z, 0–9), plus at most one underscore, and not at the start or end.</li>
+<li>Use only letters A–Z and digits 0–9; a single underscore is allowed, as long as it is neither the first nor the last character.</li>
 <li>No inappropriate words. All names go through Roblox's text filter.</li>
 <li>No personal info: no real names, phone numbers or addresses.</li>
 <li>You can't take a name another account owns, or swap names with your alt account.</li>
@@ -75,7 +75,7 @@ body="""
 <p>Many players keep a fun display name and a simple, permanent username, so they only ever pay once.</p>
 """,
 faq=[
-("How much does it cost to change your Roblox username?","1,000 Robux per change. Roblox's help page just says it requires Robux, so check the confirmation screen."),
+("What does a Roblox username change cost?","1,000 Robux per change. Roblox's help page just says it requires Robux, so check the confirmation screen."),
 ("How do I change my Roblox username?","Go to Settings, Account Info, select the pencil next to your username, enter the new name and your password, then select Buy."),
 ("Can I change my Roblox username for free?","No. Only your display name is free to change."),
 ("Can people see my old Roblox username?","Yes. Previous usernames show in Settings, on your profile and in People search."),

@@ -61,7 +61,7 @@ body="""
 <caption>Game passes (official prices per Gaming Route, Nov 6)</caption>
 <thead><tr><th scope="col">Pass</th><th scope="col">Price</th><th scope="col">What it does</th></tr></thead>
 <tbody>
-<tr><td>Kill Sound</td><td>199 Robux</td><td>Lets you enter sound IDs for kill and death sounds</td></tr>
+<tr><td>Kill Sound</td><td>199 Robux</td><td>Unlocks custom audio IDs for your kill and death sound effects</td></tr>
 <tr><td>VIP</td><td>299 Robux</td><td>Custom cape with an image ID, chat tag and more</td></tr>
 <tr><td>Private Servers+</td><td>499 Robux</td><td>Private server admin tools (no IDs)</td></tr>
 </tbody></table></div>

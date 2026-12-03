@@ -35,7 +35,7 @@ body="""
 <li>Open <strong>Catalog Avatar Creator</strong> on Roblox.</li>
 <li>Tap the <strong>chat bubble</strong> in the top-left corner.</li>
 <li>Type <code>/redeem</code>, a space and the code, for example <code>/redeem DAPPER</code>.</li>
-<li>Press <strong>Enter</strong>. If nothing happens, the code is expired or mistyped.</li>
+<li>Hit <strong>Enter</strong>. A silent result means the code has expired or contains a typo.</li>
 </ol>
 <div class="callout"><strong>Chat turned off?</strong> Because codes go through chat, you can't redeem them if chat is disabled on your account. Parents can review chat settings in our <a href="roblox-parental-controls-guide.html">Roblox parental controls guide</a>.</div>
 

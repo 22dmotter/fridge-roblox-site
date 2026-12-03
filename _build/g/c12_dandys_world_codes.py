@@ -66,7 +66,7 @@ body="""
 </ol>
 """,
 faq=[
-("What are the working Dandy's World promo codes?","As of December 3, 2026: ICHOR (50 Ichor) and AD2026 (American Dream 2026 Profile Print)."),
+("What are the working Dandy's World promo codes?","Two promo codes work today (December 3, 2026): ICHOR for 50 Ichor and AD2026 for the American Dream 2026 Profile Print."),
 ("Where do you redeem codes in Dandy's World?","At the computer next to Dyle's Store in the lobby. Interact with it, type the code and press Use."),
 ("Are Dandy's World promo codes case-sensitive?","No. The wiki says codes work in upper or lower case."),
 ("Does QoM still work in Dandy's World?","No. QoM expired when the Halloween event ended on November 6, 2026."),

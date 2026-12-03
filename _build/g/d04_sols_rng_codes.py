@@ -20,7 +20,7 @@ sources=[
     ("Tactics Codes: Sol's RNG codes (checked December 1, 2026)","https://tacticscodes.com/sols-rng-codes/"),
 ],
 howto=("How to redeem Sol's RNG codes", [
-    ("Open the game", "Launch Sol's RNG on Roblox and wait until you can roll.", "redeem"),
+    ("Open the game", "Start Sol's RNG and wait until the roll button is usable.", "redeem"),
     ("Open Settings", "Click Menu, then open Settings.", "redeem"),
     ("Go to Miscellaneous", "Open the Miscellaneous tab and click Open next to Redeem code.", "redeem"),
     ("Paste the code", "Paste the code exactly. Sol's RNG codes are case-sensitive.", "redeem"),
@@ -49,7 +49,7 @@ body="""
 
 <h2 id="redeem">How to Redeem Sol's RNG Codes</h2>
 <ol class="steps">
-<li>Launch <strong>Sol's RNG</strong> on Roblox and wait until you can roll.</li>
+<li>Start <strong>Sol's RNG</strong> and wait until rolling is available.</li>
 <li>Click <strong>Menu</strong>, then open <strong>Settings</strong>.</li>
 <li>Open the <strong>Miscellaneous</strong> tab and click <strong>Open</strong> next to <strong>Redeem code</strong>.</li>
 <li>Paste the code into the pop-up. Codes are case-sensitive.</li>
@@ -106,7 +106,7 @@ body="""
 """,
 faq=[
 ("What are the working Sol's RNG codes?","As of December 3, 2026, two codes work: AdominAbuse (3 Miracle Roses) and AdosTAKEOVER (1 Ado's TAKEOVER Package I voucher). Both came with the Ado collaboration."),
-("How do you redeem codes in Sol's RNG?","Click Menu, open Settings, go to the Miscellaneous tab, click Open next to Redeem code, paste the code and click Redeem."),
+("How do you redeem codes in Sol's RNG?","From Menu go to Settings, switch to the Miscellaneous tab, press Open beside Redeem code, then paste your code and confirm with Redeem."),
 ("What does a Miracle Rose do in Sol's RNG?","It gives +200,000 Luck for your next roll only. During that roll, the Ado auras have fixed odds: 1 in 100 for Usseewa, 1 in 75 for Show, and 1 in 50 for Odo, Vivarium and Monstruo."),
 ("Are Sol's RNG codes case-sensitive?","Yes. AdominAbuse and AdosTAKEOVER mix capital and lowercase letters, so copy them exactly."),
 ("Does UPD20261031 still work in Sol's RNG?","No. The Sol's RNG Wiki and Game Codes Today list it as expired, although Destructoid still showed it as active on December 3, 2026."),
