@@ -7,7 +7,7 @@ G = make(
     h1="Best Roblox Macros and Auto Clickers in 2026",
     desc="Compare popular Roblox macros and auto clickers, including what ExoPanda actually offers, plus TinyTask and AutoHotkey. Know the ban risk first!",
     kw2=["best roblox macros", "roblox macro download", "roblox macro hub", "exopanda roblox"],
-    related=["what-is-a-roblox-macro", "roblox-auto-clicker", "roblox-macros-windows-mac", "grow-a-garden-macro", "fisch-macro", "tag-macro"],
+    related=["is-exopanda-safe", "what-is-a-roblox-macro", "roblox-auto-clicker", "roblox-macros-windows-mac", "grow-a-garden-macro", "fisch-macro", "tag-macro"],
     lead="Searches for the \"best Roblox macro\" usually want a download. This page is a comparison of tools people actually use, starting with the honest limits: none of them is official, none is guaranteed to keep your account safe, and a lot of look-alike download pages are malware. We include the free third-party hub at ExoPanda because that is what many of those searches now surface, and we describe only what that site itself lists.",
     sections=[
         ("how", "How we compared these tools",
@@ -44,3 +44,5 @@ G = make(
          "No. Vendors cannot promise that, and several, including ExoPanda in its terms, put responsibility for Roblox enforcement on you."),
     ],
 )
+
+G["modified"] = "2026-12-03"

@@ -1,8 +1,8 @@
 G = dict(
 slug="delete-roblox-account",
-title="How to Delete a Roblox Account (2026): Official Steps",
+title="How to Delete Your Roblox Account Permanently (2026)",
 h1="How to Delete a Roblox Account Permanently (2026 Official Steps)",
-desc="How to delete a Roblox account in 2026: official in-app deletion, deactivation instead, what happens to Robux, and what to do if you can't log in. See how!",
+desc="How to delete your Roblox account permanently in 2026: the official steps, deactivating instead, what happens to Robux, and deleting without a login. See how!",
 cat="Guides", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="how to delete a roblox account",
 kw_secondary=["delete roblox account","deactivate roblox account","roblox account deletion","roblox right to be forgotten","how to delete roblox account without logging in"],
@@ -72,9 +72,12 @@ body="""
 {VIDEO_PLACEHOLDER}
 """,
 faq=[
+        ('What is the difference between deactivating and deleting a Roblox account?', 'Deactivation is reversible: log back in to reactivate, and your Robux and items are kept. Deletion is permanent, and Robux and items are lost forever.'),
+
 ("How do I permanently delete my Roblox account?","Go to Settings, Privacy & content restrictions, then Account data, deactivation & deletion, and choose Delete account. You need a verified email and may need to verify your identity."),
 ("Can I get my Roblox account back after deleting it?","No. Deletion is permanent. If you might come back, deactivate the account instead."),
 ("How do I delete a Roblox account without logging in?","Try official account recovery first. If you still can't access it, submit a data privacy deletion request through Roblox's support form using the account's email."),
 ("Do I get my Robux back if I delete my Roblox account?","No. Robux, items and purchases are lost when an account is deleted. Cancel Premium and subscriptions first."),
 ],
 )
+G["modified"] = "2026-12-03"

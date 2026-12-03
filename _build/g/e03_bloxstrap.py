@@ -1,6 +1,6 @@
 G = dict(
 slug="bloxstrap-guide",
-title="How to Install Bloxstrap (2026): Is It Safe & Working?",
+title="Bloxstrap (2026): Is It Safe? How to Install and Use It",
 h1="How to Install and Use Bloxstrap in 2026 (Current Status + Safety)",
 desc="How to install Bloxstrap in 2026: what still works after Roblox's Fast Flag allowlist, why its FPS unlocker is gone, and safe download sources. Check now!",
 cat="Guides", game="Roblox", date="2026-11-10", videos=[],
@@ -73,9 +73,12 @@ body="""
 {VIDEO_PLACEHOLDER}
 """,
 faq=[
+        ('What is Bloxstrap?', 'An open-source replacement for the Roblox bootstrapper, the small program that installs, updates and launches Roblox on Windows. It adds extra launch options and does not modify the Roblox client binary.'),
+
 ("Does Bloxstrap still work in 2026?","Yes, Bloxstrap still launches Roblox and its Discord presence, server location and cosmetic mods still work. But its FPS unlocker, graphics presets, multi-instance option and Fast Flag editor for Roblox Player were removed, and it's no longer under active development."),
 ("Can Bloxstrap get you banned?","Roblox said its 2025 modified-client enforcement shouldn't affect Bloxstrap because it doesn't modify the client binary, but Roblox doesn't officially support it. Never use it to bypass the Fast Flag allowlist, which Roblox treats as client modification."),
 ("Where do I download Bloxstrap safely?","Only from the official GitHub repository (github.com/bloxstraplabs/bloxstrap) or bloxstraplabs.com. Other sites and file links may be malware."),
 ("Does Bloxstrap unlock FPS anymore?","No. Bloxstrap removed its framerate limit preset in v2.10.0. Use Roblox's in-game Maximum Frame Rate setting, which goes up to 240 FPS on Windows."),
 ],
 )
+G["modified"] = "2026-12-03"

@@ -1,6 +1,6 @@
 G = dict(
 slug="add-trusted-friends-roblox",
-title="How to Add Trusted Friends on Roblox (2026 Guide)",
+title="How to Add Trusted Friends on Roblox (2026 Step-by-Step)",
 h1="How to Add Trusted Friends on Roblox in 2026 (QR, Contacts, Link)",
 desc='How to add Trusted Friends on Roblox in 2026: the age check, QR code, contacts and invite-link methods by age, parent approval and removal. Learn how now!',
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
@@ -63,9 +63,12 @@ body="""
 <div class="callout warn"><strong>Safety:</strong> only add people you actually know in real life. Never scan a QR code or open a "trusted friend" link from a stranger.</div>
 """,
 faq=[
+        ('What are Trusted Friends on Roblox?', 'A level above regular friends for people you know and trust. They show a Trusted indicator next to their username on profiles and in chat. Availability varies by country.'),
+
 ("How do you add Trusted Friends on Roblox?","Complete the age check first. Teens can add Trusted Friends with a live QR scan, phone contacts or an invite link; under-13s need a parent to approve each request; adults can opt in from each other's profiles."),
 ("Can you add Trusted Friends on Roblox without a QR code?","Yes. Teens and adults can use the contact importer on mobile or send an invite link from the friend's profile, which expires after 30 days."),
 ("Why can't I see Trusted Friends on Roblox?","You may not have completed the age check, or Trusted Friends may not be available in your country yet."),
 ("Does scanning a screenshot of a QR code work?","No. Scanning a screenshot or using a shared profile link only adds a regular friend. The QR code must be scanned live."),
 ],
 )
+G["modified"] = "2026-12-03"

@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-races-guide", order=4, kw="the forge races",
  title="The Forge Races Tier List: Every Race and Trait (2026)",
  h1="The Forge Races: What Every Race Does (Golem, Minotaur, Dwarf and More)",
- desc="The Forge races explained: all 22 races with rarity, odds and traits, what Golem, Minotaur, Dwarf, Shadow and Dragonborn do, and the best race for you.",
+ desc="The Forge races explained: all 22 races with rarity, odds and traits, what Golem, Minotaur, Dwarf and Dragonborn do, and the best race for you. See the list!",
  kw2=["the forge best race","the forge race tier list","what does golem race do the forge","the forge dragonborn race","the forge dwarf race"],
  related=["the-forge-race-reroll-guide","the-forge-archangel-race","the-forge-codes","the-forge-combat-guide"],
  ids=["o-mCcnQmQaU","FcUyWrCwvnQ","ghT3h798G9g","616FN9MYWCI","RvOTvRg8Ycw","HNZB2RzaNo4"],
@@ -40,10 +40,18 @@ G = F.make(slug="the-forge-races-guide", order=4, kw="the forge races",
 <tr><td>Fallen Angel</td><td>Mythical</td><td>0.25%</td><td>+20% Physical Damage, dark smite</td></tr>
 <tr><td>ArchAngel</td><td>Relic</td><td>0.1%</td><td>Dash, damage, +30% Luck, invincibility</td></tr>
 <tr><td>Kitsune</td><td>Relic</td><td>0.1%</td><td>Spirit foxes, Foxfire, dodge</td></tr></tbody></table></div>"""),
+ ("rolls","How Many Rerolls Does Each Race Take?","""<p>The odds in the table above turn into a rough number of rerolls. These are simple averages worked out from the Forge Wiki's percentages (100 divided by the chance), not a promise: a 0.1% race can take far more than 1,000 rolls, or show up on your first.</p>
+<div class="table-wrap"><table><caption>Average rerolls by rarity, from the Forge Wiki odds (November 11, 2026)</caption><thead><tr><th scope="col">Rarity</th><th scope="col">Races</th><th scope="col">Chance per race</th><th scope="col">Average rolls for one specific race</th><th scope="col">Chance of any race at this rarity</th><th scope="col">Average rolls for any of them</th></tr></thead><tbody>
+<tr><td>Common</td><td>1</td><td>35.05%</td><td>about 2.9</td><td>35.05%</td><td>about 2.9</td></tr><tr><td>Uncommon</td><td>2</td><td>11.5%</td><td>about 8.7</td><td>23%</td><td>about 4.3</td></tr><tr><td>Rare</td><td>3</td><td>7.5%</td><td>about 13</td><td>22.5%</td><td>about 4.4</td></tr><tr><td>Epic</td><td>3</td><td>4%</td><td>about 25</td><td>12%</td><td>about 8.3</td></tr><tr><td>Legendary</td><td>5</td><td>1.25%</td><td>about 80</td><td>6.25%</td><td>about 16</td></tr><tr><td>Mythical</td><td>6</td><td>0.25%</td><td>about 400</td><td>1.5%</td><td>about 67</td></tr><tr><td>Relic</td><td>2</td><td>0.1%</td><td>about 1,000</td><td>0.2%</td><td>about 500</td></tr></tbody></table></div>
+<p>The wiki's listed odds add up to 100.5%, most likely from rounding, so treat every number here as an estimate. The practical takeaway: one Legendary takes about 16 rolls on average, while a specific Mythical like Demon takes about 400. Free rerolls from <a href="the-forge-codes.html">The Forge codes</a> help, and the <a href="the-forge-race-reroll-guide.html">reroll guide</a> covers where to roll.</p>"""),
  ("best","Best Race for Each Playstyle","""<p>Not all The Forge races suit every build. The Forge Wiki's community guide gives these picks:</p>
 <ul><li><strong>Mining:</strong> Dwarf</li><li><strong>Fighting:</strong> Demon</li><li><strong>Buying gear:</strong> Goblin (12% discount)</li><li><strong>Essences:</strong> Angel</li><li><strong>Best overall:</strong> ArchAngel. See our <a href="the-forge-archangel-race.html">Archangel race guide</a>.</li></ul>
 <p>If you only have free rerolls, a Legendary like Golem or Dragonborn is a strong place to stop. Mythicals are 0.25% each, so chasing one can take hundreds of rolls. Learn where to roll in our <a href="the-forge-race-reroll-guide.html">reroll guide</a>.</p>""")],
- faq=[("What is the best race in The Forge?","ArchAngel is the best overall, according to the Forge Wiki's guide. Demon is best for fighting and Dwarf for mining."),
+ faq=[("What is the rarest race in The Forge?","The two Relic races, ArchAngel and Kitsune, at 0.1% each on the Forge Wiki as of November 11, 2026. That works out to about 1,000 rerolls on average for one of them."),
+      ("Can you buy a race in The Forge?","No. Races come only from rerolls, none can be bought directly, and luck boosts don't change the odds."),
+      ("How many rerolls does it take to get a Mythical race in The Forge?","Each Mythical race has a 0.25% chance, so a specific one takes about 400 rolls on average. Any of the six Mythicals together is 1.5%, or about 67 rolls on average."),
+      ("What is the best race in The Forge?","ArchAngel is the best overall, according to the Forge Wiki's guide. Demon is best for fighting and Dwarf for mining."),
       ("What does the Golem race do in The Forge?","It gives +30% Health and +30% Size, +15% Attack Speed with heavy weapons, and a 50% chance to reduce incoming damage by 25%. It also has -10% Movement Speed."),
       ("How many races are in The Forge?","22, from Common Human to the two Relic races, ArchAngel and Kitsune, on the Forge Wiki as of November 11, 2026.")],
  sources=[F.wiki("Races"),F.wiki("Guide","Community guide: best races"),F.wiki("Version_History","Version History")])
+G["modified"] = "2026-12-03"

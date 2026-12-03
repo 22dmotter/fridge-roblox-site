@@ -59,7 +59,18 @@ body="""
 <li><strong>Layered clothing:</strong> 3D layered jackets and shirts work differently, are limited per type and don't use the Advanced field the same way.</li>
 <li><strong>Game overrides:</strong> some experiences force their own avatars or remove accessories, so your look won't show there.</li>
 <li><strong>Changes not showing:</strong> rejoin the game; avatars load when you join.</li>
+<li><strong>Avatar picture looks wrong in the editor:</strong> Roblox Support says to click the <strong>Redraw</strong> link under your avatar's picture if an added or removed item isn't displaying correctly.</li>
 </ul>
+
+<h2 id="remove">How to Remove a Stacked Accessory</h2>
+<p>Taking one item off a stacked look uses the normal editor, not the Advanced box. These are Roblox Support's steps:</p>
+<ol class="steps">
+<li>Open the Avatar Editor and select <strong>Recent</strong>, or the item's category such as hat, hair or face.</li>
+<li>Items you're wearing are listed first under Recent. In a category, scroll until you find the item.</li>
+<li>Click the highlighted item icon to take it off.</li>
+<li>If the avatar preview still shows it, click <strong>Redraw</strong> under the picture.</li>
+</ol>
+<p>To swap one stacked item for another, remove it this way, then add the new Asset ID in Advanced. You'll stay under the 10-accessory limit that Roblox Support lists.</p>
 
 <h2 id="ideas">Ideas for Stacked Looks</h2>
 <ul>
@@ -77,6 +88,7 @@ body="""
 </ol>
 """,
 faq=[
+("How do you remove an accessory you stacked on Roblox?","In the Avatar Editor, open Recent or the item's category, click the highlighted item to take it off, and click Redraw under your avatar if the preview doesn't update."),
 ("How do you equip multiple accessories on Roblox?","Open the Avatar Editor on the Roblox website, click Advanced, and paste the Asset IDs of items you own into the matching field, separated by commas. Then click Save."),
 ("How many accessories can you wear on Roblox?","Roblox Support says up to 10 accessories, with a soft limit of 3 hats in the normal editor."),
 ("Can you equip multiple accessories on Roblox mobile?","The app may not show the Advanced option. Open roblox.com/my/avatar in your phone's browser and use Advanced there."),
@@ -84,3 +96,5 @@ faq=[
 ('Can you wear two hairs on Roblox?',"Yes. Add the second hair's Asset ID in the Hair field of the Advanced menu, separated by a comma, then save."),
 ],
 )
+
+G["modified"] = "2026-12-03"

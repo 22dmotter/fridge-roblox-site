@@ -1,8 +1,8 @@
 G = dict(
 slug="join-someone-roblox-without-friends",
-title="How to Join Someone on Roblox Without Being Friends",
+title="How to Join Someone on Roblox Without Being Friends 2026",
 h1="How to Join Someone on Roblox Without Being Friends (2026)",
-desc="How to join someone on Roblox without being friends in 2026: the official Join button, the privacy setting behind it and private server links. Try it!",
+desc="How to join someone on Roblox without being friends in 2026: the Join button on their profile, the privacy setting behind it, and private server links. Try it!",
 cat="Guides", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="how to join someone on roblox without being friends",
 kw_secondary=["join someone on roblox without friending","roblox who can join me","roblox private server link","roblox join game greyed out","roblox show current experience"],
@@ -76,9 +76,12 @@ body="""
 {VIDEO_PLACEHOLDER}
 """,
 faq=[
+        ('Do you have to follow someone to join them on Roblox?', 'Only if they limit joins to Followers. If they let Everyone see and join their current experience, you can join from their profile without following or friending them.'),
+
 ("Can you join someone on Roblox without being friends?","Yes, if their privacy settings allow it. When they've set who can see and join their current experience to Everyone (or Followers and you follow them), you can join from their profile."),
 ("Why is the Join button missing on someone's Roblox profile?","Their privacy settings don't allow you to join, they're not in a joinable experience, or the server is full."),
 ("How do I let people join me on Roblox without friending them?","Go to Settings, Privacy & content restrictions, Visibility & private servers, and change who can see your current experience to Followers or Everyone, where available for your age."),
 ("Are Roblox server finder extensions safe?","Fridge doesn't recommend them. They're unofficial, can violate Roblox's rules or other players' privacy, and some are used to steal accounts."),
 ],
 )
+G["modified"] = "2026-12-03"

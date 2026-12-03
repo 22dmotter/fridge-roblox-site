@@ -66,7 +66,32 @@ for f in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "g", "*.py")))
     guides.append(m.G)
 guides.sort(key=lambda g: g["date"], reverse=True)
 BY = {g["slug"]: g for g in guides}
+# Search-click title rewrites for codes pages that Google shows often (Search Console, Nov 3 - Dec 2, 2026).
+# The month comes from each codes module's own title, so whoever re-checks the codes keeps control of the
+# month and the codes list; only the wording around it changes here. Descriptions are left to the modules.
+CODES_TITLE_OVERRIDES = {
+    "murder-mystery-2-codes": "MM2 Codes ({month}): Murder Mystery 2 Codes Checked",
+    "the-strongest-battlegrounds-codes": "TSB Codes ({month}): The Strongest Battlegrounds",
+    "catalog-avatar-creator-codes": "Catalog Avatar Creator Codes ({month}) + Free Items",
+}
+for _slug, _pat in CODES_TITLE_OVERRIDES.items():
+    if _slug in BY:
+        _m = re.search(r"\(([A-Z][a-z]+ \d{4})\)", BY[_slug]["title"])
+        if _m:
+            _t = _pat.format(month=_m.group(1))
+            if len(_t) <= 60:
+                BY[_slug]["title"] = _t
 def human(d): return datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
+# Per-page "last modified" date. A guide module can set modified="YYYY-MM-DD" when its content
+# changes; MODIFIED_OVERRIDES covers small edits made from build.py or by other modules. The same
+# value feeds the visible "Last updated" line, BlogPosting.dateModified and the sitemap <lastmod>.
+MODIFIED_OVERRIDES = {"throw-food-for-animals-guide": "2026-12-03",
+    # The Forge guides expanded with two-source ore data in commit d1b0a45 (December 3, 2026)
+    **{x: "2026-12-03" for x in ("the-forge-afk-farming","the-forge-goblin-cave","the-forge-volcanic-depths","the-forge-heavenly-pickaxe",
+                                 "the-forge-prismatic-pickaxe","the-forge-pickaxe-progression","the-forge-dragon-head-pickaxe",
+                                 "the-forge-island-3-guide","the-forge-raven-cave")}}
+def g_mod(g): return max(g.get("modified") or MODIFIED_OVERRIDES.get(g["slug"]) or TODAY, g["date"])
+SITE_MOD = max([TODAY] + [g_mod(g) for g in guides])
 
 # ---------- generated covers for guides without a video ----------
 def make_cover(g):
@@ -650,6 +675,26 @@ def codes_table():
         rows.append(f'<tr><td>{esc(x["game"])}</td><td>{cnt}</td><td><a href="{x["slug"]}.html">{esc(x["game"])} codes</a></td></tr>')
     return '<div class="table-wrap"><table><caption>Every Fridge codes page, sorted by working codes (checked '+MOD_HUMAN+')</caption><thead><tr><th scope="col">Game</th><th scope="col">Working codes</th><th scope="col">Page</th></tr></thead><tbody>'+"".join(rows)+'</tbody></table></div>'
 report = []
+# ---------- popular guides (from Google Analytics views, last 28 days to December 2, 2026) ----------
+# Ordered by views. The Forge ores list is a wiki page, so it is linked as text next to the cards.
+POPULAR = ["unlock-fps-roblox","the-forge-armor-guide","blox-fruits-codes","murder-mystery-2-codes",
+           "equip-multiple-accessories-roblox","the-forge-races-guide","roblox-shaders","fisch-macro"]
+POPULAR = [x for x in POPULAR if x in BY]
+POP_EXTRA = [("the-forge-ores.html","The Forge Ores: Stats and Locations")]
+def popular_cards(exclude=(), lvl="h3", strip_search=False, only=None):
+    out = []
+    for slug in POPULAR:
+        if slug in exclude or (only and not only(BY[slug])):
+            continue
+        c = card(BY[slug], lvl)
+        if strip_search:
+            c = c.replace(' data-search="', ' data-pop-search="', 1)
+        out.append(c)
+    return "".join(out)
+def popular_links(exclude=()):
+    items = [(BY[x]["slug"]+".html", BY[x]["h1"].split(":")[0]) for x in POPULAR if x not in exclude] + list(POP_EXTRA)
+    return "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for u,t in items)
+
 # ---------- guide pages ----------
 for g in guides:
     body = g["body"]
@@ -683,7 +728,7 @@ for g in guides:
     vids_ld = [{"@type":"VideoObject","name":v[1],"embedUrl":f"https://www.youtube.com/embed/{v[0]}","contentUrl":f"https://www.youtube.com/watch?v={v[0]}","thumbnailUrl":(g_img(g, True) if i==0 and g.get("cover") else thumb(v[0])),"uploadDate":iso_upload_date((v[2] if len(v)>2 else g["date"]), v[0]),"description":f"Fridge's Roblox video: {v[1]}"} for i,v in enumerate(g["videos"]) if len(v)<3 or v[2]] + \
               [{"@type":"VideoObject","name":v[1],"embedUrl":f"https://www.youtube.com/embed/{v[0]}","contentUrl":f"https://www.youtube.com/shorts/{v[0]}","thumbnailUrl":thumb(v[0]),"uploadDate":iso_upload_date(v[2], v[0]),"description":f"Fridge's Roblox YouTube Short: {v[1]}"} for v in g.get("shorts",[]) if len(v)>2 and v[2]]
     ld_post = {"@context":"https://schema.org","@type":g.get("ld_type") or "BlogPosting","headline":g["h1"],"description":g["desc"],"image":[g_img(g, True)],
-      "datePublished":g["date"],"dateModified":max(TODAY, g["date"]),"author":PERSON,"publisher":ORG,"mainEntityOfPage":{"@type":"WebPage","@id":url},
+      "datePublished":g["date"],"dateModified":g_mod(g),"author":PERSON,"publisher":ORG,"mainEntityOfPage":{"@type":"WebPage","@id":url},
       "articleSection":g["cat"],"keywords":", ".join([g["kw_primary"]]+g["kw_secondary"]),"about":{"@type":"VideoGame","name":g["game"],"gamePlatform":"Roblox"},
       **({} if not vids_ld else {"video":vids_ld})}
     ld_faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in g["faq"]]}
@@ -698,7 +743,7 @@ for g in guides:
 <header>
 <a class="tag" href="{catp}">{g['cat']}</a>
 <h1>{esc(g['h1'])}</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Published <time datetime="{g['date']}">{human(g['date'])}</time> · <span class="rt">{TL.read_time(g)} min read</span> · <strong>Last updated: <time datetime="{max(TODAY, g['date'])}">{human(max(TODAY, g['date']))}</time></strong></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Published <time datetime="{g['date']}">{human(g['date'])}</time> · <span class="rt">{TL.read_time(g)} min read</span> · <strong>Last updated: <time datetime="{g_mod(g)}">{human(g_mod(g))}</time></strong></p>
 </header>
 {body_out}
 {sources_html}
@@ -712,6 +757,7 @@ for g in guides:
 <aside>
 <nav class="toc" aria-label="Table of contents"><strong>On this page</strong><ol>{toc}</ol></nav>
 <div class="side-box"><strong>More {esc(g['cat'])}</strong><ul>{''.join(f'<li><a href="{x["slug"]}.html">{esc(x["h1"].split(":")[0])}</a></li>' for x in guides if x["cat"]==g["cat"] and x is not g)}</ul><a href="{catp}">See all {g['cat'].lower()} →</a></div>
+<div class="side-box" style="margin-top:16px"><strong>Popular guides</strong><ul>{popular_links(exclude=(g["slug"],))}</ul><a href="guides.html">All guides →</a></div>
 </aside>
 </div>
 <section class="related" aria-labelledby="rel-h"><div class="sec-h"><h2 id="rel-h">Related Guides</h2><a href="guides.html">All guides →</a></div><div class="grid">{rel_html}</div></section>
@@ -747,7 +793,7 @@ GENERAL_NEW = ["roblox-codes-november-2026","how-to-get-free-items-in-roblox","h
 general_feat = "".join(card(BY[s]) for s in GENERAL_NEW)
 NEW_CODES = ["the-forge-codes","dress-to-impress-codes","king-legacy-codes","arise-crossover-codes","blade-ball-codes","bee-swarm-simulator-codes","anime-vanguards-codes","volleyball-legends-codes","grow-a-garden-codes","basketball-zero-codes","driving-empire-codes"]
 newcodes_feat = "".join(card(BY[s]) for s in NEW_CODES if s in BY)
-MACRO = ["what-is-a-roblox-macro","best-roblox-macros","roblox-auto-clicker","grow-a-garden-macro","fisch-macro","bee-swarm-simulator-macro","roblox-macros-windows-mac"]
+MACRO = ["what-is-a-roblox-macro","fisch-macro","is-macroing-allowed-in-fisch","is-exopanda-safe","roblox-auto-clicker","bee-swarm-simulator-macro","best-roblox-macros","grow-a-garden-macro","roblox-macros-windows-mac"]
 macro_feat = "".join(card(BY[s]) for s in MACRO if s in BY)
 help_feat = "".join(card(g) for g in [x for x in guides if not x["videos"] and x["slug"] not in TOP10_CODES+HOWTO_NEW+MORE_CODES+GENERAL_NEW+NEW_CODES+FORGE+MACRO][:4])
 cats_html = "".join(f'<a href="{v[0]}">{v[1]}<small>{sum(1 for g in guides if g["cat"]==k)} guides</small></a>' for k,v in CATS.items())
@@ -760,6 +806,7 @@ idx_body = f"""<section class="hero"><div class="wrap">{{CRUMBS}}
 <a class="btn" href="guides.html">Browse all guides</a><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a>
 </div></section>
 <div class="wrap">
+<section aria-labelledby="mostpop-h"><div class="sec-h"><h2 id="mostpop-h">Most Popular Roblox Guides</h2><a href="guides.html">All guides →</a></div><p class="small">Our most-read pages over the last four weeks: the official way to unlock FPS, The Forge armor recipes and races, Blox Fruits and MM2 codes, stacking accessories, shaders and the Fisch macro guide. Also popular: <a href="the-forge-ores.html">The Forge ores list</a> with stats for 114 ores.</p><div class="grid">{popular_cards()}</div></section>
 <section aria-labelledby="trend-h"><div class="sec-h"><h2 id="trend-h">Trending on Roblox This Week</h2><a href="games.html">All games →</a></div><p class="small">New guides for the fastest-rising Roblox games on December 3, 2026, picked from Roblox's Top Trending and Top Playing Now charts: Snipe For Animals (#1 trending, about 104,000 players), Anime Crusaders X (about 110,000 players) and the Sol's RNG x Ado collaboration. Every fact is checked against at least two sources.</p><div class="grid">{"".join(card(BY[s]) for s in TRENDING if s in BY)}</div></section>
 <section aria-labelledby="latest-h"><div class="sec-h"><h2 id="latest-h">Latest Roblox Guides</h2><a href="guides.html">View all →</a></div><div class="grid">{feat}</div></section>
 <section aria-labelledby="macro-h"><div class="sec-h"><h2 id="macro-h">Roblox Macro Guides</h2><a href="tag-macro.html">All macro guides →</a></div><p class="small">What a Roblox macro is, whether macros can get you banned, auto clicker setup, TinyTask and Mac tools, and game-specific notes for Grow a Garden, Fisch and Bee Swarm Simulator. Every page includes a Terms of Use and malware warning. Fridge is not affiliated with any macro vendor.</p><div class="grid">{macro_feat}</div></section>
@@ -774,7 +821,6 @@ idx_body = f"""<section class="hero"><div class="wrap">{{CRUMBS}}
 <p>Fridge is a Roblox YouTube channel focused on fast, no-nonsense guides: the newest codes, the quickest ways to level up, and full walkthroughs for big events like the Roblox Hollow. This site is the written companion to the channel, so you can copy codes, check tables and skim steps without scrubbing through a video.</p>
 <p>Start with the <a href="steal-an-egg-speed-guide.html">Steal an Egg speed guide</a>, the <a href="scrooms-beginners-guide.html">Scrooms beginner's guide</a> or the latest <a href="anime-dice-codes.html">Anime Dice codes</a>.</p></div>
 <div><a class="btn" href="{YT}/videos" rel="noopener" target="_blank">Watch Fridge's videos</a><a class="btn ghost" href="about.html">About Fridge</a></div></section>
-<section aria-labelledby="pop-h"><h2 id="pop-h">Popular Right Now</h2><div class="grid">{"".join(card(BY[s]) for s in ["steal-an-egg-codes","blox-fruits-codes","throw-food-for-animals-guide"])}</div></section>
 <section aria-labelledby="help-h"><h2 id="help-h">More Roblox Help Guides</h2><div class="grid">{help_feat}</div></section>
 </div>"""
 write("index.html", page("index.html", "Fridge – Roblox Codes & Guides Hub (November 2026)",
@@ -838,7 +884,7 @@ TAGMETA = {
  "Guides": ("Roblox Game Guides & Walkthroughs | Fridge", "Step-by-step Roblox guides from Fridge: how to play Scrooms, every Scrooms statue, and all 9 Monkey Escape shards. Pick a walkthrough and start now!"),
  "Events": ("Roblox Event Guides 2026 – Hollow & Christmas Leak | Fridge", "Roblox event guides for 2026: the Slippers Christmas leak, the Hollow recap, and Steal an Egg Halloween Dimension guides. See what is confirmed!"),
  "Tips": ("Roblox Tips: Speed, XP & Racing Tricks | Fridge", "Quick Roblox tips from Fridge: how to get speed in Steal an Egg, level up fast in Scrooms, and win every race. Use these tricks to progress faster today!"),
- "Macro": ("Roblox Macros: Ban Risk, Auto Clickers & Guides | Fridge", "Roblox macro guides: ban risk, auto clickers, Grow a Garden, Fisch and Bee Swarm, plus TinyTask and Mac tools. Read the Terms of Use warning first!"),
+ "Macro": ("Are Macros Allowed in Roblox? Ban Risk & Guides (2026)", "Are macros allowed in Roblox? Our macro guides cover ban risk, auto clickers, TinyTask and AutoHotkey, plus Fisch, Bee Swarm and Grow a Garden rules. Read it!"),
 }
 for k,(p,n,intro) in CATS.items():
     gs = [g for g in guides if g["cat"]==k]
@@ -848,12 +894,19 @@ for k,(p,n,intro) in CATS.items():
     extra = ""
     if k == "Macro":
         from macrolib import DISCLAIMER, MALWARE
-        extra = DISCLAIMER + MALWARE
+        extra = ('<section class="callout" aria-labelledby="macro-short-h"><h2 id="macro-short-h" style="margin-top:0">Are macros allowed in Roblox?</h2>'
+                 '<p>Not as a platform feature. Roblox has no official macro, and its Terms of Use and Cheating and Exploiting policy apply to anything that plays for you, so a macro or auto clicker can get you kicked, game-banned or actioned on your account. '
+                 'Some games set their own rules on top: Fisch\'s Discord rules allow macros in-game but ban sharing them, and players report that Bee Swarm Simulator\'s developer allows gathering macros. Neither makes a tool safe for your Roblox account. '
+                 'Start with <a href="what-is-a-roblox-macro.html">are macros bannable in Roblox?</a>, then read <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a>, <a href="is-exopanda-safe.html">is ExoPanda safe?</a> and the <a href="roblox-auto-clicker.html">auto clicker guide</a>.</p></section>'
+                 + DISCLAIMER + MALWARE)
     b = f"""<div class="wrap">{{CRUMBS}}
 <h1>{n} by Fridge</h1>
-<p class="updated"><strong>Last updated: <time datetime="{TODAY}">{MOD_HUMAN}</time></strong> · {len(gs)} guides</p>
+<p class="updated"><strong>Last updated: <time datetime="{max([TODAY]+[g_mod(x) for x in gs])}">{human(max([TODAY]+[g_mod(x) for x in gs]))}</time></strong> · {len(gs)} guides</p>
 <p>{intro}</p>
 {extra}
+{(f'<section aria-labelledby="tp-h"><h2 id="tp-h">Most Popular {n}</h2><div class="grid">' + popular_cards(only=lambda x: x["cat"]==k) + '</div></section>') if any(BY[x]["cat"]==k for x in POPULAR) else ""}
+<div class="side-box" style="margin:18px 0"><strong>Popular across the site</strong><ul>{popular_links(exclude=[x for x in POPULAR if BY[x]["cat"]==k])}</ul></div>
+<h2 id="all-h">All {n}</h2>
 <div class="grid">{"".join(card(g,"h2") for g in gs)}</div>
 <p style="margin-top:28px">More categories: {others} · <a href="guides.html">All guides</a></p>
 </div>"""
@@ -1081,6 +1134,12 @@ _games_body = (
     '<h2 id="codes">Games with a codes page</h2>'
     '<p>These games currently have a codes page only. Each page shows when it was last checked and which sources were used.</p>'
     f'<div class="game-icons">{"".join(game_icon(it) for it in _code_games)}</div>'
+    '<h2 id="popular">Most popular guides</h2>'
+    '<p>The game pages readers open most: '
+    + " · ".join(f'<a href="{BY[x]["slug"]}.html">{esc(BY[x]["h1"].split(":")[0])}</a>' for x in POPULAR if BY[x]["game"] != "Roblox")
+    + ' · <a href="the-forge-ores.html">The Forge ores list</a>. For general Roblox help, see '
+    + " · ".join(f'<a href="{BY[x]["slug"]}.html">{esc(BY[x]["h1"].split(":")[0])}</a>' for x in POPULAR if BY[x]["game"] == "Roblox")
+    + '.</p>'
     '<p class="small">Game icons © their Roblox developers. Not affiliated with Roblox Corporation or any game studio.</p>'
     "</div>"
 )
@@ -1160,19 +1219,21 @@ if "fisch-codes" in BY:
 _fisch_macro_card = ""
 if "fisch-macro" in BY:
     _fisch_macro_card = card(BY["fisch-macro"], "h2")
+_fisch_rules_card = card(BY["is-macroing-allowed-in-fisch"], "h2") if "is-macroing-allowed-in-fisch" in BY else ""
+_FISCH_HUB_MOD = max([_FISCH_CHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch") if x in BY])
 _fisch_body = f"""<div class="wrap">{{CRUMBS}}
 <article>
 <h1>Roblox Fisch</h1>
-<p class="updated"><strong>Last updated: <time datetime="{_FISCH_CHECKED}">{_FISCH_CHECKED_HUMAN}</time></strong></p>
+<p class="updated"><strong>Last updated: <time datetime="{_FISCH_HUB_MOD}">{human(_FISCH_HUB_MOD)}</time></strong></p>
 <p>Fisch is a Roblox fishing adventure published by the <strong>Fisching</strong> group. The official Roblox game page describes it as a fishing adventure focused on exploration and progression, with many possible fish variations. The <a href="https://fischipedia.org/wiki/Fisch_Wiki" rel="noopener" target="_blank">Official Fisch Wiki</a> likewise calls it an open-world adventure and exploration fishing game.</p>
 <p>Play the official experience on <a href="https://www.roblox.com/games/16732694052/Fisch" rel="noopener" target="_blank">Roblox: Fisch</a>. This page is the Fisch hub on <a href="games.html">Roblox Guides</a>.</p>
 <p class="small">Game icon © Fisching, via Roblox. We do not hotlink the live CDN file; the copy on this site was downloaded from the official 512×512 Roblox thumbnail.</p>
 <h2 id="wiki">Fisch Wiki</h2>
-<p>Fisch pages on this site so far are the checked codes list and the macro guide. Categories follow the Official Fisch Wiki (fischipedia.org) navigation, checked {_FISCH_CHECKED_HUMAN}.</p>
+<p>Fisch pages on this site so far are the checked codes list, the macro guide and a page on Fisch's macro rules. Categories follow the Official Fisch Wiki (fischipedia.org) navigation, checked {_FISCH_CHECKED_HUMAN}.</p>
 {fischwikilib.wiki_cats_html()}
 <p class="small">Planned: {", ".join(fischwikilib.planned_names())}. Each will be added only when its entries can be checked against two sources.</p>
-<p>Working codes are on the <a href="fisch-codes.html">Fisch codes</a> guide, last checked November 16, 2026. The <a href="fisch-macro.html">Fisch macro</a> page pairs Fridge's November 16, 2026 AFK macro video with unofficial auto-fishing tools and the ban risk; it is not an official Fisch feature.</p>
-<div class="grid">{_fisch_codes_card}{_fisch_macro_card}</div>
+<p>Working codes are on the <a href="fisch-codes.html">Fisch codes</a> guide, last updated {human(g_mod(BY["fisch-codes"])) if "fisch-codes" in BY else "November 16, 2026"}. The <a href="fisch-macro.html">Fisch macro</a> page pairs Fridge's November 16, 2026 AFK macro video with unofficial auto-fishing tools and the ban risk; it is not an official Fisch feature. Wondering whether you can macro at all? <a href="is-macroing-allowed-in-fisch.html">Is macroing allowed in Fisch?</a> sums up what Fisch's rules say and why memory-reading tools are treated differently.</p>
+<div class="grid">{_fisch_codes_card}{_fisch_macro_card}{_fisch_rules_card}</div>
 <h2 id="src-h">Sources</h2>
 <ul>
 <li><a href="https://www.roblox.com/games/16732694052/Fisch" rel="noopener" target="_blank">Official Roblox game page: Fisch</a> (place 16732694052, universe 5750914919; publisher listed as the Fisching group; description and genre fetched from the Roblox games API on {_FISCH_CHECKED_HUMAN})</li>
@@ -1199,6 +1260,7 @@ write("roblox-fisch.html", page(
 
 # ---------- about / legal ----------
 from legalpages import privacy_body, terms_body, contact_body, about_body, disclaimer_body
+import legalpages
 
 def write_legal(path, title, desc, crumb, body, page_type="WebPage"):
     ld = [{"@context":"https://schema.org","@type":page_type,"name":title.split("|")[0].strip(),"url":BASE+path,"dateModified":"2026-12-01","publisher":ORG}]
@@ -1241,8 +1303,8 @@ nf += header("", prefix=P) + f"""<div class="wrap">{bc_html([("Home",P+"index.ht
 write("404.html", nf)
 
 # ---------- sitemap / robots ----------
-urls = [("",TODAY,"1.0","daily"),("guides.html",TODAY,"0.9","daily"),("games.html",TODAY,"0.8","weekly"),("about.html",TODAY,"0.5","monthly"),("privacy-policy.html",TODAY,"0.5","yearly"),("terms.html",TODAY,"0.5","yearly"),("contact.html",TODAY,"0.5","yearly"),("disclaimer.html",TODAY,"0.5","yearly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_CHECKED,"0.7","weekly")] + \
-       [(v[0],TODAY,"0.7","weekly") for v in CATS.values()] + [(g["slug"]+".html",max(TODAY, g["date"]),"0.8","weekly") for g in guides] + \
+urls = [("",SITE_MOD,"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
+       [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items()] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, _FISCH_CHECKED, "0.7", "weekly") for p in _FISCH_WIKI_PATHS]
 urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]

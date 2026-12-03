@@ -1,8 +1,8 @@
 G = dict(
 slug="roblox-shaders",
-title="Roblox Shaders 2026: RoShade, ReShade & Ban Risk",
+title="Roblox Shaders & ReShade (2026): Allowed or Bannable?",
 h1="Roblox Shaders in 2026: Do RoShade and ReShade Still Work?",
-desc="Roblox shaders in 2026: why RoShade, ReShade and Bloxshade broke after Hyperion, the ban risk, and safe ways to make Roblox look better. Read this first!",
+desc="Is ReShade allowed on Roblox? Why RoShade, ReShade and Bloxshade stopped working after Hyperion, the ban risk in 2026, and safe ways to boost visuals. Read it!",
 cat="Tips", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="roblox shaders",
 kw_secondary=["roblox shaders 2026","roshade","reshade roblox","roblox shaders bloxstrap","bloxshade"],
@@ -69,9 +69,14 @@ body="""
 {VIDEO_PLACEHOLDER}
 """,
 faq=[
+        ('Why did Roblox ban shaders?', 'Roblox did not ban the idea of better graphics. Its Hyperion anti-cheat blocks outside tools that hook into the client, which is how ReShade-based shaders work, and since May 2025 Roblox may act against modified clients up to account termination.'),
+        ('Is ReShade allowed on Roblox?', "Not in a supported way. ReShade hooks into the game's graphics pipeline, Hyperion blocks that kind of access, and Roblox's rules say software that modifies how the Roblox app works isn't allowed."),
+        ('Is RoShade bannable?', "It is risky. RoShade was built on ReShade, its original repository was archived in 2023, and injecting it now falls under Roblox's modified-client rules. Use the in-game Graphics Quality setting instead."),
+
 ("Do Roblox shaders still work in 2026?","Classic shader tools like RoShade, ReShade and Bloxshade are broken or blocked on the Windows desktop client because of Roblox's Hyperion anti-cheat and security changes."),
 ("Can you get banned for using shaders on Roblox?","It's risky. Roblox may take action, up to termination, against modified clients, including the official app modified by external tools at runtime. Shader injectors hook into the client, so avoid them."),
 ("What is a safe alternative to Roblox shaders?","Raise Graphics Quality in settings, use the official Maximum Frame Rate setting, rely on allowlisted Fast Flags like MSAA, and edit screenshots afterward."),
 ("Does Bloxstrap have shaders?","No. Bloxstrap is a launcher. It never included real shaders, and since Roblox's Fast Flag allowlist, only a few rendering flags can be changed at all."),
 ],
 )
+G["modified"] = "2026-12-03"

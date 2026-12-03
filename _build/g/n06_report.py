@@ -1,6 +1,6 @@
 G = dict(
 slug="how-to-report-a-player-on-roblox",
-title="How to Report a Player on Roblox (Official Steps)",
+title="How to Report a Player on Roblox (2026 Step-by-Step)",
 h1="How to Report a Player on Roblox: Official Steps for Games, Chat and Profiles",
 desc="How to report a player on Roblox with the official Report Abuse steps for games, app chat and mobile, plus reporting games, items and blocking. Learn how!",
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
@@ -81,3 +81,4 @@ faq=[
 ("How do I report a Roblox game?","Use the red Report Abuse button in the game's Description box, or the Report tab with Experience selected while playing."),
 ],
 )
+G["modified"] = "2026-12-03"

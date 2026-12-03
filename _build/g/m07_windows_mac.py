@@ -46,3 +46,5 @@ G = make(
         ("ExoPanda downloads (third party, not affiliated)", EXO_DL),
     ],
 )
+
+G["modified"] = "2026-12-03"

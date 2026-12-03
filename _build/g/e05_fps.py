@@ -9,6 +9,7 @@ kw_secondary=["roblox fps unlocker 2026","roblox maximum frame rate","roblox 240
 related=["fix-roblox-lag","bloxstrap-guide","roblox-shaders","steal-an-egg-speed-guide"],
 sources=[("Roblox DevForum: Introducing the Maximum Framerate setting","https://devforum.roblox.com/t/introducing-the-maximum-framerate-setting/2995965"),
  ("Roblox DevForum: Allowlist for local client configuration via Fast Flags","https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569"),
+ ("Microsoft Support: Change the refresh rate on your monitor in Windows","https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows"),
  ("Roblox Creator Hub: Performance optimization (debug stats)","https://create.roblox.com/docs/performance-optimization/identify"),
  ("Bloxstrap releases (v2.10.0 changelog)","https://github.com/bloxstraplabs/bloxstrap/releases")],
 body="""
@@ -59,6 +60,16 @@ body="""
 <h2 id="fastflags">Method 3: Fast Flags (Mostly Not for FPS Anymore)</h2>
 <p>Since September 29, 2025, Roblox only honors local Fast Flags from a published allowlist. Flags not on the list are ignored. The frame-rate flag people used for unlocking isn't on it, so editing it has no effect. Roblox staff have said trying to bypass the allowlist counts as client modification, which is bannable. Some allowlisted flags can help performance indirectly, such as lowering texture quality, choosing a graphics API, or reducing grass distance, but always check the current list on the Roblox Developer Forum first.</p>
 
+<h2 id="stuck-60">Still Stuck at 60 FPS? Fixes</h2>
+<p>If you changed the setting and the debug overlay still says about 60, check these in order:</p>
+<ol class="steps">
+<li><strong>Make sure it isn't on "Default."</strong> Roblox's announcement says the Default option means <strong>60 FPS, not your monitor's refresh rate</strong>. Pick 120, 144 or 240 on purpose.</li>
+<li><strong>Check your monitor's refresh rate in Windows.</strong> Go to <strong>Settings &gt; System &gt; Display &gt; Advanced display</strong> and look at <strong>Choose a refresh rate</strong>. If Windows is set to 60 Hz, you'll only see 60 frames even with Roblox at 240. Microsoft notes that the rates you can pick depend on your monitor, cable, port and graphics driver.</li>
+<li><strong>Remember it's a cap, not a boost.</strong> Roblox compares the setting to a speed limit: raising it lets a fast PC go faster, but a PC that can only render 70 FPS stays at 70. Use the tips below to raise what your PC can actually reach.</li>
+<li><strong>Pick the next step up for odd refresh rates.</strong> The options are only 60, 120, 144 and 240. On a 75 Hz or 165 Hz monitor, choose the next value above your refresh rate (120 or 240), since the setting only sets the ceiling.</li>
+<li><strong>On a Mac?</strong> Roblox launched the setting for Windows first and said Mac support would come later, so it may not appear yet. See the section on other platforms below.</li>
+</ol>
+
 <h2 id="tips">Tips to Actually Hit High FPS</h2>
 <p>Knowing how to unlock FPS in Roblox only helps if your device can keep up. These tips close the gap:</p>
 <ol class="steps">
@@ -75,9 +86,13 @@ body="""
 {VIDEO_PLACEHOLDER}
 """,
 faq=[
+("Why is my Roblox FPS still capped at 60?","Check that Maximum Frame Rate isn't on Default, which Roblox says means 60 FPS, and that Windows is running your monitor above 60 Hz under Settings, System, Display, Advanced display."),
+("What should I set Roblox's max frame rate to on a 165 Hz monitor?","There's no 165 option. Choose 240, the next value up. The setting is a cap, so your game won't go past what your PC and monitor can show."),
 ("How do you unlock FPS in Roblox without an unlocker?","Open the Roblox menu with Esc, go to Settings and change Maximum Frame Rate to 120, 144 or 240. It's an official setting, so no download is needed."),
 ("What is the max FPS in Roblox?","The official setting goes up to 240 FPS. Roblox says it doesn't offer higher values because its physics runs at 240 Hz."),
 ("Does the Bloxstrap FPS unlocker still work?","No. Bloxstrap removed its framerate limit preset in v2.10.0 after Roblox introduced the Fast Flag allowlist. Use the in-game setting instead."),
 ("Can using an FPS unlocker get you banned on Roblox?","Roblox doesn't support external FPS unlockers, and tools that modify the client at runtime can lead to action under its modified-client rules. The official setting is the safe choice."),
 ],
 )
+
+G["modified"] = "2026-12-03"
