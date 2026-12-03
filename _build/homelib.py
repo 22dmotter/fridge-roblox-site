@@ -276,7 +276,7 @@ def build_home(env):
     topics = sec("topic-h", "Browse by topic", None, f'<div class="tiles">{tiles}</div>')
 
     about = f"""<section class="sx" aria-labelledby="about-h"><div class="about">
-<div><div class="ab-h"><img src="assets/logo.svg" alt="Fridge logo" width="48" height="48" loading="lazy"><h2 id="about-h">About Fridge</h2></div>
+<div><div class="ab-h"><img src="assets/logo.svg" alt="Roblox Guides logo" width="48" height="48" loading="lazy"><h2 id="about-h">About Fridge</h2></div>
 <p>Fridge is Daniel Motter's Roblox YouTube channel (<a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>). He has been an independent Roblox creator since August 2025, and the channel passed 30,000 subscribers in October 2026. This site is the written companion to the videos, so you can copy codes, check tables and skim steps without scrubbing through a video.</p>
 <div class="ab-cta"><a class="btn yt-sub" href="{YT}/videos" rel="noopener" target="_blank">Watch Fridge's videos</a><a class="btn ghost" href="about.html">How we research guides</a></div></div>
 <ul><li>A code, stat or date is published as fact only when two independent sources agree.</li><li>Every guide shows a last-updated date and lists its sources.</li><li>Found something out of date? <a href="contact.html">Send a correction</a> or email {email_link()}.</li><li>Fridge is not affiliated with Roblox Corporation. Read the <a href="disclaimer.html">disclaimer</a>.</li></ul>

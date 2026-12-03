@@ -1,55 +1,78 @@
-"""Regenerates assets/og-default.png (1200x630) and assets/apple-touch-icon.png (180x180) in the amber theme."""
-import os
+"""Regenerate raster brand assets from assets/logo.svg.
+
+The production Docker image only has Pillow, so this script is run locally when
+the logo changes (it needs a 1024px raster of the SVG). It writes:
+
+  assets/apple-touch-icon.png  (180)
+  assets/icon-192.png
+  assets/icon-512.png
+  favicon.ico                  (16, 32, 48)
+  assets/og-default.png        (1200x630, logo + "Roblox Guides by Fridge")
+
+Usage, from the repo root, after rendering assets/logo.svg to /tmp/rg-1024.png:
+
+  python3 _build/brand_images.py /tmp/rg-1024.png
+"""
+import os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-OUT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets"))
-F = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-BG = (10, 15, 20); ACC = "#ffb020"; ACC_L = (255, 201, 102); ACC_D = (232, 137, 12)
 
-def fridge(dr, x, y, w, h, grad_img=None):
-    r = int(w * .22)
-    dr.rounded_rectangle([x, y, x + w, y + h], radius=r, fill=ACC)
-    dr.rectangle([x, y + int(h * .36), x + w, y + int(h * .36) + max(3, int(h * .045))], fill=BG)
-    hw = max(4, int(w * .1))
-    dr.rounded_rectangle([x + int(w * .15), y + int(h * .1), x + int(w * .15) + hw, y + int(h * .28)], radius=hw // 2, fill=BG)
-    dr.rounded_rectangle([x + int(w * .15), y + int(h * .48), x + int(w * .15) + hw, y + int(h * .76)], radius=hw // 2, fill=BG)
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+ASSETS = os.path.join(ROOT, "assets")
+INTER = "/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf"
 
-def gradient_fridge(size, box):
-    """amber vertical gradient fridge body as an RGBA layer"""
-    x, y, w, h = box
-    layer = Image.new("RGBA", size, (0, 0, 0, 0))
-    grad = Image.new("RGBA", (w, h))
-    gd = ImageDraw.Draw(grad)
-    for i in range(h):
-        t = i / max(1, h - 1)
-        c = tuple(int(ACC_L[k] + (ACC_D[k] - ACC_L[k]) * t) for k in range(3)) + (255,)
-        gd.line([(0, i), (w, i)], fill=c)
-    mask = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=int(w * .22), fill=255)
-    layer.paste(grad, (x, y), mask)
-    d = ImageDraw.Draw(layer)
-    d.rectangle([x, y + int(h * .36), x + w, y + int(h * .36) + max(3, int(h * .045))], fill=BG + (255,))
-    hw = max(4, int(w * .1))
-    d.rounded_rectangle([x + int(w * .15), y + int(h * .1), x + int(w * .15) + hw, y + int(h * .28)], radius=hw // 2, fill=BG + (255,))
-    d.rounded_rectangle([x + int(w * .15), y + int(h * .48), x + int(w * .15) + hw, y + int(h * .76)], radius=hw // 2, fill=BG + (255,))
-    return layer
+def main(src_path):
+    src = Image.open(src_path).convert("RGBA")
+    def resize(n):
+        return src.resize((n, n), Image.Resampling.LANCZOS)
 
-# OG image
-W, H = 1200, 630
-im = Image.new("RGBA", (W, H), BG + (255,))
-glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
-gd.ellipse([-500, -700, 700, 520], fill=(255, 150, 20, 70))
-glow = glow.filter(ImageFilter.GaussianBlur(140))
-im = Image.alpha_composite(im, glow)
-im = Image.alpha_composite(im, gradient_fridge((W, H), (110, 165, 200, 300)))
-dr = ImageDraw.Draw(im)
-dr.text((375, 185), "FRIDGE", font=ImageFont.truetype(F, 124), fill=ACC)
-dr.text((378, 335), "Roblox Codes & Guides", font=ImageFont.truetype(F, 46), fill=(230, 238, 245))
-dr.text((378, 405), "Codes · Guides · Events · Tips", font=ImageFont.truetype(F, 30), fill=(159, 179, 196))
-im.convert("RGB").save(os.path.join(OUT, "og-default.png"), optimize=True)
+    for n, name in ((180, "apple-touch-icon.png"), (192, "icon-192.png"), (512, "icon-512.png")):
+        resize(n).convert("RGB").save(os.path.join(ASSETS, name), "PNG", optimize=True)
 
-# Apple touch icon
-S = 180
-ic = Image.new("RGBA", (S, S), BG + (255,))
-ic = Image.alpha_composite(ic, gradient_fridge((S, S), (48, 14, 84, 152)))
-ic.convert("RGB").save(os.path.join(OUT, "apple-touch-icon.png"), optimize=True)
-print("ok")
+    ico = resize(48).filter(ImageFilter.UnsharpMask(radius=1, percent=80, threshold=2))
+    ico.save(os.path.join(ROOT, "favicon.ico"), format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
+
+    # OG share image
+    W, H = 1200, 630
+    BG, ACC, TXT = (10, 15, 20), (255, 176, 32), (230, 238, 245)
+    im = Image.new("RGBA", (W, H), BG + (255,))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([-420, -640, 720, 560], fill=(255, 150, 20, 70))
+    im = Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(140)))
+
+    logo = resize(240)
+    mask = Image.new("L", (240, 240), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, 239, 239], radius=60, fill=255)
+    badge = Image.new("RGBA", (240, 240), (0, 0, 0, 0))
+    badge.paste(logo, (0, 0), mask)
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sm = Image.new("L", (240, 240), 0)
+    ImageDraw.Draw(sm).rounded_rectangle([0, 0, 239, 239], radius=60, fill=90)
+    sh.paste((0, 0, 0, 255), (118, 200), sm)
+    im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(18)))
+    im.paste(badge, (110, 195), badge)
+
+    def font(size, weight):
+        f = ImageFont.truetype(INTER, size)
+        try:
+            f.set_variation_by_axes([14, weight])
+        except Exception:
+            pass
+        return f
+
+    dr = ImageDraw.Draw(im)
+    f1, f2 = font(72, 800), font(36, 600)
+    line1, line2, gap = "Roblox Guides", "by Fridge", 10
+    b1, b2 = dr.textbbox((0, 0), line1, font=f1), dr.textbbox((0, 0), line2, font=f2)
+    h1, h2 = b1[3] - b1[1], b2[3] - b2[1]
+    stack = h1 + gap + h2
+    y1 = 315 - stack / 2
+    tx = 110 + 240 + 48
+    dr.text((tx, y1 - b1[1]), line1, font=f1, fill=TXT)
+    dr.text((tx, y1 + h1 + gap - b2[1]), line2, font=f2, fill=ACC)
+    im.convert("RGB").save(os.path.join(ASSETS, "og-default.png"), "PNG", optimize=True)
+    print("wrote apple-touch-icon, icon-192, icon-512, favicon.ico, og-default")
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("usage: python3 _build/brand_images.py /path/to/logo-1024.png")
+    main(sys.argv[1])

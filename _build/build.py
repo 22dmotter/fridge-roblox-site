@@ -151,7 +151,7 @@ a{color:var(--acc)}a:hover{color:var(--accd)}img{max-width:100%;height:auto;disp
 header.top{position:sticky;top:0;z-index:5;background:rgba(10,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);font-weight:800;font-size:1.25rem;letter-spacing:.3px}
-.brand img{width:34px;height:34px}.brand span b{color:var(--acc)}
+.brand img{width:34px;height:34px;border-radius:8px;flex:none}.brand span b{color:var(--acc)}
 nav.main{order:3;width:100%;overflow-x:auto}nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav.main a{display:block;padding:6px 12px;border-radius:999px;color:var(--mut);text-decoration:none;font-weight:600;white-space:nowrap}
 nav.main a:hover,nav.main a[aria-current=page]{color:var(--ink);background:var(--acc)}
@@ -218,7 +218,7 @@ code{background:#2a1d06;color:var(--acc2);padding:2px 7px;border-radius:6px;font
 .filters button[aria-pressed=true]{background:var(--acc);color:var(--ink);border-color:var(--acc)}
 .empty{display:none;color:var(--mut)}
 footer.site{margin-top:60px;border-top:1px solid var(--line);background:var(--bg2);padding:30px 0;color:var(--mut);font-size:.9rem}
-footer.site .cols{display:grid;gap:20px;grid-template-columns:1fr}footer.site h2{font-size:1rem;color:var(--txt);margin:0 0 8px}
+footer.site .cols{display:grid;gap:20px;grid-template-columns:1fr}footer.site h2{font-size:1rem;color:var(--txt);margin:0 0 8px}.foot-brand{display:flex;align-items:center;gap:10px;margin:0 0 10px}.foot-brand img{width:28px;height:28px;border-radius:7px;flex:none}footer.site .foot-brand h2{margin:0}
 footer.site ul{list-style:none;margin:0;padding:0}footer.site li{margin:4px 0}footer.site a{color:var(--mut)}footer.site a:hover{color:var(--acc)}footer.site .legal{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}footer.site .legal-nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px}footer.site .legal-nav a{color:var(--txt);font-weight:600}footer.site .disclosure{max-width:70rem;margin:0 0 8px;line-height:1.55}
 .notfound{text-align:center;padding:60px 0}.notfound h1{font-size:clamp(3rem,14vw,6rem);margin:0;color:var(--acc)}
 @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(4,1fr)}footer.site .cols{grid-template-columns:2fr 1fr 1fr}}
@@ -473,8 +473,8 @@ tables.forEach(function(table){
 """""
 
 JS += "\n" + TL.JS_EXTRA
-FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides icon</title><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="#0a0f14"/><rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#g)" stroke-width="4"/><text x="32" y="43" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="28" fill="url(#g)">RG</text></svg>"""
-LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Fridge logo</title><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect x="12" y="3" width="40" height="58" rx="9" fill="url(#g)"/><rect x="12" y="24" width="40" height="3" fill="#0a0f14"/><rect x="18" y="10" width="4" height="10" rx="2" fill="#0a0f14"/><rect x="18" y="32" width="4" height="14" rx="2" fill="#0a0f14"/><path d="M38 38l3-5 3 5-3 5z" fill="#fff" opacity=".9"/><path d="M33 13l2-3 2 3-2 3z" fill="#fff" opacity=".8"/></svg>"""
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides icon</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g transform="translate(32 32) scale(0.78) translate(-35.6 -32)" fill="#0a0f14"><path fill-rule="evenodd" d="M11 16h14.2c7.6 0 11 3.4 11 9.2 0 5-3 8-8.6 8.6L36.6 48H28.4L21.2 34.2H18V48h-7V16zm7 6.4h6.1c3.5 0 5.1 1.4 5.1 4s-1.8 4-5.1 4H18v-8zM47 16c8.6 0 13.2 5.2 13.2 12.6v6.8C60.2 42.8 55.6 48 47 48c-8.6 0-13.2-5.2-13.2-12.6v-6.8C33.8 21.2 38.4 16 47 16zm0 6.6c-4.6 0-6.4 2.6-6.4 6.4v6c0 3.8 1.8 6.4 6.4 6.4s6.4-2.6 6.4-6.4v-1.8H46.2v-5.6h7.2V29c0-3.8-1.8-6.4-6.4-6.4z"/></g></svg>"""
+LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g transform="translate(32 32) scale(0.78) translate(-35.6 -32)" fill="#0a0f14"><path fill-rule="evenodd" d="M11 16h14.2c7.6 0 11 3.4 11 9.2 0 5-3 8-8.6 8.6L36.6 48H28.4L21.2 34.2H18V48h-7V16zm7 6.4h6.1c3.5 0 5.1 1.4 5.1 4s-1.8 4-5.1 4H18v-8zM47 16c8.6 0 13.2 5.2 13.2 12.6v6.8C60.2 42.8 55.6 48 47 48c-8.6 0-13.2-5.2-13.2-12.6v-6.8C33.8 21.2 38.4 16 47 16zm0 6.6c-4.6 0-6.4 2.6-6.4 6.4v6c0 3.8 1.8 6.4 6.4 6.4s6.4-2.6 6.4-6.4v-1.8H46.2v-5.6h7.2V29c0-3.8-1.8-6.4-6.4-6.4z"/></g></svg>"""
 
 NAV_TRENDING = [("snipe-for-animals-guide.html","Snipe For Animals"),("anime-crusaders-x-codes.html","Anime Crusaders X"),("sols-rng-ado-event-guide.html","Sol's RNG x Ado")]
 GAME_PAGES = {"games.html", "roblox-the-forge.html", "roblox-fisch.html"}
@@ -543,9 +543,10 @@ def head(title, desc, path, og_type="website", image=None, image_alt=None, extra
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{image}">
 <meta name="twitter:image:alt" content="{esc(image_alt)}">
-<link rel="icon" href="{prefix}assets/favicon.svg?v=rg1" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png?v=rg1">
-<link rel="icon" href="{prefix}favicon.ico?v=rg1" sizes="any">
+<link rel="icon" href="{prefix}assets/favicon.svg?v=rg2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png?v=rg2">
+<link rel="icon" href="{prefix}favicon.ico?v=rg2" sizes="any">
+<link rel="manifest" href="{prefix}site.webmanifest">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="{prefix}assets/style.min.css?v={_asset_ver()}">
 <script src="{prefix}assets/site.js?v={_asset_ver()}" defer></script>
@@ -561,7 +562,7 @@ def header(active, prefix=""):
     n = nav(active)
     if prefix: n = re.sub(r'href="', f'href="{prefix}', n)
     return f"""<header class="top"><div class="wrap bar">
-<a class="brand" href="{prefix}index.html" aria-label="Roblox Guides home"><span><b>Roblox</b> Guides</span></a>
+<a class="brand" href="{prefix}index.html" aria-label="Roblox Guides home"><img src="{prefix}assets/logo.svg?v=rg2" width="34" height="34" alt=""><span><b>Roblox</b> Guides</span></a>
 <nav class="main" aria-label="Main"><ul>{n}</ul></nav>
 <form class="hs" action="{prefix}guides.html" method="get" role="search"><label class="skip" for="hs-q">Search guides</label><input id="hs-q" name="q" type="search" placeholder="Search guides…" autocomplete="off"></form>
 </div></header>
@@ -573,7 +574,7 @@ def footer(prefix=""):
     cats = "".join(f'<li><a href="{prefix}{v[0]}">{v[1]}</a></li>' for v in CATS.values())
     return f"""</main>
 <footer class="site"><div class="wrap cols">
-<div><h2>Fridge</h2><p>Roblox codes, guides and event coverage from the Fridge YouTube channel. Guides are updated with new videos and re-checked for accuracy.</p><p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a></p></div>
+<div><div class="foot-brand"><img src="{prefix}assets/logo.svg?v=rg2" width="28" height="28" alt=""><h2>Fridge</h2></div><p>Roblox codes, guides and event coverage from the Fridge YouTube channel. Guides are updated with new videos and re-checked for accuracy.</p><p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a></p></div>
 <div><h2>Latest guides</h2><ul>{latest}</ul></div>
 <div><h2>Categories</h2><ul>{cats}<li><a href="{prefix}games.html">Games</a></li><li><a href="{prefix}about.html">About Fridge</a></li><li><a href="{prefix}sitemap.xml">Sitemap</a></li></ul></div>
 </div><div class="wrap legal">
@@ -689,7 +690,7 @@ def write(path, s):
                    lambda m: _promo_rel(m) if any(m.group(2).lower().endswith(h) for h in PROMO_HOSTS + AFFILIATE_HOSTS) else m.group(0), s)
     with open(os.path.join(OUT, path), "w") as f: f.write(s)
 
-ORG = {"@type":"Organization","name":"Fridge","url":BASE,"logo":BASE+"assets/apple-touch-icon.png","sameAs":[YT]}
+ORG = {"@type":"Organization","name":"Fridge","url":BASE,"logo":BASE+"assets/icon-512.png","sameAs":[YT]}
 PERSON = {"@type":"Person","name":"Daniel Motter","alternateName":"Fridge","url":BASE+"about.html","jobTitle":"Roblox YouTube creator","sameAs":[YT]}
 
 # Pages written with robots="noindex,follow" stay reachable for readers but are left out of the sitemap.
@@ -1277,7 +1278,7 @@ def write_legal(path, title, desc, crumb, body, page_type="WebPage"):
     if path == "about.html":
         ld[0]["mainEntity"] = {**PERSON, "@context":"https://schema.org", "description":"Independent Roblox creator since August 2025 who runs the Fridge YouTube channel and Roblox Guides.",
                                "homeLocation":{"@type":"Place","name":"Georgia, United States"}}
-        ld.append({"@context":"https://schema.org","@type":"Organization","name":"Roblox Guides","alternateName":"Fridge","url":BASE,"logo":BASE+"assets/apple-touch-icon.png","founder":{"@type":"Person","name":"Daniel Motter"},"sameAs":[YT]})
+        ld.append({"@context":"https://schema.org","@type":"Organization","name":"Roblox Guides","alternateName":"Fridge","url":BASE,"logo":BASE+"assets/icon-512.png","founder":{"@type":"Person","name":"Daniel Motter"},"sameAs":[YT]})
     write(path, page(path, title, desc, [("Home","index.html"),(crumb,path)], body, active="about.html" if path=="about.html" else path, ld=ld))
 
 ab_ld_name = "About Roblox Guides and Fridge"
@@ -1332,6 +1333,7 @@ write("assets/style.min.css", minify_css(CSS))
 write("assets/site.js", JS)
 write("assets/logo.svg", LOGO_SVG)
 write("assets/favicon.svg", FAVICON_SVG)
+write("site.webmanifest", '{"name":"Roblox Guides","short_name":"Roblox Guides","icons":[{"src":"/assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#ffb020","background_color":"#0a0f14","display":"browser","start_url":"/"}')
 write(".nojekyll", "")
 json.dump(report, open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"seo-report.json"),"w"), indent=1)
 for r in report: print(r["slug"], "T",r["title_len"], "D",r["desc_len"], "W",r["words"], "kw",r["occ"], r["density"], "first100",r["kw_first100"], "links",r["body_links"])
