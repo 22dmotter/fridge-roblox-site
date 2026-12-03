@@ -426,6 +426,7 @@ tables.forEach(function(table){
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides icon</title><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="#0a0f14"/><rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#g)" stroke-width="4"/><text x="32" y="43" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="28" fill="url(#g)">RG</text></svg>"""
 LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Fridge logo</title><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect x="12" y="3" width="40" height="58" rx="9" fill="url(#g)"/><rect x="12" y="24" width="40" height="3" fill="#0a0f14"/><rect x="18" y="10" width="4" height="10" rx="2" fill="#0a0f14"/><rect x="18" y="32" width="4" height="14" rx="2" fill="#0a0f14"/><path d="M38 38l3-5 3 5-3 5z" fill="#fff" opacity=".9"/><path d="M33 13l2-3 2 3-2 3z" fill="#fff" opacity=".8"/></svg>"""
 
+NAV_TRENDING = [("snipe-for-animals-guide.html","Snipe For Animals"),("anime-crusaders-x-codes.html","Anime Crusaders X"),("sols-rng-ado-event-guide.html","Sol's RNG x Ado")]
 GAME_PAGES = {"games.html", "roblox-the-forge.html", "roblox-fisch.html"}
 
 def nav(active):
@@ -449,7 +450,8 @@ def nav(active):
         f'<li><a href="games.html"{all_cur}>All Games</a></li>'
         f'<li><a href="roblox-the-forge.html"{forge_cur}>The Forge</a></li>'
         f'<li><a href="roblox-fisch.html"{fisch_cur}>Fisch</a></li>'
-        '</ul></li>'
+        + "".join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV_TRENDING)
+        + '</ul></li>'
     )
     return "".join(item(h,t) for h,t in before) + games + "".join(item(h,t) for h,t in after)
 
@@ -675,7 +677,7 @@ for g in guides:
     vids_ld = [{"@type":"VideoObject","name":v[1],"embedUrl":f"https://www.youtube.com/embed/{v[0]}","contentUrl":f"https://www.youtube.com/watch?v={v[0]}","thumbnailUrl":(g_img(g, True) if i==0 and g.get("cover") else thumb(v[0])),"uploadDate":iso_upload_date((v[2] if len(v)>2 else g["date"]), v[0]),"description":f"Fridge's Roblox video: {v[1]}"} for i,v in enumerate(g["videos"]) if len(v)<3 or v[2]] + \
               [{"@type":"VideoObject","name":v[1],"embedUrl":f"https://www.youtube.com/embed/{v[0]}","contentUrl":f"https://www.youtube.com/shorts/{v[0]}","thumbnailUrl":thumb(v[0]),"uploadDate":iso_upload_date(v[2], v[0]),"description":f"Fridge's Roblox YouTube Short: {v[1]}"} for v in g.get("shorts",[]) if len(v)>2 and v[2]]
     ld_post = {"@context":"https://schema.org","@type":g.get("ld_type") or "BlogPosting","headline":g["h1"],"description":g["desc"],"image":[g_img(g, True)],
-      "datePublished":g["date"],"dateModified":TODAY,"author":PERSON,"publisher":ORG,"mainEntityOfPage":{"@type":"WebPage","@id":url},
+      "datePublished":g["date"],"dateModified":max(TODAY, g["date"]),"author":PERSON,"publisher":ORG,"mainEntityOfPage":{"@type":"WebPage","@id":url},
       "articleSection":g["cat"],"keywords":", ".join([g["kw_primary"]]+g["kw_secondary"]),"about":{"@type":"VideoGame","name":g["game"],"gamePlatform":"Roblox"},
       **({} if not vids_ld else {"video":vids_ld})}
     ld_faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in g["faq"]]}
@@ -690,7 +692,7 @@ for g in guides:
 <header>
 <a class="tag" href="{catp}">{g['cat']}</a>
 <h1>{esc(g['h1'])}</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Published <time datetime="{g['date']}">{human(g['date'])}</time> · <strong>Last updated: <time datetime="{TODAY}">{MOD_HUMAN}</time></strong></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Published <time datetime="{g['date']}">{human(g['date'])}</time> · <strong>Last updated: <time datetime="{max(TODAY, g['date'])}">{human(max(TODAY, g['date']))}</time></strong></p>
 </header>
 {body}
 {sources_html}
@@ -723,6 +725,7 @@ for g in guides:
 
 # ---------- index ----------
 NEW_EVENT = "roblox-christmas-event-2026-leak"
+TRENDING = ["snipe-for-animals-guide","snipe-for-animals-codes","anime-crusaders-x-codes","sols-rng-ado-event-guide","sols-rng-codes"]
 feat_guides = ([BY[NEW_EVENT]] if NEW_EVENT in BY else []) + [g for g in guides if g["slug"] != NEW_EVENT]
 feat = "".join(card(g) for g in feat_guides[:6])
 game_feat = "".join(card(g) for g in [x for x in guides if x["videos"] and x["game"]!="The Forge"][:6])
@@ -750,6 +753,7 @@ idx_body = f"""<section class="hero"><div class="wrap">{{CRUMBS}}
 <a class="btn" href="guides.html">Browse all guides</a><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a>
 </div></section>
 <div class="wrap">
+<section aria-labelledby="trend-h"><div class="sec-h"><h2 id="trend-h">Trending on Roblox This Week</h2><a href="games.html">All games →</a></div><p class="small">New guides for the fastest-rising Roblox games on December 3, 2026, picked from Roblox's Top Trending and Top Playing Now charts: Snipe For Animals (#1 trending, about 104,000 players), Anime Crusaders X (about 110,000 players) and the Sol's RNG x Ado collaboration. Every fact is checked against at least two sources.</p><div class="grid">{"".join(card(BY[s]) for s in TRENDING if s in BY)}</div></section>
 <section aria-labelledby="latest-h"><div class="sec-h"><h2 id="latest-h">Latest Roblox Guides</h2><a href="guides.html">View all →</a></div><div class="grid">{feat}</div></section>
 <section aria-labelledby="macro-h"><div class="sec-h"><h2 id="macro-h">Roblox Macro Guides</h2><a href="tag-macro.html">All macro guides →</a></div><p class="small">What a Roblox macro is, whether macros can get you banned, auto clicker setup, TinyTask and Mac tools, and game-specific notes for Grow a Garden, Fisch and Bee Swarm Simulator. Every page includes a Terms of Use and malware warning. Fridge is not affiliated with any macro vendor.</p><div class="grid">{macro_feat}</div></section>
 <section aria-labelledby="game-h"><div class="sec-h"><h2 id="game-h">Latest Game Codes &amp; Guides</h2><a href="tag-codes.html">All codes →</a></div><div class="grid">{game_feat}</div></section>
@@ -842,6 +846,9 @@ GAME_PAGE_ALIASES = {
 GAME_ORDER = [
     "The Forge",
     "Fisch",
+    "Snipe For Animals",
+    "Anime Crusaders X",
+    "Sol's RNG",
     "Steal an Egg",
     "Scrooms",
     "Anime Dice",
@@ -853,6 +860,9 @@ GAME_ORDER = [
 GAME_HUBS = {
     "The Forge": "roblox-the-forge.html",
     "Fisch": "roblox-fisch.html",
+    "Snipe For Animals": "snipe-for-animals-guide.html",
+    "Anime Crusaders X": "anime-crusaders-x-codes.html",
+    "Sol's RNG": "sols-rng-ado-event-guide.html",
     "Steal an Egg": "steal-an-egg-codes.html",
     "Scrooms": "scrooms-beginners-guide.html",
     "Anime Dice": "anime-dice-codes.html",
@@ -1190,7 +1200,7 @@ write("404.html", nf)
 
 # ---------- sitemap / robots ----------
 urls = [("",TODAY,"1.0","daily"),("guides.html",TODAY,"0.9","daily"),("games.html",TODAY,"0.8","weekly"),("about.html",TODAY,"0.5","monthly"),("privacy-policy.html",TODAY,"0.5","yearly"),("terms.html",TODAY,"0.5","yearly"),("contact.html",TODAY,"0.5","yearly"),("disclaimer.html",TODAY,"0.5","yearly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_CHECKED,"0.7","weekly")] + \
-       [(v[0],TODAY,"0.7","weekly") for v in CATS.values()] + [(g["slug"]+".html",TODAY,"0.8","weekly") for g in guides] + \
+       [(v[0],TODAY,"0.7","weekly") for v in CATS.values()] + [(g["slug"]+".html",max(TODAY, g["date"]),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, _FISCH_CHECKED, "0.7", "weekly") for p in _FISCH_WIKI_PATHS]
 urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]
