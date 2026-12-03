@@ -348,7 +348,9 @@ a.wiki-cat:hover,a.wiki-cat:focus-visible{border-color:var(--acc);color:var(--ac
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 """
 import templatelib as TL
+import homelib as HL
 CSS += TL.CSS_EXTRA
+CSS += HL.CSS
 def minify_css(c):
     c = re.sub(r"/\*.*?\*/", "", c, flags=re.S); c = re.sub(r"\s+", " ", c)
     c = re.sub(r"\s*([{};,>])\s*", r"\1", c); c = re.sub(r";}", "}", c)
@@ -635,7 +637,7 @@ SHORT_PLACEHOLDER = """<!-- YOUTUBE SHORTS EMBED SLOT (9:16): no matching Fridge
 
 def _card_mod(g):
     return g_mod(g) if "g_mod" in globals() else max(TODAY, g["date"])
-def card(g, lvl="h3", excerpt=False, updated=False):
+def card(g, lvl="h3", excerpt=False, updated=False, extra=None):
     cat = g["cat"]
     # Search index for the on-page filter: title, H1, game and category only. Keyword lists were
     # dropped from the markup in the Dec 3, 2026 spam-policy audit (no hidden keyword blocks).
@@ -643,7 +645,7 @@ def card(g, lvl="h3", excerpt=False, updated=False):
     return f"""<article class="card" data-cat="{cat}" data-search="{esc(search)}">
 <a class="thumb" href="{g['slug']}.html" tabindex="-1" aria-hidden="true"><img src="{g_img(g)}" alt="{esc(g_img_alt(g))}" loading="lazy" width="480" height="270"></a>
 <div class="bd"><div class="meta"><a class="tag" href="{CATS[cat][0]}">{cat}</a>{(f'<span>Updated <time datetime="{_card_mod(g)}">{human(_card_mod(g))}</time></span>') if updated else f'<time datetime="{g["date"]}">{human(g["date"])}</time>'}<span class="rt">{TL.read_time(g)} min read</span></div>
-<{lvl}><a href="{g['slug']}.html">{esc(g['h1'])}</a></{lvl}>
+{(f'<div class="flag">{esc(extra)}</div>') if extra else ''}<{lvl}><a href="{g['slug']}.html">{esc(g['h1'])}</a></{lvl}>
 <p{' class="excerpt"' if excerpt else ''}>{esc(TL.excerpt(g) if excerpt else g['desc'])}</p><a class="more" href="{g['slug']}.html" aria-label="Read: {esc(g['h1'])}">Read guide →</a></div></article>"""
 
 def video_embed(vid, title, game, poster=None):
@@ -811,56 +813,7 @@ for g in guides:
     report.append(dict(slug=g["slug"], title_len=len(g["title"]), desc_len=len(g["desc"]), words=len(words), kw=kw, occ=occ,
         density=round(100*occ*len(kw.split())/len(words),2), kw_first100=kw in first100, body_links=links, h1=g["h1"], title=g["title"], sec=g["kw_secondary"]))
 
-# ---------- index ----------
-NEW_EVENT = "roblox-christmas-event-2026-leak"
-TRENDING = ["snipe-for-animals-guide","snipe-for-animals-codes","anime-crusaders-x-codes","sols-rng-ado-event-guide","sols-rng-codes"]
-feat_guides = ([BY[NEW_EVENT]] if NEW_EVENT in BY else []) + [g for g in guides if g["slug"] != NEW_EVENT]
-feat = "".join(card(g) for g in feat_guides[:6])
-game_feat = "".join(card(g) for g in [x for x in guides if x["videos"] and x["game"]!="The Forge"][:6])
-FORGE = [x["slug"] for x in sorted([x for x in guides if x["game"]=="The Forge"], key=lambda x:x.get("forge_order",99))]
-TOP10_CODES = ["steal-an-egg-codes","murder-mystery-2-codes","brookhaven-codes","throw-food-for-animals-codes","blox-fruits-codes","99-nights-in-the-forest-codes","rivals-codes","adopt-me-codes","break-and-steal-an-egg-codes","jujutsu-shenanigans-codes"]
-HOWTO_NEW = ["how-to-upload-audio-to-roblox","how-to-turn-on-voice-chat-roblox","add-trusted-friends-roblox","how-to-appear-offline-roblox","roblox-parental-controls-guide","redeem-roblox-gift-card","check-roblox-account-status","equip-multiple-accessories-roblox","how-to-emote-roblox","throw-food-for-animals-guide","99-nights-in-the-forest-guide"]
-MORE_CODES = ["anime-adventures-codes","forsaken-codes","dandys-world-codes","fisch-codes","survive-your-ideas-codes","fish-it-codes","violence-district-codes","dont-splash-codes","steal-a-brainrot-codes","catalog-avatar-creator-codes","the-strongest-battlegrounds-codes"]
-top_feat = "".join(card(BY[s]) for s in TOP10_CODES)
-more_feat = "".join(card(BY[s]) for s in MORE_CODES)
-howto_feat = "".join(card(BY[s]) for s in HOWTO_NEW)
-GENERAL_NEW = ["roblox-codes-november-2026","how-to-get-free-items-in-roblox","how-to-level-up-fast-in-roblox","best-roblox-pets-2026","roblox-avatar-ideas","how-to-report-a-player-on-roblox","roblox-gift-card-guide","how-to-join-a-roblox-group","roblox-age-verification","how-to-change-roblox-username"]
-general_feat = "".join(card(BY[s]) for s in GENERAL_NEW)
-NEW_CODES = ["the-forge-codes","dress-to-impress-codes","king-legacy-codes","arise-crossover-codes","blade-ball-codes","bee-swarm-simulator-codes","anime-vanguards-codes","volleyball-legends-codes","grow-a-garden-codes","basketball-zero-codes","driving-empire-codes"]
-newcodes_feat = "".join(card(BY[s]) for s in NEW_CODES if s in BY)
-MACRO = ["what-is-a-roblox-macro","fisch-macro","fisch-exopanda-macro","is-macroing-allowed-in-fisch","is-exopanda-safe","roblox-auto-clicker","bee-swarm-simulator-macro","best-roblox-macros","grow-a-garden-macro","roblox-macros-windows-mac"]
-macro_feat = "".join(card(BY[s]) for s in MACRO if s in BY)
-help_feat = "".join(card(g) for g in [x for x in guides if not x["videos"] and x["slug"] not in TOP10_CODES+HOWTO_NEW+MORE_CODES+GENERAL_NEW+NEW_CODES+FORGE+MACRO][:4])
-cats_html = "".join(f'<a href="{v[0]}">{v[1]}<small>{sum(1 for g in guides if g["cat"]==k)} guides</small></a>' for k,v in CATS.items())
-idx_ld = [{"@context":"https://schema.org","@type":"WebSite","name":"Roblox Guides","url":BASE,"potentialAction":{"@type":"SearchAction","target":BASE+"guides.html?q={search_term_string}","query-input":"required name=search_term_string"}},
-          dict({"@context":"https://schema.org"}, **ORG)]
-idx_body = f"""<section class="hero"><div class="wrap">{{CRUMBS}}
-<p class="tag">Roblox codes · guides · events</p>
-<h1>Roblox Codes &amp; Guides by <b>Fridge</b></h1>
-<p>Working Roblox codes for the top 10 games, beginner guides and event walkthroughs for Steal an Egg, Blox Fruits, RIVALS, Scrooms, Anime Dice and more, plus how-tos for voice chat, Trusted Friends and parental controls. Game guides match Fridge's YouTube videos, and evergreen Roblox help guides cover FPS, lag, Bloxstrap and account safety.</p>
-<a class="btn" href="guides.html">Browse all guides</a><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a>
-</div></section>
-<div class="wrap">
-<section aria-labelledby="mostpop-h"><div class="sec-h"><h2 id="mostpop-h">Most Popular Roblox Guides</h2><a href="guides.html">All guides →</a></div><p class="small">Our most-read pages over the last four weeks: the official way to unlock FPS, The Forge armor recipes and races, Blox Fruits and MM2 codes, stacking accessories, shaders and the Fisch macro guide. Also popular: <a href="the-forge-ores.html">The Forge ores list</a> with stats for 114 ores.</p><div class="grid">{popular_cards()}</div></section>
-<section aria-labelledby="trend-h"><div class="sec-h"><h2 id="trend-h">Trending on Roblox This Week</h2><a href="games.html">All games →</a></div><p class="small">New guides for the fastest-rising Roblox games on December 3, 2026, picked from Roblox's Top Trending and Top Playing Now charts: Snipe For Animals (#1 trending, about 104,000 players), Anime Crusaders X (about 110,000 players) and the Sol's RNG x Ado collaboration. Every fact is checked against at least two sources.</p><div class="grid">{"".join(card(BY[s]) for s in TRENDING if s in BY)}</div></section>
-<section aria-labelledby="latest-h"><div class="sec-h"><h2 id="latest-h">Latest Roblox Guides</h2><a href="guides.html">View all →</a></div><div class="grid">{feat}</div></section>
-<section aria-labelledby="macro-h"><div class="sec-h"><h2 id="macro-h">Roblox Macro Guides</h2><a href="tag-macro.html">All macro guides →</a></div><p class="small">What a Roblox macro is, whether macros can get you banned, auto clicker setup, TinyTask and Mac tools, and game-specific notes for Grow a Garden, Fisch and Bee Swarm Simulator. Every page includes a Terms of Use and malware warning. Fridge is not affiliated with any macro vendor.</p><div class="grid">{macro_feat}</div></section>
-<section aria-labelledby="game-h"><div class="sec-h"><h2 id="game-h">Latest Game Codes &amp; Guides</h2><a href="tag-codes.html">All codes →</a></div><div class="grid">{game_feat}</div></section>
-<section aria-labelledby="gen-h"><div class="sec-h"><h2 id="gen-h">Essential Roblox Guides</h2><a href="guides.html">All guides →</a></div><p class="small">Every Roblox code in one hub, plus free items, leveling, pets, avatar ideas, reporting, gift cards, Communities, age checks and username changes. Checked against official Roblox pages on November 11, 2026.</p><div class="grid">{general_feat}</div></section>
-<section aria-labelledby="top-h"><div class="sec-h"><h2 id="top-h">Codes for the Top 10 Roblox Games</h2><a href="tag-codes.html">All codes →</a></div><p class="small">The ten most-played Roblox games by live player count on November 11, 2026, with every working code checked against at least two sources. Games without a code system say so.</p><div class="grid">{top_feat}</div></section>
-<section aria-labelledby="more-h"><div class="sec-h"><h2 id="more-h">More Roblox Game Codes</h2><a href="tag-codes.html">All codes →</a></div><p class="small">The next most-played Roblox games (ranks 11–20 by live players on November 11, 2026, plus Anime Adventures), each checked against at least two sources. Games with no codes say so.</p><div class="grid">{more_feat}</div></section>
-<section aria-labelledby="nc-h"><div class="sec-h"><h2 id="nc-h">New Codes: The Forge, Dress To Impress and More</h2><a href="roblox-codes-november-2026.html">Codes hub →</a></div><p class="small">More high-traffic Roblox games with active codes, including The Forge, Dress To Impress and King Legacy, each checked against at least two sources on November 11, 2026.</p><div class="grid">{newcodes_feat}</div></section>
-<section aria-labelledby="howto-h"><div class="sec-h"><h2 id="howto-h">New Roblox How-To Guides</h2><a href="tag-guides.html">All guides →</a></div><div class="grid">{howto_feat}</div></section>
-<section aria-labelledby="cat-h"><h2 id="cat-h">Browse by Category</h2><div class="cats">{cats_html}</div></section>
-<section class="intro" aria-labelledby="ch-h"><div><h2 id="ch-h">Welcome to the Fridge Content Hub</h2>
-<p>Fridge is a Roblox YouTube channel focused on fast, no-nonsense guides: the newest codes, the quickest ways to level up, and full walkthroughs for big events like the Roblox Hollow. This site is the written companion to the channel, so you can copy codes, check tables and skim steps without scrubbing through a video.</p>
-<p>Start with the <a href="steal-an-egg-speed-guide.html">Steal an Egg speed guide</a>, the <a href="scrooms-beginners-guide.html">Scrooms beginner's guide</a> or the latest <a href="anime-dice-codes.html">Anime Dice codes</a>.</p></div>
-<div><a class="btn" href="{YT}/videos" rel="noopener" target="_blank">Watch Fridge's videos</a><a class="btn ghost" href="about.html">About Fridge</a></div></section>
-<section aria-labelledby="help-h"><h2 id="help-h">More Roblox Help Guides</h2><div class="grid">{help_feat}</div></section>
-</div>"""
-write("index.html", page("index.html", "Fridge – Roblox Codes & Guides Hub (December 2026)",
- "Fridge's Roblox hub: working codes for the top 10 games, Steal an Egg and Scrooms guides, plus voice chat, Trusted Friends and parental control help. Dive in!",
- [("Home","index.html")], idx_body, active="index.html", ld=idx_ld))
+TRENDING = HL.TRENDING_CARDS + HL.TRENDING_MORE   # shared with the guides hub "Trending" block
 
 # ---------- guides listing (content hub, Dec 2026) ----------
 filt = '<button type="button" data-cat="all" aria-pressed="true">All</button>' + "".join(f'<button type="button" data-cat="{k}" aria-pressed="false">{k}</button>' for k in CATS)
@@ -1190,6 +1143,19 @@ write("games.html", page(
     ld=_games_ld,
 ))
 
+# ---------- index (homepage layout lives in homelib.py) ----------
+_home_counts = dict(CODE_COUNTS)
+codes_table()  # folds each codes module's code_count into CODE_COUNTS
+_home_counts.update(CODE_COUNTS)
+idx_ld = [{"@context":"https://schema.org","@type":"WebSite","name":"Roblox Guides","url":BASE,"potentialAction":{"@type":"SearchAction","target":BASE+"guides.html?q={search_term_string}","query-input":"required name=search_term_string"}},
+          dict({"@context":"https://schema.org"}, **ORG),
+          {"@context":"https://schema.org","@type":"CollectionPage","name":"Roblox Codes & Guides by Fridge","url":BASE,"dateModified":HL.HOME_MOD,"author":PERSON,"publisher":ORG}]
+idx_body = HL.build_home(dict(esc=esc, human=human, card=card, game_icon=game_icon, BY=BY, guides=guides, all_games=_all_games,
+    code_counts=_home_counts, SUB=SUB, YT=YT, email_link=email_link, codes_checked=CODES_CHECKED_HUMAN))
+write("index.html", page("index.html", "Fridge – Roblox Codes & Guides Hub (December 2026)",
+ "Fridge's Roblox hub: working codes for the top 10 games, Steal an Egg and Scrooms guides, plus voice chat, Trusted Friends and parental control help. Dive in!",
+ [("Home","index.html")], idx_body, active="index.html", ld=idx_ld))
+
 # ---------- Games placeholder hubs ----------
 _forge_hub_desc = "Roblox The Forge hub: a two-source ores list with 114 ores, a codes page, and walkthroughs for forging, races, pickaxes and money. Open the hub now!"
 _forge_cards = []
@@ -1341,7 +1307,7 @@ nf += header("", prefix=P) + f"""<div class="wrap">{bc_html([("Home",P+"index.ht
 write("404.html", nf)
 
 # ---------- sitemap / robots ----------
-urls = [("",SITE_MOD,"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
+urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
        [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items()] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, _FISCH_CHECKED, "0.7", "weekly") for p in _FISCH_WIKI_PATHS]
