@@ -7,6 +7,7 @@ SUB = YT + "?sub_confirmation=1"
 TODAY = "2026-11-16"
 MOD_HUMAN = "November 16, 2026"
 CODES_CHECKED_HUMAN = "December 3, 2026"  # every codes page rechecked on this date; TODAY/MOD_HUMAN stay the site-wide baseline for pages not edited since
+CODES_CHECKED = "2026-12-03"
 CATS = {
  "Codes": ("tag-codes.html", "Roblox Codes", "Working Roblox codes for December 2026 for the top 20 games by players (Steal an Egg, Blox Fruits, RIVALS, Fisch, Steal a Brainrot, Anime Adventures and more) plus The Forge, Dress To Impress, King Legacy, Blade Ball, Bee Swarm Simulator, Arise Crossover, Anime Dice, Huzz Valley and more, all collected in the December 2026 codes hub. Each code is checked against at least two live sources, and games with no codes say so."),
  "Guides": ("tag-guides.html", "Roblox Guides", "Step-by-step Roblox walkthroughs: uploading audio, voice chat, Trusted Friends, appearing offline, parental controls, gift cards, account status and accessories, free items, leveling, pets, reporting players, Communities, age checks and username changes, plus The Forge (races, pickaxes and money), Scrooms, Bloxstrap, account recovery and more."),
@@ -1170,7 +1171,7 @@ write("index.html", (lambda h: h.replace("<body>", '<body class="home">', 1))(pa
 # ---------- codes hub (layout lives in codeshublib.py; overwrites the plain guide render above) ----------
 _hub = BY[CBL.HUB_SLUG]
 _hub_body, _hub_games, _hub_trend, _hub_az, _hub_none = CBL.build_hub(dict(esc=esc, human=human, g_mod=g_mod, BY=BY, guides=guides, all_games=_all_games,
-    code_counts=_home_counts, game_of=_game_name_for, BASE=BASE, HL=HL, codes_checked=CODES_CHECKED_HUMAN, asset_ver=_asset_ver), _hub)
+    code_counts=_home_counts, game_of=_game_name_for, BASE=BASE, HL=HL, codes_checked=CODES_CHECKED_HUMAN, codes_checked_iso=CODES_CHECKED, asset_ver=_asset_ver), _hub)
 _hub_url = BASE + _hub["slug"] + ".html"
 _hub_ld = [
   {"@context":"https://schema.org","@type":"BlogPosting","headline":_hub["h1"],"description":_hub["desc"],"image":[g_img(_hub, True)],
@@ -1190,26 +1191,22 @@ write(_hub["slug"]+".html", (lambda h: h.replace("<body>", '<body class="home cx
 
 # ---------- codes index (tag-codes.html): the pages, as opposed to the hub that holds the codes ----------
 _ck = "Codes"; _cp, _cn, _cintro = CATS[_ck]
-_cgs = sorted([g for g in guides if g["cat"]==_ck], key=lambda x: (x["slug"] != CBL.HUB_SLUG, x["game"].lower()))
+_cgs = [g for g in guides if g["cat"]==_ck]
 _ct, _cd = TAGMETA[_ck]
 _cmod = max([TODAY]+[g_mod(x) for x in _cgs])
-_cw = [CBL.parse_codes(x["body"])[0] for x in _cgs if x["slug"] != CBL.HUB_SLUG]
 _c_hc, _c_grid = HL.make_cards(dict(esc=esc, human=human, BY=BY, all_games=_all_games, code_counts=_home_counts, g_img=g_img, g_img_alt=g_img_alt, game_of=_game_name_for, card_mod=_card_mod))
-_cld = [{"@context":"https://schema.org","@type":"CollectionPage","name":_cn,"description":_cd,"url":BASE+_cp,"dateModified":_cmod,"author":PERSON,"publisher":ORG,
-         "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+g["slug"]+".html","name":g["h1"]} for i,g in enumerate(_cgs)]}}]
 _cothers = " · ".join(f'<a href="{v[0]}">{v[1]}</a>' for kk,v in CATS.items() if kk!=_ck)
-_cb = f"""<div class="wrap">{{CRUMBS}}
-<h1>{_cn} by Fridge</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{_cmod}">{human(_cmod)}</time></strong> · {len(_cgs)} pages</p>
-<p>{_cintro}</p>
-{CBL.index_intro(sum(1 for w in _cw if w), sum(len(w) for w in _cw))}
-<h2 id="all-h">All {_cn}</h2>
-<div class="hgrid" id="all-codes">{"".join(_c_hc(g["slug"], search=True) for g in _cgs)}</div>
-<p class="cx-index-find-none cx-empty" id="cx-empty">No codes page matches that search. Try a shorter game name.</p>
-<p style="margin-top:28px">More categories: {_cothers} · <a href="guides.html">All guides</a></p>
-</div>
-<script src="assets/codes-hub.js?v={_asset_ver()}" defer></script>"""
-write(_cp, page(_cp, _ct, _cd, [("Home","index.html"),(_cn,_cp)], _cb, active=_cp, ld=_cld))
+_cb, _cn_pages, _cn_with, _cn_codes = CBL.build_index(dict(
+    esc=esc, human=human, all_games=_all_games, code_counts=_home_counts, game_of=_game_name_for, g_mod=g_mod,
+    codes_checked=CODES_CHECKED_HUMAN, codes_checked_iso=CODES_CHECKED, updated=_cmod, updated_human=human(_cmod),
+    others=_cothers, asset_ver=_asset_ver), _cgs, _c_hc)
+_cld = [{"@context":"https://schema.org","@type":"CollectionPage","name":CBL.INDEX_H1,"description":_cd,"url":BASE+_cp,
+         "dateModified":_cmod,"author":PERSON,"publisher":ORG,
+         "mainEntity":{"@type":"ItemList","numberOfItems":_cn_pages,
+                       "itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+g["slug"]+".html","name":g["h1"]}
+                                          for i,g in enumerate(_cgs)]}}]
+write(_cp, (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page(
+    _cp, _ct, _cd, [("Home","index.html"),(_cn,_cp)], _cb, active=_cp, ld=_cld)))
 
 # ---------- Games placeholder hubs ----------
 _forge_hub_desc = "Roblox The Forge hub: a two-source ores list with 114 ores, a codes page, and walkthroughs for forging, races, pickaxes and money. Open the hub now!"

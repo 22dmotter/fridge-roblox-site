@@ -24,7 +24,7 @@ html{scroll-behavior:smooth}
 body.cxp .hh{padding:34px 0 30px}
 body.cxp .hh .crumbs{margin:0 0 18px}
 body.cxp .hh h1{font-size:clamp(1.8rem,5.4vw,2.7rem)}
-.cx-stats{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0 0 18px;padding:0}
+.cx-stats{display:grid;grid-template-columns:repeat(2,max-content);gap:10px;list-style:none;margin:0 0 18px;padding:0}
 .cx-stats li{background:rgba(10,15,20,.65);border:1px solid var(--hl2);border-radius:10px;padding:8px 14px;font-size:.84rem;color:var(--mut);line-height:1.25}
 .cx-stats b{display:block;font-size:1.25rem;color:#fff;font-weight:800;letter-spacing:-.01em}
 .cx-note{margin:0 0 18px;max-width:64ch;font-size:.95rem;color:#cbd8e3;border-left:3px solid var(--acc);padding:2px 0 2px 14px}
@@ -120,7 +120,19 @@ body.cxp .faq details{border-color:var(--hl);background:var(--card)}
 .cx-index-find{display:flex;align-items:center;gap:12px;margin:18px 0 6px;max-width:520px}
 .cx-index-find input{flex:1;min-width:0;height:44px;background:var(--bg2);border:1px solid var(--hl2);color:var(--txt);border-radius:10px;padding:0 14px;font:inherit}
 .cx-index-find input:focus{outline:2px solid var(--acc);border-color:transparent}
+
+/* codes index letter groups */
+body.cxp .hc, body.cxp [data-cx-sec]{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px)}
+.cx-letters{display:flex;flex-direction:column;gap:8px}
+.cx-letters .sx{margin-top:28px}
+.cx-letters .sx:first-child{margin-top:8px}
+.cx-letters .sx-h{margin-bottom:12px;padding-bottom:8px}
+.cx-letters .sx-h h2{font-size:1.15rem;letter-spacing:.06em}
+.cx-chip.is-letter{width:34px;padding:0;justify-content:center;font-weight:800}
+@media(min-width:760px){body.cxp .hgrid{grid-template-columns:repeat(3,1fr);gap:18px}}
+
 @media(min-width:760px){
+.cx-stats{display:flex;flex-wrap:wrap}
 .cx-bar{top:var(--hh,60px)}
 .cx-bar .wrap{display:flex;align-items:center;gap:16px}
 .cx-find{height:auto;flex:0 0 280px;overflow:visible}
@@ -183,6 +195,34 @@ var top=$('.cx-top');
 if(top){var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){top.classList.toggle('show',window.scrollY>700);tick=false})},{passive:true})}
 })();
 """
+
+
+def hero_html(kicker, h1, lede, stats, note, byline):
+    """The codes-hub hero: blurred .hh background, kicker, H1, lede, stat boxes, current-note, byline."""
+    items = "".join(f"<li><b>{v}</b>{lbl}</li>" for v, lbl in stats)
+    return f"""<section class="hh" id="top"><div class="wrap">{{CRUMBS}}<div class="hh-in" style="max-width:720px">
+<p class="hh-kicker">{kicker}</p>
+<h1>{h1}</h1>
+<p class="hh-lede">{lede}</p>
+<ul class="cx-stats">{items}</ul>
+<p class="cx-note">{note}</p>
+<p class="hh-meta">{byline}</p>
+</div></div></section>"""
+
+def bar_html(chips, placeholder="Search a game or a code", label="Jump to a game"):
+    return f"""<div class="cx-bar" role="navigation" aria-label="{label}"><div class="wrap">
+<form class="cx-find" role="search" onsubmit="return false"><label for="cx-q">Search games or codes</label><input id="cx-q" type="search" placeholder="{placeholder}" autocomplete="off" data-cx-filter data-items="[data-card],[data-card-chip]"><span class="cx-count" id="cx-count" aria-live="polite"></span></form>
+<ul class="cx-chips">{chips}</ul></div></div>"""
+
+def current_note(phrase, href):
+    return (f'<strong>How current is this?</strong> Codes here are {phrase}, and each game shows the date we last checked it. '
+            f'Expired codes move to that game\'s expired list. <a href="{href}">How we check and update codes</a>')
+
+def byline_html(updated_iso, updated_human, published=None, extra=""):
+    pub = f' · Published <time datetime="{published[0]}">{published[1]}</time>' if published else ""
+    mid = f" · {extra}" if extra else ""
+    return (f'By <a href="about.html" rel="author">Daniel Motter (Fridge)</a>{pub}{mid}'
+            f' · <strong>Last updated: <time datetime="{updated_iso}">{updated_human}</time></strong>')
 
 # --- parsing the codes pages ---------------------------------------------------------------------
 _ROW = re.compile(r'<tr>\s*<td><code>(.*?)</code></td>\s*<td>(.*?)</td>', re.S)
@@ -307,18 +347,15 @@ def build_hub(env, g):
                 + (f'<p class="sx-intro">{intro}</p>' if intro else "") + body + extra + '</section>')
 
     phrase = recheck_phrase()
-    hero = f"""<section class="hh" id="top"><div class="wrap">{{CRUMBS}}<div class="hh-in" style="max-width:720px">
-<p class="hh-kicker">Codes hub · December 2026</p>
-<h1>{esc(g["h1"])}</h1>
-<p class="hh-lede">Copy working codes for {len(with_codes)} Roblox games in one place. Codes are updated frequently, and every one is confirmed by at least two sources before it appears here.</p>
-<ul class="cx-stats"><li><b>{total_codes}</b>working codes</li><li><b>{len(with_codes)}</b>games with codes</li><li><b>{len(games)}</b>games tracked</li><li><b><time datetime="2026-12-03">{checked}</time></b>latest check</li></ul>
-<p class="cx-note"><strong>How current is this?</strong> Codes here are {phrase}, and each game shows the date we last checked it. Expired codes move to that game's expired list. <a href="#how">How we check and update codes</a></p>
-<p class="hh-meta">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Published <time datetime="{g["date"]}">{human(g["date"])}</time> · <strong>Last updated: <time datetime="{g_mod(g)}">{human(g_mod(g))}</time></strong></p>
-</div></div></section>"""
-
-    bar = f"""<div class="cx-bar" role="navigation" aria-label="Jump to a game"><div class="wrap">
-<form class="cx-find" role="search" onsubmit="return false"><label for="cx-q">Search games or codes</label><input id="cx-q" type="search" placeholder="Search a game or a code" autocomplete="off" data-cx-filter data-items="[data-card],[data-card-chip]"><span class="cx-count" id="cx-count" aria-live="polite"></span></form>
-<ul class="cx-chips">{chip_items}</ul></div></div>"""
+    checked_iso = env.get("codes_checked_iso") or "2026-12-03"
+    hero = hero_html(
+        "Codes hub · December 2026", esc(g["h1"]),
+        f"Copy working codes for {len(with_codes)} Roblox games in one place. Codes are updated frequently, and every one is confirmed by at least two sources before it appears here.",
+        [(total_codes, "working codes"), (len(with_codes), "games with codes"), (len(games), "games tracked"),
+         (f'<time datetime="{checked_iso}">{checked}</time>', "latest check")],
+        current_note(phrase, "#how"),
+        byline_html(g_mod(g), human(g_mod(g)), published=(g["date"], human(g["date"]))))
+    bar = bar_html(chip_items)
 
     sections = ""
     if trending:
@@ -381,8 +418,115 @@ def build_hub(env, g):
     top = '<a class="cx-top" href="#top" aria-label="Back to top">↑</a>'
     return hero + bar + main + top + f'<script src="assets/codes-hub.js?v={env["asset_ver"]()}" defer></script>', games, trending, az, nocodes
 
-def index_intro(n_games_codes, total_codes):
-    """Block placed at the top of tag-codes.html: makes the hub vs index split explicit and adds a filter."""
-    return (f'<div class="cx-index-cta"><p><strong>Looking for the codes themselves?</strong> The codes hub lists every working code, with copy buttons, for {n_games_codes} games ({total_codes} codes in total). This page is the index of every codes page and walkthrough.</p>'
-            f'<a class="btn" href="{HUB_SLUG}.html">Open the codes hub</a></div>'
-            '<form class="cx-index-find" role="search" onsubmit="return false"><label class="skip" for="cxi-q">Filter codes pages</label><input id="cxi-q" type="search" placeholder="Filter by game" autocomplete="off" data-cx-filter data-items="#all-codes .hc"></form>')
+
+INDEX_H1 = "Roblox Codes by Game: Every Codes Page"
+INDEX_LEDE = ("This is the index of every Roblox codes page on Fridge, organized by game. "
+              "Open a page for that game's working list, requirements and sources, or use the codes hub to copy every working code in one place.")
+
+def letter_key(name):
+    ch = (name or "").lstrip()[:1].upper()
+    return ch if ch.isalpha() else "0-9"
+
+def build_index(env, pages, hc):
+    """tag-codes.html: the same hero and sticky bar as the codes hub, then a card index of every codes page."""
+    esc, human = env["esc"], env["human"]
+    all_games, counts = env["all_games"], env["code_counts"]
+    game_of, g_mod = env["game_of"], env["g_mod"]
+    checked = env["codes_checked"]
+    checked_iso = env.get("codes_checked_iso") or "2026-12-03"
+    updated = env["updated"]
+    updated_human = env["updated_human"]
+    icons = {i["name"]: i for i in all_games}
+
+    def ic(name, size, item=None, logo=False):
+        if logo:
+            return f'<span class="cx-ic {size}"><img src="assets/logo.svg" alt="" width="64" height="64" loading="lazy"></span>'
+        it = item if item is not None else icons.get(name) or {}
+        if it.get("img"):
+            return f'<span class="cx-ic {size}"><img src="{esc(it["img"])}" alt="" width="64" height="64" loading="lazy"></span>'
+        return f'<span class="cx-ic {size}" style="--ph:{it.get("color", "#ffb020")}" aria-hidden="true">{esc(it.get("initials", (name or "RG")[:2].upper()))}</span>'
+
+    rows = []
+    for g in pages:
+        name = "Codes hub" if g["slug"] == HUB_SLUG else game_of(g)
+        letter = letter_key(game_of(g))  # hub (game "Roblox") lands under R, but is pulled into Featured below
+        working, expired, _ = parse_codes(g["body"]) if g["slug"] != HUB_SLUG else ([], [], 0)
+        c = None if g["slug"] == HUB_SLUG else counts.get(g["slug"], g.get("code_count"))
+        search = " ".join([g["title"], g["h1"], g["game"], name, " ".join(c0 for c0, _ in working)]).lower()
+        if g["slug"] == HUB_SLUG:
+            search += " codes hub all games"
+        rows.append(dict(g=g, slug=g["slug"], name=name, letter=letter, working=working, count=c,
+                         search=search, icon=icons.get(game_of(g))))
+
+    # Hub stays in its letter group (R) so the grid is a pure A–Z of every codes page.
+    rows.sort(key=lambda r: (r["letter"] == "0-9", r["letter"], r["slug"] != HUB_SLUG, r["name"].lower()))
+    az = rows
+
+
+    n_pages = len(rows)
+    n_with = sum(1 for r in rows if r["working"])
+    n_codes = sum(len(r["working"]) for r in rows)
+
+    def chip(r):
+        n = len(r["working"])
+        label = esc(r["name"])
+        badge = f" <small>{n}</small>" if n else ""
+        return (f'<li data-card-chip data-search="{esc(r["search"])}"><a class="cx-chip" href="#g-{r["slug"]}" data-for="g-{r["slug"]}">'
+                f'{ic(r["name"], "s", r["icon"], logo=r["slug"]==HUB_SLUG)}{label}{badge}</a></li>')
+
+    seen = []
+    for r in az:
+        if r["letter"] not in seen:
+            seen.append(r["letter"])
+    letter_chips = []
+    for L in seen:
+        names = " ".join(r["search"] for r in az if r["letter"] == L)
+        letter_chips.append(
+            f'<li data-card-chip data-search="{esc(names)}"><a class="cx-chip is-text is-letter" href="#letter-{L}" data-for="letter-{L}">{esc(L) if L != "0-9" else "#"}</a></li>')
+    chips = "".join(letter_chips) + '<li class="cx-sep" aria-hidden="true"></li>' + "".join(chip(r) for r in az)
+
+    phrase = recheck_phrase()
+    hero = hero_html(
+        "Roblox Codes · By Game", esc(INDEX_H1), INDEX_LEDE,
+        [(n_pages, "codes pages"), (n_with, "games with working codes"), (n_codes, "total working codes"),
+         (f'<time datetime="{checked_iso}">{checked}</time>', "latest check")],
+        current_note(phrase, f"{HUB_SLUG}.html#how"),
+        byline_html(updated, updated_human))
+
+    bar = bar_html(chips, label="Jump to a letter or a game")
+
+    cta = (f'<div class="cx-index-cta" id="hub"><p><strong>Looking for the codes themselves?</strong> The codes hub lists every working code, with copy buttons, '
+           f'for {n_with} games ({n_codes} codes in total). This page is the index of every codes page.</p>'
+           f'<a class="btn" href="{HUB_SLUG}.html">Open the codes hub</a></div>')
+
+    def mark(r):
+        card = hc(r["slug"], search=True)
+        if " data-card" not in card:
+            card = card.replace('<article class="hc"', f'<article class="hc" id="g-{r["slug"]}" data-card', 1)
+        else:
+            card = card.replace('<article class="hc"', f'<article class="hc" id="g-{r["slug"]}"', 1)
+        return card
+
+    groups = []
+    current = None
+    block = []
+    def flush():
+        if not current:
+            return
+        body = f'<div class="hgrid">{"".join(block)}</div>'
+        groups.append(
+            f'<section class="sx" id="letter-{current}" aria-labelledby="letter-{current}-h" data-cx-sec>'
+            f'<div class="sx-h"><h2 id="letter-{current}-h">{esc(current) if current != "0-9" else "0–9"}</h2>'
+            f'<a class="sx-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></div>{body}</section>')
+    for r in az:
+        if r["letter"] != current:
+            flush(); current = r["letter"]; block = []
+        block.append(mark(r))
+    flush()
+
+    empty = '<p class="cx-empty" id="cx-empty">No codes page matches that search. Try a shorter game name, or <a href="'+HUB_SLUG+'.html">open the codes hub</a>.</p>'
+    others = env.get("others") or ""
+    footer = (f'<p class="sx-also" style="margin-top:28px">More categories: {others} · <a href="guides.html">All guides</a></p>' if others else "")
+    main = f'<main class="wrap" id="cx-main">{cta}{empty}<div class="cx-letters">{"".join(groups)}</div>{footer}</main>'
+    top = '<a class="cx-top" href="#top" aria-label="Back to top">↑</a>'
+    return hero + bar + main + top + f'<script src="assets/codes-hub.js?v={env["asset_ver"]()}" defer></script>', n_pages, n_with, n_codes
