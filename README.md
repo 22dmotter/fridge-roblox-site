@@ -14,7 +14,7 @@ A fast, dark-themed (amber / yellow-orange accent: `#FFB020`, hover `#E8890C`), 
 |---|---|
 | `index.html` | Homepage: hero, latest guides, categories, channel intro, popular guides |
 | `guides.html` | Every guide, with client-side search + category filter (supports `guides.html?q=scrooms`) |
-| `tag-codes.html`, `tag-guides.html`, `tag-events.html`, `tag-tips.html`, `tag-macro.html` | Category pages (Codes, Guides, Events, Tips, Macro) |
+| `tag-codes.html`, `tag-events.html`, `tag-tips.html`, `tag-macro.html` | Category pages (Codes, Events, Tips, Macro). The Guides category is `guides.html`, the full library (built by `_build/guideslib.py`). `tag-guides.html` was merged into it and 301s there in `nginx.conf` |
 | `about.html` | About Fridge + YouTube links |
 | `404.html` | Custom not-found page (GitHub Pages serves it automatically) |
 | `*.html` (12 guides) | One article per guide/video (see list below) |
@@ -91,9 +91,9 @@ Every page has: a keyword-first `<title>` under 60 characters, a 140–160 chara
 - Shorts use vertical 9:16 `youtube-nocookie` iframes (the `.short-slot` and `.shorts-grid` classes). Full videos use the normal click-to-play thumbnail. Add Short IDs to a page's `ids=[...]` list and they are sorted into the right player automatically.
 - Each Short with a known upload date gets its own VideoObject (uploadDate = real upload date).
 - `the-forge-codes.html` uses `codeslib.make()`: 4 working codes (45 rerolls), checked on Roblox Den, RBLXSTAT and the Forge Wiki. It is listed on `tag-codes.html`, in the November 2026 codes hub table, and in the homepage new-codes section.
-- The 24 guides are listed on `tag-guides.html` and `guides.html`. Breadcrumbs read Home > Roblox Guides (or Home > Roblox Codes for the codes page).
+- The 24 guides are listed on `guides.html`. Breadcrumbs read Home > Roblox Guides (or Home > Roblox Codes for the codes page).
 - Facts are checked against forgewiki.org. Each page has a callout saying the videos may show an older version of the game.
-- The old `tag-the-forge.html` category URL is a noindex redirect (meta refresh + canonical) to `tag-guides.html` and is excluded from the sitemap.
+- The old `tag-the-forge.html` category URL is a noindex redirect (meta refresh + canonical) to `guides.html` and is excluded from the sitemap.
 
 ## How the site is built
 

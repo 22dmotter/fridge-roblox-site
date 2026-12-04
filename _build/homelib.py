@@ -18,13 +18,12 @@ CODES_HUB = "roblox-codes-november-2026"   # slug kept so the live URL does not 
 # (tag page, heading, blurb). Blurbs only state what each page type does.
 TOPICS = [
     ("tag-codes.html", "Codes", "Every codes page lists a code as working only when two sources agree."),
-    ("tag-guides.html", "Guides", "Step-by-step walkthroughs, from The Forge and Scrooms to Roblox account and safety settings."),
+    ("guides.html", "Guides", "The whole library: step-by-step walkthroughs, tips and event pages. Search or filter by game or topic."),
     ("tag-events.html", "Events", "Event coverage that separates confirmed details from leaks and rumors."),
     ("tag-tips.html", "Tips", "Short, practical pages: speed and leveling tricks and safe ways to fix FPS and lag."),
     ("tag-macro.html", "Macros", "Our #1 macro pick, ExoPanda, plus setup guides, Fisch macro rules and auto clicker pages."),
-    ("guides.html", "All guides", "Search and filter the whole library by game, topic or keyword."),
 ]
-TOPIC_CAT = {"Codes": "Codes", "Guides": "Guides", "Events": "Events", "Tips": "Tips", "Macros": "Macro"}
+TOPIC_CAT = {"Codes": "Codes", "Events": "Events", "Tips": "Tips", "Macros": "Macro"}
 
 # Inline stroke icons for guides that have neither a video thumbnail nor a game icon.
 _ICONS = {
@@ -167,6 +166,41 @@ body.home .game-icons{grid-template-columns:repeat(4,1fr)}
 body.home .game-icons{grid-template-columns:repeat(8,1fr);gap:22px 16px}
 .about{grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
 }
+/* hero art: floating channel avatar (hidden below 900px so it never crowds the text) */
+.hh-art{display:none}
+.hh .wrap{position:relative}
+@media(min-width:900px){
+.hh-art{display:block;position:absolute;right:24px;top:50%;width:380px;height:380px;margin-top:-190px;transform:scale(var(--s,.6));transform-origin:right center;pointer-events:none}
+.ha-fx,.ha-av{position:absolute;left:50%;top:50%}
+.ha-fx{width:0;height:0}
+.ha-glow{position:absolute;left:-190px;top:-190px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,32,.34) 0,rgba(255,176,32,.12) 42%,rgba(255,176,32,0) 68%);animation:ha-pulse 6s ease-in-out infinite}
+.ha-ring{position:absolute;left:-118px;top:-118px;width:236px;height:236px;border-radius:50%;border:2px dashed rgba(255,201,102,.55);animation:ha-spin 60s linear infinite}
+.ha-ring.r2{left:-132px;top:-132px;width:264px;height:264px;border:1px solid rgba(255,255,255,.14);border-top-color:rgba(255,176,32,.75);border-right-color:rgba(255,176,32,.35);animation:ha-spin 22s linear infinite reverse}
+.ha-orbit{position:absolute;left:0;top:0;width:0;height:0;animation:ha-spin 38s linear infinite}
+.ha-orbit.rev{animation-duration:64s;animation-direction:reverse}
+.ha-slot{position:absolute;left:0;top:0;width:0;height:0;transform:rotate(var(--a)) translateX(var(--r))}
+.ha-un{position:absolute;left:0;top:0;width:0;height:0;transform:rotate(calc(var(--a) * -1))}
+.ha-it{position:absolute;display:block;width:var(--sz);height:var(--sz);margin:calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);animation:ha-spin 38s linear infinite reverse;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.ha-orbit.rev .ha-it{animation-duration:64s;animation-direction:normal}
+.ha-it.chip{width:0;height:0;margin:0}
+.ha-chip{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:block;white-space:nowrap;font:800 .72rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#fff;background:#0b1118;border:1px solid rgba(255,255,255,.22);border-left:3px solid var(--acc);border-radius:8px;padding:7px 10px;animation:ha-tilt 9s ease-in-out infinite}
+.ha-d{position:absolute;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4));animation:ha-drift 9s ease-in-out infinite}
+.ha-d.d1{left:-160px;top:-150px;animation-duration:7s}
+.ha-d.d2{left:140px;top:104px;animation-duration:11s;animation-delay:-3s}
+.ha-d.d3{left:-176px;top:96px;animation-duration:8s;animation-delay:-5s}
+.ha-d.d4{left:150px;top:-128px;animation-duration:12s;animation-delay:-2s}
+.ha-av{width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;padding:5px;background:conic-gradient(from 210deg,#ffd98a,#ffb020,#e8890c,#ffc966,#ffd98a);box-shadow:0 0 0 6px rgba(255,176,32,.12),0 0 56px rgba(255,176,32,.42),0 18px 40px rgba(0,0,0,.5);pointer-events:auto;animation:ha-bob 7s ease-in-out infinite;transition:box-shadow .25s}
+.ha-av:hover,.ha-av:focus-visible{box-shadow:0 0 0 6px rgba(255,176,32,.28),0 0 76px rgba(255,176,32,.62),0 18px 40px rgba(0,0,0,.5)}
+.ha-av img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #0a0f14;background:#0a1626}
+}
+@media(min-width:960px){.hh-art{--s:.8}}
+@media(min-width:1080px){.hh-art{--s:1}}
+@keyframes ha-spin{to{transform:rotate(360deg)}}
+@keyframes ha-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes ha-pulse{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes ha-drift{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(8px,-12px) rotate(14deg)}66%{transform:translate(-6px,8px) rotate(-10deg)}}
+@keyframes ha-tilt{0%,100%{rotate:-4deg}50%{rotate:5deg}}
+@media(prefers-reduced-motion:reduce){.ha-glow,.ha-ring,.ha-orbit,.ha-it,.ha-chip,.ha-d,.ha-av{animation:none!important}.ha-av{transition:none}}
 @media(prefers-reduced-motion:reduce){.hc,.tile,.hc-m>img,.sx-all span{transition:none}.hc:hover,.tile:hover{transform:none}}
 """.replace("HERO_SHOT", HERO_SHOT)
 
@@ -213,6 +247,32 @@ def make_cards(env):
     return hc, grid
 
 
+_CUBE = '<svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M16 3 28 9.5 16 16 4 9.5z" fill="#ffd98a"/><path d="M16 16v13L4 22.5v-13z" fill="#e8890c"/><path d="M16 16 28 9.5v13L16 29z" fill="#ffb020"/></svg>'
+_CUBE_G = _CUBE.replace("#ffd98a", "#a6efc0").replace("#e8890c", "#2f9e5c").replace("#ffb020", "#5fd68a")
+_CUBE_B = _CUBE.replace("#ffd98a", "#b9d9ff").replace("#e8890c", "#2f6fc0").replace("#ffb020", "#5aa9ff")
+_STAR = '<svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M16 1.5 19.4 12.6 30.5 16 19.4 19.4 16 30.5 12.6 19.4 1.5 16 12.6 12.6z" fill="#ffc966"/></svg>'
+_STAR_W = _STAR.replace("#ffc966", "#e6eef5")
+_PLAY = '<svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" focusable="false"><rect x="2" y="6" width="28" height="20" rx="6" fill="#ff4e45"/><path d="M13 11.2 21 16l-8 4.8z" fill="#fff"/></svg>'
+_BLOCK = '<svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" focusable="false"><rect x="4" y="4" width="24" height="24" rx="6" fill="none" stroke="#9fb3c4" stroke-width="3"/></svg>'
+
+def hero_art(yt):
+    """Floating channel avatar with an amber glow ring and orbiting Roblox-ish shapes. Pure CSS motion, hidden below 900px."""
+    def slot(angle, r, size, inner, cls=""):
+        return (f'<span class="ha-slot" style="--a:{angle}deg;--r:{r}px;--sz:{size}px"><span class="ha-un"><span class="ha-it {cls}">{inner}</span></span></span>')
+    o1 = "".join([slot(10, 148, 34, _CUBE), slot(130, 148, 26, _STAR), slot(250, 148, 0, '<b class="ha-chip">CODE</b>', "chip")])
+    o2 = "".join([slot(70, 176, 24, _CUBE_G), slot(190, 176, 34, _PLAY), slot(310, 176, 20, _BLOCK)])
+    drift = "".join([
+        f'<span class="ha-d d1" style="width:22px;height:22px">{_STAR_W}</span>',
+        f'<span class="ha-d d2" style="width:30px;height:30px">{_CUBE_B}</span>',
+        f'<span class="ha-d d3" style="width:16px;height:16px">{_STAR}</span>',
+        f'<span class="ha-d d4" style="width:18px;height:18px">{_BLOCK}</span>',
+    ])
+    return (f'<div class="hh-art"><div class="ha-fx" aria-hidden="true"><span class="ha-glow"></span><span class="ha-ring"></span><span class="ha-ring r2"></span>'
+            f'<span class="ha-orbit">{o1}</span><span class="ha-orbit rev">{o2}</span>{drift}</div>'
+            f'<a class="ha-av" href="{yt}" rel="noopener" target="_blank" title="Fridge on YouTube">'
+            f'<img src="assets/fridge-avatar.webp" alt="Fridge YouTube channel icon" width="200" height="200" loading="lazy" decoding="async"></a></div>')
+
+
 def build_home(env):
     esc, human, game_icon = env["esc"], env["human"], env["game_icon"]
     BY, guides, all_games, counts = env["BY"], env["guides"], env["all_games"], env["code_counts"]
@@ -243,17 +303,17 @@ def build_home(env):
         return (f'<section class="sx" aria-labelledby="{sid}"><div class="sx-h"><h2 id="{sid}">{title}</h2>{right}</div>'
                 + (f'<p class="sx-intro">{intro}</p>' if intro else "") + body + after + '</section>')
 
-    n_codes = sum(1 for g in guides if g["cat"] == "Codes")
-    n_games = len({g["game"] for g in guides if g["game"] != "Roblox"})
+    n_pages = sum(1 for g in guides if not g.get("robots"))
+    n_codes = sum(1 for g in guides if g["cat"] == "Codes" and not g.get("robots"))
+    n_games = len({g["game"] for g in guides if g["game"] != "Roblox" and not g.get("robots")})
 
-    hero = f"""<section class="hh"><div class="wrap"><div class="hh-in">
-<p class="hh-kicker">Roblox codes · guides · events</p>
-<h1>Roblox Codes &amp; Guides by <b>Fridge</b></h1>
+    hero = f"""<section class="hh"><div class="wrap">{hero_art(YT)}<div class="hh-in">
+<h1>Roblox <b>Codes &amp; Guides</b></h1>
 <p class="hh-lede">Working Roblox codes, step-by-step guides and event coverage from the Fridge YouTube channel. Every code and stat is checked against at least two sources.</p>
 <form class="hh-search" action="guides.html" method="get" role="search"><label class="skip" for="home-q">Search all guides</label><input id="home-q" name="q" type="search" placeholder="Search guides, e.g. Fisch rods or Blox Fruits codes" autocomplete="off"><button type="submit">Search</button></form>
-<p class="hh-links"><a href="{CODES_HUB}.html">All codes</a><a href="roblox-the-forge.html">The Forge</a><a href="roblox-fisch.html">Fisch</a><a href="tag-macro.html">Macros</a><a href="guides.html">All guides</a><a href="games.html">All games</a></p>
+<p class="hh-links"><a href="{CODES_HUB}.html">All codes</a><a href="roblox-the-forge.html">The Forge</a><a href="roblox-fisch.html">Fisch</a><a href="tag-macro.html">Macros</a><a href="guides.html">Guides</a><a href="games.html">All games</a></p>
 <div class="hh-foot"><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a>
-<p class="hh-meta">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · {len(guides)} guides · {n_codes} codes pages · {n_games} games · <strong>Last updated: <time datetime="{HOME_MOD}">{HOME_MOD_HUMAN}</time></strong></p></div>
+<p class="hh-meta">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · {n_pages} guides · {n_codes} codes pages · {n_games} games · <strong>Last updated: <time datetime="{HOME_MOD}">{HOME_MOD_HUMAN}</time></strong></p></div>
 </div></div></section>"""
 
     trending = sec("trend-h", "Trending this week",
@@ -283,7 +343,7 @@ def build_home(env):
     tiles = ""
     for href, name, blurb in TOPICS:
         cat = TOPIC_CAT.get(name)
-        n = sum(1 for g in guides if g["cat"] == cat and not g.get("robots")) if cat else len(guides)
+        n = sum(1 for g in guides if g["cat"] == cat and not g.get("robots")) if cat else sum(1 for g in guides if not g.get("robots"))
         tiles += f'<a class="tile" href="{href}"><h3>{name}<small>{n} pages</small></h3><p>{blurb}</p></a>'
     topics = sec("topic-h", "Browse by topic", None, f'<div class="tiles">{tiles}</div>')
 

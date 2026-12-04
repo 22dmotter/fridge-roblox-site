@@ -10,7 +10,7 @@ CODES_CHECKED_HUMAN = "December 3, 2026"  # every codes page rechecked on this d
 CODES_CHECKED = "2026-12-03"
 CATS = {
  "Codes": ("tag-codes.html", "Roblox Codes", "Working Roblox codes for December 2026 for the top 20 games by players (Steal an Egg, Blox Fruits, RIVALS, Fisch, Steal a Brainrot, Anime Adventures and more) plus The Forge, Dress To Impress, King Legacy, Blade Ball, Bee Swarm Simulator, Arise Crossover, Anime Dice, Huzz Valley and more, all collected in the December 2026 codes hub. Each code is checked against at least two live sources, and games with no codes say so."),
- "Guides": ("tag-guides.html", "Roblox Guides", "Step-by-step Roblox walkthroughs: uploading audio, voice chat, Trusted Friends, appearing offline, parental controls, gift cards, account status and accessories, free items, leveling, pets, reporting players, Communities, age checks and username changes, plus The Forge (races, pickaxes and money), Scrooms, Bloxstrap, account recovery and more."),
+ "Guides": ("guides.html", "Roblox Guides", "Step-by-step Roblox walkthroughs: uploading audio, voice chat, Trusted Friends, appearing offline, parental controls, gift cards, account status and accessories, free items, leveling, pets, reporting players, Communities, age checks and username changes, plus The Forge (races, pickaxes and money), Scrooms, Bloxstrap, account recovery and more."),
  "Events": ("tag-events.html", "Roblox Events", "Roblox event guides: a November 2026 leak about a Twin Atlas test place named Slippers that trackers tie to a possible Christmas or winter event, the Hollow 2026 recap, and the Steal an Egg Halloween Dimension, Candy Corn and the Phantom Express."),
 "Tips": ("tag-tips.html", "Roblox Tips", "Fast Roblox tips: beginner guides for Throw Food For Animals and 99 Nights in the Forest, avatar outfit ideas, emotes, Steal an Egg Speed and Scrooms leveling, plus safe ways to unlock FPS, fix lag and AFK."),
  "Macro": ("tag-macro.html", "Roblox Macros", "Guides to Roblox macros and auto clickers: what they are, whether they can get you banned, safer download habits, TinyTask and AutoHotkey, Mac tools, and game-specific notes for Grow a Garden, Fisch and Bee Swarm Simulator. Every page includes a Roblox Terms of Use and malware warning. Fridge is not affiliated with any macro vendor, and no tool is described as allowed or undetectable."),
@@ -355,10 +355,12 @@ a.wiki-cat:hover,a.wiki-cat:focus-visible{border-color:var(--acc);color:var(--ac
 import templatelib as TL
 import homelib as HL
 import codeshublib as CBL
+import guideslib as GL
 import macrohublib as MH
 CSS += TL.CSS_EXTRA
 CSS += HL.CSS
 CSS += CBL.CSS
+CSS += GL.CSS
 CSS += MH.CSS
 def minify_css(c):
     c = re.sub(r"/\*.*?\*/", "", c, flags=re.S); c = re.sub(r"\s+", " ", c)
@@ -485,7 +487,7 @@ NAV_TRENDING = [("snipe-for-animals-guide.html","Snipe For Animals"),("anime-cru
 GAME_PAGES = {"games.html", "roblox-the-forge.html", "roblox-fisch.html"}
 
 def nav(active):
-    before = [("index.html","Home"),("guides.html","All Guides"),("tag-codes.html","Codes"),("tag-guides.html","Guides")]
+    before = [("index.html","Home"),("guides.html","Guides"),("tag-codes.html","Codes")]
     after = [("tag-events.html","Events"),("tag-tips.html","Tips"),("tag-macro.html","Macro"),("about.html","About")]
     def item(h,t):
         return f'<li><a href="{h}"{" aria-current=\"page\"" if h==active else ""}>{t}</a></li>'
@@ -826,56 +828,7 @@ for g in guides:
 
 TRENDING = HL.TRENDING_CARDS + HL.TRENDING_MORE   # shared with the guides hub "Trending" block
 
-# ---------- guides listing (content hub, Dec 2026) ----------
-filt = '<button type="button" data-cat="all" aria-pressed="true">All</button>' + "".join(f'<button type="button" data-cat="{k}" aria-pressed="false">{k}</button>' for k in CATS)
-list_ld = [{"@context":"https://schema.org","@type":"CollectionPage","name":"All Fridge Roblox Guides","url":BASE+"guides.html","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+g["slug"]+".html","name":g["h1"]} for i,g in enumerate(guides)]}}]
-HUB_SECTIONS = [
- ("Guides", "guides-sec", "Walkthroughs and how-tos", "Step-by-step walkthroughs for specific games, such as The Forge quests, pickaxes and armor, Scrooms and Snipe For Animals, plus Roblox account help: voice chat, parental controls, gift cards, reporting players and username changes."),
- ("Codes", "codes-sec", "Codes pages", "Every codes page lists a code as working only when two independent sources agree, keeps disputed and expired codes in separate lists, and says plainly when a game has no code system."),
- ("Tips", "tips-sec", "Tips and fixes", "Shorter, practical pages: beginner tips for popular games, safe ways to unlock FPS and fix lag, AFK rules, and Steal an Egg and Scrooms progression tricks."),
- ("Events", "events-sec", "Event guides", "Coverage of Roblox and in-game events, with confirmed details separated from leaks and rumors. That includes the Sol's RNG x Ado collaboration, the Hollow and Steal an Egg's Halloween events."),
- ("Macro", "macro-sec", "Macro and automation guides", "What Roblox macros and auto clickers are, the ban risk, and game-specific notes. Every page carries a Roblox Terms of Use warning and a malware warning, and Fridge is not affiliated with any macro vendor."),
-]
-_pop_slugs = [x for x in (globals().get("POPULAR") or ["unlock-fps-roblox","the-forge-armor-guide","blox-fruits-codes","murder-mystery-2-codes","equip-multiple-accessories-roblox","the-forge-races-guide"]) if x in BY][:6]
-_trend_slugs = [x for x in globals().get("TRENDING", []) if x in BY][:3]
-def _pinned(slugs):
-    return "".join(card(BY[x], "h3", excerpt=True, updated=True).replace(' data-search="', ' data-pin-search="', 1) for x in slugs)
-_n_codes = sum(1 for g in guides if g["cat"] == "Codes")
-_n_games = len({g["game"] for g in guides if g["game"] != "Roblox"})
-_hub_mod = max([TODAY] + [_card_mod(g) for g in guides])
-_sec_html = ""
-for _k, _id, _h, _intro in HUB_SECTIONS:
-    _gs = sorted([g for g in guides if g["cat"] == _k], key=lambda g: (_card_mod(g), g["date"]), reverse=True)
-    if not _gs:
-        continue
-    _sec_html += (f'<section class="hub-sec" data-hub="{_k}" aria-labelledby="{_id}"><div class="sec-h"><h2 id="{_id}">{_h} ({len(_gs)})</h2><a href="{CATS[_k][0]}">{CATS[_k][1]} →</a></div>'
-                  f'<p>{_intro}</p><div class="grid">{"".join(card(g, "h3", excerpt=True, updated=True) for g in _gs)}</div></section>')
-_jump = "".join(f'<a href="#{_id}">{_h}</a>' for _k, _id, _h, _ in HUB_SECTIONS if any(g["cat"] == _k for g in guides))
-gl_body = f"""<div class="wrap">{{CRUMBS}}
-<div class="hub-intro">
-<h1>Roblox Guides, Codes and Walkthroughs</h1>
-<p class="updated"><strong>Last updated: <time datetime="{_hub_mod}">{human(_hub_mod)}</time></strong> · By <a href="about.html" rel="author">Daniel Motter (Fridge)</a></p>
-<p class="lead">This is the full library behind the Fridge YouTube channel: {len(guides)} written guides covering {_n_games} Roblox games plus general Roblox help. Use it when you want the steps, numbers and tables from a video without scrubbing through it, or when there's no video yet for the thing you're stuck on.</p>
-<p>Every page follows the same rules. A code, stat or date is published as fact only when two independent sources agree. Disagreements are shown with a dash and an explanation instead of a guess. Each guide lists its sources and has a visible last-updated date. Codes pages are rechecked against live trackers, and game guides are checked again when the game updates. Read more about <a href="about.html">how we research and update guides</a>.</p>
-<ul class="hub-stats"><li><strong>{len(guides)}</strong> guides</li><li><strong>{_n_codes}</strong> codes pages</li><li><strong>{_n_games}</strong> games covered</li><li>Sources listed on every guide</li></ul>
-<nav class="hub-jump" aria-label="Jump to a section"><a href="#popular-sec">Popular</a><a href="#trending-sec">Trending</a>{_jump}<a href="games.html">Browse by game</a></nav>
-</div>
-<div class="searchbox" role="search"><label class="skip" for="guide-search">Search guides</label><input id="guide-search" type="search" placeholder="Search guides, e.g. The Forge armor, Fisch, codes…" autocomplete="off"><div class="filters" aria-label="Filter by category">{filt}</div></div>
-<p class="empty" role="status">No guides match that search. Try a game name like "The Forge" or "Fisch".</p>
-<section class="hub-sec hub-pinned" aria-labelledby="popular-sec"><div class="sec-h"><h2 id="popular-sec">Most popular guides</h2></div><p>The pages readers open most, from the site's own analytics over the last four weeks.</p><div class="grid">{_pinned(_pop_slugs)}</div></section>
-<section class="hub-sec hub-pinned" aria-labelledby="trending-sec"><div class="sec-h"><h2 id="trending-sec">Trending on Roblox this week</h2><a href="games.html">All games →</a></div><p>New guides for the games climbing Roblox's Top Trending and Top Playing Now charts, checked on December 3, 2026.</p><div class="grid">{_pinned(_trend_slugs)}</div></section>
-{_sec_html}
-<section class="hub-sec" aria-labelledby="how-sec"><h2 id="how-sec">How to use this library</h2>
-<ul>
-<li><strong>Start with your game.</strong> The <a href="games.html">Games page</a> shows every game we cover. The Forge and Fisch have full hubs: <a href="roblox-the-forge.html">The Forge hub</a> and <a href="roblox-fisch.html">the Fisch hub</a>.</li>
-<li><strong>Looking for codes?</strong> The <a href="roblox-codes-november-2026.html">Roblox codes hub</a> lists every codes page with its working-code count.</li>
-<li><strong>Check the date.</strong> Every card shows when the guide was last updated, and every guide lists the sources it was checked against.</li>
-<li><strong>Spotted something out of date?</strong> <a href="contact.html">Send a correction</a> and we'll recheck it.</li>
-</ul></section>
-</div>"""
-write("guides.html", page("guides.html", "Roblox Guides, Codes & Walkthroughs (2026) | Fridge",
- "Every Fridge Roblox guide in one place: The Forge, Fisch and trending game walkthroughs, two-source codes pages, events and tips. Search or browse a section!",
- [("Home","index.html"),("All Guides","guides.html")], gl_body, active="guides.html", ld=list_ld))
+# (guides.html is built by guideslib.py once the game catalog exists, see the "guides library" block further down)
 
 # ---------- tag pages ----------
 TAGMETA = {
@@ -886,8 +839,8 @@ TAGMETA = {
  "Macro": ("Roblox Macro Guides: Top Pick and Every Page | Fridge", "Our #1 Roblox macro pick, ExoPanda, plus every Fridge macro guide: Fisch setup, Fisch rules, auto clickers and download checks. Browse the guides now!"),
 }
 for k,(p,n,intro) in CATS.items():
-    if k in ("Codes", "Macro"):
-        continue   # written after the game catalog exists (see the codes index and macro landing blocks below)
+    if k in ("Codes", "Macro", "Guides"):
+        continue   # Codes and Macro are written after the game catalog exists; Guides is guides.html (guides library block)
     gs = [g for g in guides if g["cat"]==k]
     t, d = TAGMETA[k]
     ld = [{"@context":"https://schema.org","@type":"CollectionPage","name":n,"description":d,"url":BASE+p,"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+g["slug"]+".html","name":g["h1"]} for i,g in enumerate(gs)]}}]
@@ -915,11 +868,11 @@ write("tag-the-forge.html", f"""<!doctype html>
 <title>The Forge Guides moved | Fridge</title>
 <meta name="description" content="This old Forge tag page moved to the Roblox Guides category, where every Forge walkthrough, quest guide and ore page is listed. Follow the link and browse them!">
 <meta name="robots" content="noindex,follow">
-<link rel="canonical" href="{BASE}tag-guides.html">
-<meta http-equiv="refresh" content="0;url=tag-guides.html">
+<link rel="canonical" href="{BASE}guides.html">
+<meta http-equiv="refresh" content="0;url=guides.html">
 </head>
 <body>
-<p>The Forge guides now live under <a href="tag-guides.html">Roblox Guides</a>. The Forge codes are under <a href="tag-codes.html">Roblox Codes</a> and in the <a href="roblox-codes-november-2026.html">codes hub</a>.</p>
+<p>The Forge guides now live in the <a href="guides.html">Roblox Guides library</a>. The Forge codes are under <a href="tag-codes.html">Roblox Codes</a> and in the <a href="roblox-codes-november-2026.html">codes hub</a>.</p>
 </body>
 </html>
 """)
@@ -1185,6 +1138,21 @@ write(_hub["slug"]+".html", (lambda h: h.replace("<body>", '<body class="home cx
     [("Home","index.html"),(CATS["Codes"][1],CATS["Codes"][0]),(_hub["h1"].split(":")[0], _hub["slug"]+".html")], _hub_body, active="tag-codes.html",
     og_type="article", image=g_img(_hub, True), image_alt=g_img_alt(_hub), ld=_hub_ld)))
 
+# ---------- guides library (guides.html; layout lives in guideslib.py) ----------
+import hashlib as _hl
+_gl_body, _gl = GL.build_guides(dict(esc=esc, human=human, game_icon=game_icon, BY=BY, guides=guides, all_games=_all_games, code_counts=_home_counts,
+    game_of=_game_name_for, card_mod=_card_mod, g_img=g_img, g_img_alt=g_img_alt, HL=HL, CBL=CBL, BASE=BASE,
+    js_ver=_hl.md5(GL.JS.encode()).hexdigest()[:8]))
+assert 140 <= len(GL.DESC) <= 160 and len(GL.TITLE) < 60, "guides.html title/description length"
+_gl_ld = [
+  {"@context":"https://schema.org","@type":"CollectionPage","name":GL.H1,"description":GL.DESC,"url":BASE+"guides.html","dateModified":_gl["latest"],
+   "author":PERSON,"publisher":ORG,"isPartOf":{"@type":"WebSite","name":"Roblox Guides","url":BASE}},
+  {"@context":"https://schema.org","@type":"ItemList","name":"All Fridge Roblox guides","numberOfItems":len(_gl["order"]),
+   "itemListElement":[{"@type":"ListItem","position":i+1,"name":g["h1"],"url":BASE+g["slug"]+".html"} for i,g in enumerate(_gl["order"])]},
+]
+write("guides.html", (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page("guides.html", GL.TITLE, GL.DESC,
+    [("Home","index.html"),("Guides","guides.html")], _gl_body, active="guides.html", ld=_gl_ld)))
+
 # ---------- codes index (tag-codes.html): the pages, as opposed to the hub that holds the codes ----------
 _ck = "Codes"; _cp, _cn, _cintro = CATS[_ck]
 _cgs = [g for g in guides if g["cat"]==_ck]
@@ -1226,9 +1194,9 @@ for _slug in ("the-forge-codes", "the-forge-beginners-guide", "the-forge-forging
     _forge_cards.append(card(BY[_slug], "h2"))
 _guides_card = """<article class="card">
 <div class="bd"><div class="meta"><span class="tag">Guides</span></div>
-<h2><a href="tag-guides.html">All Guides (including The Forge)</a></h2>
-<p>Open the Guides category for The Forge walkthroughs already on the site, plus other Roblox game guides.</p>
-<a class="more" href="tag-guides.html">Browse Guides →</a></div></article>"""
+<h2><a href="guides.html">All Guides (including The Forge)</a></h2>
+<p>Open the guides library for The Forge walkthroughs already on the site, plus guides for other Roblox games.</p>
+<a class="more" href="guides.html">Browse Guides →</a></div></article>"""
 _ORE_PAGE_COUNT = len(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "forge_data.json"), encoding="utf-8"))["items"])
 _forge_wiki_cats = f"""
 
@@ -1369,7 +1337,7 @@ write("404.html", nf)
 
 # ---------- sitemap / robots ----------
 urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
-       [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items()] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
+       [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items() if v[0]!="guides.html"] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, _FISCH_CHECKED, "0.7", "weekly") for p in _FISCH_WIKI_PATHS]
 urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]
@@ -1386,6 +1354,7 @@ os.makedirs(os.path.join(OUT,"assets"), exist_ok=True)
 write("assets/style.min.css", minify_css(CSS))
 write("assets/site.js", JS)
 write("assets/codes-hub.js", CBL.JS)
+write("assets/guides-hub.js", GL.JS)
 write("assets/logo.svg", LOGO_SVG)
 write("assets/favicon.svg", FAVICON_SVG)
 write("site.webmanifest", '{"name":"Roblox Guides","short_name":"Roblox Guides","icons":[{"src":"/assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#ffb020","background_color":"#0a0f14","display":"browser","start_url":"/"}')

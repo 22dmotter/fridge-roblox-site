@@ -17,7 +17,7 @@ body="""
 
 <h2 id="table">All Roblox Codes Pages (December 2026)</h2>
 {CODES_TABLE}
-<p><strong>Newest page:</strong> <a href="the-forge-codes.html">The Forge codes</a>, with 4 working codes worth 55 to 60 free race rerolls plus molds and scrolls. Written The Forge walkthroughs, including the <a href="the-forge-beginners-guide.html">beginner guide</a> and the <a href="the-forge-race-reroll-guide.html">race reroll guide</a>, are listed with the other walkthroughs in <a href="tag-guides.html">Roblox Guides</a>.</p>
+<p><strong>Newest page:</strong> <a href="the-forge-codes.html">The Forge codes</a>, with 4 working codes worth 55 to 60 free race rerolls plus molds and scrolls. Written The Forge walkthroughs, including the <a href="the-forge-beginners-guide.html">beginner guide</a> and the <a href="the-forge-race-reroll-guide.html">race reroll guide</a>, are listed with the other walkthroughs in <a href="guides.html">Roblox Guides</a>.</p>
 <p class="small">Counts come from each linked page's working-codes table. Disputed codes (only one source, or sources disagree) aren't counted.</p>
 
 <h2 id="promo">Roblox Promo Codes for Roblox Itself</h2>
