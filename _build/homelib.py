@@ -21,6 +21,7 @@ TOPICS = [
     ("guides.html", "Guides", "The whole library: step-by-step walkthroughs, tips and event pages. Search or filter by game or topic."),
     ("tag-events.html", "Events", "Event coverage that separates confirmed details from leaks and rumors."),
     ("tag-tips.html", "Tips", "Short, practical pages: speed and leveling tricks and safe ways to fix FPS and lag."),
+    ("games.html", "Games", "Every game we cover, with its game wiki, walkthroughs or codes page, and official icons."),
     ("tag-macro.html", "Macros", "Our #1 macro pick, ExoPanda, plus setup guides, Fisch macro rules and auto clicker pages."),
 ]
 TOPIC_CAT = {"Codes": "Codes", "Events": "Events", "Tips": "Tips", "Macros": "Macro"}
@@ -200,6 +201,26 @@ body.home .game-icons{grid-template-columns:repeat(8,1fr);gap:22px 16px}
 @keyframes ha-drift{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(8px,-12px) rotate(14deg)}66%{transform:translate(-6px,8px) rotate(-10deg)}}
 @keyframes ha-tilt{0%,100%{rotate:-4deg}50%{rotate:5deg}}
 @media(prefers-reduced-motion:reduce){.ha-glow,.ha-ring,.ha-orbit,.ha-it,.ha-chip,.ha-d,.ha-av{animation:none!important}.ha-av{transition:none}}
+/* v4: hero stats, game wiki tiles, tidier rhythm */
+.hh .cx-stats{margin:0 0 22px}
+.hh-links{margin:0 0 20px;gap:8px}
+.hh-links a{display:inline-flex;align-items:center;height:32px;padding:0 13px;border:1px solid var(--hl2);border-radius:999px;background:rgba(10,15,20,.55);font-size:.84rem}
+.hh-links a:hover{border-color:var(--acc);background:rgba(255,176,32,.08)}
+.wk-grid{display:grid;gap:12px;grid-template-columns:1fr 1fr;list-style:none;margin:0;padding:0}
+.wk{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;height:100%;background:var(--card);border:1px solid var(--hl);border-radius:14px;padding:14px;box-shadow:var(--sh);text-decoration:none;color:var(--txt);transition:transform .18s,border-color .18s,box-shadow .18s}
+.wk:hover,.wk:focus-visible{transform:translateY(-2px);border-color:rgba(255,176,32,.45);box-shadow:0 2px 4px rgba(0,0,0,.4),0 14px 32px rgba(0,0,0,.3)}
+.wk-ic{flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden;display:block;background:var(--bg2);border:1px solid var(--hl2);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.wk-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.wk-ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--ph,var(--acc)),var(--accd));color:var(--ink);font-weight:800;font-size:1.2rem}
+.wk-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wk-t b{font-size:1rem;line-height:1.25;font-weight:700;letter-spacing:-.005em}
+.wk-t small{font-size:.78rem;color:var(--mut);line-height:1.35}
+.wk-go{position:absolute;right:14px;top:14px;color:var(--acc);font-weight:700;opacity:.0;transform:translateX(-4px);transition:opacity .18s,transform .18s}
+.wk:hover .wk-go,.wk:focus-visible .wk-go{opacity:1;transform:none}
+@media(min-width:640px){.wk-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:1000px){.wk-grid{grid-template-columns:repeat(auto-fit,minmax(172px,1fr))}}
+body.home .sx-intro{max-width:72ch}
+@media(max-width:759px){.hh .cx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hh .cx-stats li{padding:8px 12px}.hh .cx-stats b{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){.hc,.tile,.hc-m>img,.sx-all span{transition:none}.hc:hover,.tile:hover{transform:none}}
 """.replace("HERO_SHOT", HERO_SHOT)
 
@@ -231,7 +252,7 @@ def make_cards(env):
         svg = _ICONS.get(g["cat"], _ICONS["Guides"])
         return f'<span class="hc-art ic"><svg viewBox="0 0 24 24" aria-hidden="true">{svg}</svg></span>'
 
-    def hc(slug, row=False, search=False):
+    def hc(slug, row=False, search=False, label="Updated"):
         g = BY[slug]
         m = card_mod(g)
         sa = f' data-search="{esc(" ".join([g["title"], g["h1"], g["game"], g["cat"]]).lower())}"' if search else ""
@@ -239,7 +260,7 @@ def make_cards(env):
                 f'<div class="hc-b"><div class="hc-k"><span>{esc(g["cat"])}</span>{flag(slug)}</div>'
                 f'<h3><a href="{slug}.html">{esc(g["h1"])}</a></h3>'
                 f'<p class="hc-d">{esc(g["desc"])}</p>'
-                f'<span class="hc-u">Updated <time datetime="{m}">{human(m)}</time></span></div></article>')
+                f'<span class="hc-u">{label} <time datetime="{m}">{human(m)}</time></span></div></article>')
 
     def grid(slugs, row=False):
         return f'<div class="hgrid{" rows" if row else ""}">' + "".join(hc(s, row) for s in slugs if s in BY) + '</div>'
@@ -272,33 +293,6 @@ def hero_art(yt):
             f'<img src="assets/fridge-avatar.webp" alt="Fridge YouTube channel icon" width="200" height="200" loading="lazy" decoding="async"></a></div>')
 
 
-# Trending card for the Snipe For Animals hub (a wiki hub page, not a guide in BY)
-SNIPE_HUB_CARD = ('<article class="hc"><div class="hc-m" aria-hidden="true"><span class="hc-art"><img class="bg" src="assets/snipe/official-thumb-cloud-dragon.webp" alt="" width="768" height="432" loading="lazy">'
-                  '<img class="fg" src="assets/game-icons/snipe-for-animals.webp" alt="" width="96" height="96" loading="lazy"></span></div>'
-                  '<div class="hc-b"><div class="hc-k"><span>Game wiki</span></div>'
-                  '<h3><a href="roblox-snipe-for-animals.html">Snipe For Animals Wiki</a></h3>'
-                  '<p class="hc-d">Every rarity with in-game colours, the full animals list, all guns, dummies, store items and events in one place.</p>'
-                  '<span class="hc-u">Updated <time datetime="2026-12-03">December 3, 2026</time></span></div></article>')
-
-
-# Trending card for the Half Punch game wiki
-HP_HUB_CARD = ('<article class="hc"><div class="hc-m" aria-hidden="true"><span class="hc-art"><img class="bg" src="assets/halfpunch/official-thumb-pink-fighter.webp" alt="" width="768" height="432" loading="lazy">'
-               '<img class="fg" src="assets/game-icons/half-punch.webp" alt="" width="96" height="96" loading="lazy"></span></div>'
-               '<div class="hc-b"><div class="hc-k"><span>Game wiki</span></div>'
-               '<h3><a href="roblox-half-punch.html">Half Punch Wiki: Controls, Upgrades &amp; Passes</a></h3>'
-               '<p class="hc-d">Controls for PC and controller, all 8 upgrades, 5 game passes, combat tips, maps, private servers and a beginner guide.</p>'
-               '<span class="hc-u">Updated <time datetime="2026-12-04">December 4, 2026</time></span></div></article>')
-
-
-# Trending card for the One Block Horrors But Gun hub (a wiki hub page, not a guide in BY)
-OBH_HUB_CARD = ('<article class="hc"><div class="hc-m" aria-hidden="true"><span class="hc-art"><img class="bg" src="assets/obhbg/official-thumb-gold-deagle.webp" alt="" width="768" height="432" loading="lazy">'
-                '<img class="fg" src="assets/game-icons/one-block-horrors-but-gun.webp" alt="" width="96" height="96" loading="lazy"></span></div>'
-                '<div class="hc-b"><div class="hc-k"><span>Game wiki</span></div>'
-                '<h3><a href="roblox-one-block-horrors-but-gun.html">One Block Horrors But Gun Wiki</a></h3>'
-                '<p class="hc-d">Classes, passes, shop prices, Night 1 monsters, all ten badges and a beginner guide for the one-block survival shooter.</p>'
-                '<span class="hc-u">Updated <time datetime="2026-12-04">December 4, 2026</time></span></div></article>')
-
-
 def build_home(env):
     esc, human, game_icon = env["esc"], env["human"], env["game_icon"]
     BY, guides, all_games, counts = env["BY"], env["guides"], env["all_games"], env["code_counts"]
@@ -329,48 +323,83 @@ def build_home(env):
         return (f'<section class="sx" aria-labelledby="{sid}"><div class="sx-h"><h2 id="{sid}">{title}</h2>{right}</div>'
                 + (f'<p class="sx-intro">{intro}</p>' if intro else "") + body + after + '</section>')
 
-    n_pages = sum(1 for g in guides if not g.get("robots"))
-    n_codes = sum(1 for g in guides if g["cat"] == "Codes" and not g.get("robots"))
-    n_games = len({g["game"] for g in guides if g["game"] != "Roblox" and not g.get("robots")})
+    live = [g for g in guides if not g.get("robots")]
+    n_pages = len(live)
+    n_games = len({game_of(g) for g in live if game_of(g) != "Roblox"})
+    hub_names = list(env.get("hub_names") or [])
+    by_name = {i["name"]: i for i in all_games}
+    wikis = [by_name[n] for n in hub_names if n in by_name]
+
+    def n_working(g):
+        c = counts.get(g["slug"], g.get("code_count"))
+        return c if isinstance(c, int) else None
+    code_pages = [g for g in live if g["cat"] == "Codes" and g["slug"] != CODES_HUB]
+    total_working = sum(n_working(g) or 0 for g in code_pages)
 
     hero = f"""<section class="hh"><div class="wrap">{hero_art(YT)}<div class="hh-in">
 <h1>Roblox <b>Codes &amp; Guides</b></h1>
-<p class="hh-lede">Working Roblox codes, step-by-step guides and event coverage from the Fridge YouTube channel. Every code and stat is checked against at least two sources.</p>
+<p class="hh-lede">Working Roblox codes, game wikis and step-by-step guides from the Fridge YouTube channel. Every code and stat is checked against at least two sources.</p>
 <form class="hh-search" action="guides.html" method="get" role="search"><label class="skip" for="home-q">Search all guides</label><input id="home-q" name="q" type="search" placeholder="Search guides, e.g. Fisch rods or Blox Fruits codes" autocomplete="off"><button type="submit">Search</button></form>
-<p class="hh-links"><a href="{CODES_HUB}.html">All codes</a><a href="roblox-half-punch.html">Half Punch</a><a href="roblox-one-block-horrors-but-gun.html">One Block Horrors But Gun</a><a href="roblox-the-forge.html">The Forge</a><a href="roblox-fisch.html">Fisch</a><a href="roblox-snipe-for-animals.html">Snipe For Animals</a><a href="tag-macro.html">Macros</a><a href="guides.html">Guides</a><a href="games.html">All games</a></p>
+<p class="hh-links"><a href="{CODES_HUB}.html">Codes hub</a><a href="#wikis">Game wikis</a><a href="guides.html">All guides</a><a href="games.html">All games</a><a href="tag-macro.html">Macros</a></p>
+<ul class="cx-stats"><li><b>{total_working}</b>working codes</li><li><b>{len(wikis)}</b>game wikis</li><li><b>{n_pages}</b>guides and codes pages</li><li><b>{n_games}</b>games covered</li></ul>
 <div class="hh-foot"><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a>
-<p class="hh-meta">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · {n_pages} guides · {n_codes} codes pages · {n_games} games · <strong>Last updated: <time datetime="{HOME_MOD}">{HOME_MOD_HUMAN}</time></strong></p></div>
+<p class="hh-meta">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{HOME_MOD}">{HOME_MOD_HUMAN}</time></strong></p></div>
 </div></div></section>"""
 
-    trending = sec("trend-h", "Trending this week",
-        f"Guides for the games climbing Roblox's Top Trending and Top Playing Now charts, checked on {TRENDING_CHECKED_HUMAN}.",
-        grid([x for x in TRENDING_CARDS if x != "snipe-for-animals-guide"]).replace('<div class="hgrid">', '<div class="hgrid">' + HP_HUB_CARD + OBH_HUB_CARD + SNIPE_HUB_CARD, 1), ("games.html", "View all games"),
-        after=f'<p class="sx-also">Also trending: {links(["snipe-for-animals-guide"] + TRENDING_MORE)}</p>')
+    # --- Game wikis: one tile per name in GAME_HUB_NAMES, official icon from the catalog ---
+    def wiki_meta(it):
+        pages = [g for g in live if game_of(g) == it["name"]]
+        ng = sum(1 for g in pages if g["cat"] != "Codes")
+        cps = [g for g in pages if g["cat"] == "Codes"]
+        w = sum(n_working(g) or 0 for g in cps)
+        bits = []
+        if ng:
+            bits.append(f'{ng} guide{"s" if ng != 1 else ""}')
+        if w:
+            bits.append(f'{w} working code{"s" if w != 1 else ""}')
+        elif cps:
+            bits.append("Codes page")
+        return " · ".join(bits)
 
+    def wiki_tile(it):
+        name = esc(it["name"])
+        if it.get("img"):
+            art = f'<span class="wk-ic"><img src="{esc(it["img"])}" alt="" width="64" height="64" loading="lazy"></span>'
+        else:
+            art = f'<span class="wk-ic wk-ph" style="--ph:{it["color"]}" aria-hidden="true">{esc(it["initials"])}</span>'
+        m = wiki_meta(it)
+        small = f'<small>{esc(m)}</small>' if m else ""
+        return (f'<li><a class="wk" href="{it["hub"]}">{art}<span class="wk-t"><b>{name}</b>{small}</span>'
+                f'<span class="wk-go" aria-hidden="true">→</span></a></li>')
+
+    wiki_sec = ""
+    if wikis:
+        wiki_sec = sec("wikis", "Game wikis",
+            "Full wikis that collect every page for one game: guides, reference lists and codes.",
+            f'<ul class="wk-grid">{"".join(wiki_tile(it) for it in wikis)}</ul>', ("games.html", f"View all {len(all_games)} games"))
+
+    # --- Latest codes: the most recently updated codes pages that have working codes, not repeated under Popular ---
+    pop_set = set(POPULAR_CARDS)
+    cand = [g for g in code_pages if (n_working(g) or 0) > 0 and g["slug"] not in pop_set]
+    cand.sort(key=lambda g: (card_mod(g), n_working(g), g["slug"]), reverse=True)
+    latest_slugs = [g["slug"] for g in cand[:6]]
     latest_codes = sec("codes-h", "Latest codes",
-        f"Codes pages rechecked on {codes_checked}. A code is listed as working only when two sources agree.",
-        grid(CODES_CARDS, row=True), (CODES_HUB + ".html", "Codes hub"),
-        after='<p class="sx-also"><a href="tag-codes.html">Browse all codes pages</a>. Blox Fruits and Murder Mystery 2 codes are listed under Most popular.</p>')
+        f"Codes pages with working codes, newest first, each with the date it was last checked. A code is listed as working only when two sources agree.",
+        '<div class="hgrid">' + "".join(hc(x, label="Last checked") for x in latest_slugs) + '</div>', (CODES_HUB + ".html", "View the codes hub"))
 
-    popular = sec("pop-h", "Most popular guides",
+    popular = sec("pop-h", "Popular guides",
         "The pages readers open most, from this site's own analytics over the last four weeks.",
         grid(POPULAR_CARDS), ("guides.html", "View all guides"),
         after=f'<p class="sx-also">Also popular: {links(POPULAR_MORE)}</p>')
 
-    vis, rest = all_games[:GAMES_VISIBLE], all_games[GAMES_VISIBLE:]
-    games_body = f'<div class="game-icons">{"".join(game_icon(i) for i in vis)}</div>'
-    if rest:
-        games_body += (f'<details class="more-games"><summary>Show the other {len(rest)} games</summary>'
-                       f'<div class="game-icons">{"".join(game_icon(i) for i in rest)}</div></details>')
-    games_body += '<p class="credit">Game icons © their Roblox developers. Not affiliated with Roblox Corporation or any game studio.</p>'
-    by_game = sec("game-h", "Browse by game", f"{len(all_games)} games, each with a game wiki, a walkthrough or a codes page.",
-                  games_body, ("games.html", "View all games"))
-
     tiles = ""
     for href, name, blurb in TOPICS:
         cat = TOPIC_CAT.get(name)
-        n = sum(1 for g in guides if g["cat"] == cat and not g.get("robots")) if cat else sum(1 for g in guides if not g.get("robots"))
-        tiles += f'<a class="tile" href="{href}"><h3>{name}<small>{n} pages</small></h3><p>{blurb}</p></a>'
+        if href == "games.html":
+            cnt = f"{len(all_games)} games"
+        else:
+            cnt = f"{sum(1 for g in live if g['cat'] == cat) if cat else n_pages} pages"
+        tiles += f'<a class="tile" href="{href}"><h3>{name}<small>{cnt}</small></h3><p>{blurb}</p></a>'
     topics = sec("topic-h", "Browse by topic", None, f'<div class="tiles">{tiles}</div>')
 
     about = f"""<section class="sx" aria-labelledby="about-h"><div class="about">
@@ -380,4 +409,4 @@ def build_home(env):
 <ul><li>A code, stat or date is published as fact only when two independent sources agree.</li><li>Every guide shows a last-updated date and lists its sources.</li><li>Found something out of date? <a href="contact.html">Send a correction</a> or email {email_link()}.</li><li>Fridge is not affiliated with Roblox Corporation. Read the <a href="disclaimer.html">disclaimer</a>.</li></ul>
 </div></section>"""
 
-    return hero + '<div class="wrap">' + trending + latest_codes + popular + by_game + topics + about + '</div>'
+    return hero + '<div class="wrap">' + wiki_sec + latest_codes + popular + topics + about + '</div>'
