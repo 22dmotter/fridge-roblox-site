@@ -19,8 +19,8 @@ CSS = r"""
 /* ===== Macro landing + #1 pick feature block (mx-) ===== */
 .mx-feat{position:relative;background:linear-gradient(135deg,#15222e 0,#101821 60%);border:1px solid rgba(255,176,32,.38);border-radius:18px;box-shadow:var(--sh);padding:22px;margin:0;display:grid;gap:22px;grid-template-columns:1fr;overflow:hidden}
 .mx-feat:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),transparent)}
-.mx-badge{display:inline-flex;align-items:center;margin:0 0 12px;border-radius:999px;padding:6px 13px 6px 11px;background:#a36b0c;box-shadow:inset 0 0 0 1px rgba(26,16,0,.4),0 1px 2px rgba(0,0,0,.25)}
-.mx-badge-txt{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1;background-image:linear-gradient(90deg,#9f1239,#c2410c,#a16207,#15803d,#0e7490,#4338ca,#6d28d9,#9f1239);background-size:200% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:mx-rainbow 5s linear infinite;filter:drop-shadow(0 1px 0 #1a1000) drop-shadow(0 -1px 0 #1a1000) drop-shadow(1px 0 0 #1a1000) drop-shadow(-1px 0 0 #1a1000)}
+.mx-badge{display:inline-flex;align-items:center;margin:0 0 12px;border-radius:999px;padding:6px 13px 6px 11px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.14),0 6px 16px rgba(0,0,0,.22)}
+.mx-badge-txt{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1;background-image:linear-gradient(90deg,#ff2b8a,#ff6a00,#c99200,#4cc000,#00b8d4,#2f6fff,#8a3dff,#ff2b8a);background-size:200% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:mx-rainbow 5s linear infinite}
 @keyframes mx-rainbow{to{background-position:-200% 50%}}
 .mx-id{display:flex;align-items:center;gap:14px;margin:0 0 10px}
 .mx-id img{width:64px;height:64px;border-radius:16px;background:#fff;object-fit:contain;padding:4px;box-shadow:var(--sh);flex:none}
