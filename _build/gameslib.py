@@ -5,8 +5,8 @@ Every number is counted from the game catalog and guide list at build time. The 
 and code counts exist."""
 
 SLUG = "games.html"
-TITLE = "Roblox Games: Hubs, Guides & Codes | Fridge"
-DESC = ("Browse every Roblox game on Fridge: One Block Horrors But Gun, The Forge, Fisch and Snipe For Animals hubs, "
+TITLE = "Roblox Games: Wikis, Guides & Codes | Fridge"
+DESC = ("Browse every Roblox game on Fridge: One Block Horrors But Gun, The Forge, Fisch and Snipe For Animals wikis, "
         "plus codes and guides. Pick a game now!")
 H1 = "Roblox Games on Roblox Guides"
 
@@ -65,7 +65,7 @@ def build_games(env):
         if n_code_pages:
             kinds.append("codes")
         letter = letter_key(name)
-        search = " ".join([name, " ".join(kinds), "hub" if "hub" in kinds else "",
+        search = " ".join([name, " ".join(kinds), "game wiki wikis" if "hub" in kinds else "",
                            "walkthrough guide" if n_guides else "", "codes" if n_code_pages else ""]).lower()
         latest = max((g_mod(g) for g in pages), default=None)
         gid = "g-" + it["hub"].replace(".html", "")
@@ -141,7 +141,7 @@ def build_games(env):
     n_has_codes = sum(1 for r in rows if "codes" in r["kinds"])
     chip_items = (
         fchip("all", "All games", n_games)
-        + (fchip("hub", "Has a game hub", n_hub) if n_hub else "")
+        + (fchip("hub", "Has a game wiki", n_hub) if n_hub else "")
         + (fchip("guides", "Has a walkthrough", n_walk) if n_walk else "")
         + (fchip("codes", "Has codes", n_has_codes) if n_has_codes else "")
         + '<li class="cx-sep" aria-hidden="true"></li>'
@@ -154,7 +154,7 @@ def build_games(env):
     hero = CBL.hero_html(
         "Games library · December 2026", esc(H1),
         (f"Every game below links to at least one real page on this site. {n_games} games are covered in total. "
-         f"{esc(hub_list)} have full game hubs; the other games have a walkthrough, a codes page, or both."),
+         f"{esc(hub_list)} have full game wikis; the other games have a walkthrough, a codes page, or both."),
         [(n_games, "games covered"), (n_guides, "guides"), (n_codes, "codes pages"),
          (f'<time datetime="{latest}">{human(latest)}</time>', "latest update")],
         ('<strong>How we cover games:</strong> a code, stat or date is published as fact only when two independent sources agree, '
@@ -177,13 +177,13 @@ def build_games(env):
         f' · <a href="the-forge-ores.html">The Forge ores list</a>. For general Roblox help, see {pop_plat}.</p></section>'
     )
 
-    hub_intro = "Hubs collect every page for one game: codes, walkthroughs and reference lists."
+    hub_intro = "Each game wiki collects every page for one game: reference lists, codes and walkthroughs."
     empty = '<p class="cx-empty" id="cx-empty" role="status">No game matches that. Try a shorter name like "Forge" or "Fisch", or clear the filter.</p>'
     credit = '<p class="credit">Game icons © their Roblox developers. Not affiliated with Roblox Corporation or any game studio.</p>'
     az_label = '<p class="gh-label">Browse by game, A–Z</p>' if letters else ""
     # The A–Z intro should hide when a filter leaves no letter sections; wrap it with the letters.
     az = (f'<div data-cx-wrap>{az_label}{"".join(letters)}</div>' if letters else "")
-    main = f'<div class="wrap gx">{popular_sec}{sec("hubs", "Game hubs", hub_intro, hubs)}{az}{empty}{credit}</div>'
+    main = f'<div class="wrap gx">{popular_sec}{sec("hubs", "Game wikis", hub_intro, hubs)}{az}{empty}{credit}</div>'
     top = '<a class="cx-top" href="#top" aria-label="Back to top">↑</a>'
     body = hero + bar + main + top + f'<script src="assets/codes-hub.js?v={env["asset_ver"]()}" defer></script>'
 

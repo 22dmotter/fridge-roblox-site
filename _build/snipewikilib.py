@@ -264,13 +264,13 @@ def hub_body(data):
     lede = (f"Every rarity, all {c['named']} confirmed animals, {c['guns']} guns, {c['dummies']} training dummies and the Robux store for Marde Studios' sniping tycoon, "
             "with each fact checked against two sources.")
     extra = [(ANIMALS, "Animals"), (GUNS, "Guns"), (ITEMS, "Dummies & items"), (GUIDE, "Beginner guide"), (CODES, "Codes"), (GAME_URL, "Play on Roblox", True)]
-    return f"""{_hero("Roblox game hub · Marde Studios", "Snipe For Animals <b>Wiki &amp; Hub</b>", lede, "assets/snipe/official-thumb-cloud-dragon.webp", extra)}
+    return f"""{_hero("Roblox game wiki · Marde Studios", "Snipe For Animals <b>Wiki</b>", lede, "assets/snipe/official-thumb-cloud-dragon.webp", extra)}
 <div class="wrap hub-page sfa-page">
 {_subnav(HUB)}
 {HK.stats([(c["rarities"] - 1, "rarities + Mystery"), (c["named"], "animals named"), (c["areas"] + 1, "Index tabs"), (c["guns"], "guns"), (c["dummies"], "dummies")])}
 <section class="sx" aria-labelledby="about-sfa"><div class="sx-h"><h2 id="about-sfa">What Is Snipe For Animals?</h2></div>
 <p>Snipe For Animals is a Roblox tycoon from Marde Studios that went up on November 14, 2026. By early December it was one of the biggest games on the platform, with around 80,000 people online at once and more than 18 million visits. Servers hold six players, and each player gets a plot with a pen, a training dummy and a ledge that looks down a long lane of themed areas.</p>
-<p>The idea is simple. You aim down the lane, hit an animal, and your gun rolls dice that decide how lucky the catch is. The egg then hatches into an animal with a size and sometimes a mutation, and you put it in your pen, where it pays you cash every second. That cash buys better guns, which roll more dice, and better dummies, which raise your Range faster. Range is the only thing that opens the next area, and each area has rarer animals than the last. Everything on this hub exists to help you move through that loop with fewer wasted purchases.</p>
+<p>The idea is simple. You aim down the lane, hit an animal, and your gun rolls dice that decide how lucky the catch is. The egg then hatches into an animal with a size and sometimes a mutation, and you put it in your pen, where it pays you cash every second. That cash buys better guns, which roll more dice, and better dummies, which raise your Range faster. Range is the only thing that opens the next area, and each area has rarer animals than the last. Everything on this wiki exists to help you move through that loop with fewer wasted purchases.</p>
 {_img("assets/snipe/official-thumb-cloud-dragon.webp", "Official Snipe For Animals artwork: a player sniping across coloured biome blocks toward a Cloud Dragon", 768, 432, "sfa-wide")}
 <p class="small">Official game artwork © Marde Studios, from the Snipe For Animals Roblox page.</p>
 </section>
@@ -303,13 +303,13 @@ def hub_body(data):
 <p>The newest item hints at what winter brings: the 2x Frost Chance product, added on December 3, describes a Frost Machine that tries to turn one of your animals Frost. The store text says the odds are shown before you press upgrade and that you keep the animal whether the attempt works or not. We will add the machine's details once the December 5 update is live and two sources show it.</p>
 </section>
 <section class="sx" aria-labelledby="vid-h"><div class="sx-h"><h2 id="vid-h">Watch a Full Run</h2></div>
-<p>Fridge hasn't made a Snipe For Animals video yet, so here is a run from another creator, {esc(vch)}, that goes from a fresh start to late-game guns and shows most of the screens covered on this hub.</p>
+<p>Fridge hasn't made a Snipe For Animals video yet, so here is a run from another creator, {esc(vch)}, that goes from a fresh start to late-game guns and shows most of the screens covered on this wiki.</p>
 <div class="yt" data-id="{vid}" data-title="{esc(vtitle)}"><a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" aria-label="Play video: {esc(vtitle)}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="YouTube thumbnail: {esc(vtitle)} by {esc(vch)}" loading="lazy" width="480" height="360"><span class="yt-play" aria-hidden="true"></span></a></div>
 <p class="small">Video by {esc(vch)} on YouTube, embedded with YouTube's player. Not made by or affiliated with Roblox Guides.</p>
 </section>
-<section class="sx" aria-labelledby="more-h"><div class="sx-h"><h2 id="more-h">How We Checked This Hub</h2></div>
+<section class="sx" aria-labelledby="more-h"><div class="sx-h"><h2 id="more-h">How We Checked This Wiki</h2></div>
 <p>Facts appear here only when two independent sources agree. For animals, the two sources are Animal Index screens in two separate gameplay recordings, one played on an Indonesian client and one on a French client, and we checked names against CaveCasualties, AllThingsHow and snipeforanimals.org where they cover the same animal. Nine animals only appear under translated names in both recordings, such as Harimau Kertas and Tigre de papier. We list those under the English meaning both translations share and mark them with an asterisk, because the English game label may be worded a little differently. Store prices, badges and event dates come straight from Roblox's own records.</p>
-<p>Want something else? The <a href="{GUIDE}">beginner guide</a> covers zones and upgrade order, and <a href="{CODES}">Snipe For Animals codes</a> lists working boosts. For a game with a similar pen loop, see <a href="throw-food-for-animals-codes.html">Throw Food For Animals</a>. All our game hubs are on the <a href="games.html">Games page</a>.</p>
+<p>Want something else? The <a href="{GUIDE}">beginner guide</a> covers zones and upgrade order, and <a href="{CODES}">Snipe For Animals codes</a> lists working boosts. For a game with a similar pen loop, see <a href="throw-food-for-animals-codes.html">Throw Food For Animals</a>. All our game wikis are on the <a href="games.html">Games page</a>.</p>
 </section>
 <section class="sx" aria-labelledby="src-h"><div class="sx-h"><h2 id="src-h">Sources</h2></div>
 {_src_list(["roblox", "vid_aa", "vid_ma", "vid_jg", "cave", "caveguns", "gsw", "ath_guns", "ath_luck", "ath_range", "sfa", "db"])}
@@ -384,7 +384,7 @@ def animals_body(data):
 <h2 id="src-h">Sources</h2>
 {_src_list(["vid_aa", "vid_ma", "cave", "ath_luck", "ath_guns", "sfa", "roblox"])}
 <section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Snipe For Animals Animals FAQ</h2>{_faq_html(animals_faq(data))}</section>
-<p>Back to the <a href="{HUB}">Snipe For Animals hub</a> · <a href="{GUIDE}">beginner guide</a> · <a href="{CODES}">codes</a></p>
+<p>Back to the <a href="{HUB}">Snipe For Animals wiki</a> · <a href="{GUIDE}">beginner guide</a> · <a href="{CODES}">codes</a></p>
 </div>"""
 
 
@@ -433,7 +433,7 @@ def guns_body(data):
 <h2 id="src-h">Sources</h2>
 {_src_list(["gsw", "caveguns", "ath_guns", "ath_luck", "sfa", "dbguns"])}
 <section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Snipe For Animals Guns FAQ</h2>{_faq_html(guns_faq())}</section>
-<p>Next: <a href="{ITEMS}">training dummies and items</a> · <a href="{ANIMALS}">animals list</a> · <a href="{HUB}">Snipe For Animals hub</a></p>
+<p>Next: <a href="{ITEMS}">training dummies and items</a> · <a href="{ANIMALS}">animals list</a> · <a href="{HUB}">Snipe For Animals wiki</a></p>
 </div>"""
 
 
@@ -486,7 +486,7 @@ def items_body(data):
 {_src_list(["roblox", "caveguns", "db", "ath_guns", "ath_range", "ath_luck", "cave", "gsw", "vid_jg"])}
 <p class="small">Store, pass and badge icons © Marde Studios, from Roblox.</p>
 <section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Snipe For Animals Items FAQ</h2>{_faq_html(items_faq())}</section>
-<p>Back to the <a href="{HUB}">Snipe For Animals hub</a> · <a href="{GUNS}">guns list</a> · <a href="{GUIDE}">beginner guide</a></p>
+<p>Back to the <a href="{HUB}">Snipe For Animals wiki</a> · <a href="{GUNS}">guns list</a> · <a href="{GUIDE}">beginner guide</a></p>
 </div>"""
 
 
@@ -539,7 +539,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
     paths = []
 
     t = "Snipe For Animals Wiki: Rarities, Animals & Guns"
-    d = f"Snipe For Animals hub: all {c['rarities'] - 1} rarities with in-game colours, {c['named']} confirmed animals, {c['guns']} guns, training dummies, Robux store items and events. Start here!"
+    d = f"Snipe For Animals wiki: all {c['rarities'] - 1} rarities with in-game colours, {c['named']} confirmed animals, {c['guns']} guns, training dummies, Robux store items and events. Start here!"
     _check(t, d, HUB)
     vid, vtitle, vch, vdate = VIDEO
     og = "assets/snipe/official-thumb-cloud-dragon.webp"

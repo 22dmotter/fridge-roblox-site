@@ -559,7 +559,7 @@ def rod_body(r, rods):
 <li><a href="{BEST}">Best Fisch rods (2026): progression tier list</a></li>
 <li><a href="fisch-codes.html">Fisch codes (December 2026)</a></li>
 <li><a href="fisch-macro.html">Fisch macro guide</a>, <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro setup</a> and <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a></li>
-<li><a href="{HUB}">Fisch hub</a></li>
+<li><a href="{HUB}">Fisch wiki</a></li>
 </ul>"""
     return f"""<div class="wrap wiki-page">{{CRUMBS}}
 <article>
@@ -704,7 +704,7 @@ def list_body(rods):
 <li><a href="{BAIT_LIST}">Fisch bait list</a></li>
 <li><a href="fisch-codes.html">Fisch codes (December 2026)</a></li>
 <li><a href="fisch-macro.html">Fisch macro guide</a>, <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro setup</a> and <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a></li>
-<li><a href="{HUB}">Fisch hub</a></li>
+<li><a href="{HUB}">Fisch wiki</a></li>
 </ul>
 <h2 id="src-h">Sources</h2>
 <ul>
@@ -778,10 +778,12 @@ def best_body(rods):
 </ul>
 <h2 id="related">Related Fisch Guides</h2>
 <ul>
-<li><a href="{RODS_LIST}">All Fisch rods with stats</a></li>
+<li><a href="{RODS_LIST}">All Fisch rods with stats, filters and unlock guides</a></li>
 <li><a href="{BAIT_LIST}">Fisch bait list</a></li>
+<li><a href="fisch-enchantments.html">Fisch enchantments</a> and <a href="fisch-mutations.html">mutations</a>: what to add to a rod once you own it</li>
+<li><a href="fisch-fish.html">Fisch fish list</a> and <a href="fisch-locations.html">locations</a>: where each rod pays off</li>
 <li><a href="fisch-codes.html">Fisch codes</a> · <a href="fisch-macro.html">Fisch macro guide</a> · <a href="is-macroing-allowed-in-fisch.html">Is macroing allowed in Fisch?</a></li>
-<li><a href="{HUB}">Fisch hub</a></li>
+<li><a href="{HUB}">Fisch wiki</a></li>
 </ul>
 <h2 id="src-h">Sources</h2>
 <ul>
@@ -888,7 +890,7 @@ def bait_list_body(baits):
 {''.join(secs)}
 {_bait_guide(baits)}
 <h2 id="related">Related Fisch Guides</h2>
-<ul><li><a href="{RODS_LIST}">All Fisch rods</a></li><li><a href="{BEST}">Best Fisch rods (2026)</a></li><li><a href="fisch-codes.html">Fisch codes</a></li><li><a href="{HUB}">Fisch hub</a></li></ul>
+<ul><li><a href="{RODS_LIST}">All Fisch rods</a></li><li><a href="{BEST}">Best Fisch rods (2026)</a></li><li><a href="fisch-fish.html">Fisch fish list: which fish take which bait</a></li><li><a href="fisch-mutations.html">Fisch mutations</a></li><li><a href="fisch-codes.html">Fisch codes</a></li><li><a href="{HUB}">Fisch wiki</a></li></ul>
 <h2 id="src-h">Sources</h2>
 <ul>
 <li><a href="https://fischipedia.org/wiki/Bait" rel="noopener" target="_blank">Official Fisch Wiki: Bait</a> (read {CHECKED_HUMAN})</li>
@@ -922,6 +924,14 @@ def wiki_cats_html(data=None):
         cards.append(f'<a class="wiki-cat" role="listitem" href="{BEST}">Best Rods<small>Progression</small></a>')
     if baits:
         cards.append(f'<a class="wiki-cat" role="listitem" href="{BAIT_LIST}">Bait<small>{len(baits)} baits</small></a>')
+    try:
+        import fischwiki2lib as F2
+        c = F2.counts()
+        for href, nm, sm in [(F2.FISH, "Fish", f"{c['fish']:,} fish"), (F2.LOCS, "Locations", f"{c['loc']} places"), (F2.MUTS, "Mutations", f"{c['mut']} mutations"),
+                             (F2.ENCH, "Enchantments", f"{c['ench']} effects"), (F2.TOTS, "Totems", f"{c['tot']} totems"), (F2.NPCS, "NPCs", f"{c['npc']} NPCs"), (F2.EVTS, "Events", f"{c['ev']} dated events")]:
+            cards.append(f'<a class="wiki-cat" role="listitem" href="{href}">{nm}<small>{sm}</small></a>')
+    except ImportError:
+        pass
     cards.append('<a class="wiki-cat" role="listitem" href="fisch-codes.html">Codes<small>Working codes</small></a>')
     cards.append('<a class="wiki-cat" role="listitem" href="fisch-macro.html">Macro<small>AFK guide</small></a>')
     return '<div class="wiki-cats" role="list">\n' + "\n".join(cards) + "\n</div>"

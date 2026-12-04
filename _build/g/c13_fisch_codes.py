@@ -26,7 +26,7 @@ howto=("How to redeem Fisch codes", [
     ("Press Enter", "Press Enter to claim the reward. Codes are not case-sensitive.", "redeem"),
 ]),
 body="""
-<p class="lead">Here are the confirmed <strong>Fisch codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-03">December 3, 2026</time></strong>. Two codes are listed as active by at least two independent sources: <code>SCARLET</code> and <code>CARBON</code>. The Thanksgiving and Advent codes (<code>TurkeyTime</code> and <code>AdventSoon</code>) ended on December 1, 2026. Rewards are shown only where those sources agree. This page is the codes guide for the <a href="roblox-fisch.html">Roblox Fisch hub</a>. Once you have redeemed them, see the <a href="fisch-best-rods.html">best Fisch rods</a> progression list, <a href="fisch-rods.html">every Fisch rod with stats</a> and the <a href="fisch-bait.html">Fisch bait list</a>.</p>
+<p class="lead">Here are the confirmed <strong>Fisch codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-03">December 3, 2026</time></strong>. Two codes are listed as active by at least two independent sources: <code>SCARLET</code> and <code>CARBON</code>. The Thanksgiving and Advent codes (<code>TurkeyTime</code> and <code>AdventSoon</code>) ended on December 1, 2026. Rewards are shown only where those sources agree. This page is the codes guide for the <a href="roblox-fisch.html">Roblox Fisch wiki</a>. Once you have redeemed them, see the <a href="fisch-best-rods.html">best Fisch rods</a> progression list, <a href="fisch-rods.html">every Fisch rod with stats</a> and the <a href="fisch-bait.html">Fisch bait list</a>.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 

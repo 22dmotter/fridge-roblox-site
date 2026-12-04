@@ -281,13 +281,13 @@ def hub_body():
         "<tr><td>Emeralds</td><td>Trading with villagers on nearby islands, or the Villager class</td><td>Tools, weapons and a Golem Egg from villagers</td></tr>",
         "<tr><td>Robux</td><td>Your Roblox balance</td><td>Game passes and diamond packs</td></tr>"], "One Block Horrors But Gun currencies at a glance", sort=False)
     ev = _table(["Date", "What changed", "Where it is recorded"], [f"<tr><td>{esc(d)}</td><td>{esc(w)}</td><td>{esc(s)}</td></tr>" for d, w, s in EVENTS], "One Block Horrors But Gun timeline", sort=False)
-    return f"""{_hero("Roblox game hub · Sillymine Studios", "One Block Horrors But Gun <b>Wiki &amp; Hub</b>", lede, "assets/obhbg/official-thumb-gold-deagle.webp", extra)}
+    return f"""{_hero("Roblox game wiki · Sillymine Studios", "One Block Horrors But Gun <b>Wiki</b>", lede, "assets/obhbg/official-thumb-gold-deagle.webp", extra)}
 <div class="wrap hub-page sfa-page obh-page">
 {_subnav(HUB)}
 {HK.stats([(c["classes"], "classes"), (c["badges"], "badges"), (c["passes"], "game passes"), (c["mods"], "shop mods"), (c["shop_guns"], "shop guns"), (f"{c['night1']} of {c['journal']}", "monsters named")])}
 <section class="sx" aria-labelledby="about-obh"><div class="sx-h"><h2 id="about-obh">What Is One Block Horrors But Gun?</h2></div>
 <p>One Block Horrors But Gun is a Roblox survival shooter from Sillymine Studios that went live on November 17, 2026. It became one of the platform's busiest games almost at once. By December 4, trackers counted more than 28 million visits, and the player count peaked at roughly 108,000 on November 29. On December 4, trackers put it anywhere from about 55,000 to 73,000 players online. Servers hold 18 people, and from the lobby you can start a run alone or on a play pad for a party of 3, 5 or 10. It plays on PC, phone and tablet, and phones get aim assist.</p>
-<p>Every match starts on a floating island made of a single grass block. You break that block again and again. It grows back each time, and every break pays out wood, dirt, gift chests and weapons, drawn from a loot pool the studio puts at more than 90 guns. A progress counter in the corner starts at 0/25, and an early \"Step 1: Forest\" message hints that the block moves through themed stages. About 35 seconds after you land, night falls, monsters spawn, and you hold them off with whatever you have gathered until the dawn message appears. Then you break the block again, build a bigger platform and a bigger arsenal, and repeat. The pages on this hub cover each part of that loop so you can spend your first diamonds and Robux on things that actually help.</p>
+<p>Every match starts on a floating island made of a single grass block. You break that block again and again. It grows back each time, and every break pays out wood, dirt, gift chests and weapons, drawn from a loot pool the studio puts at more than 90 guns. A progress counter in the corner starts at 0/25, and an early \"Step 1: Forest\" message hints that the block moves through themed stages. About 35 seconds after you land, night falls, monsters spawn, and you hold them off with whatever you have gathered until the dawn message appears. Then you break the block again, build a bigger platform and a bigger arsenal, and repeat. The pages on this wiki cover each part of that loop so you can spend your first diamonds and Robux on things that actually help.</p>
 {_img("assets/obhbg/official-thumb-tall-horrors.webp", "Official One Block Horrors But Gun artwork: a player with an AKM standing on the grass block while two very tall monsters loom overhead", 768, 432, "sfa-wide")}
 <p class="small">Official game artwork {CRED}, from the One Block Horrors But Gun Roblox page.</p>
 </section>
@@ -323,7 +323,7 @@ def hub_body():
 <div class="yt" data-id="{vid}" data-title="{esc(vtitle)}"><a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" aria-label="Play video: {esc(vtitle)}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="YouTube thumbnail: {esc(vtitle)} by {esc(vch)}" loading="lazy" width="480" height="360"><span class="yt-play" aria-hidden="true"></span></a></div>
 <p class="small">Video by {esc(vch)} on YouTube, embedded with YouTube's player. Not made by or affiliated with Roblox Guides.</p>
 </section>
-<section class="sx" aria-labelledby="more-h"><div class="sx-h"><h2 id="more-h">How We Checked This Hub</h2></div>
+<section class="sx" aria-labelledby="more-h"><div class="sx-h"><h2 id="more-h">How We Checked This Wiki</h2></div>
 <p>A fact only appears here when two independent sources agree. Prices, descriptions and sale status for the game passes come straight from Roblox's own listing, read on {CHECKED_HUMAN}. Diamond prices, class perks and badge goals are each backed by at least two guides, and where guides disagree we show the majority value or a dash. The game is under three weeks old, so plenty is still unknown.</p>
 <p>We left some things out on purpose. Only one outlet publishes a ranked list of the classes, and the unofficial wiki that repeats it adds nothing new, so we describe each class by what it does instead of ranking it. Gun names such as the M134 Minigun and Devotion appear in just one guide. The one-time Robux prices some trackers list for pistols and rifles come from a single catalog snapshot. Nothing about bosses has been named by two sources. Want something specific? Start with the <a href="{GUNS}">guns</a>, <a href="{CLASSES}">classes</a>, <a href="{SHOP}">passes</a> or <a href="{MONSTERS}">monsters</a> pages, or see every game we cover on the <a href="games.html">Games page</a>. If you like survival games, our <a href="roblox-snipe-for-animals.html">Snipe For Animals hub</a> works the same way.</p>
 </section>
@@ -513,7 +513,7 @@ def shop_body():
 <li>Catalog items such as a Gun Turret and a Diamond Sword show up in only one tracker, so they are not listed.</li>
 <li>One tracker lists one-life Robux prices (for example 99 for a jetpack). We could not find a second source, so we show diamond prices only.</li>
 </ul>
-<p>Back to the <a href="{HUB}">One Block Horrors But Gun hub</a>, or learn how to survive Night 1 in the <a href="{GUIDE}">beginner guide</a>.</p>
+<p>Back to the <a href="{HUB}">One Block Horrors But Gun wiki</a>, or learn how to survive Night 1 in the <a href="{GUIDE}">beginner guide</a>.</p>
 {_srcs_foot(["roblox", "wikishop", "aprasi", "bloxnew", "dor", "rdb", "wiki", "guidewiki"])}
 {_faq_sec("One Block Horrors But Gun Passes FAQ", shop_faq())}
 </div>"""
@@ -566,7 +566,7 @@ def monsters_body():
 <li><strong>Threat tier lists.</strong> The ranked monster lists we found describe invented monster types, not the game's real ones, so we ignored them.</li>
 <li><strong>Diamond amounts</strong> for each badge or journal entry.</li>
 </ul>
-<p>Next, see what to <a href="{GUNS}">shoot them with</a> or return to the <a href="{HUB}">hub</a>.</p>
+<p>Next, see what to <a href="{GUNS}">shoot them with</a> or return to the <a href="{HUB}">wiki home</a>.</p>
 {_srcs_foot(["aprasi", "wikijournal", "wikibadges", "9to5b", "gswb", "rbxbyte", "dor", "wiki"])}
 {_faq_sec("One Block Horrors But Gun Monsters &amp; Badges FAQ", monsters_faq())}
 </div>"""
@@ -584,7 +584,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
     crumbs = [("Home", "index.html"), ("Games", "games.html"), (GAME_NAME, HUB)]
     paths = []
     t = "One Block Horrors But Gun Wiki: Guns, Classes & Guide"
-    d = f"One Block Horrors But Gun wiki and hub: {c['classes']} classes, {c['badges']} badges, {c['passes']} game passes, shop prices, Night 1 monsters and a beginner guide. Start here!"
+    d = f"One Block Horrors But Gun game wiki: {c['classes']} classes, {c['badges']} badges, {c['passes']} game passes, shop prices, Night 1 monsters, guns and a beginner guide. Start here!"
     _check(t, d, HUB)
     vid, vtitle, vch, vdate = VIDEO
     og = "assets/obhbg/official-thumb-gold-deagle.webp"

@@ -360,6 +360,7 @@ import snipewikilib
 CSS += snipewikilib.CSS
 import obhbglib
 CSS += obhbglib.CSS
+CSS += ".sfa-fields{flex-wrap:wrap}.sfa-fields select{max-width:100%}.sfa-fields input{min-width:160px}.rodth img{object-fit:contain}.fw-loc{display:block;width:100%;max-width:480px;height:auto;border-radius:12px;border:1px solid var(--hl);margin:6px 0 10px}\n"
 def minify_css(c):
     c = re.sub(r"/\*.*?\*/", "", c, flags=re.S); c = re.sub(r"\s+", " ", c)
     c = re.sub(r"\s*([{};,>])\s*", r"\1", c); c = re.sub(r";}", "}", c)
@@ -1131,7 +1132,7 @@ write(_mp, (lambda h: h.replace("<body>", '<body class="home cxp mxp">', 1))(pag
     _mp, _mt, _md, [("Home","index.html"),(_mn,_mp)], _mb, active=_mp, ld=_mld)))
 
 # ---------- Games placeholder hubs ----------
-_forge_hub_desc = "Roblox The Forge hub: a two-source ores list with 114 ores, a codes page, and walkthroughs for forging, races, pickaxes and money. Open the hub now!"
+_forge_hub_desc = "Roblox The Forge wiki: a two-source ores list with 114 ores, a codes page, and walkthroughs for forging, races, pickaxes and money. Open the wiki now!"
 _forge_cards = []
 for _slug in ("the-forge-codes", "the-forge-beginners-guide", "the-forge-forging-guide", "the-forge-races-guide"):
     if _slug not in BY:
@@ -1158,7 +1159,7 @@ _forge_n_guides = sum(1 for g in guides if g["game"]=="The Forge" and g["cat"]!=
 _forge_working = CODE_COUNTS.get("the-forge-codes")
 _forge_stats = [(_ORE_PAGE_COUNT, "ores listed"), (_forge_n_guides, "walkthrough guides")] + ([(_forge_working, "working codes")] if _forge_working is not None else [])
 _forge_lede = (f"The written companion to Fridge's The Forge videos: a {_ORE_PAGE_COUNT}-ore list with two-source stats, working codes and walkthroughs for forging, races, pickaxes, armor and money.")
-_forge_hero = HK.hero("Roblox game hub · The Forge Community", "Roblox <b>The Forge</b>", _forge_lede, "assets/forge/hub-hero.webp",
+_forge_hero = HK.hero("Roblox game wiki · The Forge Community", "Roblox <b>The Forge</b>", _forge_lede, "assets/forge/hub-hero.webp",
     [("the-forge-ores.html","Ores"),("the-forge-beginners-guide.html","Beginner guide"),("the-forge-codes.html","Codes"),(_FORGE_GAME_URL,"Play on Roblox",True)], TODAY, MOD_HUMAN)
 _forge_tabs = HK.subnav([("roblox-the-forge.html","Overview"),("the-forge-ores.html","Ores"),("the-forge-races-guide.html","Races"),("the-forge-pickaxe-progression.html","Pickaxes"),("the-forge-runes-guide.html","Runes"),("the-forge-armor-guide.html","Armor"),("the-forge-codes.html","Codes")],"roblox-the-forge.html","The Forge pages")
 _forge_body = f"""{_forge_hero}
@@ -1166,7 +1167,7 @@ _forge_body = f"""{_forge_hero}
 {_forge_tabs}
 {HK.stats(_forge_stats)}
 <article>
-<p>This is the Roblox The Forge hub on Roblox Guides, the written companion to Fridge's The Forge videos. Use it to jump to the ores list, codes, and the walkthroughs already on the site. Every ore stat on the ores list was checked against at least two independent sources; where sources disagree, the list shows a dash and explains why instead of guessing.</p>
+<p>This is the Roblox The Forge wiki on Roblox Guides, the written companion to Fridge's The Forge videos. Use it to jump to the ores list, codes, and the walkthroughs already on the site. Every ore stat on the ores list was checked against at least two independent sources; where sources disagree, the list shows a dash and explains why instead of guessing.</p>
 <div class="sx-h"><h2 id="wiki">The Forge Wiki</h2></div>
 <p>The ores wiki now covers 114 confirmed ores, from Stonewake's Cross through Goblin Cave, Frostspire Expanse, The Peak, Raven Cave, Bamboo Forest, and the Holy Tree, with official icons and two-source stats.</p>
 {_forge_wiki_cats}
@@ -1176,7 +1177,7 @@ _forge_body = f"""{_forge_hero}
 </div>"""
 write("roblox-the-forge.html", (lambda h: h.replace("<body>", '<body class="home hubp">', 1))(page(
     "roblox-the-forge.html",
-    "Roblox The Forge Hub | Codes and Guides",
+    "Roblox The Forge Wiki | Codes and Guides",
     _forge_hub_desc,
     [("Home","index.html"),("Games","games.html"),("Roblox The Forge","roblox-the-forge.html")],
     _forge_body,
@@ -1194,11 +1195,14 @@ _WIKI_PATHS, _WIKI_CHECKED = forgewikilib.write_pages(page, write, BASE, ORG, PE
 # ---------- Fisch hub and wiki scaffold (data-driven from fisch_data.json) ----------
 import fischwikilib
 _FISCH_WIKI_PATHS, _FISCH_CHECKED = fischwikilib.write_pages(page, write, BASE, ORG, PERSON)
+import fischwiki2lib
+_FISCH2_PATHS, _FISCH2_CHECKED, _FISCH2_REPORT = fischwiki2lib.write_pages(page, write, BASE, ORG, PERSON)
 _SNIPE_PATHS, _SNIPE_CHECKED = snipewikilib.write_pages(page, write, BASE, ORG, PERSON)
 _OBH_PATHS, _OBH_CHECKED = obhbglib.write_pages(page, write, BASE, ORG, PERSON)
 _FISCH_CHECKED_HUMAN = "November 16, 2026"  # hub sources (Roblox API, wiki nav); rod data uses fischwikilib.CHECKED_HUMAN
-_fisch_title = "Roblox Fisch Hub: Rods, Bait, Codes & Guides"
-_fisch_desc = "Roblox Fisch hub: every rod with two-source stats, the best rods progression list, bait list, working codes and the AFK macro guide. Open the Fisch hub!"
+_fisch_title = "Roblox Fisch Wiki: Rods, Fish, Bait & Codes"
+_F2C = fischwiki2lib.counts()
+_fisch_desc = f"Roblox Fisch wiki: {len(fischwikilib.load_rods())} rods, {_F2C['fish']:,} fish, {_F2C['mut']} mutations, {_F2C['loc']} locations, {_F2C['ench']} enchantments, totems, NPCs, bait and codes. Open the Fisch wiki now!"
 if not (140 <= len(_fisch_desc) <= 160) or len(_fisch_title) > 60:
     raise SystemExit(f"Fisch hub SEO T {len(_fisch_title)} D {len(_fisch_desc)}")
 _fisch_icon = BASE + _file_ver("assets/game-icons/fisch.webp")
@@ -1210,25 +1214,26 @@ if "fisch-macro" in BY:
     _fisch_macro_card = card(BY["fisch-macro"], "h2")
 _fisch_rules_card = card(BY["is-macroing-allowed-in-fisch"], "h2") if "is-macroing-allowed-in-fisch" in BY else ""
 _fisch_exo_card = card(BY["fisch-exopanda-macro"], "h2") if "fisch-exopanda-macro" in BY else ""
-_FISCH_HUB_MOD = max([_FISCH_CHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch","fisch-exopanda-macro") if x in BY])
+_FISCH_HUB_MOD = max([_FISCH_CHECKED, _FISCH2_CHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch","fisch-exopanda-macro") if x in BY])
 _FISCH_GAME_URL = "https://www.roblox.com/games/16732694052/Fisch"
 _fisch_n_guides = sum(1 for g in guides if g["game"]=="Fisch" and g["cat"]!="Codes" and not g.get("robots"))
 _fisch_working = CODE_COUNTS.get("fisch-codes")
-_fisch_stats = [(len(fischwikilib.load_rods()), "rods"), (len(fischwikilib.load_baits()), "baits"), (_fisch_n_guides, "walkthrough guides")] + ([(_fisch_working, "working codes")] if _fisch_working is not None else [])
-_fisch_lede = f"Every Fisch rod with two-source stats, a best-rods progression list, the bait list, working codes and the AFK macro guide, from the written companion to Fridge's Fisch videos."
-_fisch_hero = HK.hero("Roblox game hub · Fisching", "Roblox <b>Fisch</b>", _fisch_lede, "assets/fisch/hub-hero.webp",
-    [("fisch-rods.html","Rods"),("fisch-best-rods.html","Best rods"),("fisch-bait.html","Bait"),("fisch-codes.html","Codes"),(_FISCH_GAME_URL,"Play on Roblox",True)], _FISCH_HUB_MOD, human(_FISCH_HUB_MOD))
-_fisch_tabs = HK.subnav([("roblox-fisch.html","Overview"),("fisch-rods.html","Rods"),("fisch-best-rods.html","Best rods"),("fisch-bait.html","Bait"),("fisch-codes.html","Codes"),("fisch-macro.html","Macro")],"roblox-fisch.html","Fisch pages")
+_fisch_stats = [(len(fischwikilib.load_rods()), "rods"), (f"{_F2C['fish']:,}", "fish"), (_F2C["mut"], "mutations"), (_F2C["loc"], "locations"), (_F2C["ench"], "enchantments"), (_F2C["tot"], "totems"), (_F2C["npc"], "NPCs"), (len(fischwikilib.load_baits()), "baits"), (_fisch_n_guides, "walkthrough guides")] + ([(_fisch_working, "working codes")] if _fisch_working is not None else [])
+_fisch_lede = f"Every Fisch rod, fish, mutation, enchantment, totem and NPC that two sources agree on, plus a best-rods progression list, the bait list, working codes and the AFK macro guide, from the written companion to Fridge's Fisch videos."
+_fisch_hero = HK.hero("Roblox game wiki · Fisching", "Roblox <b>Fisch Wiki</b>", _fisch_lede, "assets/fisch/hub-hero.webp",
+    [("fisch-rods.html","Rods"),("fisch-fish.html","Fish"),("fisch-mutations.html","Mutations"),("fisch-locations.html","Locations"),("fisch-best-rods.html","Best rods"),("fisch-bait.html","Bait"),("fisch-codes.html","Codes"),(_FISCH_GAME_URL,"Play on Roblox",True)], _FISCH_HUB_MOD, human(_FISCH_HUB_MOD))
+_fisch_tabs = fischwiki2lib.subnav("roblox-fisch.html")
 _fisch_body = f"""{_fisch_hero}
 <div class="wrap hub-page">
 {_fisch_tabs}
 {HK.stats(_fisch_stats)}
 <article>
 <p>Fisch is a Roblox fishing adventure published by the <strong>Fisching</strong> group. The official Roblox game page describes it as a fishing adventure focused on exploration and progression, with many possible fish variations. The <a href="https://fischipedia.org/wiki/Fisch_Wiki" rel="noopener" target="_blank">Official Fisch Wiki</a> likewise calls it an open-world adventure and exploration fishing game.</p>
-<p>Play the official experience on <a href="https://www.roblox.com/games/16732694052/Fisch" rel="noopener" target="_blank">Roblox: Fisch</a>. This page is the Fisch hub on <a href="games.html">Roblox Guides</a>.</p>
+<p>Play the official experience on <a href="https://www.roblox.com/games/16732694052/Fisch" rel="noopener" target="_blank">Roblox: Fisch</a>. This page is the Fisch wiki on <a href="games.html">Roblox Guides</a>.</p>
 <p class="small">Game icon © Fisching, via Roblox. We do not hotlink the live CDN file; the copy on this site was downloaded from the official 512×512 Roblox thumbnail.</p>
 <div class="sx-h"><h2 id="wiki">Fisch Wiki</h2></div>
-<p>Our Fisch wiki covers every obtainable <a href="fisch-rods.html">fishing rod</a> with two-source stats, a <a href="fisch-best-rods.html">best rods progression list</a> and the <a href="fisch-bait.html">bait list</a>, alongside the checked codes list, the macro guide and a page on Fisch's macro rules. Stats were last checked {fischwikilib.CHECKED_HUMAN}.</p>
+<p>Our Fisch wiki covers every obtainable <a href="fisch-rods.html">fishing rod</a> with two-source stats, a <a href="fisch-best-rods.html">best rods progression list</a> and the <a href="fisch-bait.html">bait list</a>. New this week: a <a href="fisch-fish.html">fish list with {_F2C['fish']:,} fish</a> by location, <a href="fisch-locations.html">{_F2C['loc']} locations</a>, <a href="fisch-mutations.html">{_F2C['mut']} mutations</a>, <a href="fisch-enchantments.html">{_F2C['ench']} enchantments</a>, <a href="fisch-totems.html">{_F2C['tot']} totems</a>, <a href="fisch-npcs.html">{_F2C['npc']} NPCs</a> and an <a href="fisch-events.html">events timeline</a>. Alongside them sit the checked codes list, the macro guide and a page on Fisch's macro rules. Rod and bait stats were last checked {fischwikilib.CHECKED_HUMAN}; the new pages were checked {fischwiki2lib.CH}.</p>
+<p>Every number on these pages was kept only if at least two sources agreed on it, and each page ends with a list of what we left out and why. Not sure where to start? Read the <a href="fisch-locations.html">locations page</a> to plan your trip, check the <a href="fisch-fish.html">fish list</a> for what lives there, then use the <a href="fisch-mutations.html">mutations</a> and <a href="fisch-enchantments.html">enchantments</a> pages to raise what each catch is worth.</p>
 {fischwikilib.wiki_cats_html()}
 <div class="sx-h"><h2 id="rods">Fisch Rods</h2></div>
 <p>Start with the <a href="fisch-best-rods.html">best Fisch rods (2026)</a> progression list if you want to know what to buy next, or open the <a href="fisch-rods.html">full Fisch rods list</a> to sort every rod by Luck, Lure Speed, Control, Resilience and max weight. Popular rod guides: {fischwikilib.popular_links_html()}.</p>
@@ -1308,6 +1313,7 @@ urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.
        [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items() if v[0]!="guides.html"] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, _FISCH_CHECKED, "0.7", "weekly") for p in _FISCH_WIKI_PATHS] + \
+       [(p, _FISCH2_CHECKED, "0.7", "weekly") for p in _FISCH2_PATHS] + \
        [(p, _SNIPE_CHECKED, "0.7", "weekly") for p in _SNIPE_PATHS] + \
        [(p, _OBH_CHECKED, "0.7", "weekly") for p in _OBH_PATHS]
 urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]

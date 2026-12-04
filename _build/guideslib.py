@@ -59,6 +59,9 @@ if(top){var tick=false;window.addEventListener('scroll',function(){if(tick)retur
 """
 
 
+WIKI_PAGES = {"roblox-one-block-horrors-but-gun.html", "roblox-the-forge.html", "roblox-fisch.html", "roblox-snipe-for-animals.html"}
+
+
 def build_guides(env):
     esc, human = env["esc"], env["human"]
     BY, guides, all_games, game_of, card_mod = env["BY"], env["guides"], env["all_games"], env["game_of"], env["card_mod"]
@@ -113,7 +116,7 @@ def build_guides(env):
 
     def group(name, label, hub=None):
         gs = groups[name]
-        hub_a = f'<a class="gh-hub" href="{hub}">Game hub →</a>' if hub else ""
+        hub_a = f'<a class="gh-hub" href="{hub}">{"Game wiki" if hub in WIKI_PAGES else "Game page"} →</a>' if hub else ""
         return (f'<section class="sx" id="{sid(name)}" aria-labelledby="{sid(name)}-h" data-cx-sec><div class="sx-h"><div class="gh-h">{ic(name, "r") if name != "Roblox" else ""}'
                 f'<h2 id="{sid(name)}-h">{esc(label)}<small>{len(gs)} page{"s" if len(gs) != 1 else ""}</small></h2></div>'
                 f'<div class="gh-tools">{hub_a}{top_link()}</div></div>'
@@ -170,7 +173,7 @@ def build_guides(env):
 
     gen_sec = group("Roblox", "General Roblox help") if general else ""
     use = f"""<section class="sx" id="how" aria-labelledby="how-h"><div class="sx-h"><h2 id="how-h">How to use this library</h2>{top_link()}</div><ul class="gh-use">
-<li><strong>Start with your game.</strong> The <a href="games.html">Games page</a> shows every game we cover. One Block Horrors But Gun, The Forge, Fisch and Snipe For Animals have full hubs: <a href="roblox-one-block-horrors-but-gun.html">the One Block Horrors But Gun hub</a>, <a href="roblox-the-forge.html">The Forge hub</a>, <a href="roblox-fisch.html">the Fisch hub</a> and <a href="roblox-snipe-for-animals.html">the Snipe For Animals hub</a>.</li>
+<li><strong>Start with your game.</strong> The <a href="games.html">Games page</a> shows every game we cover. One Block Horrors But Gun, The Forge, Fisch and Snipe For Animals have full game wikis: <a href="roblox-one-block-horrors-but-gun.html">the One Block Horrors But Gun wiki</a>, <a href="roblox-the-forge.html">The Forge wiki</a>, <a href="roblox-fisch.html">the Fisch wiki</a> and <a href="roblox-snipe-for-animals.html">the Snipe For Animals wiki</a>.</li>
 <li><strong>Looking for codes?</strong> The <a href="{HL.CODES_HUB}.html">Roblox codes hub</a> lists every working code on one page, and the <a href="tag-codes.html">codes index</a> lists every codes page.</li>
 <li><strong>Check the date.</strong> Every card shows when the guide was last updated, and every guide lists the sources it was checked against.</li>
 <li><strong>Spotted something out of date?</strong> <a href="contact.html">Send a correction</a> and we'll recheck it.</li>

@@ -62,7 +62,7 @@ def render(games, hub_names, active, prefix, esc, root):
            '<button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-games-menu" aria-haspopup="true" aria-label="Games menu"><span class="caret" aria-hidden="true"></span></button></div>'
            f'<div id="nav-games-menu" class="gm-panel"><div class="gm-in"><div class="gm-bar">{flt}'
            f'<a class="gm-all" href="{prefix}games.html">View all games <span aria-hidden="true">→</span></a></div>'
-           f'{sec("Game hubs", hubs)}{sec("More games", rest)}'
+           f'{sec("Game wikis", hubs)}{sec("More games", rest)}'
            '<p class="gm-empty" hidden>No game matches that. Try a shorter name.</p></div></div></li>')
     _cache[key] = out
     return out

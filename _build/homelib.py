@@ -275,8 +275,8 @@ def hero_art(yt):
 # Trending card for the Snipe For Animals hub (a wiki hub page, not a guide in BY)
 SNIPE_HUB_CARD = ('<article class="hc"><div class="hc-m" aria-hidden="true"><span class="hc-art"><img class="bg" src="assets/snipe/official-thumb-cloud-dragon.webp" alt="" width="768" height="432" loading="lazy">'
                   '<img class="fg" src="assets/game-icons/snipe-for-animals.webp" alt="" width="96" height="96" loading="lazy"></span></div>'
-                  '<div class="hc-b"><div class="hc-k"><span>Game hub</span></div>'
-                  '<h3><a href="roblox-snipe-for-animals.html">Snipe For Animals Wiki &amp; Hub</a></h3>'
+                  '<div class="hc-b"><div class="hc-k"><span>Game wiki</span></div>'
+                  '<h3><a href="roblox-snipe-for-animals.html">Snipe For Animals Wiki</a></h3>'
                   '<p class="hc-d">Every rarity with in-game colours, the full animals list, all guns, dummies, store items and events in one place.</p>'
                   '<span class="hc-u">Updated <time datetime="2026-12-03">December 3, 2026</time></span></div></article>')
 
@@ -284,8 +284,8 @@ SNIPE_HUB_CARD = ('<article class="hc"><div class="hc-m" aria-hidden="true"><spa
 # Trending card for the One Block Horrors But Gun hub (a wiki hub page, not a guide in BY)
 OBH_HUB_CARD = ('<article class="hc"><div class="hc-m" aria-hidden="true"><span class="hc-art"><img class="bg" src="assets/obhbg/official-thumb-gold-deagle.webp" alt="" width="768" height="432" loading="lazy">'
                 '<img class="fg" src="assets/game-icons/one-block-horrors-but-gun.webp" alt="" width="96" height="96" loading="lazy"></span></div>'
-                '<div class="hc-b"><div class="hc-k"><span>Game hub</span></div>'
-                '<h3><a href="roblox-one-block-horrors-but-gun.html">One Block Horrors But Gun Wiki &amp; Hub</a></h3>'
+                '<div class="hc-b"><div class="hc-k"><span>Game wiki</span></div>'
+                '<h3><a href="roblox-one-block-horrors-but-gun.html">One Block Horrors But Gun Wiki</a></h3>'
                 '<p class="hc-d">Classes, passes, shop prices, Night 1 monsters, all ten badges and a beginner guide for the one-block survival shooter.</p>'
                 '<span class="hc-u">Updated <time datetime="2026-12-04">December 4, 2026</time></span></div></article>')
 
@@ -354,7 +354,7 @@ def build_home(env):
         games_body += (f'<details class="more-games"><summary>Show the other {len(rest)} games</summary>'
                        f'<div class="game-icons">{"".join(game_icon(i) for i in rest)}</div></details>')
     games_body += '<p class="credit">Game icons © their Roblox developers. Not affiliated with Roblox Corporation or any game studio.</p>'
-    by_game = sec("game-h", "Browse by game", f"{len(all_games)} games, each with a hub, a walkthrough or a codes page.",
+    by_game = sec("game-h", "Browse by game", f"{len(all_games)} games, each with a game wiki, a walkthrough or a codes page.",
                   games_body, ("games.html", "View all games"))
 
     tiles = ""
