@@ -162,19 +162,23 @@ metrics();window.addEventListener('resize',metrics);
 function flash(b,ok){var t=b.textContent;b.textContent=ok?'Copied':'Press Ctrl+C';b.classList.toggle('done',ok);setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1400)}
 function legacy(text){var a=d.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';d.body.appendChild(a);a.select();var ok=false;try{ok=d.execCommand('copy')}catch(e){}d.body.removeChild(a);return ok}
 $$('.cx-copy').forEach(function(b){b.hidden=false;b.addEventListener('click',function(){var text=b.getAttribute('data-copy');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){flash(b,true)},function(){flash(b,legacy(text))})}else flash(b,legacy(text))})});
-/* filter */
-var input=$('[data-cx-filter]');
-if(input){
- var items=$$(input.getAttribute('data-items')),secs=$$('[data-cx-sec]'),empty=$('#cx-empty'),count=$('#cx-count');
+/* filter (text search, plus optional category chips with data-filter) */
+var input=$('[data-cx-filter]'),fchips=$$('.cx-chip[data-filter]'),filt='all';
+function setFilt(f){filt=f;fchips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-filter')===f?'true':'false')})}
+if(input||fchips.length){
+ var items=input?$$(input.getAttribute('data-items')):$$('[data-card],[data-card-chip]'),secs=$$('[data-cx-sec]'),wraps=$$('[data-cx-wrap]'),empty=$('#cx-empty'),count=$('#cx-count');
  var total=items.filter(function(e){return e.hasAttribute('data-card')}).length||items.length;
- function run(){var q=input.value.trim().toLowerCase(),terms=q?q.split(/\s+/):[],shown=0;
-  items.forEach(function(e){var s=e.getAttribute('data-search')||'',ok=terms.every(function(t){return s.indexOf(t)>-1});e.hidden=!ok;if(ok&&(e.hasAttribute('data-card')||!d.querySelector('[data-card]')))shown++});
-  secs.forEach(function(s){var any=$$('[data-card]',s).some(function(e){return !e.hidden});s.hidden=!any&&!!q});
-  if(empty)empty.classList.toggle('show',!!q&&shown===0);
-  if(count)count.textContent=q?(shown+' of '+total+' games'):'';
+ function kindOk(e){if(filt==='all')return true;var k=' '+(e.getAttribute('data-kind')||'')+' ';return k.indexOf(' '+filt+' ')>-1}
+ function run(){var q=input?input.value.trim().toLowerCase():'',terms=q?q.split(/\s+/):[],shown=0,filtering=!!q||filt!=='all';
+  items.forEach(function(e){var s=e.getAttribute('data-search')||'',ok=terms.every(function(t){return s.indexOf(t)>-1})&&kindOk(e);e.hidden=!ok;if(ok&&(e.hasAttribute('data-card')||!d.querySelector('[data-card]')))shown++});
+  secs.forEach(function(s){var any=$$('[data-card]',s).some(function(e){return !e.hidden});s.hidden=!any&&filtering});
+  wraps.forEach(function(w){w.hidden=!$$('[data-cx-sec]',w).some(function(s){return !s.hidden})&&filtering});
+  if(empty)empty.classList.toggle('show',filtering&&shown===0);
+  if(count)count.textContent=filtering?(shown+' of '+total+' games'):'';
  }
- input.addEventListener('input',run);run();
- var form=input.form;if(form)form.addEventListener('submit',function(e){e.preventDefault()});
+ fchips.forEach(function(c){c.addEventListener('click',function(ev){ev.preventDefault();var f=c.getAttribute('data-filter');setFilt(filt===f&&f!=='all'?'all':f);run()})});
+ if(input){input.addEventListener('input',run);var form=input.form;if(form)form.addEventListener('submit',function(e){e.preventDefault()});}
+ run();
 }
 /* scroll spy: highlight the chip for the game card under the bar and keep it visible in the bar */
 var chips=$$('.cx-chip[data-for]');

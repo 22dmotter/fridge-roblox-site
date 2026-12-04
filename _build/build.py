@@ -356,11 +356,13 @@ import templatelib as TL
 import homelib as HL
 import codeshublib as CBL
 import guideslib as GL
+import gameslib as GML
 import macrohublib as MH
 CSS += TL.CSS_EXTRA
 CSS += HL.CSS
 CSS += CBL.CSS
 CSS += GL.CSS
+CSS += GML.CSS
 CSS += MH.CSS
 import snipewikilib
 CSS += snipewikilib.CSS
@@ -1058,55 +1060,6 @@ def game_icon(item):
     return f'<a class="game-icon" href="{item["hub"]}" title="{name}">{art}<span class="game-icon-name">{name}</span>{meta}</a>'
 
 _all_games = _build_game_catalog()
-_games_title = "Games | Roblox Guides and Codes"
-_games_desc = "Browse Roblox games on Roblox Guides: The Forge, Steal an Egg, Scrooms, Anime Dice and more, with codes and walkthroughs one click away. Pick a game!"
-_games_ld = [
-    {"@context":"https://schema.org","@type":"CollectionPage","name":"Games","url":BASE+"games.html","description":_games_desc,"dateModified":TODAY,"publisher":ORG,
-     "mainEntity":{"@type":"ItemList","numberOfItems":len(_all_games),"itemListElement":[
-         {"@type":"ListItem","position":i+1,"name":it["name"],"url":BASE+it["hub"]} for i,it in enumerate(_all_games)
-     ]}},
-]
-_games_og = BASE + "assets/thumbs/the-forge-races-guide.png"
-_HUB_NAMES = ("The Forge", "Fisch", "Snipe For Animals")
-_hub_grid = "".join(game_icon(it) for it in _all_games if it["name"] in _HUB_NAMES)
-_guide_games = [it for it in _all_games if it["name"] not in _HUB_NAMES and "guides" in it["kinds"]]
-_code_games = [it for it in _all_games if it["name"] not in _HUB_NAMES and "guides" not in it["kinds"]]
-_games_body = (
-    '<div class="wrap games-page">{CRUMBS}'
-    "<h1>Roblox Games on Roblox Guides</h1>"
-    f'<p class="lead">Every game below links to at least one real page on this site. {len(_all_games)} games are covered in total. '
-    'The Forge, Fisch and Snipe For Animals have full game hubs; the other games have a walkthrough, a codes page, or both. '
-    'Codes pages list a code as working only when two independent sources agree, and they say so plainly when a game has no code system.</p>'
-    '<h2 id="hubs">Game hubs</h2>'
-    '<p>Hubs collect every page for one game: codes, walkthroughs and reference lists such as The Forge ores list.</p>'
-    f'<div class="game-icons">{_hub_grid}</div>'
-    '<h2 id="guides">Games with walkthroughs</h2>'
-    '<p>These games have at least one written guide based on a Fridge video or on checked sources, usually alongside a codes page.</p>'
-    f'<div class="game-icons">{"".join(game_icon(it) for it in _guide_games)}</div>'
-    '<h2 id="codes">Games with a codes page</h2>'
-    '<p>These games currently have a codes page only. Each page shows when it was last checked and which sources were used.</p>'
-    f'<div class="game-icons">{"".join(game_icon(it) for it in _code_games)}</div>'
-    '<h2 id="popular">Most popular guides</h2>'
-    '<p>The game pages readers open most: '
-    + " · ".join(f'<a href="{BY[x]["slug"]}.html">{esc(BY[x]["h1"].split(":")[0])}</a>' for x in POPULAR if BY[x]["game"] != "Roblox")
-    + ' · <a href="the-forge-ores.html">The Forge ores list</a>. For general Roblox help, see '
-    + " · ".join(f'<a href="{BY[x]["slug"]}.html">{esc(BY[x]["h1"].split(":")[0])}</a>' for x in POPULAR if BY[x]["game"] == "Roblox")
-    + '.</p>'
-    '<p class="small">Game icons © their Roblox developers. Not affiliated with Roblox Corporation or any game studio.</p>'
-    "</div>"
-)
-write("games.html", page(
-    "games.html",
-    _games_title,
-    _games_desc,
-    [("Home","index.html"),("Games","games.html")],
-    _games_body,
-    active="games.html",
-    image=_games_og,
-    image_alt="Roblox game guides and codes on Roblox Guides",
-    ld=_games_ld,
-))
-
 # ---------- index (homepage layout lives in homelib.py) ----------
 _home_counts = dict(CODE_COUNTS)
 codes_table()  # folds each codes module's code_count into CODE_COUNTS
@@ -1156,6 +1109,22 @@ _gl_ld = [
 ]
 write("guides.html", (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page("guides.html", GL.TITLE, GL.DESC,
     [("Home","index.html"),("Guides","guides.html")], _gl_body, active="guides.html", ld=_gl_ld)))
+
+# ---------- games library (games.html; layout lives in gameslib.py) ----------
+_HUB_NAMES = ("The Forge", "Fisch", "Snipe For Animals")
+_gm_body, _gm = GML.build_games(dict(esc=esc, human=human, BY=BY, guides=guides, all_games=_all_games,
+    game_of=_game_name_for, g_mod=g_mod, code_counts=_home_counts, CBL=CBL, popular=POPULAR,
+    hub_names=_HUB_NAMES, asset_ver=_asset_ver, today=TODAY))
+assert 140 <= len(GML.DESC) <= 160 and len(GML.TITLE) < 60, "games.html title/description length"
+_gm_ld = [
+  {"@context":"https://schema.org","@type":"CollectionPage","name":GML.H1,"description":GML.DESC,"url":BASE+"games.html","dateModified":_gm["latest"],
+   "author":PERSON,"publisher":ORG,"isPartOf":{"@type":"WebSite","name":"Roblox Guides","url":BASE}},
+  {"@context":"https://schema.org","@type":"ItemList","name":"Roblox games on Roblox Guides","numberOfItems":len(_gm["order"]),
+   "itemListElement":[{"@type":"ListItem","position":i+1,"name":r["name"],"url":BASE+r["it"]["hub"]} for i,r in enumerate(_gm["order"])]},
+]
+write("games.html", (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page("games.html", GML.TITLE, GML.DESC,
+    [("Home","index.html"),("Games","games.html")], _gm_body, active="games.html",
+    image=BASE+"assets/thumbs/the-forge-races-guide.png", image_alt="Roblox game guides and codes on Roblox Guides", ld=_gm_ld)))
 
 # ---------- codes index (tag-codes.html): the pages, as opposed to the hub that holds the codes ----------
 _ck = "Codes"; _cp, _cn, _cintro = CATS[_ck]
