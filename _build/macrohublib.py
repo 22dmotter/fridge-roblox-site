@@ -19,7 +19,9 @@ CSS = r"""
 /* ===== Macro landing + #1 pick feature block (mx-) ===== */
 .mx-feat{position:relative;background:linear-gradient(135deg,#15222e 0,#101821 60%);border:1px solid rgba(255,176,32,.38);border-radius:18px;box-shadow:var(--sh);padding:22px;margin:0;display:grid;gap:22px;grid-template-columns:1fr;overflow:hidden}
 .mx-feat:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),transparent)}
-.mx-badge{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--acc);border-radius:999px;padding:5px 12px}
+.mx-badge{display:inline-flex;align-items:center;margin:0 0 12px;border-radius:999px;padding:6px 13px 6px 11px;background:#a36b0c;box-shadow:inset 0 0 0 1px rgba(26,16,0,.4),0 1px 2px rgba(0,0,0,.25)}
+.mx-badge-txt{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1;background-image:linear-gradient(90deg,#9f1239,#c2410c,#a16207,#15803d,#0e7490,#4338ca,#6d28d9,#9f1239);background-size:200% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:mx-rainbow 5s linear infinite;filter:drop-shadow(0 1px 0 #1a1000) drop-shadow(0 -1px 0 #1a1000) drop-shadow(1px 0 0 #1a1000) drop-shadow(-1px 0 0 #1a1000)}
+@keyframes mx-rainbow{to{background-position:-200% 50%}}
 .mx-id{display:flex;align-items:center;gap:14px;margin:0 0 10px}
 .mx-id img{width:64px;height:64px;border-radius:16px;background:#fff;object-fit:contain;padding:4px;box-shadow:var(--sh);flex:none}
 .mx-feat h2,.mx-feat h3.mx-t{margin:0;font-size:clamp(1.35rem,3.6vw,1.8rem);line-height:1.15;letter-spacing:-.02em;font-weight:800}
@@ -66,8 +68,24 @@ CSS = r"""
 .mx-cmp tr.is-top td{background:rgba(255,176,32,.08)}
 .mx-cmp tr.is-top td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
 .mx-pill{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--acc);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
-/* macro landing */
+/* macro landing hero + mascot */
 body.mxp .hh:before{background-image:url(exopanda/exopanda-fisch-banner.webp);background-position:center 30%;opacity:.38}
+body.mxp .hh{padding-bottom:40px}
+body.mxp .hh-row{display:grid;grid-template-columns:1fr;align-items:center;gap:8px 28px}
+body.mxp .hh-in{max-width:720px}
+.hh-mascot{display:flex;justify-content:center;align-items:flex-end;margin:4px 0 0}
+.hh-mascot-art{display:block;width:108px;height:126px;animation:mx-float 6s ease-in-out infinite;filter:drop-shadow(0 14px 16px rgba(0,0,0,.42));transform-origin:50% 90%}
+@keyframes mx-float{0%,100%{transform:translateY(0);filter:drop-shadow(0 12px 14px rgba(0,0,0,.4))}50%{transform:translateY(-10px);filter:drop-shadow(0 22px 20px rgba(0,0,0,.25))}}
+@media(min-width:900px){
+  body.mxp .hh-row{grid-template-columns:minmax(0,1fr) 280px;gap:12px 20px}
+  body.mxp .hh-in{max-width:none}
+  .hh-mascot{justify-content:flex-end;margin:0;align-self:center}
+  .hh-mascot-art{width:260px;height:303px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mx-badge-txt{animation:none;background-position:20% 50%}
+  .hh-mascot-art{animation:none;filter:drop-shadow(0 14px 16px rgba(0,0,0,.42))}
+}
 .mx-faq details{background:var(--card);border:1px solid var(--hl);border-radius:12px;padding:0 16px;margin:0 0 10px}
 .mx-faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none}
 .mx-faq summary::-webkit-details-marker{display:none}
@@ -90,7 +108,7 @@ def feature_html(heading_tag="h2", hid="top-pick", sec_attrs="", compact=False):
         f'<figcaption>ExoPanda\'s Fisch banner, one of its game guides. Image: exopanda.com</figcaption></figure>')
     return f"""<section class="mx-feat" id="{hid}" {sec_attrs} aria-labelledby="{hid}-h">
 <div class="mx-copy">
-<p class="mx-badge"><span aria-hidden="true">★</span> #1 Recommended</p>
+<p class="mx-badge"><span class="mx-badge-txt"><span aria-hidden="true">★</span> #1 Recommended</span></p>
 <div class="mx-id"><img src="{LOGO_IMG}" alt="{_html.escape(LOGO_ALT)}" width="64" height="64" loading="lazy"><div><{heading_tag} id="{hid}-h">ExoPanda: our top pick for Roblox macros</{heading_tag}><p class="mx-sub">Free third-party macro hub · Windows 10/11 · macOS listed on its downloads page</p></div></div>
 <p>ExoPanda is the macro tool we recommend first, and the safest-sourced option we cover: it has an official site, published terms, a changelog and step-by-step guides, which is more than a random download link offers. That is why it ranks above random "free macro" files, key-system script hubs and executors on our list.</p>
 <ul class="mx-checks">
@@ -196,6 +214,10 @@ def build_index(env, pages, hc):
         [(str(len(pages)), "macro guides"), ("#1", "ExoPanda, our pick")],
         f'<strong>What #1 means:</strong> the best sourced and best documented macro tool we cover, with an official site, published terms and guides for each game. <a href="#why">See why we rank it first</a>',
         CBL.byline_html(updated, updated_h, extra=f"Top pick checked {MH_MOD_HUMAN}"))
+    mascot = ('<div class="hh-mascot"><img class="hh-mascot-art" src="assets/macro-panda.svg" '
+              'width="260" height="303" alt="Cartoon panda mascot for ExoPanda, our top macro pick"></div>')
+    hero = hero.replace('<div class="hh-in" style="max-width:720px">', '<div class="hh-row"><div class="hh-in">', 1)
+    hero = hero.replace('</div></div></section>', '</div>' + mascot + '</div></div></section>', 1)
 
     why = (f'<section class="sx" id="why" data-card aria-labelledby="why-h"><div class="sx-h"><h2 id="why-h">Why ExoPanda is our #1 macro</h2><a class="sx-top" href="#top">Back to top <span aria-hidden="true">\u2191</span></a></div>'
       '<p class="sx-intro">Four reasons, each tied to something you can check on its site. We rank it first for these reasons, not for how well it hides from anyone.</p>'

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" fill="none">
+  <!-- Original Fridge mascot. Not ExoPanda brand art. Bust portrait, chunky shades, waving paw. -->
+  <defs>
+    <linearGradient id="p-lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2a10"/>
+      <stop offset=".45" stop-color="#16141c"/>
+      <stop offset="1" stop-color="#0c0b10"/>
+    </linearGradient>
+    <linearGradient id="p-fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffcf7"/>
+      <stop offset="1" stop-color="#ebe6dc"/>
+    </linearGradient>
+    <linearGradient id="p-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2a30"/>
+      <stop offset="1" stop-color="#121214"/>
+    </linearGradient>
+    <radialGradient id="p-glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#ffb020" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffb020" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="120" cy="148" rx="118" ry="118" fill="url(#p-glow)"/>
+  <ellipse cx="120" cy="266" rx="68" ry="9" fill="#000" opacity=".32"/>
+
+  <!-- left arm tucked at the side -->
+  <path fill="url(#p-shade)" d="M62 200c-18 10-30 30-24 48 5 14 22 16 32 8 8-6 12-18 10-30-2-10-8-22-18-26z"/>
+  <ellipse cx="52" cy="248" rx="16" ry="13" fill="#1a1a1e"/>
+  <circle cx="52" cy="250" r="5" fill="#3a3330"/>
+  <circle cx="45" cy="245" r="2.4" fill="#3a3330"/>
+  <circle cx="52" cy="242.5" r="2.4" fill="#3a3330"/>
+  <circle cx="59" cy="245" r="2.4" fill="#3a3330"/>
+
+  <!-- body -->
+  <path fill="url(#p-fur)" d="M70 186c10-24 28-38 50-38s40 14 50 38c10 22 8 54-6 66H76c-14-12-16-44-6-66z"/>
+  <ellipse cx="120" cy="230" rx="36" ry="28" fill="#fff" opacity=".7"/>
+
+  <!-- right arm, a clear little wave at the shoulder -->
+  <path fill="url(#p-shade)" d="M170 200c8 2 14 10 26 8 14-2 22-16 16-30-4-10-16-16-28-14-10 2-18 10-18 20 0 8 4 14 4 16z"/>
+  <g transform="translate(204 164) rotate(-22)">
+    <ellipse cx="0" cy="0" rx="20" ry="16" fill="#1a1a1e"/>
+    <circle cx="0" cy="2" r="6" fill="#4a4340"/>
+    <circle cx="-10" cy="-5" r="3" fill="#4a4340"/>
+    <circle cx="0" cy="-8" r="3" fill="#4a4340"/>
+    <circle cx="10" cy="-5" r="3" fill="#4a4340"/>
+    <!-- tiny highlight so the paw reads as a friendly wave -->
+    <ellipse cx="-4" cy="-2" rx="4" ry="2.2" fill="#fff" opacity=".16"/>
+  </g>
+
+  <!-- ears behind head, slightly squircle for a blocky feel -->
+  <g fill="#16161a">
+    <rect x="38" y="32" width="54" height="54" rx="20" transform="rotate(-16 65 59)"/>
+    <rect x="148" y="32" width="54" height="54" rx="20" transform="rotate(16 175 59)"/>
+  </g>
+  <g fill="#2c2c32">
+    <rect x="48" y="44" width="30" height="30" rx="12" transform="rotate(-16 63 59)"/>
+    <rect x="162" y="44" width="30" height="30" rx="12" transform="rotate(16 177 59)"/>
+  </g>
+
+  <!-- head -->
+  <circle cx="120" cy="118" r="84" fill="url(#p-fur)"/>
+
+  <!-- eye patches (soft almonds, sit partly under the shades) -->
+  <ellipse cx="86" cy="118" rx="28" ry="22" fill="#17171b"/>
+  <ellipse cx="154" cy="118" rx="28" ry="22" fill="#17171b"/>
+
+  <!-- blush -->
+  <ellipse cx="66" cy="146" rx="14" ry="8" fill="#f3a3a0" opacity=".45"/>
+  <ellipse cx="174" cy="146" rx="14" ry="8" fill="#f3a3a0" opacity=".45"/>
+
+  <!-- muzzle -->
+  <ellipse cx="120" cy="152" rx="32" ry="22" fill="#fffef9"/>
+  <ellipse cx="120" cy="146" rx="8" ry="6" fill="#1a1a1e"/>
+  <path d="M120 151v8" stroke="#1a1a1e" stroke-width="2" stroke-linecap="round"/>
+  <path d="M108 164c6 8 18 8 24 0" stroke="#1a1a1e" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+  <!-- chunky sunglasses with amber glint (not thin ovals) -->
+  <g>
+    <rect x="50" y="100" width="58" height="36" rx="12" fill="#0e0e12" stroke="#1a1a1e" stroke-width="3"/>
+    <rect x="132" y="100" width="58" height="36" rx="12" fill="#0e0e12" stroke="#1a1a1e" stroke-width="3"/>
+    <rect x="52.5" y="102.5" width="53" height="31" rx="10" fill="url(#p-lens)"/>
+    <rect x="134.5" y="102.5" width="53" height="31" rx="10" fill="url(#p-lens)"/>
+    <!-- bridge -->
+    <rect x="108" y="112" width="24" height="8" rx="4" fill="#0e0e12"/>
+    <!-- temples -->
+    <path d="M50 114h-14c-4 0-6 3-6 7v2" stroke="#0e0e12" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M190 114h14c4 0 6 3 6 7v2" stroke="#0e0e12" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <!-- amber hinge studs -->
+    <circle cx="50" cy="118" r="3.2" fill="#ffb020"/>
+    <circle cx="190" cy="118" r="3.2" fill="#ffb020"/>
+    <!-- lens shine + amber streak -->
+    <ellipse cx="70" cy="112" rx="12" ry="6" fill="#fff" opacity=".22"/>
+    <ellipse cx="152" cy="112" rx="12" ry="6" fill="#fff" opacity=".22"/>
+    <path d="M60 122h28" stroke="#ffb020" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    <path d="M142 122h28" stroke="#ffb020" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  </g>
+
+  <!-- tiny amber star pin on the chest -->
+  <g transform="translate(120 214)">
+    <path fill="#ffb020" stroke="#e8890c" stroke-width="1" d="M0-11 L3.2-3.4 H11 L4.6 1.4 7 9.2 0 4.8 -7 9.2 -4.6 1.4 -11-3.4 H-3.2 Z"/>
+  </g>
+</svg>
