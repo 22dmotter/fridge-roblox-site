@@ -362,6 +362,8 @@ CSS += HL.CSS
 CSS += CBL.CSS
 CSS += GL.CSS
 CSS += MH.CSS
+import snipewikilib
+CSS += snipewikilib.CSS
 def minify_css(c):
     c = re.sub(r"/\*.*?\*/", "", c, flags=re.S); c = re.sub(r"\s+", " ", c)
     c = re.sub(r"\s*([{};,>])\s*", r"\1", c); c = re.sub(r";}", "}", c)
@@ -484,7 +486,7 @@ FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" rol
 LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g fill="#0a0f14"><path transform="translate(4.824 44.085) scale(0.018503 -0.018503)" d="M96 0V1490H738Q904 1490 1028.5 1429.5Q1153 1369 1222.5 1255.5Q1292 1142 1292 984Q1292 824 1221.0 714.0Q1150 604 1022.0 548.0Q894 492 724 492H340V806H642Q714 806 765.0 824.0Q816 842 843.0 881.0Q870 920 870 984Q870 1048 843.0 1088.0Q816 1128 765.0 1147.0Q714 1166 642 1166H500V0ZM902 0 538 684H968L1342 0Z"/><path transform="translate(30.200 44.085) scale(0.018503 -0.018503)" d="M800 -20Q583 -20 418.5 72.5Q254 165 162.0 336.0Q70 507 70 742Q70 988 168.5 1159.5Q267 1331 432.0 1420.5Q597 1510 798 1510Q930 1510 1043.5 1472.5Q1157 1435 1245.0 1366.0Q1333 1297 1386.5 1203.5Q1440 1110 1452 998H1044Q1035 1036 1014.5 1066.0Q994 1096 963.5 1116.5Q933 1137 893.5 1147.5Q854 1158 806 1158Q705 1158 633.0 1109.5Q561 1061 523.5 969.0Q486 877 486 748Q486 617 522.0 524.0Q558 431 628.5 381.5Q699 332 804 332Q896 332 957.5 359.0Q1019 386 1049.5 435.5Q1080 485 1080 552L1150 544H810V832H1470V626Q1470 422 1384.0 277.5Q1298 133 1146.5 56.5Q995 -20 800 -20Z"/></g></svg>"""
 
 NAV_TRENDING = [("snipe-for-animals-guide.html","Snipe For Animals"),("anime-crusaders-x-codes.html","Anime Crusaders X"),("sols-rng-ado-event-guide.html","Sol's RNG x Ado")]
-GAME_PAGES = {"games.html", "roblox-the-forge.html", "roblox-fisch.html"}
+GAME_PAGES = {"games.html", "roblox-the-forge.html", "roblox-fisch.html", "roblox-snipe-for-animals.html", "snipe-for-animals-animals.html", "snipe-for-animals-guns.html", "snipe-for-animals-items.html"}
 
 def nav(active):
     before = [("index.html","Home"),("guides.html","Guides"),("tag-codes.html","Codes")]
@@ -497,6 +499,7 @@ def nav(active):
     all_cur = ' aria-current="page"' if active=="games.html" else ""
     forge_cur = ' aria-current="page"' if active=="roblox-the-forge.html" else ""
     fisch_cur = ' aria-current="page"' if active=="roblox-fisch.html" else ""
+    sfa_cur = ' aria-current="page"' if active=="roblox-snipe-for-animals.html" else ""
     games = (
         '<li class="nav-dd">'
         f'<div class="nav-dd-label{label_cur}">'
@@ -507,6 +510,7 @@ def nav(active):
         f'<li><a href="games.html"{all_cur}>All Games</a></li>'
         f'<li><a href="roblox-the-forge.html"{forge_cur}>The Forge</a></li>'
         f'<li><a href="roblox-fisch.html"{fisch_cur}>Fisch</a></li>'
+        f'<li><a href="roblox-snipe-for-animals.html"{sfa_cur}>Snipe For Animals</a></li>'
         + "".join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV_TRENDING)
         + '</ul></li>'
     )
@@ -903,7 +907,7 @@ GAME_ORDER = [
 GAME_HUBS = {
     "The Forge": "roblox-the-forge.html",
     "Fisch": "roblox-fisch.html",
-    "Snipe For Animals": "snipe-for-animals-guide.html",
+    "Snipe For Animals": "roblox-snipe-for-animals.html",
     "Anime Crusaders X": "anime-crusaders-x-codes.html",
     "Sol's RNG": "sols-rng-ado-event-guide.html",
     "Steal an Egg": "steal-an-egg-codes.html",
@@ -1063,7 +1067,7 @@ _games_ld = [
      ]}},
 ]
 _games_og = BASE + "assets/thumbs/the-forge-races-guide.png"
-_HUB_NAMES = ("The Forge", "Fisch")
+_HUB_NAMES = ("The Forge", "Fisch", "Snipe For Animals")
 _hub_grid = "".join(game_icon(it) for it in _all_games if it["name"] in _HUB_NAMES)
 _guide_games = [it for it in _all_games if it["name"] not in _HUB_NAMES and "guides" in it["kinds"]]
 _code_games = [it for it in _all_games if it["name"] not in _HUB_NAMES and "guides" not in it["kinds"]]
@@ -1071,7 +1075,7 @@ _games_body = (
     '<div class="wrap games-page">{CRUMBS}'
     "<h1>Roblox Games on Roblox Guides</h1>"
     f'<p class="lead">Every game below links to at least one real page on this site. {len(_all_games)} games are covered in total. '
-    'The Forge and Fisch have full game hubs; the other games have a walkthrough, a codes page, or both. '
+    'The Forge, Fisch and Snipe For Animals have full game hubs; the other games have a walkthrough, a codes page, or both. '
     'Codes pages list a code as working only when two independent sources agree, and they say so plainly when a game has no code system.</p>'
     '<h2 id="hubs">Game hubs</h2>'
     '<p>Hubs collect every page for one game: codes, walkthroughs and reference lists such as The Forge ores list.</p>'
@@ -1237,6 +1241,7 @@ _WIKI_PATHS, _WIKI_CHECKED = forgewikilib.write_pages(page, write, BASE, ORG, PE
 # ---------- Fisch hub and wiki scaffold (data-driven from fisch_data.json) ----------
 import fischwikilib
 _FISCH_WIKI_PATHS, _FISCH_CHECKED = fischwikilib.write_pages(page, write, BASE, ORG, PERSON)
+_SNIPE_PATHS, _SNIPE_CHECKED = snipewikilib.write_pages(page, write, BASE, ORG, PERSON)
 _FISCH_CHECKED_HUMAN = "November 16, 2026"  # hub sources (Roblox API, wiki nav); rod data uses fischwikilib.CHECKED_HUMAN
 _fisch_title = "Roblox Fisch Hub: Rods, Bait, Codes & Guides"
 _fisch_desc = "Roblox Fisch hub: every rod with two-source stats, the best rods progression list, bait list, working codes and the AFK macro guide. Open the Fisch hub!"
@@ -1339,7 +1344,8 @@ write("404.html", nf)
 urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
        [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items() if v[0]!="guides.html"] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
-       [(p, _FISCH_CHECKED, "0.7", "weekly") for p in _FISCH_WIKI_PATHS]
+       [(p, _FISCH_CHECKED, "0.7", "weekly") for p in _FISCH_WIKI_PATHS] + \
+       [(p, _SNIPE_CHECKED, "0.7", "weekly") for p in _SNIPE_PATHS]
 urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u,d,p,c in urls) + "</urlset>\n"

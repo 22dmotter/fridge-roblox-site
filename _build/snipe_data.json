@@ -1,0 +1,835 @@
+{
+ "rarity_colors": {
+  "Common": "#8291b6",
+  "Uncommon": "#36c045",
+  "Rare": "#2a85ed",
+  "Epic": "#8028d9",
+  "Legendary": "#f29111",
+  "Mythic": "#d0332a",
+  "Secret": "#4f4e5e",
+  "Ancient": "#c79e6a",
+  "Divine": "#f0a2d2",
+  "Ethereal": "#d0b9eb",
+  "Cosmic": "#786bdd",
+  "Eternal": "#b7e2e9",
+  "Mystery": "#7a40b4"
+ },
+ "rarity_order": [
+  "Common",
+  "Uncommon",
+  "Rare",
+  "Epic",
+  "Legendary",
+  "Mythic",
+  "Secret",
+  "Ancient",
+  "Divine",
+  "Ethereal",
+  "Cosmic",
+  "Eternal",
+  "Mystery"
+ ],
+ "areas": [
+  {
+   "area": "Farm",
+   "range": "Start",
+   "note": "",
+   "animals": [
+    {
+     "name": "Chick",
+     "rarity": "Common",
+     "translated": false
+    },
+    {
+     "name": "Bunny",
+     "rarity": "Common",
+     "translated": false
+    },
+    {
+     "name": "Pig",
+     "rarity": "Common",
+     "translated": false
+    },
+    {
+     "name": "Sheep",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Horse",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Cow",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Scarecrow",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Bull",
+     "rarity": "Rare",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Forest",
+   "range": null,
+   "note": "",
+   "animals": [
+    {
+     "name": "Mushroom Man",
+     "rarity": "Common",
+     "translated": false
+    },
+    {
+     "name": "Fox",
+     "rarity": "Common",
+     "translated": false
+    },
+    {
+     "name": "Owl",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Deer",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Boar",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Bear",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Moose",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Forest Stag",
+     "rarity": "Epic",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Savanna",
+   "range": "750",
+   "note": "",
+   "animals": [
+    {
+     "name": "Meerkat",
+     "rarity": "Common",
+     "translated": false
+    },
+    {
+     "name": "Zebra",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Hyena",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Rhino",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Rhino Guard",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Giraffe",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Lion",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Elephant",
+     "rarity": "Epic",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Jungle",
+   "range": "3K",
+   "note": "",
+   "animals": [
+    {
+     "name": "Monkey",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Sloth",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Tapir",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Tiki Man",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Jaguar",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Gorilla",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Peacock Emperor",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Feathered Serpent",
+     "rarity": "Legendary",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Desert",
+   "range": "15K",
+   "note": "Two more Desert animals, both shown as Legendary, appear in only one recording, so they are not listed. Mummy Croc and Sandworm are confirmed by name, but only one recording shows their rarity, so it is shown as a dash.",
+   "animals": [
+    {
+     "name": "Fennec",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Vulture",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Mummy",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Cobra",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Mummy Croc",
+     "rarity": null,
+     "translated": false
+    },
+    {
+     "name": "Sandworm",
+     "rarity": null,
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Snow",
+   "range": "50K",
+   "note": "",
+   "animals": [
+    {
+     "name": "Walrus",
+     "rarity": "Uncommon",
+     "translated": false
+    },
+    {
+     "name": "Snowman",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Polar Bear",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Mammoth",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Sabertooth",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Wendigo",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Glacier Bear",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Yeti",
+     "rarity": "Mythic",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Swamp",
+   "range": "200K",
+   "note": "",
+   "animals": [
+    {
+     "name": "Troll",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Anaconda",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Crocodile",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Plague Doctor",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Witch",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Swamp Thing",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Basilisk",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Bone Centipede",
+     "rarity": "Mythic",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Ocean",
+   "range": null,
+   "note": "",
+   "animals": [
+    {
+     "name": "Dolphin",
+     "rarity": "Rare",
+     "translated": false
+    },
+    {
+     "name": "Orca",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Whale",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Coral Whale",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Sea Serpent",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Star Jelly",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Ghost Pirate",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "World Serpent",
+     "rarity": "Secret",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Deep Sea",
+   "range": null,
+   "note": "",
+   "animals": [
+    {
+     "name": "Pufferfish",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Anglerfish",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Shark",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Narwhal",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Sea King",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Void Angler",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Kraken",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "Leviathan",
+     "rarity": "Secret",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Dino",
+   "range": "10M",
+   "note": "",
+   "animals": [
+    {
+     "name": "Raptor",
+     "rarity": "Epic",
+     "translated": false
+    },
+    {
+     "name": "Triceratops",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Stegosaurus",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Stego Fortress",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Bone Chief",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Pterodactyl",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "T-Rex",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "Brachiosaurus",
+     "rarity": "Ancient",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Circus",
+   "range": null,
+   "note": "",
+   "animals": [
+    {
+     "name": "Jack-in-the-Box",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Circus Seal",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Boxer Kangaroo",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Jester Monkey",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Strongman Gorilla",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "Clown Lion",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "Puppet Master",
+     "rarity": "Ancient",
+     "translated": false
+    },
+    {
+     "name": "Balloon Hydra",
+     "rarity": "Ancient",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Spooky",
+   "range": null,
+   "note": "",
+   "animals": [
+    {
+     "name": "Skeleton Horse",
+     "rarity": "Legendary",
+     "translated": false
+    },
+    {
+     "name": "Werewolf",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Skeleton King",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Headless Horseman",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "Spider Queen",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "Bone Dragon",
+     "rarity": "Ancient",
+     "translated": false
+    },
+    {
+     "name": "Vampire",
+     "rarity": "Divine",
+     "translated": false
+    },
+    {
+     "name": "Nightmare",
+     "rarity": "Divine",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Volcano",
+   "range": null,
+   "note": "",
+   "animals": [
+    {
+     "name": "Lava Bull",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Volcano Turtle",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Lava Titan",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "Fire Demon",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "Demon Bull",
+     "rarity": "Ancient",
+     "translated": false
+    },
+    {
+     "name": "Hellhound",
+     "rarity": "Ancient",
+     "translated": false
+    },
+    {
+     "name": "Magma Dragon",
+     "rarity": "Divine",
+     "translated": false
+    },
+    {
+     "name": "Demon King",
+     "rarity": "Divine",
+     "translated": true
+    }
+   ]
+  },
+  {
+   "area": "Sakura",
+   "range": null,
+   "note": "",
+   "animals": [
+    {
+     "name": "Mountain Ram",
+     "rarity": "Mythic",
+     "translated": false
+    },
+    {
+     "name": "Paper Tiger",
+     "rarity": "Secret",
+     "translated": true
+    },
+    {
+     "name": "Samurai",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "Lucky Cat",
+     "rarity": "Ancient",
+     "translated": true
+    },
+    {
+     "name": "Hoard Dragon",
+     "rarity": "Ancient",
+     "translated": false
+    },
+    {
+     "name": "Kirin",
+     "rarity": "Divine",
+     "translated": false
+    },
+    {
+     "name": "Kitsune",
+     "rarity": "Divine",
+     "translated": false
+    },
+    {
+     "name": "Cloud Dragon",
+     "rarity": "Ethereal",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Robot City",
+   "range": null,
+   "note": "",
+   "animals": [
+    {
+     "name": "Drill Mole",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "UFO Cow",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "Saw Mantis",
+     "rarity": "Ancient",
+     "translated": true
+    },
+    {
+     "name": "Rocket Rhino",
+     "rarity": "Ancient",
+     "translated": true
+    },
+    {
+     "name": "Mecha Gorilla",
+     "rarity": "Divine",
+     "translated": true
+    },
+    {
+     "name": "Mecha Rex",
+     "rarity": "Divine",
+     "translated": false
+    },
+    {
+     "name": "Mechanical Owl",
+     "rarity": "Ethereal",
+     "translated": true
+    },
+    {
+     "name": "Laser Shark",
+     "rarity": "Ethereal",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Kingdom",
+   "range": null,
+   "note": "The eighth Kingdom slot is Cosmic in both recordings, but only one shows its name.",
+   "animals": [
+    {
+     "name": "War Boar",
+     "rarity": "Secret",
+     "translated": false
+    },
+    {
+     "name": "Fenrir",
+     "rarity": "Ancient",
+     "translated": false
+    },
+    {
+     "name": "Unicorn",
+     "rarity": "Ancient",
+     "translated": false
+    },
+    {
+     "name": "Wyvern",
+     "rarity": "Divine",
+     "translated": false
+    },
+    {
+     "name": "Dragon",
+     "rarity": "Divine",
+     "translated": false
+    },
+    {
+     "name": "Chick Emperor",
+     "rarity": "Ethereal",
+     "translated": true
+    },
+    {
+     "name": "Dragon Knight",
+     "rarity": "Ethereal",
+     "translated": true
+    }
+   ]
+  },
+  {
+   "area": "Myth",
+   "range": null,
+   "note": "",
+   "animals": [
+    {
+     "name": "Centaur",
+     "rarity": "Ancient",
+     "translated": false
+    },
+    {
+     "name": "Griffin",
+     "rarity": "Ancient",
+     "translated": false
+    },
+    {
+     "name": "Minotaur",
+     "rarity": "Divine",
+     "translated": false
+    },
+    {
+     "name": "Cerberus",
+     "rarity": "Divine",
+     "translated": false
+    },
+    {
+     "name": "Hydra",
+     "rarity": "Ethereal",
+     "translated": false
+    },
+    {
+     "name": "Pegasus",
+     "rarity": "Ethereal",
+     "translated": false
+    },
+    {
+     "name": "Three-Headed Dragon",
+     "rarity": "Cosmic",
+     "translated": false
+    },
+    {
+     "name": "Thunder Dragon",
+     "rarity": "Cosmic",
+     "translated": false
+    }
+   ]
+  },
+  {
+   "area": "Planet Alien",
+   "range": null,
+   "note": "Both recordings show eight Planet Alien slots: one Ancient, two Divine, two Ethereal, two Cosmic and one Eternal. Only Alien Hound is named by a second source, so the other seven names are left out.",
+   "animals": [
+    {
+     "name": "Alien Hound",
+     "rarity": "Divine",
+     "translated": false
+    }
+   ]
+  }
+ ],
+ "slots": {
+  "Desert": 8,
+  "Kingdom": 8,
+  "Planet Alien": 8
+ }
+}

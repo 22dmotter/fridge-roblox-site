@@ -170,7 +170,7 @@ def build_guides(env):
 
     gen_sec = group("Roblox", "General Roblox help") if general else ""
     use = f"""<section class="sx" id="how" aria-labelledby="how-h"><div class="sx-h"><h2 id="how-h">How to use this library</h2>{top_link()}</div><ul class="gh-use">
-<li><strong>Start with your game.</strong> The <a href="games.html">Games page</a> shows every game we cover. The Forge and Fisch have full hubs: <a href="roblox-the-forge.html">The Forge hub</a> and <a href="roblox-fisch.html">the Fisch hub</a>.</li>
+<li><strong>Start with your game.</strong> The <a href="games.html">Games page</a> shows every game we cover. The Forge, Fisch and Snipe For Animals have full hubs: <a href="roblox-the-forge.html">The Forge hub</a>, <a href="roblox-fisch.html">the Fisch hub</a> and <a href="roblox-snipe-for-animals.html">the Snipe For Animals hub</a>.</li>
 <li><strong>Looking for codes?</strong> The <a href="{HL.CODES_HUB}.html">Roblox codes hub</a> lists every working code on one page, and the <a href="tag-codes.html">codes index</a> lists every codes page.</li>
 <li><strong>Check the date.</strong> Every card shows when the guide was last updated, and every guide lists the sources it was checked against.</li>
 <li><strong>Spotted something out of date?</strong> <a href="contact.html">Send a correction</a> and we'll recheck it.</li>

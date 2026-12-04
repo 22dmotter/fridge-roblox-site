@@ -273,6 +273,15 @@ def hero_art(yt):
             f'<img src="assets/fridge-avatar.webp" alt="Fridge YouTube channel icon" width="200" height="200" loading="lazy" decoding="async"></a></div>')
 
 
+# Trending card for the Snipe For Animals hub (a wiki hub page, not a guide in BY)
+SNIPE_HUB_CARD = ('<article class="hc"><div class="hc-m" aria-hidden="true"><span class="hc-art"><img class="bg" src="assets/snipe/official-thumb-cloud-dragon.webp" alt="" width="768" height="432" loading="lazy">'
+                  '<img class="fg" src="assets/game-icons/snipe-for-animals.webp" alt="" width="96" height="96" loading="lazy"></span></div>'
+                  '<div class="hc-b"><div class="hc-k"><span>Game hub</span></div>'
+                  '<h3><a href="roblox-snipe-for-animals.html">Snipe For Animals Wiki &amp; Hub</a></h3>'
+                  '<p class="hc-d">Every rarity with in-game colours, the full animals list, all guns, dummies, store items and events in one place.</p>'
+                  '<span class="hc-u">Updated <time datetime="2026-12-03">December 3, 2026</time></span></div></article>')
+
+
 def build_home(env):
     esc, human, game_icon = env["esc"], env["human"], env["game_icon"]
     BY, guides, all_games, counts = env["BY"], env["guides"], env["all_games"], env["code_counts"]
@@ -311,15 +320,15 @@ def build_home(env):
 <h1>Roblox <b>Codes &amp; Guides</b></h1>
 <p class="hh-lede">Working Roblox codes, step-by-step guides and event coverage from the Fridge YouTube channel. Every code and stat is checked against at least two sources.</p>
 <form class="hh-search" action="guides.html" method="get" role="search"><label class="skip" for="home-q">Search all guides</label><input id="home-q" name="q" type="search" placeholder="Search guides, e.g. Fisch rods or Blox Fruits codes" autocomplete="off"><button type="submit">Search</button></form>
-<p class="hh-links"><a href="{CODES_HUB}.html">All codes</a><a href="roblox-the-forge.html">The Forge</a><a href="roblox-fisch.html">Fisch</a><a href="tag-macro.html">Macros</a><a href="guides.html">Guides</a><a href="games.html">All games</a></p>
+<p class="hh-links"><a href="{CODES_HUB}.html">All codes</a><a href="roblox-the-forge.html">The Forge</a><a href="roblox-fisch.html">Fisch</a><a href="roblox-snipe-for-animals.html">Snipe For Animals</a><a href="tag-macro.html">Macros</a><a href="guides.html">Guides</a><a href="games.html">All games</a></p>
 <div class="hh-foot"><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a>
 <p class="hh-meta">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · {n_pages} guides · {n_codes} codes pages · {n_games} games · <strong>Last updated: <time datetime="{HOME_MOD}">{HOME_MOD_HUMAN}</time></strong></p></div>
 </div></div></section>"""
 
     trending = sec("trend-h", "Trending this week",
         f"Guides for the games climbing Roblox's Top Trending and Top Playing Now charts, checked on {TRENDING_CHECKED_HUMAN}.",
-        grid(TRENDING_CARDS), ("games.html", "View all games"),
-        after=f'<p class="sx-also">Also trending: {links(TRENDING_MORE)}</p>')
+        grid([x for x in TRENDING_CARDS if x != "snipe-for-animals-guide"]).replace('<div class="hgrid">', '<div class="hgrid">' + SNIPE_HUB_CARD, 1), ("games.html", "View all games"),
+        after=f'<p class="sx-also">Also trending: {links(["snipe-for-animals-guide"] + TRENDING_MORE)}</p>')
 
     latest_codes = sec("codes-h", "Latest codes",
         f"Codes pages rechecked on {codes_checked}. A code is listed as working only when two sources agree.",

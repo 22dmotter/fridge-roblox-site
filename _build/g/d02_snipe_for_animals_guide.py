@@ -20,13 +20,13 @@ sources=[
 howto=("How to progress in Snipe For Animals", [
     ("Fill your pen", "Snipe animals in the starting area until every pen slot is earning cash per second.", "loop"),
     ("Train Range on your dummy", "Shoot your dummy to add permanent Range, which unlocks new zones.", "range"),
-    ("Upgrade the dummy", "Buy Gold, Candy, Ice, Coral and Electric dummies in order to gain more Range per shot.", "dummies"),
+    ("Upgrade the dummy", "Buy each dummy in order, from the free Wood Dummy through Cactus, Pirate, Gold, Candy, Ice, Coral and Electric, to gain more Range per shot.", "dummies"),
     ("Buy better guns", "Buy rifles at the Gun Shop. More dice mean higher luck rolls for bigger and rarer catches.", "guns"),
     ("Push into new zones", "Cross each Range threshold to reach Savanna, Jungle, Desert, Snow and Swamp.", "zones"),
 ]),
 body="""
 <p class="lead"><strong>Snipe For Animals</strong> is the Roblox tycoon where you shoot animals from as far away as your Range allows, keep them in a pen that pays you every second, and spend that cash on better rifles and training dummies. Marde Studios released it on November 14, 2026, and by December 3 it was the number one game on Roblox's Top Trending chart with about 104,000 players online. This guide walks you from your first Chicken to the Snow biome, with the exact Range goals, dummy prices and gun prices that two or more sources agree on.</p>
-<p>Want free boosts first? Grab the working codes on our <a href="snipe-for-animals-codes.html">Snipe For Animals codes page</a> before you start, and save the 2x Training code for Step 3.</p>
+<p>Looking for every rarity, animal and gun? See the <a href="roblox-snipe-for-animals.html">Snipe For Animals wiki and hub</a>. Want free boosts first? Grab the working codes on our <a href="snipe-for-animals-codes.html">Snipe For Animals codes page</a> before you start, and save the 2x Training code for Step 3.</p>
 
 <h2 id="loop">How Snipe For Animals Works</h2>
 <p>Everything in the game feeds one loop. Each part unlocks the next, so the fastest players keep all three moving at once instead of grinding one.</p>
@@ -60,7 +60,7 @@ body="""
 <thead><tr><th scope="col">Zone</th><th scope="col">Range needed</th><th scope="col">Animals reported there</th></tr></thead>
 <tbody>
 <tr><td>Starting area</td><td>None</td><td>Common farm animals and Mystery targets</td></tr>
-<tr><td>Savanna</td><td>750</td><td>Bear, Zebra, Rhino</td></tr>
+<tr><td>Savanna</td><td>750</td><td>Meerkat, Zebra, Rhino</td></tr>
 <tr><td>Jungle</td><td>3,000</td><td>Tapir, Sloth</td></tr>
 <tr><td>Desert</td><td>15,000</td><td>Vulture, Cobra, Fennec</td></tr>
 <tr><td>Snow</td><td>50,000</td><td>Wendigo, Mammoth, Polar Bear, Glacier Bear, Snowman, Walrus</td></tr>
@@ -71,21 +71,26 @@ body="""
 
 <h2 id="dummies">Step 4: Upgrade Your Dummy in Order</h2>
 <div class="table-wrap"><table>
-<caption>Dummy tiers, cost and Range per shot (confirmed by togame.io and AllThingsHow)</caption>
+<caption>Dummy tiers, cost and Range per shot (CaveCasualties, Snipe For Animals DB and AllThingsHow)</caption>
 <thead><tr><th scope="col">Dummy</th><th scope="col">Cost</th><th scope="col">Range per shot</th></tr></thead>
 <tbody>
-<tr><td>Pirate Dummy</td><td>Free (starting dummy)</td><td>+25</td></tr>
+<tr><td>Wood Dummy</td><td>Free (starting dummy)</td><td>+1</td></tr>
+<tr><td>Straw Dummy</td><td>$1.5K</td><td>—</td></tr>
+<tr><td>Stone Dummy</td><td>$5K</td><td>—</td></tr>
+<tr><td>Cactus Dummy</td><td>$15K</td><td>+10</td></tr>
+<tr><td>Knight Dummy</td><td>$60K</td><td>+15</td></tr>
+<tr><td>Pirate Dummy</td><td>$250K</td><td>+25</td></tr>
 <tr><td>Gold Dummy</td><td>$1M</td><td>+50</td></tr>
 <tr><td>Candy Dummy</td><td>$4M</td><td>+100</td></tr>
 <tr><td>Ice Dummy</td><td>$15M</td><td>+150</td></tr>
 <tr><td>Coral Dummy</td><td>$60M</td><td>+250</td></tr>
 <tr><td>Electric Dummy</td><td>$250M</td><td>—</td></tr>
 </tbody></table></div>
-<p class="small">Electric's Range per shot shows a dash because neither source had a confirmed number. An earlier AllThingsHow starter guide listed a different early track (Wood, Straw, Stone, Cactus and Knight dummies before Pirate). It conflicts with both current sources, which say Pirate is the starting dummy, so it isn't used here. It probably reflects an older version of the game.</p>
+<p class="small">Updated December 3, 2026: the early dummy track is Wood, Straw, Stone, Cactus and Knight before Pirate. CaveCasualties, Snipe For Animals DB and the AllThingsHow starter guide all list it. togame.io and the AllThingsHow guns guide start at Pirate, but the three-source majority wins. Straw, Stone and Electric show a dash for Range per shot because the sources don't agree or don't give one. The full list is on our <a href="snipe-for-animals-items.html">Snipe For Animals dummies and items page</a>.</p>
 <p>Here is what those numbers mean in shots, worked out from the table without any boost:</p>
 <ul>
-<li><strong>Savanna (750):</strong> about 30 shots on the free Pirate Dummy.</li>
-<li><strong>Jungle (3,000):</strong> about 120 shots total on the Pirate Dummy.</li>
+<li><strong>Savanna (750):</strong> about 75 shots on the $15K Cactus Dummy. The free Wood Dummy would need 750.</li>
+<li><strong>Jungle (3,000):</strong> about 150 more shots from 750 on the Knight Dummy, or 90 on the Pirate.</li>
 <li><strong>Desert (15,000):</strong> about 240 more shots from 3,000 once you own the Gold Dummy. Staying on Pirate would take 480.</li>
 <li><strong>Snow (50,000):</strong> about 350 more shots from 15,000 on the Candy Dummy, or about 233 on Ice.</li>
 <li><strong>Swamp (200,000):</strong> about 600 more shots from 50,000 on the Coral Dummy.</li>
@@ -120,7 +125,7 @@ body="""
 <h2 id="order">Best Upgrade Order for Beginners</h2>
 <p>This order comes from our own math on the confirmed prices above. It keeps your Range moving, because Range is what opens better zones:</p>
 <ol class="steps">
-<li>Fill the pen in the starting area, then train to 750 and 3,000 on the free Pirate Dummy.</li>
+<li>Fill the pen in the starting area, then buy the Cactus Dummy ($15K) as early as you can. It is ten times faster than Wood. Add Knight ($60K) and Pirate ($250K) on the way to 3,000.</li>
 <li>Pick up the cheap Thumper ($2K) and Prairie Lever ($25K) as soon as you can afford them.</li>
 <li>Save for the <strong>Gold Dummy ($1M)</strong>. It halves your shots to Desert.</li>
 <li>Buy the <strong>Candy Dummy ($4M)</strong>, then the <strong>Ridgeback ($20M)</strong> for its fourth die before you farm Snow.</li>
@@ -144,12 +149,12 @@ body="""
 <li><strong>Our own math:</strong> the shot counts and the upgrade order, which are worked out from the confirmed numbers.</li>
 <li><strong>Not confirmed, so left out or shown as a dash:</strong> Swamp's animals, Ocean and Deep Sea Range, Electric Dummy Range per shot, Bandit Six and Bushwhacker prices, guns above Magma Core, and pen capacity prices.</li>
 </ul>
-<p>Enjoy animal tycoons? Our <a href="throw-food-for-animals-guide.html">Throw Food For Animals guide</a> covers a game with a very similar loop. For general tips that work in any Roblox game, see <a href="how-to-level-up-fast-in-roblox.html">how to level up fast in Roblox</a>, and if the scope stutters, try our <a href="fix-roblox-lag.html">fix Roblox lag guide</a>.</p>
+<p>For the full lists, see the <a href="snipe-for-animals-animals.html">Snipe For Animals animals list</a> with every rarity and the <a href="snipe-for-animals-guns.html">guns list</a>. Enjoy animal tycoons? Our <a href="throw-food-for-animals-guide.html">Throw Food For Animals guide</a> covers a game with a very similar loop. For general tips that work in any Roblox game, see <a href="how-to-level-up-fast-in-roblox.html">how to level up fast in Roblox</a>, and if the scope stutters, try our <a href="fix-roblox-lag.html">fix Roblox lag guide</a>.</p>
 """,
 faq=[
 ("How much Range do you need for each zone in Snipe For Animals?","Savanna needs 750 Range, Jungle 3,000, Desert 15,000, Snow 50,000 and Swamp 200,000. togame.io and AllThingsHow agree on all five."),
-("How do you get more Range in Snipe For Animals?","Shoot your training dummy. Every hit adds permanent Range. Upgrading the dummy raises the Range per shot from +25 on the Pirate Dummy to +250 on the Coral Dummy."),
-("What is the best dummy upgrade in Snipe For Animals?","Buy them in order. The Gold Dummy ($1M) doubles your Range per shot from +25 to +50, and the Coral Dummy ($60M) gives +250 per shot on the way to Swamp."),
+("How do you raise your Range in Snipe For Animals?","Shoot your training dummy. Every hit adds permanent Range. Upgrading the dummy raises the Range per shot from +1 on the free Wood Dummy to +250 on the Coral Dummy."),
+("What is the best dummy upgrade in Snipe For Animals?","Buy them in order. The Cactus Dummy ($15K) is the first big jump, from +1 to +10 per shot. The Gold Dummy ($1M) doubles the Pirate's +25 to +50, and the Coral Dummy ($60M) gives +250 per shot on the way to Swamp."),
 ("What does the gun do in Snipe For Animals?","Each gun rolls dice when you hit an animal. The dice multiply into a luck value that improves your odds of bigger sizes and rare variants such as Silver and Gold. More dice means higher possible luck."),
 ("How much does the Ridgeback cost in Snipe For Animals?","$20M. It is an Uncommon rifle with four dice, according to GameStratWiki and AllThingsHow."),
 ("Why does my shot say Too Far in Snipe For Animals?","The animal is beyond your Range. Train on your dummy to raise Range. The farthest point you can hit is marked MAX RANGE in the scope."),
