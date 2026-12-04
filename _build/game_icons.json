@@ -740,6 +740,24 @@
       "iconSource": "https://tr.rbxcdn.com/180DAY-f33b53b1adcd580b2c9320f18509d363/512/512/Image/Png/noFilter",
       "source": "Roblox CDN icon URL listed on the BloxNew guide page (Roblox's thumbnails API refuses guests for this game), checked 2026-12-04",
       "note": null
+    },
+    {
+      "name": "Half Punch",
+      "slug": "half-punch",
+      "placeId": 73547227876007,
+      "universeId": 10773149360,
+      "robloxName": "Half Punch",
+      "rootPlaceId": 73547227876007,
+      "playing": 51357,
+      "visits": 49982627,
+      "creatorName": "The Big G Studio",
+      "creatorType": "Group",
+      "creatorId": 597522028,
+      "gameUrl": "https://www.roblox.com/games/73547227876007/Half-Punch",
+      "icon": "assets/game-icons/half-punch.webp",
+      "iconSource": "https://www.roblox.com/games/73547227876007/Half-Punch",
+      "source": "Roblox thumbnails API icon, checked 2026-12-04",
+      "note": null
     }
   ]
 }
