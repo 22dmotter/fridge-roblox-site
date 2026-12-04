@@ -145,6 +145,21 @@ def swatch(data, r):
     return f'<span class="sfa-rar" style="--rar:{rc(data, r)}"><i aria-hidden="true"></i>{esc(r)}</span>'
 
 
+# Real per-entry art we could source: official Marde Studios art only. Everything else gets a rarity-coloured placeholder.
+REAL_THUMBS = {("animal", "Cloud Dragon"): ("assets/snipe/animal-cloud-dragon.webp", "Cloud Dragon, cropped from the official Snipe For Animals store artwork (© Marde Studios, from Roblox)")}
+GLYPHS = {
+    "animal": '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.2" cy="11" rx="2" ry="2.7"/><ellipse cx="9.3" cy="6.6" rx="2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2" ry="2.8"/><ellipse cx="18.8" cy="11" rx="2" ry="2.7"/></svg>',
+    "gun": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 10.2h13.2l1.1-1.7h2.2v1.7h4.5v2.2h-4.6l-.9 1.2H13l-1.4 4.4H8.9l.7-4.4H1.5z"/></svg>',
+    "dummy": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="1.1"/><path d="M11 15.5h2V22h-2z"/></svg>',
+}
+
+
+def thumb(kind, name, color):
+    real = REAL_THUMBS.get((kind, name))
+    if real:
+        return f'<span class="sfa-th sfa-th-real" style="--rar:{color}">{_img(real[0], real[1], 160, 160)}</span>'
+    return f'<span class="sfa-th sfa-th-ph" style="--rar:{color}" role="img" aria-label="{esc(name)} placeholder tile">{GLYPHS[kind]}</span>'
+
 
 def counts(data):
     named = [a for ar in data["areas"] for a in ar["animals"]]
@@ -328,7 +343,7 @@ def animals_body(data):
             r = a["rarity"]
             nm = esc(a["name"]) + ("<sup>*</sup>" if a["translated"] else "")
             rows.append(f'<tr data-area="{esc(ar["area"])}" data-rar="{esc(r or "")}" data-name="{esc(a["name"].lower())}">'
-                        f'<th scope="row"><span class="sfa-nm"><span>{nm}</span></span></th><td data-sort="{order.index(r) if r else 99}">{swatch(data, r)}</td>'
+                        f'<th scope="row"><span class="sfa-nm">{thumb("animal", a["name"], rc(data, r))}<span>{nm}</span></span></th><td data-sort="{order.index(r) if r else 99}">{swatch(data, r)}</td>'
                         f'<td data-sort="{ai}"><a href="#{_aid(ar["area"])}">{esc(ar["area"])}</a></td><td>{esc(ar["range"] or "—")}</td></tr>')
     th = "".join(f'<th scope="col"><button type="button">{h}</button></th>' for h in ["Animal", "Rarity", "Area", "Area Range gate"])
     chips = '<button type="button" class="sfa-chip" data-rar="" aria-pressed="true">All</button>' + "".join(
@@ -337,7 +352,7 @@ def animals_body(data):
     opts = '<option value="">All areas</option>' + "".join(f'<option>{esc(ar["area"])}</option>' for ar in data["areas"])
     sections = []
     for ar in data["areas"]:
-        tiles = "".join(f'<li class="sfa-tile" style="--rar:{rc(data, a["rarity"])}"><div><b>{esc(a["name"])}{"*" if a["translated"] else ""}</b><span>{esc(a["rarity"] or "rarity unconfirmed")}</span></div></li>' for a in ar["animals"])
+        tiles = "".join(f'<li class="sfa-tile" style="--rar:{rc(data, a["rarity"])}">{thumb("animal", a["name"], rc(data, a["rarity"]))}<div><b>{esc(a["name"])}{"*" if a["translated"] else ""}</b><span>{esc(a["rarity"] or "rarity unconfirmed")}</span></div></li>' for a in ar["animals"])
         note = f'<p class="small">{esc(ar["note"])}</p>' if ar["note"] else ""
         sections.append(f'<section class="sfa-area" aria-labelledby="{_aid(ar["area"])}"><h3 id="{_aid(ar["area"])}">{esc(ar["area"])} <small>Range: {esc(ar["range"] or "—")} · {len(ar["animals"])} of 8 named</small></h3><ul class="sfa-tiles">{tiles}</ul>{note}</section>')
     mystery_note = next((ar for ar in []), None)
@@ -346,7 +361,7 @@ def animals_body(data):
 {_subnav(ANIMALS)}
 <p class="lead">The Animal Index is the game's own checklist: 18 areas of eight animals each, plus an 18-slot Mystery tab, for 162 in total. We read every tab in two complete gameplay recordings and kept only names and rarities that both show, or that one shows and another guide confirms. That leaves {c['named']} named animals. The rest are counted below so you know exactly what is missing and why.</p>
 <h2 id="table-h">All Snipe For Animals Animals</h2>
-<p>Use the chips to show one rarity, pick an area, or type a name. Tap any column heading to sort. Animals marked with an asterisk appear under translated names in both recordings; we list them by the English meaning the two translations share.</p>
+<p>Use the chips to show one rarity, pick an area, or type a name. Tap any column heading to sort. Animals marked with an asterisk appear under translated names in both recordings; we list them by the English meaning the two translations share. Marde Studios has not released a picture for each animal, so most rows carry a paw tile in the rarity colour; Cloud Dragon uses a crop of the studio's own store art (© Marde Studios, from Roblox).</p>
 <div class="sfa-filter" data-target="sfa-animals">
 <div class="sfa-chips" role="group" aria-label="Filter by rarity">{chips}</div>
 <div class="sfa-fields"><label class="skip" for="sfa-area">Area</label><select id="sfa-area">{opts}</select>
@@ -387,7 +402,7 @@ def guns_faq():
 def guns_body(data):
     rows = []
     for name, r, price, sv, dice, note in GUN_ROWS:
-        rows.append(f'<tr><th scope="row"><span class="sfa-nm"><span>{esc(name)}</span></span></th><td data-sort="{GUN_RARITY_ORDER.index(r)}">{swatch(data, r)}</td>'
+        rows.append(f'<tr><th scope="row"><span class="sfa-nm">{thumb("gun", name, rc(data, r))}<span>{esc(name)}</span></span></th><td data-sort="{GUN_RARITY_ORDER.index(r)}">{swatch(data, r)}</td>'
                     f'<td data-sort="{sv if sv is not None else ""}">{esc(price)}</td><td data-sort="{dice if dice != "—" else ""}">{esc(dice)}</td><td>{esc(note)}</td></tr>')
     th = "".join(f'<th scope="col"><button type="button">{h}</button></th>' for h in ["Gun", "Rarity", "Price (cash)", "Dice", "Notes"])
     priced = sum(1 for g in GUN_ROWS if g[3] is not None)
@@ -433,7 +448,7 @@ def items_faq():
 
 
 def items_body(data):
-    drows = "".join(f'<tr><th scope="row"><span class="sfa-nm"><span>{esc(n)}</span></span></th><td data-sort="{sv}">{esc(p)}</td><td data-sort="{r.strip("+") if r != "—" else ""}">{esc(r)}</td></tr>' for n, p, sv, r in DUMMIES)
+    drows = "".join(f'<tr><th scope="row"><span class="sfa-nm">{thumb("dummy", n, "#c79e6a")}<span>{esc(n)}</span></span></th><td data-sort="{sv}">{esc(p)}</td><td data-sort="{r.strip("+") if r != "—" else ""}">{esc(r)}</td></tr>' for n, p, sv, r in DUMMIES)
     dth = "".join(f'<th scope="col"><button type="button">{h}</button></th>' for h in ["Dummy", "Price (cash)", "Range per shot"])
     store = "".join(f'<li class="sfa-store"><span class="sfa-store-ic">{_img("assets/snipe/" + ic + ".webp", n + " icon from the Snipe For Animals store", 128, 128)}</span><span><b>{esc(n)}</b><small>{esc(" or ".join("R$" + x.strip() for x in rb.split("/")))}</small><em>{esc(w)}</em></span></li>' for n, rb, ic, w in STORE)
     badges = "".join(f'<li class="sfa-store"><span class="sfa-store-ic">{_img("assets/snipe/badge-" + ic + ".webp", n + " badge icon", 96, 96)}</span><span><b>{esc(n)}</b><em>{esc(how)}</em></span></li>' for n, ic, how in BADGES)
@@ -491,6 +506,12 @@ CSS = r"""
 .sfa-area{margin:26px 0 0}.sfa-area h3{margin:0 0 10px;font-size:1.15rem}.sfa-area h3 small{font-weight:600;color:var(--mut);font-size:.8rem;margin-left:6px}
 .sfa-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .sfa-tile{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--rar) 34%,#0f1720),#0f1720);border:1px solid color-mix(in srgb,var(--rar) 70%,transparent)}
+.sfa-nm{display:inline-flex;align-items:center;gap:10px}
+.sfa-th{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;overflow:hidden;border:1px solid color-mix(in srgb,var(--rar) 75%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--rar) 55%,#0f1720),color-mix(in srgb,var(--rar) 18%,#0b1118));box-shadow:0 0 10px color-mix(in srgb,var(--rar) 30%,transparent)}
+.sfa-th svg{width:62%;height:62%;fill:currentColor;color:color-mix(in srgb,var(--rar) 35%,#fff);opacity:.9}
+.sfa-th img{width:100%;height:100%;object-fit:cover;display:block}
+.sfa-tile{flex-direction:row!important;align-items:center;gap:10px!important}
+.sfa-tile .sfa-th{width:44px;height:44px}.sfa-tile div{display:flex;flex-direction:column;min-width:0}
 .sfa-tile b{font-size:.92rem}.sfa-tile span{font-size:.76rem;color:#d6e1ea;font-weight:600}
 .sfa-store-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
 .sfa-store{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--hl);border-radius:12px;padding:10px}
