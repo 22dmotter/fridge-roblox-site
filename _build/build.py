@@ -363,6 +363,8 @@ CSS += obhbglib.CSS
 CSS += ".sfa-fields{flex-wrap:wrap}.sfa-fields select{max-width:100%}.sfa-fields input{min-width:160px}.rodth img{object-fit:contain}.fw-loc{display:block;width:100%;max-width:480px;height:auto;border-radius:12px;border:1px solid var(--hl);margin:6px 0 10px}\n"
 import halfpunchlib
 CSS += halfpunchlib.CSS
+import nightslib
+CSS += nightslib.CSS
 def minify_css(c):
     c = re.sub(r"/\*.*?\*/", "", c, flags=re.S); c = re.sub(r"\s+", " ", c)
     c = re.sub(r"\s*([{};,>])\s*", r"\1", c); c = re.sub(r";}", "}", c)
@@ -875,7 +877,7 @@ GAME_ORDER = [
     "Throw Food For Animals",
 ]
 # Games with a full hub page. Add a name here (and its hub path in GAME_HUBS) and it leads the header menu and games.html automatically.
-GAME_HUB_NAMES = ("Half Punch", "One Block Horrors But Gun", "The Forge", "Fisch", "Snipe For Animals")
+GAME_HUB_NAMES = ("99 Nights in the Forest", "Half Punch", "One Block Horrors But Gun", "The Forge", "Fisch", "Snipe For Animals")
 GAME_HUBS = {
     "Half Punch": "roblox-half-punch.html",
     "One Block Horrors But Gun": "roblox-one-block-horrors-but-gun.html",
@@ -889,7 +891,7 @@ GAME_HUBS = {
     "Anime Dice": "anime-dice-codes.html",
     "The Hollow": "roblox-hollow-event-guide.html",
     "+1 Speed Monkey Escape": "monkey-escape-sunken-shards.html",
-    "99 Nights in the Forest": "99-nights-in-the-forest-guide.html",
+    "99 Nights in the Forest": nightslib.HUB,
     "Throw Food For Animals": "throw-food-for-animals-codes.html",
 }
 _GAME_ICON_COLORS = ("#ffb020","#e8890c","#5b8def","#3dbe8c","#e36b6b","#b07cff","#f08ab8","#4ecdc4")
@@ -1216,6 +1218,7 @@ _FISCH2_PATHS, _FISCH2_CHECKED, _FISCH2_REPORT = fischwiki2lib.write_pages(page,
 _SNIPE_PATHS, _SNIPE_CHECKED = snipewikilib.write_pages(page, write, BASE, ORG, PERSON)
 _OBH_PATHS, _OBH_CHECKED = obhbglib.write_pages(page, write, BASE, ORG, PERSON)
 _HP_PATHS, _HP_CHECKED = halfpunchlib.write_pages(page, write, BASE, ORG, PERSON)
+_N99_PATHS, _N99_CHECKED, _N99_REPORT = nightslib.write_pages(page, write, BASE, ORG, PERSON)
 _FISCH_CHECKED_HUMAN = "November 16, 2026"  # hub sources (Roblox API, wiki nav); rod data uses fischwikilib.CHECKED_HUMAN
 _fisch_title = "Roblox Fisch Wiki: Rods, Fish, Bait & Codes"
 _F2C = fischwiki2lib.counts()
@@ -1333,7 +1336,8 @@ urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.
        [(p, _FISCH2_CHECKED, "0.7", "weekly") for p in _FISCH2_PATHS] + \
        [(p, _SNIPE_CHECKED, "0.7", "weekly") for p in _SNIPE_PATHS] + \
        [(p, _OBH_CHECKED, "0.7", "weekly") for p in _OBH_PATHS] + \
-       [(p, _HP_CHECKED, "0.7", "weekly") for p in _HP_PATHS]
+       [(p, _HP_CHECKED, "0.7", "weekly") for p in _HP_PATHS] + \
+       [(p, _N99_CHECKED, "0.7", "weekly") for p in _N99_PATHS]
 urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u,d,p,c in urls) + "</urlset>\n"

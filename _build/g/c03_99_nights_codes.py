@@ -64,6 +64,8 @@ body="""
 <li><strong>Extra spaces:</strong> codes aren't case-sensitive, but a trailing space can still break them.</li>
 </ul>
 <p>New to the game itself? Our <a href="99-nights-in-the-forest-guide.html">99 Nights in the Forest beginner guide</a> covers the campfire, the Deer and the Pelt Trader step by step.</p>
+<h2 id="wiki">More in the 99 Nights Game Wiki</h2>
+<p>Codes pay Diamonds, and our <a href="99-nights-in-the-forest-diamonds.html">Diamonds guide</a> covers every other free source and what to spend them on. The <a href="roblox-99-nights-in-the-forest.html">99 Nights in the Forest game wiki</a> has every <a href="99-nights-in-the-forest-classes.html">class</a>, <a href="99-nights-in-the-forest-badges.html">badge</a> and <a href="99-nights-in-the-forest-updates.html">update</a>.</p>
 """,
 faq=[
 ("What are the working 99 Nights codes?","As of December 3, 2026: awardwinner_yay (15 Diamonds + 3 Flames), forestwakesup26 (15 Diamonds + 3 Flames) and afterparty (15 Diamonds)."),

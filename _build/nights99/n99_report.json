@@ -1,0 +1,71 @@
+{
+ "left": {
+  "classes_perks": [
+   "Trick or Treater",
+   "Witch",
+   "Santa's Helper",
+   "Gifting Elf",
+   "Engineer",
+   "Egg Hunter",
+   "Bunny",
+   "Fancy Dressed",
+   "Ghost Ranger"
+  ],
+  "weapons": [
+   "Bee Stinger Spear",
+   "Honey Beenade"
+  ],
+  "crafting_cost": [
+   "Recycler (cost only one source: 40 Wood, 40 Scrap, 1 Gem of the Forest)",
+   "Costume Closet (cost only one source: 3 Wood)",
+   "Hammer cost (Bloxodes: {\"Scrap\": 5, \"Wood\": 5}/IGN: {\"Log\": 5, \"Scrap\": 5})",
+   "Infernal Helmet (cost only one source: 1 Cultist King Antler, 6 Scorpion Shells)",
+   "Chainsaw cost (Bloxodes: {\"Alpha Wolf Pelt\": 2, \"Bear Pelt\": 4, \"Bunny Foot\": 6, \"Cultist Gem\": 4, \"Scrap\": 10}/IGN: {\"Alpha Wolf Pelt\": 2, \"Bear Pelt\": 4, \"Cultist Gem\": 4, \"Scrap\": 10})",
+   "Riot Shield (cost only one source: 4 Cultist Gems, 4 Bear Pelts, 6 Wolf Pelts, 6 Bunny Feet, 10 Scrap)",
+   "Tactical Shotgun (cost only one source: 4 Cultist Gems, 4 Bear Pelts, 2 Alpha Wolf Pelts, 10 Scrap)",
+   "Thorn Body (cost only one source: 4 Cultist Gems, 4 Bear Pelts, 2 Alpha Wolf Pelts, 10 Scrap)",
+   "Boar Helmet (cost only one source: -)",
+   "Axe Trim Kit (cost only one source: 10 Meteor Shards, 3 Gold Shards)",
+   "Armor Trim Kit (cost only one source: 10 Meteor Shards, 5 Gold Shards)",
+   "Obsidiron Boots (cost only one source: 10 Meteor Shards, 1 Obsidiron Ingot)",
+   "Obsidiron Chest Blueprint (cost only one source: 10 Meteor Shards, 5 Gold Shards, 3 Obsidiron Ingots)"
+  ],
+  "entities": [
+   "Fairy Wolf"
+  ],
+  "locations": [
+   "New Snow Towers"
+  ],
+  "materials": [
+   "Plank",
+   "Red Flower",
+   "Stareweed Petal"
+  ]
+ },
+ "diff": {
+  "class_reqs": [
+   "Camper: fandom [('Food Cooked', 75), ('Logs Burned', 200)]/[('Food Cooked', 150), ('Logs Burned', 350)] vs guide ['Cook on a campfire 75 times, burn 200 logs', 'Cook 150 times, burn 250 logs']",
+   "Farmer: fandom [('Harvest plants', 150), ('Water farm plots', 50)]/[('Harvest plants', 500), ('Water farm plots', 80)] vs guide ['Harvest 200 crops, water 40', 'Harvest 500 crops, water 80']",
+   "Beastmaster: fandom [('summons', 5000), ('Summon wolves', 50)]/[('summons', 15000), ('Summon wolves', 150)] vs guide ['5,000 damage with pets or summons, summon 50 wolves', '15,000 damage with pets or summons, summon 50 wolves']",
+   "Vampire: fandom [('Heal through lifesteal', 450), ('Deal damage', 5000)]/[('Heal through lifesteal', 1000), ('Deal damage', 15000)] vs guide ['450 healing from lifesteal, 5,000 damage', '1,000 healing from lifesteal, 10,000 damage']"
+  ],
+  "weapons": [
+   "Spear damage: Bloxodes: 25/Fandom wiki: 16",
+   "Revolver damage: Bloxodes: 25/Fandom wiki: 15",
+   "Rifle damage: Bloxodes: 60/Fandom wiki: 35"
+  ],
+  "crafting": [
+   "Farm Plot: we use {\"Wood\": 10}; Bloxodes says \"Wood\": 20",
+   "Log Wall: we use {\"Wood\": 12}; Bloxodes says \"Wood\": 20",
+   "Freezer: we use 4 Scrap; Fandom wiki says \"Diamond\": 4"
+  ],
+  "food": [
+   "Cake hunger: Bloxodes: 1/Fandom wiki: 2",
+   "Berry Juice hunger: Bloxodes: 4/Fandom wiki: 1"
+  ],
+  "taming": [
+   "Boar: Bloxodes food Item: Morsel; Status: calculated from two source-listed stages; Quantity: 2 Item: Corn; Status: calculated from two source-listed stages; Quantity: 2 vs Fandom 'Hearts: \u2764\ufe0f\u2764\ufe0f\nCorn x1 \nMorsel x1'",
+   "Mossy Mammoth: Bloxodes food Item: Pumpkin; Quantity: 10 Item: Cake; Quantity: 5 vs Fandom ''"
+  ]
+ }
+}

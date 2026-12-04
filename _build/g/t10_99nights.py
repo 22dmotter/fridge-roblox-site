@@ -77,6 +77,8 @@ body="""
 <li>Carry a bandage in case a teammate goes down.</li>
 <li>Stay inside the firelight once night falls.</li>
 </ol>
+<h2 id="wiki">Go Deeper: The 99 Nights Game Wiki</h2>
+<p>This guide covers the basics. For full lists, see our <a href="roblox-99-nights-in-the-forest.html">99 Nights in the Forest game wiki</a>: every <a href="99-nights-in-the-forest-classes.html">class</a>, <a href="99-nights-in-the-forest-crafting.html">crafting recipe</a> and <a href="99-nights-in-the-forest-mobs.html">mob</a>, the <a href="99-nights-in-the-forest-missing-kids.html">missing kids</a>, and a full <a href="99-nights-in-the-forest-night-by-night.html">night-by-night plan</a>.</p>
 """,
 faq=[
 ("How do you survive the first night in 99 Nights in the Forest?","Chop trees right away, keep the campfire fueled, stay in its light after dark and use a flashlight to stun the Deer instead of fighting it."),

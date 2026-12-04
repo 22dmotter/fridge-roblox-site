@@ -1,0 +1,5664 @@
+{
+"classes": [
+{
+"n": "Camper",
+"st": "Permanent",
+"price": 10.0,
+"cur": "Diamonds",
+"start": "Old Flashlight",
+"role": "Starter survival",
+"perks": [
+[
+"10% reduced hunger drain"
+],
+[
+"Increased visibility at night"
+],
+[
+"Spawn with a Stew"
+]
+],
+"reqs": [
+[
+[
+"Food Cooked",
+75
+],
+[
+"Logs Burned",
+200
+]
+],
+null
+],
+"i": null
+},
+{
+"n": "Scavenger",
+"st": "Permanent",
+"price": 25.0,
+"cur": "Diamonds",
+"start": "No starting item listed",
+"role": "Looting and sack space",
+"perks": [
+[
+"2 sack space"
+],
+[
+"Open chests 20% faster"
+],
+[
+"Chance to get scrap as a bonus drop from chests"
+]
+],
+"reqs": [
+[
+[
+"Scrap Scrapped",
+450
+],
+[
+"Studs Travelled",
+2500
+]
+],
+[
+[
+"Scrap Scrapped",
+1000
+],
+[
+"Studs Travelled",
+10000
+]
+]
+],
+"i": null
+},
+{
+"n": "Base Defender",
+"st": "Permanent",
+"price": 40.0,
+"cur": "Diamonds",
+"start": "Defense Blueprints",
+"role": "Base defense",
+"perks": [
+[
+"Starts with 2 defense blueprints"
+],
+[
+"Defenses can be upgraded/upgraded durability"
+],
+[
+"Defenses you place deal higher damage"
+]
+],
+"reqs": [
+[
+[
+"Build defenses",
+60
+],
+[
+"Get kills with defenses",
+80
+]
+],
+[
+[
+"Build defenses",
+150
+],
+[
+"Get kills with defenses",
+200
+]
+]
+],
+"i": null
+},
+{
+"n": "Medic",
+"st": "Permanent",
+"price": 40.0,
+"cur": "Diamonds",
+"start": "Bandage",
+"role": "Revives and healing",
+"perks": [
+[
+"5x faster revives"
+],
+[
+"Improved revive on others, restores more health and hunger"
+],
+[
+"One of your bandages upgrade to a Medkit"
+]
+],
+"reqs": [
+[
+[
+"Find Medical Supplies",
+30
+],
+[
+"Revive Players",
+25
+]
+],
+[
+[
+"Find Medical Supplies",
+50
+],
+[
+"Revive Players",
+40
+]
+]
+],
+"i": null
+},
+{
+"n": "Cook",
+"st": "Permanent",
+"price": 40.0,
+"cur": "Diamonds",
+"start": "Seasoning",
+"role": "Food support",
+"perks": [
+[
+"Seasoned food restores more hunger"
+],
+[
+"The Crockpot cooks 20% faster"
+],
+[
+"25% chance to make a Hearty Stew"
+]
+],
+"reqs": [
+[
+[
+"Meat Cooked",
+200
+],
+[
+"Stews Cooked",
+50
+]
+],
+[
+[
+"Meat Cooked",
+400
+],
+[
+"Stews Cooked",
+200
+]
+]
+],
+"i": null
+},
+{
+"n": "Hunter",
+"st": "Permanent",
+"price": 40.0,
+"cur": "Diamonds",
+"start": "-",
+"role": "Meat and pelt farming",
+"perks": [
+[
+"Increased meat droprate"
+],
+[
+"Slightly higher pelt droprate"
+],
+[
+"The pelt trader will offer an extra wolf pelt trade"
+]
+],
+"reqs": [
+[
+[
+"Kill bunnies",
+120
+],
+[
+"Kill wolves",
+120
+]
+],
+[
+[
+"Kill Alpha wolves",
+120
+],
+[
+"Kill Wolves",
+250
+]
+]
+],
+"i": null
+},
+{
+"n": "Support",
+"st": "Permanent",
+"price": 45.0,
+"cur": "Diamonds",
+"start": "Bandage; Support Notes",
+"role": "Duo and team support",
+"perks": [
+[
+"Bond with another player at the start of the game",
+"Absorb some damage for player",
+"Deal more damage when closer together"
+],
+[
+"Your support eats for both of you 80/20"
+],
+[
+"You can see the beam to your player at any distance"
+]
+],
+"reqs": [
+[
+[
+"Absorb damage for your supported player",
+500
+],
+[
+"Deal bonus damage with your supported player",
+200
+]
+],
+[
+[
+"Absorb damage for your supported player",
+1500
+],
+[
+"Deal bonus damage with your supported player",
+500
+]
+]
+],
+"i": null
+},
+{
+"n": "Fisherman",
+"st": "Permanent",
+"price": 50.0,
+"cur": "Diamonds",
+"start": "Fishing Rod",
+"role": "Fishing progression",
+"perks": [
+[
+"Your fishing rods level up faster"
+],
+[
+"Fishing rod casts are instant and further"
+],
+[
+"Fish hook on to your fishing rod faster"
+]
+],
+"reqs": [
+[
+[
+"Catch fish",
+350
+],
+[
+"Catch sharks",
+5
+]
+],
+[
+[
+"Catch fish",
+500
+],
+[
+"Catch sharks",
+15
+]
+]
+],
+"i": null
+},
+{
+"n": "Brute",
+"st": "Permanent",
+"price": 50.0,
+"cur": "Diamonds",
+"start": "Brute Shield",
+"role": "Tank and taunt control",
+"perks": [
+[
+"Spawns with a damage reducing shield",
+"Shield can taunt enemies"
+],
+[
+"Enemies deal reduced damage for a few seconds after being taunted"
+],
+[
+"Shield becomes an obsidiron shield, can now charge and create shockwave"
+]
+],
+"reqs": [
+[
+[
+"Taunt enemies",
+100
+],
+[
+"Block damage",
+800
+]
+],
+[
+[
+"Taunt enemies",
+250
+],
+[
+"Block damage",
+2000
+]
+]
+],
+"i": null
+},
+{
+"n": "Gambler",
+"st": "Permanent",
+"price": 55.0,
+"cur": "Diamonds",
+"start": "Random starter item",
+"role": "Chest risk and rewards",
+"perks": [
+[
+"50/50 chance of upgrading/downgrading standard chests on opening it"
+],
+[
+"60/40 chance of upgrading/downgrading standard chests on opening it"
+],
+[
+"10% chance for chests to also drop coins"
+]
+],
+"reqs": [
+[
+[
+"Open chests",
+70
+]
+],
+[
+[
+"Open chests",
+150
+],
+[
+"Open ruby chests",
+10
+]
+]
+],
+"i": null
+},
+{
+"n": "Ranger",
+"st": "Permanent",
+"price": 70.0,
+"cur": "Diamonds",
+"start": "Old Flashlight; Revolver; Revolver Ammo",
+"role": "Early ranged combat",
+"perks": [
+[
+"Start with 18 ammo"
+],
+[
+"10% chance to refund ammo on shot"
+],
+[
+"Start with 30 ammo"
+]
+],
+"reqs": [
+[
+[
+"Rescue children",
+10
+],
+[
+"Kill enemies",
+80
+]
+],
+[
+[
+"Rescue children",
+35
+],
+[
+"Kill enemies",
+200
+]
+]
+],
+"i": null
+},
+{
+"n": "Lumberjack",
+"st": "Permanent",
+"price": 70.0,
+"cur": "Diamonds",
+"start": "Good Axe",
+"role": "Wood and saplings",
+"perks": [
+[
+"20% to get 1 bonus log from trees"
+],
+[
+"25% for a double sapling drop"
+],
+[
+"20% to get 1 or 2 bonus logs from trees"
+]
+],
+"reqs": [
+[
+[
+"Trees Cut",
+200
+],
+[
+"Saplings Planted",
+75
+]
+],
+[
+[
+"Trees Cut",
+500
+],
+[
+"Sapling Planted",
+200
+]
+]
+],
+"i": null
+},
+{
+"n": "Zookeeper",
+"st": "Permanent",
+"price": 70.0,
+"cur": "Diamonds",
+"start": "Old Taming Flute",
+"role": "Animal taming",
+"perks": [
+[
+"Your taming flute levels up faster",
+"You can have 3 tamed animals regardless of flute level"
+],
+[
+"Feeding tamed animals will restore more of their health"
+],
+[
+"You require 1 less step to tame an animal"
+]
+],
+"reqs": [
+[
+[
+"Tame animals",
+30
+]
+],
+[
+[
+"Tame animals",
+60
+]
+]
+],
+"i": null
+},
+{
+"n": "Farmer",
+"st": "Permanent",
+"price": 80.0,
+"cur": "Diamonds",
+"start": "Watering Can",
+"role": "Farm plots and crops",
+"perks": [
+[
+"Use the watering can to get rarer crops from farm plots"
+],
+[
+"Some saplings you plant will grow into apple trees"
+],
+[
+"Farm plots you water are guaranteed to grow 1 pumpkin"
+]
+],
+"reqs": [
+null,
+[
+[
+"Harvest plants",
+500
+],
+[
+"Water farm plots",
+80
+]
+]
+],
+"i": null
+},
+{
+"n": "Explorer",
+"st": "Permanent",
+"price": 80.0,
+"cur": "Diamonds",
+"start": "Explorer map tools",
+"role": "Map clearing and travel",
+"perks": [
+[
+"2 sack space",
+"Gain a speed boost after clearing fog",
+"The map has a larger view radius"
+],
+[
+"Reduce hunger drain the more time you spend away from the fire"
+],
+[
+"Can see chests through walls when near and opens chests faster"
+]
+],
+"reqs": [
+[
+[
+"Chests opened",
+80
+],
+[
+"Studs Travelled",
+2500
+]
+],
+[
+[
+"Chests opened",
+200
+],
+[
+"Studs Travelled",
+10000
+]
+]
+],
+"i": null
+},
+{
+"n": "Brawler",
+"st": "Permanent",
+"price": 100.0,
+"cur": "Diamonds",
+"start": "Leather Body",
+"role": "Melee combat",
+"perks": [
+[
+"- Can't use ranged weapons",
+"40% HP",
+"30% more damage with Melee weapons"
+],
+[
+"10% health regeneration, Regen sooner after taking damage"
+],
+[
+"5% chance to block incoming damage"
+]
+],
+"reqs": [
+[
+[
+"Receive melee attacks",
+200
+],
+[
+"Attack with melee",
+350
+]
+],
+[
+[
+"Regenerate HP",
+5000
+],
+[
+"Attack with melee",
+600
+]
+]
+],
+"i": null
+},
+{
+"n": "Grenadier",
+"st": "Permanent",
+"price": 100.0,
+"cur": "Diamonds",
+"start": "Impact Grenades; Dynamite",
+"role": "Explosive combat",
+"perks": [
+[
+"Start with Impact Grenades and Dynamite",
+"Can get Impact Grenades from Cultists and Chests."
+],
+[
+"Explode when you are killed"
+],
+[
+"Chance to get explosive ammo as a bonus drop from chests"
+]
+],
+"reqs": [],
+"i": null
+},
+{
+"n": "Snowman",
+"st": "Permanent",
+"price": 100.0,
+"cur": "Diamonds",
+"start": "Snowball Cannon; Beanie",
+"role": "Snowball control",
+"perks": [
+[
+"Spawn with Snowball Cannon and Beanie"
+],
+[
+"Hitting a target with 6 snowballs slows it"
+],
+[
+"Snowball Cannon reloads faster"
+]
+],
+"reqs": [
+[
+[
+"Hit enemies with snowballs",
+500
+]
+],
+[
+[
+"Hit enemies with snowballs",
+1000
+]
+]
+],
+"i": null
+},
+{
+"n": "Alien",
+"st": "Permanent",
+"price": 100.0,
+"cur": "Diamonds",
+"start": "Raygun",
+"role": "Alien tech combat",
+"perks": [
+[
+"Excellent visibility at night / - Sprint slower when alien tech is overheating"
+],
+[
+"Alien tech recharges faster"
+],
+[
+"Sprint faster when alien tech is at full charge"
+]
+],
+"reqs": [
+[
+[
+"Get kills with alien tech",
+150
+]
+],
+[
+[
+"Get kills with alien tech",
+300
+]
+]
+],
+"i": null
+},
+{
+"n": "Berserker",
+"st": "Permanent",
+"price": 100.0,
+"cur": "Diamonds",
+"start": "Medkit",
+"role": "Death-recovery combat",
+"perks": [
+[
+"After first death, auto-revive with low HP and hunger"
+],
+[
+"On reviving receive a strength boost for a short duration"
+],
+[
+"Deal higher damage as your HP gets lower"
+]
+],
+"reqs": [
+[
+[
+"HP",
+50
+]
+],
+[
+[
+"HP",
+150
+]
+]
+],
+"i": null
+},
+{
+"n": "Undead",
+"st": "Permanent",
+"price": 100.0,
+"cur": "Diamonds",
+"start": "Bandage",
+"role": "Revive scaling",
+"perks": [
+[
+"Gain a permanent bonus every time you are revived"
+],
+[
+"You can be revived instantly"
+],
+[
+"You can move for 8 seconds after death"
+]
+],
+"reqs": [
+[
+[
+"Be revived",
+30
+]
+],
+[
+[
+"Be revived",
+60
+]
+]
+],
+"i": null
+},
+{
+"n": "Chef",
+"st": "Permanent",
+"price": 150.0,
+"cur": "Diamonds",
+"start": "Chef Station Blueprint; Recipe Book",
+"role": "Advanced cooking",
+"perks": [
+[
+"Can cook new unique recipes that give players huge bonuses",
+"All cooked items are seasoned"
+],
+[
+"Unlock a new recipe"
+],
+[
+"Unlock a new recipe"
+]
+],
+"reqs": [
+[
+[
+"Food Cooked",
+200
+],
+[
+"Cook special dishes",
+50
+]
+],
+[
+[
+"Food Cooked",
+400
+],
+[
+"Cook special dishes",
+100
+]
+]
+],
+"i": null
+},
+{
+"n": "Feaster",
+"st": "Permanent",
+"price": 150.0,
+"cur": "Diamonds",
+"start": "Stew",
+"role": "Food-based scaling",
+"perks": [
+[
+"Gain 2 Max HP per unique cooked food eaten",
+"You can overeat to deal more damage and sprint faster"
+],
+[
+"Eating prepared dishes restores some HP"
+],
+[
+"When you overeat you also gain some armour"
+]
+],
+"reqs": [],
+"i": null
+},
+{
+"n": "Blacksmith",
+"st": "Permanent",
+"price": 200.0,
+"cur": "Diamonds",
+"start": "Hammer",
+"role": "Crafting progression",
+"perks": [
+[
+"You can craft items in the next crafting bench tier (up to tier 4)"
+],
+[
+"2 random crafting bench recipes will have discounts"
+],
+[
+"Chance to get extra scrap from items you put in the grinder"
+]
+],
+"reqs": [
+[
+[
+"Upgrade the crafting bench",
+20
+],
+[
+"Build structures you have crafted",
+80
+]
+],
+[
+[
+"Upgrade the crafting bench",
+40
+],
+[
+"Build structures you have crafted",
+250
+]
+]
+],
+"i": null
+},
+{
+"n": "Nightcrawler",
+"st": "Permanent",
+"price": 200.0,
+"cur": "Diamonds",
+"start": "Shadow Dagger",
+"role": "Night movement and stealth",
+"perks": [
+[
+"Spawns with a Shadow Dagger",
+"Gain speed, night vision and damage bonuses in the darkness."
+],
+[
+"Detection radius of enemies is reduced at night."
+],
+[
+"Lowers the chances that The Deer will spawn near you"
+]
+],
+"reqs": [],
+"i": null
+},
+{
+"n": "Poison Master",
+"st": "Permanent",
+"price": 200.0,
+"cur": "Diamonds",
+"start": "Poison Armour",
+"role": "Poison combat",
+"perks": [
+[
+"Your poison effects are stronger"
+],
+[
+"25% chance for enemies to spread their poison on death"
+],
+[
+"Attacks deal increased damage to enemies afflicted with poison"
+]
+],
+"reqs": [
+[
+[
+"Kill enemies that are poisoned",
+100
+]
+],
+[
+[
+"Kill enemies that are poisoned",
+250
+]
+]
+],
+"i": null
+},
+{
+"n": "Fire Bandit",
+"st": "Permanent",
+"price": 200.0,
+"cur": "Diamonds",
+"start": "Infernal Crossbow; Wildfire Potion",
+"role": "Fire combat",
+"perks": [
+[
+"Start with an Infernal Crossbow, and a Wildfire potion"
+],
+[
+"Your other tools have a chance to set enemies on fire"
+],
+[
+"10% chance to get wildfire as a bonus drop from chests"
+]
+],
+"reqs": [
+[
+[
+"Kill enemies with fire",
+100
+],
+[
+"Set enemies on fire",
+200
+]
+],
+[
+[
+"Kill enemies with fire",
+250
+],
+[
+"Set enemies on fire",
+500
+]
+]
+],
+"i": null
+},
+{
+"n": "Beastmaster",
+"st": "Permanent",
+"price": 400.0,
+"cur": "Diamonds",
+"start": "Steak",
+"role": "Summons and animal combat",
+"perks": [
+[
+"You can summon tamed wolves with 3 steak",
+"You start with 3 steak in your sack",
+"You can have up to 5 pets"
+],
+[
+"Your wolves run much faster when attacking"
+],
+[
+"The first wolf you summon will be an alpha wolf"
+]
+],
+"reqs": [
+[
+[
+"summons",
+5000
+],
+[
+"Summon wolves",
+50
+]
+],
+null
+],
+"i": null
+},
+{
+"n": "Assassin",
+"st": "Permanent",
+"price": 500.0,
+"cur": "Diamonds",
+"start": "Katana; Kunai",
+"role": "Speed and burst damage",
+"perks": [
+[
+"10% sprint speed / - 15% HP",
+"5% chance for Throwing Knives to spawn in chests"
+],
+[
+"First hit on an enemy has a chance to critically strike"
+],
+[
+"10% chance for Throwing Knives to spawn in chests"
+]
+],
+"reqs": [
+[
+[
+"Kill with no damage taken",
+100
+],
+[
+"Studs Travelled",
+2500
+]
+],
+[
+[
+"Kill with no damage taken",
+250
+],
+[
+"Studs Travelled",
+10000
+]
+]
+],
+"i": null
+},
+{
+"n": "Cyborg",
+"st": "Permanent",
+"price": 600.0,
+"cur": "Diamonds",
+"start": "Alien Armour; Laser Cannon",
+"role": "Alien tech damage",
+"perks": [
+[
+"- If alien tech overheats you take damage and your armor is temporarily lowered",
+"Excellent visibility at night"
+],
+[
+"Alien tech deals increased damage"
+],
+[
+"Kills restore some alien tech energy"
+]
+],
+"reqs": [
+[
+[
+"shot",
+50
+],
+[
+"Get kills with alien tech",
+200
+]
+],
+[
+[
+"shot",
+100
+],
+[
+"Get kills with alien tech",
+350
+]
+]
+],
+"i": null
+},
+{
+"n": "Pyromaniac",
+"st": "Permanent",
+"price": 600.0,
+"cur": "Diamonds",
+"start": "Flamethrower",
+"role": "Flamethrower combat",
+"perks": [
+[
+"Reload your flamethrower with fuel canisters and oil barrels. Food is auto-cooked on drop"
+],
+[
+"Fuel canisters and oil barrels restore even more fuel"
+],
+[
+"You move faster for every burning enemy"
+]
+],
+"reqs": [
+[
+[
+"Kill enemies with fire",
+150
+]
+],
+[
+[
+"Kill enemies with fire",
+400
+]
+]
+],
+"i": null
+},
+{
+"n": "Big Game Hunter",
+"st": "Permanent",
+"price": 600.0,
+"cur": "Diamonds",
+"start": "Rifle; Rifle Ammo",
+"role": "Pelt-based scaling",
+"perks": [
+[
+"Can consume animal pelts to gain permanent bonuses"
+],
+[
+"Higher pelt drop rate"
+],
+[
+"You can infinitely consume mammoth tusks to permanently gain health"
+]
+],
+"reqs": [
+[
+[
+"Kill wolves",
+70
+],
+[
+"Animal pelts used",
+50
+]
+],
+[
+[
+"Kill wolves",
+150
+],
+[
+"Animal pelts used",
+100
+]
+]
+],
+"i": null
+},
+{
+"n": "Gunslinger",
+"st": "Permanent",
+"price": 600.0,
+"cur": "Diamonds",
+"start": "Trusty Revolver; Revolver Ammo",
+"role": "Revolver scaling",
+"perks": [
+[
+"Start with your favourite revolver",
+"Kill enemies with your revolver to upgrade it"
+],
+[
+"Chance to get ammo as a bonus drop from chests"
+],
+[
+"Your revolver starts with an random upgrade"
+]
+],
+"reqs": [],
+"i": null
+},
+{
+"n": "Necromancer",
+"st": "Permanent",
+"price": 600.0,
+"cur": "Diamonds",
+"start": "Cultist Summoning Staff",
+"role": "Cultist summons",
+"perks": [
+[
+"You collect souls from dead cultists",
+"Use your staff to consume souls and resurrect cultists",
+"You can have up to 6 summons"
+],
+[
+"Resurrected cultists deal greater damage"
+],
+[
+"You get better night vision the more cultists you have"
+]
+],
+"reqs": [
+[
+[
+"summons",
+5000
+],
+[
+"Resurrect Cultists",
+100
+]
+],
+[
+[
+"summons",
+5000
+],
+[
+"Resurrect Cultists",
+200
+]
+]
+],
+"i": null
+},
+{
+"n": "Vampire",
+"st": "Permanent",
+"price": 600.0,
+"cur": "Diamonds",
+"start": "Vampire Cloak; Vampire Scythe",
+"role": "Lifesteal melee",
+"perks": [
+[
+"Gain lifesteal energy when attacking with any melee weapon",
+"Run faster at night"
+],
+[
+"Better vision at night"
+],
+[
+"Increased healing from lifesteal"
+]
+],
+"reqs": [
+[
+[
+"Heal through lifesteal",
+450
+],
+[
+"Deal damage",
+5000
+]
+],
+null
+],
+"i": null
+},
+{
+"n": "Escape Artist",
+"st": "Permanent",
+"price": 10.0,
+"cur": "Diamonds",
+"start": "No starting item listed",
+"role": "Evasion and stealth",
+"perks": [
+[
+"Reduced hunger drain penalty from sprinting"
+],
+[
+"Enemies chasing you are slightly slower"
+],
+[
+"Enemies need to be slightly close to see you"
+]
+],
+"reqs": [],
+"i": null
+},
+{
+"n": "Elemental",
+"st": "Permanent",
+"price": 400.0,
+"cur": "Diamonds",
+"start": "Biome helmet: Mammoth, Infernal or Boar Helmet",
+"role": "Biome combat",
+"perks": [
+[
+"Start with the helmet from the biome chosen"
+],
+[
+"Random chance to apply biome effect on-hit, increased when in a biome"
+],
+[
+"Sprint faster when in biomes",
+"Better night vision when in biomes"
+]
+],
+"reqs": [
+[
+[
+"Open biome chests",
+20
+],
+[
+"Kill enemies within a biome",
+80
+]
+],
+[
+[
+"Open biome chests",
+50
+],
+[
+"Kill enemies within a biome",
+200
+]
+]
+],
+"i": null
+},
+{
+"n": "Woodsman",
+"st": "Permanent",
+"price": 600.0,
+"cur": "Diamonds",
+"start": "Woodsman's Axe",
+"role": "Wood and axe progression",
+"perks": [
+[
+"Cut trees to level up the woodman's axe",
+"Deal more damage to trees and enemies as you level / - You can't pick up axes"
+],
+[
+"Logs don't count towards your sack limit"
+],
+[
+"You can find and plant giant tree saplings"
+]
+],
+"reqs": [
+[
+[
+"Trees cut",
+250
+],
+[
+"Kill enemies with your axe",
+50
+]
+],
+[
+[
+"Trees cut",
+500
+],
+[
+"Kill enemies with your axe",
+100
+]
+]
+],
+"i": null
+},
+{
+"n": "Alien Scientist",
+"st": "Permanent",
+"price": 600.0,
+"cur": "Diamonds",
+"start": "Alien Shotgun; Raygun; Dissolve Ray",
+"role": "Alien energy recovery",
+"perks": [
+[
+"Get enemies under 10% HP to dissolve them into essence",
+"Gain essence to increase your alien energy regen speed +4 sack space"
+],
+[
+"Dissolving threshold increased to 15%",
+"Meat?Sandwich have a chance to drop on dissolve"
+],
+[
+"Essence also gives sprint speed"
+]
+],
+"reqs": [
+[
+[
+"Dissolve enemies with dissolving ray",
+50
+]
+],
+[
+[
+"Dissolve enemies with dissolving ray",
+150
+]
+]
+],
+"i": null
+},
+{
+"n": "Trick or Treater",
+"st": "Event",
+"price": 30.0,
+"cur": "Candy",
+"start": "No starting item listed",
+"role": "Halloween house rewards",
+"perks": [],
+"reqs": [],
+"i": null
+},
+{
+"n": "Witch",
+"st": "Event",
+"price": 2000.0,
+"cur": "Candy",
+"start": "Witch Potion",
+"role": "Potion combat and healing",
+"perks": [],
+"reqs": [],
+"i": null
+},
+{
+"n": "Santa's Helper",
+"st": "Event",
+"price": 30.0,
+"cur": "Candy Canes",
+"start": "No starting item listed",
+"role": "Christmas shop economy",
+"perks": [],
+"reqs": [],
+"i": null
+},
+{
+"n": "Gifting Elf",
+"st": "Event",
+"price": 900.0,
+"cur": "Candy Canes",
+"start": "Present",
+"role": "Christmas team gifts",
+"perks": [],
+"reqs": [],
+"i": null
+},
+{
+"n": "Engineer",
+"st": "Event",
+"price": 1000.0,
+"cur": "Diamonds",
+"start": "Candy Turret; Hammer",
+"role": "Turret building",
+"perks": [],
+"reqs": [],
+"i": null
+},
+{
+"n": "Egg Hunter",
+"st": "Event",
+"price": 30.0,
+"cur": "Eggs",
+"start": "No starting item listed",
+"role": "Easter egg turn-ins",
+"perks": [],
+"reqs": [],
+"i": null
+},
+{
+"n": "Bunny",
+"st": "Event",
+"price": 900.0,
+"cur": "Eggs",
+"start": "Carrot Dart x40",
+"role": "Carrot and movement buffs",
+"perks": [],
+"reqs": [],
+"i": null
+},
+{
+"n": "Fancy Dressed",
+"st": "Event",
+"price": 30.0,
+"cur": "Candy",
+"start": "No starting item listed",
+"role": "Halloween costume and Candy bonuses",
+"perks": [],
+"reqs": [],
+"i": null
+},
+{
+"n": "Ghost Ranger",
+"st": "Event",
+"price": 1000.0,
+"cur": "Candy",
+"start": "Ghost Crossbow",
+"role": "Piercing ranged combat",
+"perks": [],
+"reqs": [],
+"i": null
+},
+{
+"n": "Decorator",
+"st": "Removed",
+"price": 40.0,
+"cur": "Diamonds",
+"start": "Hammer",
+"role": "Furniture trading",
+"perks": [
+[
+"Furniture trader offers +1 item per visit"
+],
+[
+"Furniture trader is always visible on the map when visiting"
+],
+[
+"Furniture is discounted by 25%"
+]
+],
+"reqs": [],
+"i": null
+}
+],
+"weapons": [
+{
+"n": "Spear",
+"cat": "Melee",
+"dmg": null,
+"dmgraw": "",
+"ammo": "No ammo",
+"rate": "0.5 second swing rate",
+"src": "Common Chest, Good Chest, Iron Chest, Pelt Trader second trade",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Morningstar",
+"cat": "Melee",
+"dmg": 70.0,
+"dmgraw": "70 91 with Brawler 112 with fully boosted Berserker",
+"ammo": "No ammo",
+"rate": "1 second swing rate",
+"src": "Gold Chest",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Katana",
+"cat": "Melee",
+"dmg": 25.0,
+"dmgraw": "25 32.5 with Brawler 40 with fully boosted Berserker",
+"ammo": "No ammo",
+"rate": "0.45 second swing rate",
+"src": "Assassin Class",
+"avail": "Class-only",
+"i": null
+},
+{
+"n": "Laser Sword",
+"cat": "Melee",
+"dmg": 25.0,
+"dmgraw": "25 30 at full charge 2 during Alien Tech overheat 32.5 with Brawler 39 with Berserker full charge",
+"ammo": "Uses Alien Tech Energy",
+"rate": "0.5 second swing rate; Alien Tech recharge",
+"src": "Alien Chest, Broken UFOs, Mothership UFOs",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Ice Sword",
+"cat": "Melee",
+"dmg": 35.0,
+"dmgraw": "35 45.5 with Brawler 56 with fully boosted Berserker",
+"ammo": "No ammo",
+"rate": "0.5 second swing rate",
+"src": "Ice Chest",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Trident",
+"cat": "Melee",
+"dmg": 37.5,
+"dmgraw": "37.5 48.75 with Brawler 61.8 with fully boosted Berserker",
+"ammo": "No ammo",
+"rate": "0.6 second swing rate",
+"src": "Fishing; gold presents from the 2025 Christmas event",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Poison Claws",
+"cat": "Melee",
+"dmg": 30.0,
+"dmgraw": "30",
+"ammo": "No ammo",
+"rate": "0.2 second swing rate",
+"src": "Jungle Chest",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Poison Spear",
+"cat": "Melee",
+"dmg": 25.0,
+"dmgraw": "25 32.5 with Brawler 40 with fully boosted Berserker",
+"ammo": "No ammo",
+"rate": "0.5 second swing rate",
+"src": "Frog Chest; Frog Pond dock; gold presents",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Infernal Sword",
+"cat": "Melee",
+"dmg": null,
+"dmgraw": "",
+"ammo": "No ammo",
+"rate": "0.5 second swing rate",
+"src": "Red-spiked chest, Cultist King drop, Volcano sacrifice reward",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Obsidiron Hammer",
+"cat": "Melee",
+"dmg": 70.0,
+"dmgraw": "70; 91 with Brawler; 112 with fully boosted Berserker; about 60 explosion damage when charged",
+"ammo": "No ammo",
+"rate": "0.9 second swing rate",
+"src": "Obsidiron Chest and event reward routes",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Scythe",
+"cat": "Melee",
+"dmg": 60.0,
+"dmgraw": "60 78 with Brawler",
+"ammo": "No ammo",
+"rate": "0.7 second swing rate",
+"src": "Vampire Chest; Thanksgiving Table",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Vampire Scythe",
+"cat": "Melee",
+"dmg": 45.0,
+"dmgraw": "45",
+"ammo": "No ammo",
+"rate": "0.7 second swing rate",
+"src": "Vampire Class; three-ticket central reward booth in the Halloween Hedge Maze during Halloween 2026",
+"avail": "Vampire Class; Halloween 2026 booth ended November 14.",
+"i": null
+},
+{
+"n": "Happy's Scythe",
+"cat": "Melee",
+"dmg": null,
+"dmgraw": "",
+"ammo": "No ammo",
+"rate": "-",
+"src": "Helping Happy event quest",
+"avail": "Event-only (Helping Happy, Oct 3-10, 2026)",
+"i": null
+},
+{
+"n": "Revolver",
+"cat": "Ranged",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Revolver Ammo; 6-shot cylinder",
+"rate": "2 second fire rate 5 second reload",
+"src": "Armory, Good Chest, Iron Chest, Pelt Trader second trade, Ranger Class",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Rifle",
+"cat": "Ranged",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Rifle Ammo; 1 shot per reload",
+"rate": "5 second reload",
+"src": "Gunsmith Shed, Iron Chest, Legendary Chest, Pelt Trader third trade",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Tactical Shotgun",
+"cat": "Ranged",
+"dmg": 8.0,
+"dmgraw": "8 pellets per shot 10 per pellet 20 per pellet on headshot 80 or 160 potential per shot 256 with max Berserker",
+"ammo": "Shotgun Ammo; 3-shot magazine; starts with 43 shells when first picked up",
+"rate": "2 second fire rate 5 second reload",
+"src": "Ruby Chest, or a random Workshop recipe",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Air Rifle",
+"cat": "Ranged",
+"dmg": 1.0,
+"dmgraw": "1",
+"ammo": "Infinite ammo; 8 bullets per shot",
+"rate": "-",
+"src": "Third Carnival Game / Shooting Gallery minigame",
+"avail": "Event/minigame route",
+"i": null
+},
+{
+"n": "Raygun",
+"cat": "Ranged",
+"dmg": 10.0,
+"dmgraw": "10 15 headshot",
+"ammo": "Alien Tech Energy; about 13 shots before overheat at maximum fire rate",
+"rate": "Alien Tech Energy recharge; full overheat recharge about 9.5 seconds",
+"src": "Broken UFOs, Mothership UFOs, Alien Chest, Alien Class",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Laser Cannon",
+"cat": "Ranged",
+"dmg": 70.0,
+"dmgraw": "70 87.5 with Level 2 Cyborg Class",
+"ammo": "Alien Tech Energy; infinite ammo but heavy charge use",
+"rate": "7-8 second recharge/reload",
+"src": "Broken UFOs, Mothership UFOs, Alien Chest, Cyborg Class, Helping Happy rescue reward choice",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Flamethrower",
+"cat": "Ranged",
+"dmg": 8.18,
+"dmgraw": "8.18 per tick 163.6 DPS listed",
+"ammo": "Fuel Canisters and Oil Barrels; 150 capacity",
+"rate": "0.05 second fire rate; no normal reload listed",
+"src": "Pyromaniac Class",
+"avail": "Class-only",
+"i": null
+},
+{
+"n": "Blowpipe",
+"cat": "Ranged",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Unlimited reserve ammo; 3-shot magazine",
+"rate": "Slow reload",
+"src": "Frog Chest, fishing at Frog Pond, Poison Master Class, Vine Chest",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Crossbow",
+"cat": "Ranged",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Infinite reserve ammo; 1 shot loaded",
+"rate": "Fire rate 1; about 3 second reload",
+"src": "Hot Chest",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Infernal Crossbow",
+"cat": "Ranged",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Infinite ammo; 1 shot before reload",
+"rate": "Slightly faster reload than Crossbow",
+"src": "Red-spiked chest, Cultist King drop, Volcano sacrifice reward, Fire Bandit Class",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Ice Bow",
+"cat": "Ranged",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Infinite reserve ammo",
+"rate": "-",
+"src": "Owl's Nest third turn-in reward",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Ghost Crossbow",
+"cat": "Ranged",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Unlimited reserve; 6 bolts per reload (7 with Ghost Ranger Level 3)",
+"rate": "-",
+"src": "Ghost Ranger Class; Halloween Hedge Maze chest loot",
+"avail": "Seasonal; starts with the Ghost Ranger Class and can also appear in Halloween Hedge Maze chests. Halloween 2026 ended November 14, 2026. Read more",
+"i": null
+},
+{
+"n": "Dissolve Ray",
+"cat": "Ranged",
+"dmg": null,
+"dmgraw": "",
+"ammo": "-",
+"rate": "-",
+"src": "Alien Scientist Class",
+"avail": "Alien Scientist starter tool.",
+"i": null
+},
+{
+"n": "Alien Shotgun",
+"cat": "Ranged",
+"dmg": null,
+"dmgraw": "",
+"ammo": "-",
+"rate": "-",
+"src": "Alien Scientist Class",
+"avail": "Alien Scientist starter tool.",
+"i": null
+},
+{
+"n": "Snowball",
+"cat": "Throwable",
+"dmg": null,
+"dmgraw": "",
+"ammo": "40 to infinite; some Christmas shovel snowballs had 5 uses",
+"rate": "Throwable",
+"src": "Snow Chest; Gambler Class rare occasions",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Frozen Shuriken",
+"cat": "Throwable",
+"dmg": null,
+"dmgraw": "",
+"ammo": "70 to infinite",
+"rate": "Throwable",
+"src": "Ice Chest",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Kunai",
+"cat": "Throwable",
+"dmg": 35.0,
+"dmgraw": "35",
+"ammo": "100 capacity; 120 with Assassin Class; disappears from inventory when out of ammo",
+"rate": "Fire rate around Raygun; no reload",
+"src": "Ruby Chest; Assassin Class; Assassin chest spawn chance",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Wildfire",
+"cat": "Throwable",
+"dmg": null,
+"dmgraw": "",
+"ammo": "One-time-use throwable; stacks in one slot",
+"rate": "Throwable; one use per Wildfire",
+"src": "Hot Chest, Cultist King, Fire Bandit Class",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Witch Potion",
+"cat": "Throwable",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Infinite uses; 6 second cooldown per throw",
+"rate": "6 second cooldown",
+"src": "Witch Class",
+"avail": "Class-only",
+"i": null
+},
+{
+"n": "Bouncing Blade",
+"cat": "Throwable",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Limited uses",
+"rate": "Throwable",
+"src": "Vampire Chest, Helping Happy rescue reward choice",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Lifesteal Grenade",
+"cat": "Throwable",
+"dmg": null,
+"dmgraw": "",
+"ammo": "-",
+"rate": "Throwable",
+"src": "Halloween Hedge Maze side-room chests",
+"avail": "Seasonal Halloween route; Halloween 2026 ended November 14, 2026.",
+"i": null
+},
+{
+"n": "Carrot Dart",
+"cat": "Throwable",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Starts with 40 when using Bunny Class.",
+"rate": "-",
+"src": "Bunny Class",
+"avail": "Bunny Class starter ammo.",
+"i": null
+},
+{
+"n": "Cultist Staff",
+"cat": "Special",
+"dmg": null,
+"dmgraw": "",
+"ammo": "3 souls to summon a normal dead cultist 10 souls for Cultist King",
+"rate": "-",
+"src": "Necromancer Class",
+"avail": "Class-only",
+"i": null
+},
+{
+"n": "Riot Shield",
+"cat": "Defensive",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Held defensive item",
+"rate": "No reload",
+"src": "Ruby Chest, Tool Workshop",
+"avail": "Available",
+"i": null
+},
+{
+"n": "Admin Gun",
+"cat": "Unavailable",
+"dmg": null,
+"dmgraw": "",
+"ammo": "Infinite ammo",
+"rate": "0.01 fire rate 0.01 reload time",
+"src": "Admin / Update Party only",
+"avail": "Admin-only / unavailable",
+"i": null
+},
+{
+"n": "Friendly Gun",
+"cat": "Unavailable",
+"dmg": null,
+"dmgraw": "",
+"ammo": "-",
+"rate": "Very fast fire rate, with no recharge time",
+"src": "Update Party only",
+"avail": "Not available",
+"i": null
+},
+{
+"n": "Cultist King Mace",
+"cat": "Unavailable",
+"dmg": null,
+"dmgraw": "",
+"ammo": "No ammo",
+"rate": "-",
+"src": "Admin-only",
+"avail": "Admin-only / unobtainable",
+"i": null
+}
+],
+"crafting": [
+{
+"n": "Map",
+"station": "Crafting Bench Tier 1",
+"tier": "Tier 1",
+"mats": {
+"Wood": 3
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Supply Crate",
+"station": "Crafting Bench Tier 1",
+"tier": "Tier 1",
+"mats": {
+"Wood": 3
+},
+"status": "Current",
+"lim": null,
+"i": null
+},
+{
+"n": "Old Bed",
+"station": "Crafting Bench Tier 1",
+"tier": "Tier 1",
+"mats": {
+"Wood": 20
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Bunny Trap",
+"station": "Crafting Bench Tier 1",
+"tier": "Tier 1",
+"mats": {
+"Wood": 5
+},
+"status": "Current",
+"lim": "10",
+"i": null
+},
+{
+"n": "Crafting Bench 2",
+"station": "Crafting Bench Tier 1",
+"tier": "Tier 1",
+"mats": {
+"Scrap": 1,
+"Wood": 5
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Sun Dial",
+"station": "Crafting Bench Tier 2",
+"tier": "Tier 2",
+"mats": {
+"Scrap": 5
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Regular Bed",
+"station": "Crafting Bench Tier 2",
+"tier": "Tier 2",
+"mats": {
+"Scrap": 5
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Compass",
+"station": "Crafting Bench Tier 2",
+"tier": "Tier 2",
+"mats": {
+"Scrap": 3
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Farm Plot",
+"station": "Crafting Bench Tier 2",
+"tier": "Tier 2",
+"mats": {
+"Wood": 10
+},
+"status": "Current",
+"lim": "20",
+"i": null
+},
+{
+"n": "Wood Rain Storage",
+"station": "Crafting Bench Tier 2",
+"tier": "Tier 2",
+"mats": {
+"Scrap": 5
+},
+"status": "Current",
+"lim": "Unlimited",
+"i": null
+},
+{
+"n": "Shelf",
+"station": "Crafting Bench Tier 2",
+"tier": "Tier 2",
+"mats": {
+"Scrap": 2
+},
+"status": "Current",
+"lim": "Unlimited",
+"i": null
+},
+{
+"n": "Log Wall",
+"station": "Crafting Bench Tier 2",
+"tier": "Tier 2",
+"mats": {
+"Wood": 12
+},
+"status": "Current",
+"lim": "Unlimited",
+"i": null
+},
+{
+"n": "Log Gate",
+"station": "Crafting Bench Tier 2",
+"tier": "Tier 2",
+"mats": {
+"Wood": 20
+},
+"status": "Current",
+"lim": null,
+"i": null
+},
+{
+"n": "Bear Trap",
+"station": "Crafting Bench Tier 2",
+"tier": "Tier 2",
+"mats": {
+"Scrap": 3
+},
+"status": "Current",
+"lim": "8",
+"i": null
+},
+{
+"n": "Crafting Bench 3",
+"station": "Crafting Bench Tier 2",
+"tier": "Tier 2",
+"mats": {
+"Scrap": 10,
+"Wood": 15
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Crock Pot",
+"station": "Crafting Bench Tier 3",
+"tier": "Tier 3",
+"mats": {
+"Scrap": 10,
+"Wood": 15
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Radar",
+"station": "Crafting Bench Tier 3",
+"tier": "Tier 3",
+"mats": {
+"Scrap": 10,
+"Wood": 15
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Boost Pad",
+"station": "Crafting Bench Tier 3",
+"tier": "Tier 3",
+"mats": {
+"Scrap": 10,
+"Wood": 15
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Biofuel Processor",
+"station": "Crafting Bench Tier 3",
+"tier": "Tier 3",
+"mats": {
+"Scrap": 12,
+"Wood": 12
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Torch",
+"station": "Crafting Bench Tier 3",
+"tier": "Tier 3",
+"mats": {
+"Scrap": 6,
+"Wood": 6
+},
+"status": "Current",
+"lim": "8",
+"i": null
+},
+{
+"n": "Good Bed",
+"station": "Crafting Bench Tier 3",
+"tier": "Tier 3",
+"mats": {
+"Scrap": 10,
+"Wood": 10
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Lightning Rod",
+"station": "Crafting Bench Tier 3",
+"tier": "Tier 3",
+"mats": {
+"Scrap": 8
+},
+"status": "Current",
+"lim": "Unlimited",
+"i": null
+},
+{
+"n": "Flag",
+"station": "Crafting Bench Tier 3",
+"tier": "Tier 3",
+"mats": {
+"Scrap": 2,
+"Wood": 6
+},
+"status": "Current",
+"lim": null,
+"i": null
+},
+{
+"n": "Crafting Bench Tier 4",
+"station": "Crafting Bench Tier 3",
+"tier": "Tier 3",
+"mats": {
+"Cultist Gem": 2,
+"Scrap": 20,
+"Wood": 30
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Ammo Crate",
+"station": "Crafting Bench Tier 4",
+"tier": "Tier 4",
+"mats": {
+"Cultist Gem": 1,
+"Scrap": 30,
+"Wood": 20
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Oil Drill",
+"station": "Crafting Bench Tier 4",
+"tier": "Tier 4",
+"mats": {
+"Cultist Gem": 1,
+"Scrap": 35,
+"Wood": 25
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Giant Bed",
+"station": "Crafting Bench Tier 4",
+"tier": "Tier 4",
+"mats": {
+"Cultist Gem": 1,
+"Scrap": 30,
+"Wood": 20
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Teleporter",
+"station": "Crafting Bench Tier 4",
+"tier": "Tier 4",
+"mats": {
+"Cultist Gem": 1,
+"Scrap": 25,
+"Wood": 15
+},
+"status": "Current",
+"lim": "Unlimited",
+"i": null
+},
+{
+"n": "Crafting Bench Tier 5",
+"station": "Crafting Bench Tier 4",
+"tier": "Tier 4",
+"mats": {
+"Gem of the Forest": 1,
+"Scrap": 50,
+"Wood": 50
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Respawn Capsule",
+"station": "Crafting Bench Tier 5",
+"tier": "Tier 5",
+"mats": {
+"Gem of the Forest": 1,
+"Scrap": 40,
+"Wood": 40
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Temporal Accelerometer",
+"station": "Crafting Bench Tier 5",
+"tier": "Tier 5",
+"mats": {
+"Gem of the Forest": 1,
+"Scrap": 40,
+"Wood": 40
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Weather Machine",
+"station": "Crafting Bench Tier 5",
+"tier": "Tier 5",
+"mats": {
+"Gem of the Forest": 1,
+"Scrap": 40,
+"Wood": 40
+},
+"status": "Current",
+"lim": "1",
+"i": null
+},
+{
+"n": "Recycler",
+"station": "Crafting Bench Tier 5",
+"tier": "Tier 5",
+"mats": null,
+"status": "Current",
+"lim": null,
+"i": null
+},
+{
+"n": "Freezer",
+"station": "Removed and event-only craftables",
+"tier": "Tier 2",
+"mats": {
+"Scrap": 4
+},
+"status": "Removed",
+"lim": "1",
+"i": null
+},
+{
+"n": "Flower Pot",
+"station": "Removed and event-only craftables",
+"tier": "Tier 2",
+"mats": {
+"Wood": 3
+},
+"status": "Event-only",
+"lim": null,
+"i": null
+},
+{
+"n": "Spooky Crockpot",
+"station": "Removed and event-only craftables",
+"tier": "Tier 3",
+"mats": {
+"Scrap": 10,
+"Wood": 15
+},
+"status": "Event-only",
+"lim": null,
+"i": null
+},
+{
+"n": "Thanksgiving Crock Pot",
+"station": "Removed and event-only craftables",
+"tier": "Tier 3",
+"mats": {
+"Scrap": 10,
+"Wood": 15
+},
+"status": "Event-only",
+"lim": null,
+"i": null
+},
+{
+"n": "Costume Closet",
+"station": "Removed and event-only craftables",
+"tier": "Tier 1",
+"mats": null,
+"status": "Event-only; Halloween 2026 ended November 14, 2026.",
+"lim": null,
+"i": null
+},
+{
+"n": "Hammer",
+"station": "Tool Workshop Anvil",
+"tier": "Workshop",
+"mats": null,
+"status": "Current - guaranteed workshop recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Bandage",
+"station": "Tool Workshop Anvil",
+"tier": "Workshop",
+"mats": {
+"Bunny Foot": 2,
+"Wolf Pelt": 2
+},
+"status": "Current - guaranteed workshop recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Mammoth Helmet",
+"station": "Tool Workshop Anvil",
+"tier": "Workshop",
+"mats": {
+"Mammoth Tusk": 2,
+"Wolf Pelt": 2
+},
+"status": "Conditional - Snow Biome workshop recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Infernal Helmet",
+"station": "Tool Workshop Anvil",
+"tier": "Workshop",
+"mats": null,
+"status": "Conditional - Volcanic Biome workshop recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Chainsaw",
+"station": "Tool Workshop Anvil",
+"tier": "Workshop",
+"mats": null,
+"status": "Current - random workshop recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Riot Shield",
+"station": "Tool Workshop Anvil",
+"tier": "Workshop",
+"mats": null,
+"status": "Current - random workshop recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Tactical Shotgun",
+"station": "Tool Workshop Anvil",
+"tier": "Workshop",
+"mats": null,
+"status": "Current - random workshop recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Thorn Body",
+"station": "Tool Workshop Anvil",
+"tier": "Workshop",
+"mats": null,
+"status": "Current - random workshop recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Boar Helmet",
+"station": "Tool Workshop Anvil",
+"tier": "Workshop",
+"mats": null,
+"status": "Current - workshop recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Axe Trim Kit",
+"station": "Meteor Anvil",
+"tier": "Meteor",
+"mats": null,
+"status": "Current - Meteor Anvil recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Armor Trim Kit",
+"station": "Meteor Anvil",
+"tier": "Meteor",
+"mats": null,
+"status": "Current - Meteor Anvil recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Obsidiron Boots",
+"station": "Meteor Anvil",
+"tier": "Meteor",
+"mats": null,
+"status": "Current - Meteor Anvil recipe",
+"lim": null,
+"i": null
+},
+{
+"n": "Obsidiron Chest Blueprint",
+"station": "Meteor Anvil",
+"tier": "Meteor",
+"mats": null,
+"status": "Current - Meteor Anvil recipe",
+"lim": null,
+"i": null
+}
+],
+"food": [
+{
+"n": "Carrot",
+"grp": "Map, farm, and structure food",
+"h": 1.0,
+"hraw": "1 hunger icon",
+"heal": null,
+"src": "Throughout the map; Farm Plots; Grocery Store",
+"cook": "Can be used in the Crock Pot for Stew.",
+"st": "Active normal-run food",
+"i": null
+},
+{
+"n": "Corn",
+"grp": "Map, farm, and structure food",
+"h": null,
+"hraw": "2 hunger icons",
+"heal": null,
+"src": "Farm Plots",
+"cook": "Can be used in the Crock Pot for Stew.",
+"st": "Active normal-run food",
+"i": null
+},
+{
+"n": "Pumpkin",
+"grp": "Map, farm, and structure food",
+"h": null,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Farm Plots",
+"cook": "Can be used in the Crock Pot for Stew.",
+"st": "Active normal-run food",
+"i": null
+},
+{
+"n": "Berry",
+"grp": "Map, farm, and structure food",
+"h": 1.0,
+"hraw": "1 hunger icon",
+"heal": "-",
+"src": "Throughout the map; Berry Seeds",
+"cook": "-",
+"st": "Active normal-run food",
+"i": null
+},
+{
+"n": "Apple",
+"grp": "Map, farm, and structure food",
+"h": 1.0,
+"hraw": "1 hunger icon",
+"heal": "-",
+"src": "Grocery Store; Apple Trees",
+"cook": "Can be used in the Crock Pot for Stew.",
+"st": "Active normal-run food",
+"i": null
+},
+{
+"n": "Cake",
+"grp": "Map, farm, and structure food",
+"h": null,
+"hraw": "1 hunger icon",
+"heal": "15 HP",
+"src": "Throughout the map; Clinic; Structures; Farm Plots; Update Parties",
+"cook": "Can be used in the Crock Pot for Stew.",
+"st": "Active normal-run food",
+"i": null
+},
+{
+"n": "Chili",
+"grp": "Map, farm, and structure food",
+"h": null,
+"hraw": "Alien Tech Energy",
+"heal": null,
+"src": "Throughout the map; Chili Seeds",
+"cook": "",
+"st": "Active normal-run food",
+"i": null
+},
+{
+"n": "Morsel",
+"grp": "Meat and cooked meat",
+"h": 1.0,
+"hraw": "1 hunger icon 2 hunger icons (cooked)",
+"heal": null,
+"src": "Bunny; Wolf; Alpha Wolf; Bear; Arctic Fox; Polar Bear; Frog; Scorpion",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active normal-run food",
+"i": null
+},
+{
+"n": "Steak",
+"grp": "Meat and cooked meat",
+"h": 1.0,
+"hraw": "1 hunger icon 2 hunger icons (cooked)",
+"heal": null,
+"src": "Wolf; Alpha Wolf; Bear; Horse; Polar Bear; Mammoth; Hellephant",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active normal-run food",
+"i": null
+},
+{
+"n": "Ribs",
+"grp": "Meat and cooked meat",
+"h": 2.0,
+"hraw": "2 hunger icons 4 hunger icons (cooked)",
+"heal": null,
+"src": "Mammoth; Hellephant",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active normal-run food",
+"i": null
+},
+{
+"n": "Stew",
+"grp": "Crock Pot and Chef dishes",
+"h": null,
+"hraw": "4 hunger icons",
+"heal": "-",
+"src": "Crock Pot; Camper Class (level 3)",
+"cook": "Cooked in the Crock Pot from listed food ingredients.",
+"st": "Active normal-run dish",
+"i": null
+},
+{
+"n": "Hearty Stew",
+"grp": "Crock Pot and Chef dishes",
+"h": null,
+"hraw": "4 hunger icons",
+"heal": "15 HP",
+"src": "Crock Pot (Cook Class level 3)",
+"cook": "Crock Pot with Cook Class level 3 chance.",
+"st": "Active class-linked dish",
+"i": null
+},
+{
+"n": "Seafood Chowder",
+"grp": "Crock Pot and Chef dishes",
+"h": null,
+"hraw": "4 hunger icons",
+"heal": "-",
+"src": "Chef Class",
+"cook": "-",
+"st": "Active Chef dish",
+"i": null
+},
+{
+"n": "Steak Dinner",
+"grp": "Crock Pot and Chef dishes",
+"h": null,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Chef Class",
+"cook": "-",
+"st": "Active Chef dish",
+"i": null
+},
+{
+"n": "Pumpkin Soup",
+"grp": "Crock Pot and Chef dishes",
+"h": 4.0,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Chef Class",
+"cook": "-",
+"st": "Active Chef dish",
+"i": null
+},
+{
+"n": "BBQ Ribs",
+"grp": "Crock Pot and Chef dishes",
+"h": 4.0,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Chef Class",
+"cook": "Chef Class dish, and a Crock Pot dish during the Thanksgiving Quest.",
+"st": "Active Chef dish; also used in the Thanksgiving Quest.",
+"i": null
+},
+{
+"n": "Carrot Cake",
+"grp": "Crock Pot and Chef dishes",
+"h": null,
+"hraw": "4 hunger icons",
+"heal": "-",
+"src": "Trick-or-Treating; Chef Class",
+"cook": "Chef station recipe: 1 Cake and 2 Carrots.",
+"st": "Active Chef dish; also from Trick-or-Treating",
+"i": null
+},
+{
+"n": "Jar o' Jelly",
+"grp": "Crock Pot and Chef dishes",
+"h": 4.0,
+"hraw": "4 hunger icons",
+"heal": "Full health",
+"src": "Chef Class",
+"cook": "-",
+"st": "Active Chef dish",
+"i": null
+},
+{
+"n": "Candied Meat",
+"grp": "Crock Pot and Chef dishes",
+"h": null,
+"hraw": "-",
+"heal": "Restores health and hunger.",
+"src": "Crock Pot",
+"cook": "Cook Meat, Honeycomb, and any third ingredient in a Crock Pot.",
+"st": "Requires Honeycomb from the Bee MINI Biome event, which ended August 1, 2026.",
+"i": null
+},
+{
+"n": "Meat? Sandwich",
+"grp": "Special survival food",
+"h": 2.0,
+"hraw": "2 hunger icons",
+"heal": null,
+"src": "Broken UFOs; Mothership UFOs",
+"cook": "-",
+"st": "Active special food",
+"i": null
+},
+{
+"n": "MRE",
+"grp": "Special survival food",
+"h": null,
+"hraw": "Full hunger",
+"heal": null,
+"src": "Research Outpost special crate after enabling Hard Mode and waiting one day.",
+"cook": "Eaten directly.",
+"st": "Hard Mode special food",
+"i": null
+},
+{
+"n": "Candy Apple",
+"grp": "Event-only or removed food",
+"h": null,
+"hraw": "Alien Tech Energy",
+"heal": null,
+"src": "Trick-or-Treating; Spooky Crock Pot",
+"cook": "Spooky Crock Pot.",
+"st": "Halloween event food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Candy Corn",
+"grp": "Event-only or removed food",
+"h": null,
+"hraw": "Alien Tech Energy",
+"heal": null,
+"src": "Trick-or-Treating; Spooky Crock Pot",
+"cook": "Spooky Crock Pot.",
+"st": "Halloween event food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Pumpkin Pie",
+"grp": "Event-only or removed food",
+"h": null,
+"hraw": "Alien Tech Energy",
+"heal": null,
+"src": "Trick-or-Treating; Spooky Crock Pot",
+"cook": "Spooky Crock Pot.",
+"st": "Halloween event food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Cotton Candy",
+"grp": "Event-only or removed food",
+"h": null,
+"hraw": "Alien Tech Energy",
+"heal": null,
+"src": "Trick-or-Treating; Spooky Crock Pot",
+"cook": "Spooky Crock Pot.",
+"st": "Halloween event food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Turkey Leg",
+"grp": "Event-only or removed food",
+"h": 1.0,
+"hraw": "1 hunger icon",
+"heal": null,
+"src": "Turkey",
+"cook": "-",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Stuffing",
+"grp": "Event-only or removed food",
+"h": 1.0,
+"hraw": "1 hunger icon",
+"heal": null,
+"src": "Turkey",
+"cook": "-",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Sweet Potato",
+"grp": "Event-only or removed food",
+"h": 1.0,
+"hraw": "1 hunger icon",
+"heal": null,
+"src": "Sweet Potato Plant",
+"cook": "-",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Turkey Legs",
+"grp": "Event-only or removed food",
+"h": 4.0,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Crock Pot during the Thanksgiving Quest",
+"cook": "Crock Pot during the Thanksgiving Quest.",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Berry Juice",
+"grp": "Event-only or removed food",
+"h": null,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Crock Pot during the Thanksgiving Quest",
+"cook": "Crock Pot during the Thanksgiving Quest.",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Casserole",
+"grp": "Event-only or removed food",
+"h": 4.0,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Crock Pot during the Thanksgiving Quest",
+"cook": "Crock Pot during the Thanksgiving Quest.",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Corn on the Cob",
+"grp": "Event-only or removed food",
+"h": 4.0,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Crock Pot during the Thanksgiving Quest",
+"cook": "Crock Pot during the Thanksgiving Quest.",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Stuffing Bowl",
+"grp": "Event-only or removed food",
+"h": 4.0,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Crock Pot during the Thanksgiving Quest",
+"cook": "Crock Pot during the Thanksgiving Quest.",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Roast Turkey",
+"grp": "Event-only or removed food",
+"h": 4.0,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Crock Pot during the Thanksgiving Quest",
+"cook": "Crock Pot during the Thanksgiving Quest.",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Stuffed Peppers",
+"grp": "Event-only or removed food",
+"h": 4.0,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Crock Pot during the Thanksgiving Quest",
+"cook": "Crock Pot during the Thanksgiving Quest.",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Sweet Potato Pie",
+"grp": "Event-only or removed food",
+"h": null,
+"hraw": "Alien Tech Energy",
+"heal": null,
+"src": "Crock Pot during the Thanksgiving Quest",
+"cook": "Crock Pot during the Thanksgiving Quest.",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Spicy Swordfish",
+"grp": "Event-only or removed food",
+"h": null,
+"hraw": "Alien Tech Energy",
+"heal": null,
+"src": "Crock Pot during the Thanksgiving Quest",
+"cook": "Crock Pot during the Thanksgiving Quest.",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Hearty Thanksgiving Meal",
+"grp": "Event-only or removed food",
+"h": 4.0,
+"hraw": "4 hunger icons",
+"heal": null,
+"src": "Thanksgiving Quest reward.",
+"cook": "Crock Pot during the Thanksgiving Quest.",
+"st": "Thanksgiving Quest food, not normal-run food unless the event returns.",
+"i": null
+},
+{
+"n": "Jar o' Honey",
+"grp": "Event-only or removed food",
+"h": null,
+"hraw": "-",
+"heal": null,
+"src": "Beekeeper Shop; 40 Honey when stocked",
+"cook": "-",
+"st": "Bee MINI Biome ended August 1, 2026.",
+"i": null
+},
+{
+"n": "Mackerel",
+"grp": "Fish and pond food",
+"h": 1.0,
+"hraw": "1 hunger icon (raw) 2 hunger icons (cooked)",
+"heal": null,
+"src": "Fresh Pond (Campfire level 1+)",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active fishing food",
+"i": null
+},
+{
+"n": "Salmon",
+"grp": "Fish and pond food",
+"h": 1.0,
+"hraw": "1 hunger icon (raw) 2 hunger icons (cooked)",
+"heal": null,
+"src": "Fresh Pond (Campfire level 1+) Algal Pond (Campfire level 4-5)",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active fishing food",
+"i": null
+},
+{
+"n": "Clownfish",
+"grp": "Fish and pond food",
+"h": 1.0,
+"hraw": "1 hunger icon (raw) 2 hunger icons (cooked)",
+"heal": null,
+"src": "Fresh Pond (Campfire level 1+) Algal Pond (Campfire level 4-5) Bone Pond (Campfire level 6)",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active fishing food",
+"i": null
+},
+{
+"n": "Jellyfish",
+"grp": "Fish and pond food",
+"h": null,
+"hraw": "Alien Tech Energy",
+"heal": null,
+"src": "Algal Pond (Campfire level 4-5) Bone Pond (Campfire level 6)",
+"cook": "-",
+"st": "Active fishing food",
+"i": null
+},
+{
+"n": "Char",
+"grp": "Fish and pond food",
+"h": 1.0,
+"hraw": "1 hunger icon (raw) 2 hunger icons (cooked)",
+"heal": null,
+"src": "Cold Pond (Snow Biome)",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active fishing food",
+"i": null
+},
+{
+"n": "Eel",
+"grp": "Fish and pond food",
+"h": 1.0,
+"hraw": "1 hunger icon (raw) 2 hunger icons (cooked)",
+"heal": null,
+"src": "Cold Pond (Snow Biome)",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active fishing food",
+"i": null
+},
+{
+"n": "Swordfish",
+"grp": "Fish and pond food",
+"h": 1.0,
+"hraw": "1 hunger icon (raw) 2 hunger icons (cooked)",
+"heal": null,
+"src": "Fresh Pond (Campfire level 1+) Algal Pond (Campfire level 4-5) Bone Pond (Campfire level 6)",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active fishing food",
+"i": null
+},
+{
+"n": "Shark",
+"grp": "Fish and pond food",
+"h": null,
+"hraw": "2 hunger icons (raw) 4 hunger icons (cooked)",
+"heal": null,
+"src": "Algal Pond (Campfire level 4-5) Bone Pond (Campfire level 6)",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active fishing food",
+"i": null
+},
+{
+"n": "Lava Eel",
+"grp": "Fish and pond food",
+"h": 1.0,
+"hraw": "1 hunger icon (raw) 2 hunger icons (cooked)",
+"heal": null,
+"src": "Lava Pool (Campfire level 2-3)",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active fishing food",
+"i": null
+},
+{
+"n": "Lionfish",
+"grp": "Fish and pond food",
+"h": 1.0,
+"hraw": "1 hunger icon (raw) 2 hunger icons (cooked)",
+"heal": null,
+"src": "Lava Pool (Campfire level 2-3)",
+"cook": "Can be cooked at the Campfire.",
+"st": "Active fishing food",
+"i": null
+}
+],
+"seeds": [
+{
+"n": "Chili Seeds",
+"grows": "Chili plants",
+"time": "1 in-game day",
+"src": "Grocery Store Fairy Chests",
+"use": "Speed-boosting food",
+"i": null
+},
+{
+"n": "Berry Seeds",
+"grows": "Berry plants",
+"time": "1 in-game day",
+"src": "Grocery Store Fairy Chests",
+"use": "Renewable food",
+"i": null
+},
+{
+"n": "Flower Seeds",
+"grows": "Flowers",
+"time": "1 in-game day",
+"src": "Grocery Store Fairy Chests",
+"use": "Fairy purchase currency",
+"i": null
+},
+{
+"n": "Firefly Seeds",
+"grows": "Fireflies",
+"time": "1 in-game day",
+"src": "Grocery Store Fairy Common Chests",
+"use": "Light and flashlight support",
+"i": null
+},
+{
+"n": "Dripleaf Seeds",
+"grows": "Dripleaves",
+"time": "1 in-game day",
+"src": "Fairy",
+"use": "Potion brewing",
+"i": null
+},
+{
+"n": "Moonflower Seeds",
+"grows": "Moonflowers",
+"time": "1 in-game day",
+"src": "Fairy",
+"use": "Potion brewing",
+"i": null
+},
+{
+"n": "Stareweed Seeds",
+"grows": "Stareweeds",
+"time": "1 in-game day",
+"src": "Fairy",
+"use": "Potion brewing",
+"i": null
+},
+{
+"n": "Cavevine Seeds",
+"grows": "Cavevines",
+"time": "1 in-game day",
+"src": "Fairy",
+"use": "Potion brewing",
+"i": null
+},
+{
+"n": "Mandrake Seeds",
+"grows": "Mandrakes",
+"time": "1 in-game day",
+"src": "Fairy",
+"use": "Potion brewing",
+"i": null
+}
+],
+"entities": [
+{
+"n": "The Deer",
+"grp": "Major monsters and bosses",
+"type": "Monster",
+"host": "Hostile",
+"danger": "Critical",
+"loc": "Forest at night; campfire area when the fire is out",
+"spawn": "Night threat tied to the campfire safe zone and the missing children objective.",
+"role": "Nighttime stalker and main-story threat",
+"i": null
+},
+{
+"n": "The Owl",
+"grp": "Major monsters and bosses",
+"type": "Monster",
+"host": "Hostile",
+"danger": "Critical",
+"loc": "Forest and Snow Biome",
+"spawn": "Can replace The Deer as the active night monster.",
+"role": "Stand-still night monster",
+"i": null
+},
+{
+"n": "The Ram",
+"grp": "Major monsters and bosses",
+"type": "Monster",
+"host": "Hostile",
+"danger": "Critical",
+"loc": "Forest and Volcanic Biome",
+"spawn": "One of the possible secondary monsters depending on biome conditions.",
+"role": "Charging monster",
+"i": null
+},
+{
+"n": "The Bat",
+"grp": "Major monsters and bosses",
+"type": "Monster",
+"host": "Hostile",
+"danger": "Critical",
+"loc": "Underground areas, Bat Cave, and Caverns",
+"spawn": "Cave-only major threat.",
+"role": "Cave monster",
+"i": null
+},
+{
+"n": "The Cat",
+"grp": "Major monsters and bosses",
+"type": "Monster",
+"host": "Hostile",
+"danger": "Critical",
+"loc": "Jungle and Forest",
+"spawn": "Major monster encounter with a pounce attack.",
+"role": "Pounce monster",
+"i": null
+},
+{
+"n": "Cultist King",
+"grp": "Major monsters and bosses",
+"type": "Boss",
+"host": "Hostile",
+"danger": "Critical",
+"loc": "Cultist King Palace in the Volcanic Biome",
+"spawn": "Summoned by placing four Cultist Gems on the palace pedestals, once per day.",
+"role": "Summoned Volcanic Biome boss",
+"i": null
+},
+{
+"n": "Frog King",
+"grp": "Major monsters and bosses",
+"type": "Boss",
+"host": "Hostile",
+"danger": "High",
+"loc": "Frog Cave",
+"spawn": "Appears as the boss of the Frog Cave during Frog Invasion content.",
+"role": "Frog Cave boss guarding the Frog Chest",
+"i": null
+},
+{
+"n": "Melee Cultist",
+"grp": "Hostile enemies and raiders",
+"type": "Cultist enemy",
+"host": "Hostile",
+"danger": "Medium",
+"loc": "Cultist bases, strongholds, raids, camps, trees, temples, and related cultist locations",
+"spawn": "Appears as part of cultist groups and campfire raids.",
+"role": "Close-range raider",
+"i": null
+},
+{
+"n": "Crossbow Cultist",
+"grp": "Hostile enemies and raiders",
+"type": "Cultist enemy",
+"host": "Hostile",
+"danger": "High",
+"loc": "Cultist bases, strongholds, raids, camps, trees, temples, and related cultist locations",
+"spawn": "Appears in cultist groups and raids, especially where ranged pressure matters.",
+"role": "Ranged raider",
+"i": null
+},
+{
+"n": "Juggernaut Cultist",
+"grp": "Hostile enemies and raiders",
+"type": "Cultist enemy",
+"host": "Hostile",
+"danger": "High",
+"loc": "Higher-danger cultist locations and raids",
+"spawn": "Appears as a stronger cultist variant.",
+"role": "Heavy cultist",
+"i": null
+},
+{
+"n": "Wolf",
+"grp": "Hostile enemies and raiders",
+"type": "Animal enemy",
+"host": "Hostile",
+"danger": "Medium",
+"loc": "Forest, Snow, Volcanic areas, locked caves, and cabins",
+"spawn": "Common night and guardian enemy. Locked cave guardians also appear.",
+"role": "Early hostile animal and pelt source",
+"i": null
+},
+{
+"n": "Alpha Wolf",
+"grp": "Hostile enemies and raiders",
+"type": "Animal enemy",
+"host": "Hostile",
+"danger": "High",
+"loc": "Forest, any biome at higher campfire level, locked cave 2, and Cultist Hunter Camp",
+"spawn": "Spawns at campfire level 3 or higher, and guardian versions also appear.",
+"role": "Stronger wolf and better pelt source",
+"i": null
+},
+{
+"n": "Bear",
+"grp": "Hostile enemies and raiders",
+"type": "Animal enemy",
+"host": "Hostile",
+"danger": "High",
+"loc": "Forest, Cultist Hunter Camp, and locked caves",
+"spawn": "Spawns at campfire level 5 or higher in the forest, with some Cultist Hunter Camp exceptions.",
+"role": "Heavy animal threat and pelt source",
+"i": null
+},
+{
+"n": "Polar Bear",
+"grp": "Hostile enemies and raiders",
+"type": "Animal enemy",
+"host": "Hostile",
+"danger": "High",
+"loc": "Snow Biome and Polar Bear Cave",
+"spawn": "Spawns in the Snow Biome at level 4 or higher.",
+"role": "Snow Biome heavy animal",
+"i": null
+},
+{
+"n": "Aliens",
+"grp": "Hostile enemies and raiders",
+"type": "Enemy group",
+"host": "Hostile",
+"danger": "High",
+"loc": "Mothership and Destroyed UFO locations",
+"spawn": "UFO events can start at night from Day 3, and one green-glow UFO leads to the Mothership.",
+"role": "UFO and mothership enemy",
+"i": null
+},
+{
+"n": "Arctic Fox",
+"grp": "Hostile enemies and raiders",
+"type": "Animal enemy",
+"host": "Hostile",
+"danger": "Medium",
+"loc": "Snow Biome",
+"spawn": "Spawns in the Snow Biome at level 2 or higher, in groups of 2 to 5.",
+"role": "Fast snow animal",
+"i": null
+},
+{
+"n": "Frogs",
+"grp": "Hostile enemies and raiders",
+"type": "Animal enemy group",
+"host": "Hostile",
+"danger": "Medium",
+"loc": "Forest ponds, Jungle, Frog Cave, and pond locations",
+"spawn": "They emerge from ponds after about 10 minutes and don't appear every run.",
+"role": "Pond and Frog Cave enemy chain",
+"i": null
+},
+{
+"n": "Scorpion",
+"grp": "Hostile enemies and raiders",
+"type": "Animal enemy",
+"host": "Hostile",
+"danger": "Medium",
+"loc": "Volcanic Biome and Scorpion Nest",
+"spawn": "Spawns in the Volcanic Biome, and Scorpion Nest versions are faster.",
+"role": "Volcanic poison threat",
+"i": null
+},
+{
+"n": "Hellephant",
+"grp": "Hostile enemies and raiders",
+"type": "Animal enemy",
+"host": "Hostile",
+"danger": "High",
+"loc": "Volcanic Biome and Hellephant Ritual Circle",
+"spawn": "It respawns after two days.",
+"role": "Volcanic mammoth variant",
+"i": null
+},
+{
+"n": "Meteor Crab",
+"grp": "Hostile enemies and raiders",
+"type": "Event enemy",
+"host": "Hostile",
+"danger": "Medium",
+"loc": "Meteor Crater and Meteor Tool Workshop",
+"spawn": "Three Meteor Crabs live in the Meteor Tool Workshop.",
+"role": "Meteor workshop enemy",
+"i": null
+},
+{
+"n": "Shadow Cultist",
+"grp": "Hostile enemies and raiders",
+"type": "Cultist enemy",
+"host": "Hostile",
+"danger": "Medium",
+"loc": "Underground caves",
+"spawn": "Appears in cave routes.",
+"role": "Underground dagger enemy",
+"i": null
+},
+{
+"n": "Brute Cultist",
+"grp": "Hostile enemies and raiders",
+"type": "Cultist enemy",
+"host": "Hostile",
+"danger": "High",
+"loc": "Underground caves",
+"spawn": "Appears in deeper cave areas, where it can replace Shadow Cultists.",
+"role": "Tanky cave cultist",
+"i": null
+},
+{
+"n": "Darkstring Cultist",
+"grp": "Hostile enemies and raiders",
+"type": "Elite cultist",
+"host": "Hostile",
+"danger": "High",
+"loc": "Caves (mid-to-deep sections and outer Bat Cave areas)",
+"spawn": "Spawns in groups in mid-to-deep Caves, often near Shadow Cultist territory and behind rock or iron-gate barriers. Read more",
+"role": "Elite green-painted Brute Cultist variant wielding a giant axe",
+"i": null
+},
+{
+"n": "Boar",
+"grp": "Hostile enemies and raiders",
+"type": "Animal enemy",
+"host": "Hostile",
+"danger": "Medium",
+"loc": "Jungle",
+"spawn": "Spawns in the Jungle.",
+"role": "Jungle animal and food source",
+"i": null
+},
+{
+"n": "Poison Spear Jungle Cultist",
+"grp": "Hostile enemies and raiders",
+"type": "Cultist enemy",
+"host": "Hostile",
+"danger": "High",
+"loc": "Jungle Temple and Mother Temple",
+"spawn": "Appears in Jungle cultist encounters.",
+"role": "Melee jungle cultist with poison armor",
+"i": null
+},
+{
+"n": "Blowpipe Jungle Cultist",
+"grp": "Hostile enemies and raiders",
+"type": "Cultist enemy",
+"host": "Hostile",
+"danger": "High",
+"loc": "Jungle Temple and Mother Temple",
+"spawn": "Appears in Jungle cultist encounters.",
+"role": "Ranged jungle cultist with poison armor",
+"i": null
+},
+{
+"n": "Guardian Bear",
+"grp": "Hostile enemies and raiders",
+"type": "Hostile bear",
+"host": "Hostile",
+"danger": "High",
+"loc": "Locked Caves",
+"spawn": "Found inside Locked Caves guarding the Yellow Key and Grey Key routes.",
+"role": "Locked Cave guardian that guards captive children and keys",
+"i": null
+},
+{
+"n": "Hungry Deer",
+"grp": "Hostile enemies and raiders",
+"type": "Hostile animal",
+"host": "Hostile",
+"danger": "Extreme",
+"loc": "The Forest",
+"spawn": "Can trigger on warned nights, always appears when the Campfire runs out of fuel at night, and becomes more frequent after Day 99. Read more",
+"role": "Frenzied form of The Deer during a Hunger event",
+"i": null
+},
+{
+"n": "Impostor Santa",
+"grp": "Hostile enemies and raiders",
+"type": "Hostile human",
+"host": "Hostile",
+"danger": "Extreme",
+"loc": "Santa's Workshop",
+"spawn": "Appears in Santa's Workshop after all 12 Christmas trees are lit.",
+"role": "Final boss of the Christmas event",
+"i": null
+},
+{
+"n": "King/Orange Frog",
+"grp": "Hostile enemies and raiders",
+"type": "Hostile frog",
+"host": "Hostile",
+"danger": "Medium",
+"loc": "Lakes and ponds, Frog Cave, and Jungle Biome",
+"spawn": "Frogs emerge from ponds after about 10 minutes in a run and also live in the Frog Cave and Jungle Biome. Read more",
+"role": "Strongest frog variant; splits into two Purple Frogs when defeated",
+"i": null
+},
+{
+"n": "Bunny",
+"grp": "Tameable, neutral, and passive animals",
+"type": "Passive animal",
+"host": "Passive",
+"danger": "Low",
+"loc": "Forest, Farm, and Bunny Burrow",
+"spawn": "Common passive animal spawn.",
+"role": "Early food, foot drop, and taming target",
+"i": null
+},
+{
+"n": "Horse",
+"grp": "Tameable, neutral, and passive animals",
+"type": "Passive animal",
+"host": "Passive",
+"danger": "Low",
+"loc": "Appears with Furniture Trader",
+"spawn": "Spawns only with the Furniture Trader wagon.",
+"role": "Furniture Trader wagon animal",
+"i": null
+},
+{
+"n": "Kiwi",
+"grp": "Tameable, neutral, and passive animals",
+"type": "Passive animal",
+"host": "Passive",
+"danger": "Low",
+"loc": "Kiwi Burrow",
+"spawn": "Requires campfire level 6 at the Kiwi Burrow.",
+"role": "Invincible carryable taming target",
+"i": null
+},
+{
+"n": "Turkey",
+"grp": "Tameable, neutral, and passive animals",
+"type": "Passive animal",
+"host": "Passive",
+"danger": "Low",
+"loc": "Autumnal Patch and Thanksgiving event areas",
+"spawn": "Thanksgiving event animal, temporarily gone.",
+"role": "Thanksgiving food animal",
+"i": null
+},
+{
+"n": "Chick",
+"grp": "Tameable, neutral, and passive animals",
+"type": "Passive animal",
+"host": "Passive",
+"danger": "Low",
+"loc": "Easter forest and Easter decoration spawns",
+"spawn": "Easter event animal.",
+"role": "Easter-origin taming target",
+"i": null
+},
+{
+"n": "Mammoth",
+"grp": "Tameable, neutral, and passive animals",
+"type": "Neutral animal",
+"host": "Neutral",
+"danger": "High if provoked",
+"loc": "Snow Biome",
+"spawn": "Spawns in the Snow Biome at level 4 or higher and respawns after a day.",
+"role": "Snow Biome high-HP animal",
+"i": null
+},
+{
+"n": "Mossy Mammoth",
+"grp": "Tameable, neutral, and passive animals",
+"type": "Neutral animal",
+"host": "Neutral",
+"danger": "High if provoked",
+"loc": "Jungle Biome",
+"spawn": "Spawns in the Jungle Biome at level 4 or higher and respawns after a day.",
+"role": "Jungle Biome high-HP animal",
+"i": null
+},
+{
+"n": "Dino Kid",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Rescue NPC",
+"host": "Passive objective",
+"danger": "Guarded objective",
+"loc": "Red Key Locked Cave",
+"spawn": "First missing child. Reveals around campfire level 2, or sometimes 3.",
+"role": "First missing child; Level 5 Campfire and Scrapper wood worker",
+"i": null
+},
+{
+"n": "Kraken Kid",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Rescue NPC",
+"host": "Passive objective",
+"danger": "Guarded objective",
+"loc": "Blue key cave",
+"spawn": "Second missing child. Reveals around campfire level 4, or sometimes 5.",
+"role": "Second missing child",
+"i": null
+},
+{
+"n": "Squid Kid",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Rescue NPC",
+"host": "Passive objective",
+"danger": "Guarded objective",
+"loc": "Yellow key cave",
+"spawn": "Third missing child. Reveals around campfire level 5, or sometimes 6.",
+"role": "Third missing child",
+"i": null
+},
+{
+"n": "Koala Kid",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Rescue NPC",
+"host": "Passive objective",
+"danger": "Guarded objective",
+"loc": "Grey key cave",
+"spawn": "Final missing child. Reveals at campfire level 6 and is guarded by six black-collar bears.",
+"role": "Fourth missing child",
+"i": null
+},
+{
+"n": "Pelt Trader",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Trader NPC",
+"host": "Non-hostile",
+"danger": "-",
+"loc": "Near campfire and Missing Child board",
+"spawn": "First appears on Day 2, then every 3 to 4 days, and leaves at night.",
+"role": "Pelt exchange trader",
+"i": null
+},
+{
+"n": "Furniture Trader",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Trader NPC",
+"host": "Non-hostile",
+"danger": "-",
+"loc": "Map trader visit with wagon",
+"spawn": "May arrive on the map and travels with the Horse.",
+"role": "Furniture and camp utility trader",
+"i": null
+},
+{
+"n": "Fairy",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Helper NPC",
+"host": "Non-hostile",
+"danger": "",
+"loc": "Outside Mushroom House in the Fairy Biome",
+"spawn": "Appears at the Mushroom House with nearby flower garden context.",
+"role": "Flower seed-box trader",
+"i": null
+},
+{
+"n": "Bird Watcher",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Removed helper NPC",
+"host": "Non-hostile",
+"danger": "",
+"loc": "Removed from the game",
+"spawn": "No longer in the game.",
+"role": "Former feather exchange NPC",
+"i": null
+},
+{
+"n": "Tool Trader",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Trader NPC",
+"host": "Non-hostile",
+"danger": "",
+"loc": "Campfire area",
+"spawn": "Appears at Fire level 3.",
+"role": "Tool sales and upgrade trader",
+"i": null
+},
+{
+"n": "Beekeeper",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Trader NPC",
+"host": "Non-hostile",
+"danger": "",
+"loc": "Beekeeper Shop in the Bee Biome",
+"spawn": "Bee MINI Biome event, July 25 to August 1, 2026.",
+"role": "Bee event shop trader",
+"i": null
+},
+{
+"n": "Easter Bunny",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Event NPC",
+"host": "Passive",
+"danger": "",
+"loc": "Easter event area",
+"spawn": "Appears at the Easter event area during the Easter event.",
+"role": "Easter event egg turn-in NPC",
+"i": null
+},
+{
+"n": "Sketchy Salesman",
+"grp": "Traders, helpers, and rescue NPCs",
+"type": "Passive human trader",
+"host": "Passive",
+"danger": "",
+"loc": "Camp perimeter",
+"spawn": "Appears around the Campfire at night during the Offerings update cycle.",
+"role": "Nighttime Fire Offering merchant",
+"i": null
+},
+{
+"n": "Happy The Halloween Guy",
+"grp": "Special, event, and admin-only entities",
+"type": "Event NPC",
+"host": "Non-hostile",
+"danger": "-",
+"loc": "Halloween lobby or carnival",
+"spawn": "Halloween event NPC, temporarily gone.",
+"role": "Halloween shop and quest NPC",
+"i": null
+},
+{
+"n": "Christmas Elves",
+"grp": "Special, event, and admin-only entities",
+"type": "Event NPC group",
+"host": "Passive",
+"danger": "-",
+"loc": "Christmas event map contexts",
+"spawn": "Christmas event NPCs, temporarily gone.",
+"role": "Christmas rescue NPCs",
+"i": null
+},
+{
+"n": "Mega Cultist",
+"grp": "Special, event, and admin-only entities",
+"type": "Admin-only enemy",
+"host": "Hostile",
+"danger": "Critical if spawned",
+"loc": "Admin/update-party contexts",
+"spawn": "Developers spawn it by hand during update parties.",
+"role": "Developer-spawned update-party cultist",
+"i": null
+},
+{
+"n": "Evil Bunny",
+"grp": "Special, event, and admin-only entities",
+"type": "Event monster",
+"host": "Hostile",
+"danger": "High",
+"loc": "Forest and Easter Bunny's Egg House, at campfire level 6",
+"spawn": "Spawns after it steals the egg in Easter content.",
+"role": "Easter event monster",
+"i": null
+}
+],
+"taming": [
+{
+"n": "Bunny",
+"flute": "Old Taming Flute",
+"stages": "1",
+"food": "Carrot x1",
+"role": "Starter companion",
+"loc": "The Forest, Farm, Bunny Burrow",
+"i": null
+},
+{
+"n": "Kiwi",
+"flute": "Old Taming Flute",
+"stages": "1",
+"food": "Berry x1",
+"role": "Rare Old Flute target",
+"loc": "Kiwi Burrow near Campfire Level 6 areas",
+"i": null
+},
+{
+"n": "Green Frog",
+"flute": "Old Taming Flute",
+"stages": "2",
+"food": "Mackerel x2",
+"role": "Pond-event companion",
+"loc": "Ponds and Frog Cave",
+"i": null
+},
+{
+"n": "Scorpion",
+"flute": "Old Taming Flute",
+"stages": "2",
+"food": "Steak x2, Morsel x2",
+"role": "Volcanic Old Flute companion",
+"loc": "Scorpion Nest, Scorpion Pit",
+"i": null
+},
+{
+"n": "Wolf",
+"flute": "Old Taming Flute",
+"stages": "3",
+"food": "Steak x3, Morsel x3",
+"role": "Early combat companion",
+"loc": "The Forest, night biomes, Locked Cave #1, Large Cabin",
+"i": null
+},
+{
+"n": "Boar",
+"flute": "Old Taming Flute",
+"stages": "2",
+"food": null,
+"role": "Jungle Old Flute companion",
+"loc": "The Jungle",
+"i": null
+},
+{
+"n": "Arctic Fox",
+"flute": "Good Taming Flute",
+"stages": "3",
+"food": "Steak x3, Chili x3",
+"role": "Snow Biome mid-tier companion",
+"loc": "Snow Biome",
+"i": null
+},
+{
+"n": "Alpha Wolf",
+"flute": "Good Taming Flute",
+"stages": "4",
+"food": "Steak x4, Mackerel x4, Salmon x4",
+"role": "Mid-tier combat companion",
+"loc": "The Forest, night biomes, Locked Cave #2, Cultist Hunter Camp",
+"i": null
+},
+{
+"n": "Bear",
+"flute": "Strong Taming Flute",
+"stages": "5",
+"food": "Steak x5, Pumpkin x5, Salmon x5",
+"role": "Strong Flute tank/combat companion",
+"loc": "The Forest level 5-6, Cultist Hunter Camp, Locked Caves",
+"i": null
+},
+{
+"n": "Polar Bear",
+"flute": "Strong Taming Flute",
+"stages": "5",
+"food": "Rib x5, Stew x5, Swordfish x5",
+"role": "Snow Biome heavy combat companion",
+"loc": "Snow Biome, Polar Bear Cave",
+"i": null
+},
+{
+"n": "Mammoth",
+"flute": "Strong Taming Flute",
+"stages": "5",
+"food": "Pumpkin x10, Cake x5",
+"role": "High-HP neutral companion",
+"loc": "Snow Biome",
+"i": null
+},
+{
+"n": "Hellephant",
+"flute": "Strong Taming Flute",
+"stages": "5",
+"food": "Pumpkin x10, Cake x5",
+"role": "Volcanic high-HP companion",
+"loc": "Volcanic Biome, Hellephant Ritual Circle",
+"i": null
+},
+{
+"n": "Mossy Mammoth",
+"flute": "Strong Taming Flute",
+"stages": "5",
+"food": null,
+"role": "Jungle high-HP companion",
+"loc": "Jungle Biome",
+"i": null
+}
+],
+"locations": [
+{
+"n": "Medium Cabin",
+"type": "Cabin",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "Fuel, scrap, special loot, Mossy Coins, and a chest.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Large Cabin",
+"type": "Cabin",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "Fuel, scrap, special loot, Mossy Coins, a chest, chairs and natural logs.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Fishing Cabin",
+"type": "Cabin",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "1 item and 1 chest.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Warm Clothing Cabin",
+"type": "Cabin",
+"biome": "Snow Biome",
+"grp": "Snow Biome locations",
+"loot": "Warm clothing items that slow the freeze meter's drain.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Medium Snow Cabin",
+"type": "Cabin",
+"biome": "Snow Biome",
+"grp": "Snow Biome locations",
+"loot": "-",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Large Snow Cabin",
+"type": "Cabin",
+"biome": "Snow Biome",
+"grp": "Snow Biome locations",
+"loot": "-",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Ice Fishing Hut",
+"type": "Cabin",
+"biome": "Snow Biome",
+"grp": "Snow Biome locations",
+"loot": "Fishing route hut in the Snow Biome.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Silver Scrap Hut",
+"type": "Cabin",
+"biome": "Volcanic Biome",
+"grp": "Volcanic Biome locations",
+"loot": "-",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Red Scrap Hut",
+"type": "Cabin",
+"biome": "Volcanic Biome",
+"grp": "Volcanic Biome locations",
+"loot": "-",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Dock Cabin",
+"type": "Cabin",
+"biome": "Forest",
+"grp": "Forest structures",
+"loot": "Fuel Canister; Coal; Broken Fan (Junk item/Scrap); Bolt (Junk item/Scrap); Sheet Metal (Junk item/Scrap); Old Radio (Junk item/Scrap); Broken Microwave (Junk item/Scrap); Revolver Ammo Read more",
+"st": "Removed from the game.",
+"i": null
+},
+{
+"n": "Wooden Shed",
+"type": "Shed",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "2 items. No chest.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Small Shed",
+"type": "Shed",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "1 item. No chest.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Armory",
+"type": "Shed",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "6 items. No chest.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Ice Shed",
+"type": "Shed",
+"biome": "Snow Biome",
+"grp": "Snow Biome locations",
+"loot": "Scrap or Fuel. Contains 1 item.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Watchtower",
+"type": "Tower",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "Fuel, scrap, special loot, Old Flashlights, Mossy Coins, and chests or flashlights that depend on the tower variant. Read more",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Water Tower",
+"type": "Tower",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "5 items and 0 to 1 chest.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Bell Tower",
+"type": "Tower",
+"biome": "Snow Biome",
+"grp": "Snow Biome locations",
+"loot": "A bell at the top. Ringing it slows the Snow Biome freeze meter, and cultists can appear on the climb. Read more",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Cultist Tower",
+"type": "Tower",
+"biome": "Volcanic Biome",
+"grp": "Volcanic Biome locations",
+"loot": "1 chest, a blue-spiked chest at the top.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "New Stone Tower",
+"type": "Tower",
+"biome": "Forest",
+"grp": "Forest structures",
+"loot": "Chest; Loose Supplies",
+"st": "-",
+"i": null
+},
+{
+"n": "Abandoned Animal Shelter",
+"type": "Facility",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Bank",
+"type": "Facility",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Barn",
+"type": "Facility",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Basketball Court",
+"type": "Facility",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Clinic",
+"type": "Facility",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Mineshaft",
+"type": "Facility",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Food Warehouse",
+"type": "Facility",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Playground",
+"type": "Facility",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Restroom",
+"type": "Facility",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Ice Laboratory",
+"type": "Facility",
+"biome": "Snow Biome",
+"grp": "Snow Biome locations",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Snow Mausoleum",
+"type": "Facility",
+"biome": "Snow Biome",
+"grp": "Snow Biome locations",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Campfire",
+"type": "Facility",
+"biome": "Camp",
+"grp": "Camp",
+"loot": "",
+"st": "-",
+"i": null
+},
+{
+"n": "Daily Quest",
+"type": "Facility",
+"biome": "Lobby",
+"grp": "Lobby",
+"loot": "Diamonds; Random Fire",
+"st": "-",
+"i": null
+},
+{
+"n": "Warm Clothing shop",
+"type": "Facility",
+"biome": "Snow Biome",
+"grp": "Snow locations",
+"loot": "Earmuffs; Beanie; Arctic Fox Hat; Polar Bear Hat; Mammoth Helmet",
+"st": "Added during the 2025 Snow Biome Event.",
+"i": null
+},
+{
+"n": "Abandoned Camp",
+"type": "Area",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Abandoned Pillars",
+"type": "Area",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Farm",
+"type": "Area",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Plane Wreckage",
+"type": "Area",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Treehouse",
+"type": "Area",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Wind Chime Tree",
+"type": "Area",
+"biome": "The Forest",
+"grp": "Forest structures",
+"loot": "",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Igloo",
+"type": "Area",
+"biome": "Snow Biome",
+"grp": "Snow Biome locations",
+"loot": "-",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Cultist King Statue",
+"type": "Area",
+"biome": "Volcanic Biome",
+"grp": "Volcanic Biome locations",
+"loot": "1 Blue Spiked Chest.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Hellephant Ritual Circle",
+"type": "Area",
+"biome": "Volcanic Biome",
+"grp": "Volcanic Biome locations",
+"loot": "Blue-spiked chest.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Lava-Isolated Chest",
+"type": "Area",
+"biome": "Volcanic Biome",
+"grp": "Volcanic Biome locations",
+"loot": "1 Normal Spiked Chest.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Lava Fall",
+"type": "Area",
+"biome": "Volcanic Biome",
+"grp": "Volcanic Biome locations",
+"loot": "1 Blue Spiked Chest.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Scorpion Pit",
+"type": "Area",
+"biome": "Volcanic Biome",
+"grp": "Volcanic Biome locations",
+"loot": "1 Blue-spiked chest and 3 resources.",
+"st": "Current location",
+"i": null
+},
+{
+"n": "Autumn Zones",
+"type": "Area",
+"biome": "Autumnal Patch",
+"grp": "Autumnal locations",
+"loot": "Sweet Potato; Festive Decor; Turkey Leg; Stuffing",
+"st": "Added in the Thanksgiving Challenge update on November 29, 2025.",
+"i": null
+},
+{
+"n": "Fairy Biome",
+"type": "Area",
+"biome": "Fairy Biome",
+"grp": "Special or gated locations",
+"loot": "Acorn; Blue Chest",
+"st": "-",
+"i": null
+},
+{
+"n": "Fairy Ring",
+"type": "Area",
+"biome": "Forest",
+"grp": "Forest structures",
+"loot": "Scrap; Fuel; Healing Items; Revolver Ammo; Rifle Ammo; Leather Armor; Iron Armor; Mossy Coins",
+"st": "-",
+"i": null
+},
+{
+"n": "Jungle Biome",
+"type": "Area",
+"biome": "Jungle Biome",
+"grp": "Jungle locations",
+"loot": "-",
+"st": "-",
+"i": null
+},
+{
+"n": "Lantern Zone",
+"type": "Area",
+"biome": "The Hollow",
+"grp": "The Hollow challenge",
+"loot": "-",
+"st": "Seasonal Hollow challenge; the 2026 event ended October 31, 2026.",
+"i": null
+},
+{
+"n": "North Pole Biome",
+"type": "Area",
+"biome": "North Pole Biome",
+"grp": "Snow locations",
+"loot": "Christmas Light; Mossy Coin; Candy Cane; Fixed Gift Box; Christmas Present Box",
+"st": "Removed from the game.",
+"i": null
+},
+{
+"n": "Rifts",
+"type": "Area",
+"biome": "Hard Mode",
+"grp": "Hard Mode locations",
+"loot": "-",
+"st": "Hard Mode only; activate it at the Research Outpost.",
+"i": null
+},
+{
+"n": "Snow Biome",
+"type": "Area",
+"biome": "Snow Biome",
+"grp": "Snow locations",
+"loot": "Ice Sword; Frozen Shuriken; Snowball; Ice Bow (A later Owl's Nest feather reward.); Boost Pad Recipe Tablet; Cold Chest Not Guaranteed; Ice Chest Not Guaranteed Read more",
+"st": "-",
+"i": null
+},
+{
+"n": "Tar Pits",
+"type": "Area",
+"biome": "Jungle Biome",
+"grp": "Jungle locations",
+"loot": "Jungle Chest",
+"st": "-",
+"i": null
+},
+{
+"n": "Void",
+"type": "Area",
+"biome": "The Hollow",
+"grp": "The Hollow challenge",
+"loot": "Red Flower; Lantern Zone (Lit areas offer safety between flower pickups.)",
+"st": "Seasonal Hollow challenge; the 2026 event ended October 31, 2026.",
+"i": null
+},
+{
+"n": "Volcanic Biome",
+"type": "Area",
+"biome": "Volcanic Biome",
+"grp": "Volcanic locations",
+"loot": "Lion Fish; Lava Eel; Red Spiked Chest; Normal Spiked Chest; Blue Spiked Chest",
+"st": "-",
+"i": null
+}
+],
+"chests": [
+{
+"n": "Common Chest",
+"grp": "Classic Chests",
+"rar": "Common",
+"where": "Towers Houses Campsites First child cave",
+"cond": "Appears in map areas opened by Campfire level 2.",
+"loot": "Good Axe Good Sack Old Flashlight Old Rod Revolver Spear Bandage Flower Seeds Firefly Seeds Fuel Canister Diamond",
+"req": "",
+"i": null
+},
+{
+"n": "Good Chest",
+"grp": "Classic Chests",
+"rar": "Common",
+"where": "Second child cave Ritual sites Plane crashes Playgrounds",
+"cond": "Appears from Campfire levels 2 and 3 and becomes more common farther from camp.",
+"loot": "Spear Leather Body Revolver Good Axe Good Sack Old Rod Berry Seeds Fuel Canister Diamond",
+"req": "",
+"i": null
+},
+{
+"n": "Iron Chest",
+"grp": "Classic Chests",
+"rar": "Common",
+"where": "Deeper map structures",
+"cond": "Appears mainly in deeper areas opened by Campfire levels 3 and 4.",
+"loot": "Revolver Rifle Leather Body Strong Flashlight Spear Good Sack Fuel Canister Flower Seeds Spikes Diamond",
+"req": "",
+"i": null
+},
+{
+"n": "Legendary Chest",
+"grp": "Classic Chests",
+"rar": "Uncommon",
+"where": "Deeper map structures Cultist bases Labs",
+"cond": "Can appear in normal chest locations and becomes more common in areas opened by Campfire level 5.",
+"loot": "Iron Body Flower Seeds Chili Seeds Berry Seeds Strong Axe Giant Sack Oil Barrel Medkit Bear Trap Diamond",
+"req": "-",
+"i": null
+},
+{
+"n": "Gold Chest",
+"grp": "Classic Chests",
+"rar": "Rare",
+"where": "Map edges Deep points of interest",
+"cond": "Appears most often in the deepest map areas reached with a maxed Campfire, with rare spawns closer to camp. Read more",
+"loot": "Iron Body Strong Axe Giant Sack Strong Flashlight Medkit Barbed Wire Oil Barrel Morningstar Cultist Gem Gem of the Forest Fragment Diamond",
+"req": "-",
+"i": null
+},
+{
+"n": "Ruby Chest",
+"grp": "Classic Chests",
+"rar": "Very Rare",
+"where": "Normal chest spawn locations Cultist Stronghold",
+"cond": "Can appear very rarely at normal chest locations and is guaranteed after clearing the Cultist Stronghold. Read more",
+"loot": "Tactical Shotgun Kunai Chainsaw Thorn Body Riot Shield Gem of the Forest Fragment",
+"req": "Clear the Cultist Stronghold for a guaranteed chest.",
+"i": null
+},
+{
+"n": "Diamond Chest",
+"grp": "Classic Chests",
+"rar": "",
+"where": "Cultist Stronghold",
+"cond": "Appears after the enemies in the Cultist Stronghold are cleared.",
+"loot": "Diamonds",
+"req": "Clear the Cultist Stronghold.",
+"i": null
+},
+{
+"n": "Alien Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "Mothership",
+"cond": "Appears at the end of the Mothership route when the Alien encounter is available in a run.",
+"loot": "Ray Gun Laser Cannon Alien Armor Laser Sword",
+"req": "Find a crashed UFO with a Mothership portal, then clear the enemies inside.",
+"i": null
+},
+{
+"n": "Ice Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "Polar Bear Caves Ice Temple",
+"cond": "Appears in specific points of interest when the Snow Biome is present.",
+"loot": "Ice Sword Ice Axe Frozen Shuriken Fuel Canister Diamond",
+"req": "Break the ice around the chest with an axe before opening it.",
+"i": null
+},
+{
+"n": "Cold Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "Snow Biome structures",
+"cond": "Appears in structures across the Snow Biome.",
+"loot": "Ice Axe Leather Body Snowball Fuel Canister Diamond",
+"req": "Break the ice around the chest before opening it.",
+"i": null
+},
+{
+"n": "Hot Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "Volcanic Biome structures Towers Pits Lava pools",
+"cond": "Appears around the Volcanic Biome when that biome is present.",
+"loot": "Wildfire Crossbow Lava Mine Sacrifice Totem Leather Body Revolver",
+"req": "-",
+"i": null
+},
+{
+"n": "Infernal Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "Volcanic Church roof The Furnace",
+"cond": "Appears at fixed Volcanic Biome route stops.",
+"loot": "Infernal Sword Infernal Crossbow Infernal Sack",
+"req": "Reach the church roof by parkour or search The Furnace.",
+"i": null
+},
+{
+"n": "Vine Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "Jungle temples Underground crystal-skull areas",
+"cond": "Appears in trap-filled temples when the Jungle Biome is present.",
+"loot": "Blowpipe Crossbow Poison Spear Good Axe Good Sack Strong Flashlight Medkit",
+"req": "Navigate the temple traps and underground routes.",
+"i": null
+},
+{
+"n": "Jungle Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "Mother Temple basement",
+"cond": "Appears below the Mother Temple when the Jungle Biome route is present.",
+"loot": "Poison Claws Poison Armor",
+"req": "Collect four crystal skulls to open the Mother Temple basement.",
+"i": null
+},
+{
+"n": "Frog Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "Frog Cave",
+"cond": "Appears through the Frog Cave route when the Frog encounter is available.",
+"loot": "Poison Armor Poison Spear Blowdart Frog Boots",
+"req": "Fish up eight Frog Keys to enter, then clear the cave's enemy waves.",
+"i": null
+},
+{
+"n": "Obsidiron Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "Player base",
+"cond": "Must be crafted during the Meteor route instead of found on the map.",
+"loot": "Obsidiron Hammer Obsidiron Body",
+"req": "Craft its blueprint at the Meteor Tool Workshop with 10 Meteor Shards, 5 Gold Shards, and 3 Obsidiron Ingots, then place it at base. Read more",
+"i": null
+},
+{
+"n": "Spooky Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "Hedge Maze dead ends",
+"cond": "Appears in the Hedge Maze when the Carnival route is available.",
+"loot": "Candy Apple Candy Corn Cotton Candy Pumpkin Pie Potion Candies",
+"req": "Win three Carnival minigames and use the tickets to enter the Hedge Maze.",
+"i": null
+},
+{
+"n": "Vampire Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "End of the Hedge Maze",
+"cond": "Appears at the end of the Hedge Maze when the Carnival route is available.",
+"loot": "Scythe Vampire Cloak Bouncing Blade",
+"req": "Enter the Hedge Maze and reach its end.",
+"i": null
+},
+{
+"n": "Corrupted Chest",
+"grp": "Conditional Chests",
+"rar": "",
+"where": "-",
+"cond": "Appears after Hard Mode is activated.",
+"loot": "Corrupted Axe Corrupted Thrown Axe Corrupted Revolver Corrupted Shotgun Corrupted Armour",
+"req": "Activate Hard Mode and follow its corruption route.",
+"i": null
+}
+],
+"blessings": [
+{
+"n": "Blessing of the Ram I",
+"statue": "Ram",
+"tier": "I",
+"aff": "Lightning",
+"eff": "Reduces how often lightning occurs."
+},
+{
+"n": "Blessing of the Ram II",
+"statue": "Ram",
+"tier": "II",
+"aff": "Lightning",
+"eff": "Reduces lightning occurrence further than Ram I."
+},
+{
+"n": "Blessing of the Owl I",
+"statue": "Owl",
+"tier": "I",
+"aff": "Rain",
+"eff": "Reduces the chance of rain."
+},
+{
+"n": "Blessing of the Owl II",
+"statue": "Owl",
+"tier": "II",
+"aff": "Rain",
+"eff": "Reduces rain frequency further than Owl I."
+},
+{
+"n": "Blessing of the Deer I",
+"statue": "Deer",
+"tier": "I",
+"aff": "Day and night length",
+"eff": "Extends daytime and shortens nighttime."
+},
+{
+"n": "Blessing of the Deer II",
+"statue": "Deer",
+"tier": "II",
+"aff": "Day and night length",
+"eff": "Extends daytime and shortens nighttime further than Deer I."
+},
+{
+"n": "Blessing of the Bat I",
+"statue": "Bat",
+"tier": "I",
+"aff": "Hunger drain",
+"eff": "Slows the rate at which hunger drains."
+},
+{
+"n": "Blessing of the Bat II",
+"statue": "Bat",
+"tier": "II",
+"aff": "Hunger drain",
+"eff": "Slows hunger drain further than Bat I."
+}
+],
+"tools": [
+{
+"n": "Old Sack",
+"cat": "Storage and sacks",
+"stat": "5 item capacity 7 with Scavenger or Explorer sack bonus.",
+"src": "Starting item.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Good Sack",
+"cat": "Storage and sacks",
+"stat": "15 item capacity 17 with Scavenger or Explorer sack bonus.",
+"src": "Common Chests, Good Chests, Iron Chests, or Pelt Trader first trade.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Infernal Sack",
+"cat": "Storage and sacks",
+"stat": "20 item capacity 22 with Scavenger or Explorer sack bonus.",
+"src": "Infernal Chests in the Volcanic Biome or Cultist King drop chance.",
+"avail": "Normal run; biome or boss gated",
+"i": null
+},
+{
+"n": "Giant Sack",
+"cat": "Storage and sacks",
+"stat": "25 item capacity 27 with Scavenger or Explorer sack bonus.",
+"src": "Legendary Chests, Gold Chests, or Pelt Trader third trade.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Old Axe",
+"cat": "Axes and chopping",
+"stat": "13 hits to chop a normal tree 7 hits after Axe Trim Kit.",
+"src": "Starting item, except when Lumberjack replaces it with Good Axe.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Good Axe",
+"cat": "Axes and chopping",
+"stat": "5 hits to chop a normal tree about 5-7 hits for Ice Chest ice 4 tree hits after Axe Trim Kit.",
+"src": "Pelt Trader first trade, Common Chests, Good Chests, or Lumberjack class.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Ice Axe",
+"cat": "Axes and chopping",
+"stat": "5 hits to chop a normal tree about 5 hits for Ice Chest ice cannot use Axe Trim Kit.",
+"src": "Cold Chests or Ice Chests in the Snow Biome.",
+"avail": "Normal run; biome gated",
+"i": null
+},
+{
+"n": "Strong Axe",
+"cat": "Axes and chopping",
+"stat": "1 hit for a normal tree 35 hits for a big tree 3 hits for Ice Chest ice 33 big-tree hits after Axe Trim Kit.",
+"src": "Pelt Trader fourth trade, Legendary Chests, or Gold Chests.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Chainsaw",
+"cat": "Axes and chopping",
+"stat": "2 ticks for a normal tree 38 ticks for a big tree 35 big-tree ticks after Axe Trim Kit.",
+"src": "Ruby Chests or Tool Workshop.",
+"avail": "Normal run; workshop or late chest gated",
+"i": null
+},
+{
+"n": "Woodsman's Axe",
+"cat": "Axes and chopping",
+"stat": "-",
+"src": "Woodsman class starting tool.",
+"avail": "Class-only",
+"i": null
+},
+{
+"n": "Old Rod",
+"cat": "Fishing rods",
+"stat": "Level 1 fishing rod.",
+"src": "Fishing Cabin or Fishing Hut, Tool Trader, chests, or Fisherman class.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Good Rod",
+"cat": "Fishing rods",
+"stat": "Level 2 fishing rod.",
+"src": "Upgrade an Old Rod after filling rod XP.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Strong Rod",
+"cat": "Fishing rods",
+"stat": "Level 3 fishing rod maximum rod level listed.",
+"src": "Upgrade a Good Rod after filling rod XP.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Old Taming Flute",
+"cat": "Taming flutes",
+"stat": "Can tame animals listed with 1-3 hearts or faces.",
+"src": "Abandoned Animal Shelter or Domestication Cabin, Tool Trader, Zookeeper class, and the Pelt Trader second trade. Read more",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Good Taming Flute",
+"cat": "Taming flutes",
+"stat": "Can tame animals listed with 3-4 hearts or faces.",
+"src": "Upgrade an Old Taming Flute at the Tool Trader workshop.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Strong Taming Flute",
+"cat": "Taming flutes",
+"stat": "Can tame animals listed with 5 hearts or faces increases pet capacity by 1 except for Zookeeper, Beastmaster, and Necromancer.",
+"src": "Upgrade a Good Taming Flute.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Old Flashlight",
+"cat": "Flashlights and light",
+"stat": "Old Flashlight max charge is listed as 50%.",
+"src": "Chests, Pelt Trader first trade, or Watch Tower.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Strong Flashlight",
+"cat": "Flashlights and light",
+"stat": "Strong Flashlight max charge is listed as 100%.",
+"src": "Iron Chests, Legendary Chests, Gold Chests, or Pelt Trader third trade.",
+"avail": "Normal run",
+"i": null
+},
+{
+"n": "Hammer",
+"cat": "Base utility",
+"stat": "Can move Teleporters in your base and disable seats on furniture.",
+"src": "Tool Workshop, Decorator class, Blacksmith class, or Engineer class.",
+"avail": "Normal run; class or workshop source",
+"i": null
+},
+{
+"n": "Paint Brush",
+"cat": "Base utility",
+"stat": "32 colors listed most furniture cannot be painted except beanbags, cushions, and cloth frame.",
+"src": "Decorator class, side of the Horse carriage, and the Decorator gamepass.",
+"avail": "Normal run; cosmetic tool",
+"i": null
+},
+{
+"n": "Map",
+"cat": "Navigation and run control",
+"stat": "Craftable max 1.",
+"src": "Crafting Bench Tier 1.",
+"avail": "Normal run; craftable",
+"i": null
+},
+{
+"n": "Sun Dial",
+"cat": "Navigation and run control",
+"stat": "Timer appears in the top-right screen area after crafting.",
+"src": "Crafting Bench Tier 2.",
+"avail": "Normal run; craftable",
+"i": null
+},
+{
+"n": "Compass",
+"cat": "Navigation and run control",
+"stat": "Top-right screen utility after crafting.",
+"src": "Crafting Bench Tier 2.",
+"avail": "Normal run; craftable",
+"i": null
+},
+{
+"n": "Radar",
+"cat": "Navigation and run control",
+"stat": "Uses Scrap to detect key locations.",
+"src": "Crafting Bench Tier 3.",
+"avail": "Normal run; craftable",
+"i": null
+},
+{
+"n": "Lightning Rod",
+"cat": "Navigation and run control",
+"stat": "Can be placed more than once, though one is usually enough.",
+"src": "Crafting Bench Tier 3.",
+"avail": "Normal run; craftable",
+"i": null
+},
+{
+"n": "Teleporter",
+"cat": "Navigation and run control",
+"stat": "Requires two or more Teleporters to work can be placed more than once.",
+"src": "Crafting Bench Tier 4.",
+"avail": "Normal run; craftable",
+"i": null
+},
+{
+"n": "Respawn Capsule",
+"cat": "Navigation and run control",
+"stat": "Must charge before the respawn effect triggers.",
+"src": "Crafting Bench Tier 5.",
+"avail": "Normal run; late craftable",
+"i": null
+},
+{
+"n": "Temporal Accelerometer",
+"cat": "Navigation and run control",
+"stat": "Night-skip device a strong pick for speedruns.",
+"src": "Crafting Bench Tier 5.",
+"avail": "Normal run; late craftable",
+"i": null
+},
+{
+"n": "Corrupted Axe",
+"cat": "Hard Mode utility",
+"stat": "Equivalent to Strong Axe tree-chopping speed explodes when its corruption meter reaches 100%.",
+"src": "Corrupted Chests during Hard Mode.",
+"avail": "Hard Mode only",
+"i": null
+},
+{
+"n": "Admin Sack",
+"cat": "Admin and update-party tools",
+"stat": "99,999 item capacity, or 100,001 with Scavenger.",
+"src": "Update Party/admin-spawned item.",
+"avail": "Admin/update-party only",
+"i": null
+},
+{
+"n": "Admin Axe",
+"cat": "Admin and update-party tools",
+"stat": "Doesn't instantly kill Mega Cultists, Evil Bunnies or Evil Carrots.",
+"src": "Update Party/admin-spawned item.",
+"avail": "Admin/update-party only",
+"i": null
+},
+{
+"n": "Admin Flashlight",
+"cat": "Admin and update-party tools",
+"stat": "Infinite duration.",
+"src": "Update Party/admin-spawned item.",
+"avail": "Admin/update-party only",
+"i": null
+},
+{
+"n": "Admin Taming Flute",
+"cat": "Admin and update-party tools",
+"stat": "Can tame a maximum of 200 animals instantly.",
+"src": "Update Party/admin-spawned item.",
+"avail": "Admin/update-party only",
+"i": null
+}
+],
+"armor": [
+{
+"n": "Leather Body",
+"cat": "Body Armor",
+"eff": "Reduces incoming damage.",
+"spec": "-",
+"src": "Chests Brawler class",
+"warm": "",
+"i": null
+},
+{
+"n": "Poison Armor",
+"cat": "Body Armor",
+"eff": "Reduces incoming damage.",
+"spec": "Poisons enemies that attack the wearer.",
+"src": "Frog Chest Fishing in the Frog Pond Poison Master class",
+"warm": "",
+"i": null
+},
+{
+"n": "Iron Body",
+"cat": "Body Armor",
+"eff": "Reduces incoming damage.",
+"spec": "-",
+"src": "Legendary Chests Gold Chests Pelt Trader fourth trade",
+"warm": "",
+"i": null
+},
+{
+"n": "Thorn Body",
+"cat": "Body Armor",
+"eff": "Reduces incoming damage.",
+"spec": "Damages enemies that make contact with the wearer.",
+"src": "Ruby Chests Tool Workshop",
+"warm": "",
+"i": null
+},
+{
+"n": "Alien Armor",
+"cat": "Body Armor",
+"eff": "Reduces incoming damage.",
+"spec": "Restores Alien Tech Energy when the wearer is hit by a melee attack.",
+"src": "Broken UFOs Mothership UFOs Cyborg class",
+"warm": "",
+"i": null
+},
+{
+"n": "Obsidiron Body",
+"cat": "Body Armor",
+"eff": "Reduces incoming damage.",
+"spec": "Taking damage fills an explosion meter; a full meter creates an explosion around the wearer.",
+"src": "Obsidiron Chests",
+"warm": "",
+"i": null
+},
+{
+"n": "Vampire Cloak",
+"cat": "Body Armor",
+"eff": "Reduces damage from entities.",
+"spec": "Fills a meter at night and heals the wearer when the meter is full.",
+"src": "Vampire class starter gear Helping Happy rescue reward Three-ticket central reward booth in the Halloween Hedge Maze",
+"warm": "",
+"i": null
+},
+{
+"n": "Corrupted Armour",
+"cat": "Body Armor",
+"eff": "Provides wearable protection in Hard Mode.",
+"spec": "Adds a corruption-management tradeoff while improving survivability.",
+"src": "Corrupted Chests",
+"warm": "",
+"i": null
+},
+{
+"n": "Earmuffs",
+"cat": "Warm Clothing",
+"eff": "Slows freeze-meter loss.",
+"spec": "",
+"src": "Warm Clothing Shop",
+"warm": "+1",
+"i": null
+},
+{
+"n": "Beanie",
+"cat": "Warm Clothing",
+"eff": "Slows freeze-meter loss.",
+"spec": "",
+"src": "Warm Clothing Shop",
+"warm": "+2",
+"i": null
+},
+{
+"n": "Arctic Fox Hat",
+"cat": "Warm Clothing",
+"eff": "Slows freeze-meter loss.",
+"spec": "",
+"src": "Warm Clothing Shop",
+"warm": "+4",
+"i": null
+},
+{
+"n": "Polar Bear Hat",
+"cat": "Warm Clothing",
+"eff": "Slows freeze-meter loss.",
+"spec": "",
+"src": "Warm Clothing Shop",
+"warm": "+6",
+"i": null
+},
+{
+"n": "Mammoth Helmet",
+"cat": "Warm Clothing",
+"eff": "Slows freeze-meter loss.",
+"spec": "",
+"src": "Tool Workshop",
+"warm": "-",
+"i": null
+},
+{
+"n": "Frog Boots",
+"cat": "Boots",
+"eff": "Boosts jump power.",
+"spec": "-",
+"src": "Frog Chest Fishing in the Frog Pond Trick-or-Treating",
+"warm": "",
+"i": null
+},
+{
+"n": "Obsidiron Boots",
+"cat": "Boots",
+"eff": "Increases sprint speed.",
+"spec": "Taking damage fills an explosion meter; a full meter creates an explosion around the wearer.",
+"src": "Meteor Anvil",
+"warm": "",
+"i": null
+},
+{
+"n": "Vampire Boots",
+"cat": "Boots",
+"eff": "Increases movement speed at night.",
+"spec": "Melee hits fill a lifesteal meter; when full, it restores health.",
+"src": "Halloween Hedge Maze chests",
+"warm": "",
+"i": null
+},
+{
+"n": "Infernal Helmet",
+"cat": "Other Wearables",
+"eff": "Reduces incoming damage.",
+"spec": "Grants immunity to burning.",
+"src": "Tool Workshop",
+"warm": "",
+"i": null
+},
+{
+"n": "Boar Helmet",
+"cat": "Other Wearables",
+"eff": "-",
+"spec": "Grants immunity to poison damage.",
+"src": "Tool Workshop Elemental class (Jungle runs)",
+"warm": "",
+"i": null
+}
+],
+"materials": [
+{
+"n": "Log",
+"grp": "Fuel and camp resources",
+"type": "Fuel resource",
+"src": "Throughout the map, trees, and Large Cabin",
+"use": "Fuel the Campfire or grind into 1 Wood",
+"i": null
+},
+{
+"n": "Chair",
+"grp": "Fuel and camp resources",
+"type": "Fuel resource",
+"src": "Medium Cabin and Large Cabin",
+"use": "Fuel the Campfire or grind into 5 Wood",
+"i": null
+},
+{
+"n": "Biofuel",
+"grp": "Fuel and camp resources",
+"type": "Fuel resource",
+"src": "Biofuel Processor",
+"use": "Fuel the Campfire",
+"i": null
+},
+{
+"n": "Coal",
+"grp": "Fuel and camp resources",
+"type": "Fuel resource",
+"src": "Structures",
+"use": "Fuel the Campfire",
+"i": null
+},
+{
+"n": "Purple Fur Tuft",
+"grp": "Fuel and camp resources",
+"type": "Quest fuel resource",
+"src": "Bat Cave and Grove",
+"use": "Give to The Deer during the hurt-deer route; unused tufts can fuel the Campfire after the Bat Cave unlock Read more",
+"i": null
+},
+{
+"n": "Fuel Canister",
+"grp": "Fuel and camp resources",
+"type": "Fuel resource",
+"src": "Throughout the map, Chests, and Structures",
+"use": "Fuel the Campfire and Flamethrower",
+"i": null
+},
+{
+"n": "Oil Barrel",
+"grp": "Fuel and camp resources",
+"type": "Fuel resource",
+"src": "Throughout the map, Legendary Chests, Gold Chests, Structures, and Oil Drill",
+"use": "Fuel the Campfire and Flamethrower",
+"i": null
+},
+{
+"n": "Cultist Corpse",
+"grp": "Fuel and camp resources",
+"type": "Corpse fuel",
+"src": "Killing Cultists",
+"use": "Fuel the Campfire or sacrifice to the Volcano for 1 charge",
+"i": null
+},
+{
+"n": "Crossbow Cultist Corpse",
+"grp": "Fuel and camp resources",
+"type": "Corpse fuel",
+"src": "Killing Crossbow Cultists",
+"use": "Fuel the Campfire or sacrifice to the Volcano for 1 charge",
+"i": null
+},
+{
+"n": "Juggernaut Cultist Corpse",
+"grp": "Fuel and camp resources",
+"type": "Corpse fuel",
+"src": "Killing Juggernaut Cultists",
+"use": "Fuel the Campfire or sacrifice to the Volcano for 1 charge",
+"i": null
+},
+{
+"n": "Cultist King Corpse",
+"grp": "Fuel and camp resources",
+"type": "Boss corpse fuel",
+"src": "Killing Cultist King",
+"use": "Fuel the Campfire or sacrifice to the Volcano for 2 charges",
+"i": null
+},
+{
+"n": "Alien Corpse",
+"grp": "Fuel and camp resources",
+"type": "Corpse fuel",
+"src": "Killing Aliens",
+"use": "Fuel the Campfire or sacrifice to the Volcano",
+"i": null
+},
+{
+"n": "Elite Alien Corpse",
+"grp": "Fuel and camp resources",
+"type": "Corpse fuel",
+"src": "Killing Elite Aliens",
+"use": "Fuel the Campfire or sacrifice to the Volcano",
+"i": null
+},
+{
+"n": "Wolf Corpse",
+"grp": "Fuel and camp resources",
+"type": "Corpse fuel",
+"src": "Structures",
+"use": "Fuel the Campfire or sacrifice to the Volcano",
+"i": null
+},
+{
+"n": "Alpha Wolf Corpse",
+"grp": "Fuel and camp resources",
+"type": "Corpse fuel",
+"src": "Structures",
+"use": "Fuel the Campfire or sacrifice to the Volcano",
+"i": null
+},
+{
+"n": "Bear Corpse",
+"grp": "Fuel and camp resources",
+"type": "Corpse fuel",
+"src": "Structures",
+"use": "Fuel the Campfire",
+"i": null
+},
+{
+"n": "Bolt",
+"grp": "Scrap sources",
+"type": "Scrap item",
+"src": "Throughout the map, Structures, and Fishing",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "Sheet Metal",
+"grp": "Scrap sources",
+"type": "Scrap item",
+"src": "Throughout the map, Structures, and Fishing",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "UFO Junk",
+"grp": "Scrap sources",
+"type": "Alien scrap item",
+"src": "Broken UFOs and Mothership UFOs",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "UFO Component",
+"grp": "Scrap sources",
+"type": "Alien scrap item",
+"src": "Broken UFOs and Mothership UFOs",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "Broken Fan",
+"grp": "Scrap sources",
+"type": "Scrap item",
+"src": "Throughout the map, Structures, and Fishing",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "Old Radio",
+"grp": "Scrap sources",
+"type": "Scrap item",
+"src": "Throughout the map, Structures, Fishing, and Trick-or-Treating",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "Broken Microwave",
+"grp": "Scrap sources",
+"type": "Scrap item",
+"src": "Throughout the map, Structures, Fishing, and Trick-or-Treating",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "Tire",
+"grp": "Scrap sources",
+"type": "Scrap item",
+"src": "Throughout the map, Structures, and Fishing",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "Metal Chair",
+"grp": "Scrap sources",
+"type": "Scrap item",
+"src": "Clinic",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "Old Car Engine",
+"grp": "Scrap sources",
+"type": "Scrap item",
+"src": "Throughout the map, Structures, and Fishing",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "Washing Machine",
+"grp": "Scrap sources",
+"type": "Scrap item",
+"src": "Throughout the map and Structures",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "Cultist Experiment",
+"grp": "Scrap sources",
+"type": "Cultist scrap item",
+"src": "Completing Cultist Stronghold and Polar Bear Cave",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "Cultist Prototype",
+"grp": "Scrap sources",
+"type": "Cultist scrap item",
+"src": "Completing Cultist Stronghold and Polar Bear Cave",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "UFO Scrap",
+"grp": "Scrap sources",
+"type": "Alien scrap item",
+"src": "Broken UFOs and Mothership UFOs",
+"use": "Grind into Scrap",
+"i": null
+},
+{
+"n": "Wood",
+"grp": "Core and trade resources",
+"type": "Core crafting resource",
+"src": "Grinding Logs and Chairs",
+"use": "Crafting Bench recipes and core camp progression",
+"i": null
+},
+{
+"n": "Scrap",
+"grp": "Core and trade resources",
+"type": "Core crafting resource",
+"src": "Grinding scrap items",
+"use": "Crafting Bench, Tool Workshop, ammo and utility recipes",
+"i": null
+},
+{
+"n": "Cultist Gem",
+"grp": "Core and trade resources",
+"type": "Late crafting resource",
+"src": "Last-standing Cultists, Cultist Stronghold, Ice Temple, and Fishing",
+"use": "Crafting Bench recipes, Tool Workshop recipes, and summoning Cultist King with 4 gems in the Volcanic Biome Read more",
+"i": null
+},
+{
+"n": "Forest Gem Fragment",
+"grp": "Core and trade resources",
+"type": "Top-tier crafting fragment",
+"src": "Cultist Stronghold, Ice Temple, Ruby Chests, Gold Chests, 100+ day Cultist raids, and Fishing",
+"use": "Merge 4 fragments into a Forest Gem",
+"i": null
+},
+{
+"n": "Forest Gem",
+"grp": "Core and trade resources",
+"type": "Top-tier crafting resource",
+"src": "Merge 4 Forest Gem Fragments",
+"use": "Crafting Bench Tier 5 and top-tier structures such as Weather Machine, Temporal Accelerometer, and Respawn Capsule Read more",
+"i": null
+},
+{
+"n": "Mossy Coin",
+"grp": "Core and trade resources",
+"type": "Trade resource",
+"src": "Throughout the map, killing Cultists, and Trick-or-Treating",
+"use": "Purchase Furniture from the Furniture Trader",
+"i": null
+},
+{
+"n": "Flower",
+"grp": "Core and trade resources",
+"type": "Trade resource",
+"src": "Throughout the map, Fairy garden, and Fairy Rings",
+"use": "Purchase seeds from the Fairy",
+"i": null
+},
+{
+"n": "Sapling",
+"grp": "Core and trade resources",
+"type": "Tree resource",
+"src": "Trees",
+"use": "Plant to grow a normal tree after one in-game day",
+"i": null
+},
+{
+"n": "Sacrifice Totem",
+"grp": "Core and trade resources",
+"type": "Sacrifice resource",
+"src": "Hot Chests",
+"use": "Sacrifice to the Volcano for 2 charges",
+"i": null
+},
+{
+"n": "Feather",
+"grp": "Core and trade resources",
+"type": "Nest turn-in resource",
+"src": "Juggernaut Cultists, Snowmen, and chests",
+"use": "Owl's Nest turn-ins: 5 Feathers per reward",
+"i": null
+},
+{
+"n": "Alien Battery",
+"grp": "Core and trade resources",
+"type": "Quest item",
+"src": "Alien event objectives, Alien Pond, and alien ship encounters",
+"use": "Repairs the crashed Alien Spaceship and unlocks the Command Ship sequence.",
+"i": null
+},
+{
+"n": "Honeycomb",
+"grp": "Core and trade resources",
+"type": "Cooking ingredient",
+"src": "Beekeeper Shop",
+"use": "Cook with Meat and a third ingredient in the Crock Pot to make Candied Meat.",
+"i": null
+},
+{
+"n": "Bunny Foot",
+"grp": "Pelts and entity drops",
+"type": "Pelt/drop",
+"src": "Bunny",
+"use": "Pelt Trader trades, Biofuel, Tool Workshop, Warm Clothing Shop, and Bandage crafting",
+"i": null
+},
+{
+"n": "Wolf Pelt",
+"grp": "Pelts and entity drops",
+"type": "Pelt/drop",
+"src": "Wolf and Guard Wolf",
+"use": "Pelt Trader trades, Biofuel, Tool Workshop, and Bandage crafting",
+"i": null
+},
+{
+"n": "Alpha Wolf Pelt",
+"grp": "Pelts and entity drops",
+"type": "Pelt/drop",
+"src": "Alpha Wolf and Guard Alpha Wolf",
+"use": "Pelt Trader trades, Biofuel, and Tool Workshop recipes",
+"i": null
+},
+{
+"n": "Bear Pelt",
+"grp": "Pelts and entity drops",
+"type": "Pelt/drop",
+"src": "Bear and Guard Bear",
+"use": "Pelt Trader trades, Biofuel, and Tool Workshop recipes",
+"i": null
+},
+{
+"n": "Arctic Fox Pelt",
+"grp": "Pelts and entity drops",
+"type": "Cold biome pelt",
+"src": "Arctic Fox",
+"use": "Warm Clothing crafting",
+"i": null
+},
+{
+"n": "Polar Bear Pelt",
+"grp": "Pelts and entity drops",
+"type": "Cold biome pelt",
+"src": "Polar Bear",
+"use": "Polar Bear Hat crafting",
+"i": null
+},
+{
+"n": "Mammoth Tusk",
+"grp": "Pelts and entity drops",
+"type": "Cold biome drop",
+"src": "Mammoth and Hellephant",
+"use": "Mammoth Helmet crafting",
+"i": null
+},
+{
+"n": "Scorpion Shell",
+"grp": "Pelts and entity drops",
+"type": "Volcanic drop",
+"src": "Scorpion",
+"use": "Infernal Helmet crafting",
+"i": null
+},
+{
+"n": "Cultist King Antler",
+"grp": "Pelts and entity drops",
+"type": "Boss drop",
+"src": "Cultist King",
+"use": "Infernal Helmet crafting",
+"i": null
+},
+{
+"n": "Boar Tusk",
+"grp": "Pelts and entity drops",
+"type": "Jungle drop",
+"src": "Boar",
+"use": "",
+"i": null
+},
+{
+"n": "Dripleaf",
+"grp": "Potion ingredients",
+"type": "Potion ingredient",
+"src": "Near Ponds",
+"use": "Potion brewing",
+"i": null
+},
+{
+"n": "Moonflower Bulb",
+"grp": "Potion ingredients",
+"type": "Potion ingredient",
+"src": "Throughout the map at night",
+"use": "Potion brewing",
+"i": null
+},
+{
+"n": "Cave Vine Flower",
+"grp": "Potion ingredients",
+"type": "Potion ingredient",
+"src": "Locked Caves and Mineshafts",
+"use": "Potion brewing",
+"i": null
+},
+{
+"n": "Mandrake",
+"grp": "Potion ingredients",
+"type": "Event-origin potion ingredient",
+"src": "Trick-or-Treat houses",
+"use": "Potion brewing",
+"i": null
+},
+{
+"n": "Meteor Shard",
+"grp": "Meteor and Obsidiron materials",
+"type": "Meteor material",
+"src": "Meteor Crabs, Meteor Crystals, and Obsidiron Crystals",
+"use": "Meteor Anvil recipes",
+"i": null
+},
+{
+"n": "Gold Shard",
+"grp": "Meteor and Obsidiron materials",
+"type": "Meteor material",
+"src": "Meteor Crystals and Obsidiron Crystals",
+"use": "Meteor Anvil trim kits and Obsidiron Chest Blueprint",
+"i": null
+},
+{
+"n": "Raw Obsidiron Ore",
+"grp": "Meteor and Obsidiron materials",
+"type": "Obsidiron material",
+"src": "Mine an Obsidiron Crystal with an Axe",
+"use": "Process into Raw Obsidiron Ore (Shard), then Scalding Obsidiron Ingot, then Obsidiron Ingot",
+"i": null
+},
+{
+"n": "Raw Obsidiron Ore (Shard)",
+"grp": "Meteor and Obsidiron materials",
+"type": "Obsidiron material",
+"src": "Smash Raw Obsidiron Ore against the ground",
+"use": "Process into Scalding Obsidiron Ingot",
+"i": null
+},
+{
+"n": "Scalding Obsidiron Ingot",
+"grp": "Meteor and Obsidiron materials",
+"type": "Obsidiron material",
+"src": "Dip Raw Obsidiron Ore (Shard) in lava",
+"use": "Process into Obsidiron Ingot by dipping it in water",
+"i": null
+},
+{
+"n": "Obsidiron Ingot",
+"grp": "Meteor and Obsidiron materials",
+"type": "Obsidiron material",
+"src": "Dip Scalding Obsidiron Ingot in water",
+"use": "Meteor Anvil recipes, including Obsidiron Boots and Obsidiron Chest Blueprint",
+"i": null
+}
+],
+"flames": [
+{
+"n": "Coinsplosion Offering",
+"grp": "Resource Boosts",
+"eff": "Spawns coins near the campfire and increases coin spawns across the map.",
+"src": "Sketchy Salesman Daily quests",
+"roll": "10 Gems",
+"i": null
+},
+{
+"n": "Fairy Offering",
+"grp": "Resource Boosts",
+"eff": "Applies Fairy Seed effects across the map.",
+"src": "Sketchy Salesman Daily quests",
+"roll": "10 Gems",
+"i": null
+},
+{
+"n": "Red Chest Offering",
+"grp": "Resource Boosts",
+"eff": "Increases the spawn rate of Red Chests.",
+"src": "Sketchy Salesman Daily quests",
+"roll": "10 Gems",
+"i": null
+},
+{
+"n": "Apple Tree Offering",
+"grp": "Resource Boosts",
+"eff": "Increases Apple Tree spawns across the map.",
+"src": "Sketchy Salesman Daily quests",
+"roll": "10 Gems",
+"i": null
+},
+{
+"n": "Fishing Offering",
+"grp": "Resource Boosts",
+"eff": "Strengthens fishing effects for the run.",
+"src": "Sketchy Salesman Daily quests",
+"roll": "10 Gems",
+"i": null
+},
+{
+"n": "Blue Offering",
+"grp": "Survival and Taming",
+"eff": "Makes rain drain the campfire much more slowly.",
+"src": "Sketchy Salesman Daily quests",
+"roll": "10 Gems",
+"i": null
+},
+{
+"n": "Pet Offering",
+"grp": "Survival and Taming",
+"eff": "Boosts pet taming effects.",
+"src": "Sketchy Salesman Daily quests",
+"roll": "10 Gems",
+"i": null
+},
+{
+"n": "Thanksgiving Offering",
+"grp": "Event Triggers",
+"eff": "Triggers the Thanksgiving event for the run.",
+"src": "Sketchy Salesman Daily quests",
+"roll": "10 Gems",
+"i": null
+},
+{
+"n": "Valentines Offering",
+"grp": "Event Triggers",
+"eff": "Triggers the Valentine's event for the run.",
+"src": "Sketchy Salesman Daily quests",
+"roll": "10 Gems",
+"i": null
+}
+]
+}
