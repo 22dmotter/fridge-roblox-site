@@ -9,6 +9,7 @@ Images: official Roblox game thumbnails, developer-product, game-pass and badge 
 so there are no frames from his channel here.
 """
 import json, os, html, hashlib
+import hubkit as HK
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECKED = "2026-12-03"
@@ -144,6 +145,7 @@ def swatch(data, r):
     return f'<span class="sfa-rar" style="--rar:{rc(data, r)}"><i aria-hidden="true"></i>{esc(r)}</span>'
 
 
+
 def counts(data):
     named = [a for ar in data["areas"] for a in ar["animals"]]
     return dict(areas=len(data["areas"]), named=len(named), translated=sum(1 for a in named if a["translated"]),
@@ -184,20 +186,13 @@ def _img(rel, alt, w, h, cls=""):
     return f'<img{c} src="{esc(_ver(rel))}" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
 
 
-def _hero(kicker, h1, lede, bg, extra=""):
-    return f"""<section class="sfa-hero"><div class="sfa-hero-bg" aria-hidden="true" style="background-image:url('{esc(_ver(bg))}')"></div><div class="wrap">{{CRUMBS}}<div class="sfa-hero-in">
-<p class="hh-kicker">{kicker}</p>
-<h1>{h1}</h1>
-<p class="hh-lede">{lede}</p>
-{extra}
-<p class="hh-meta">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></strong></p>
-</div></div></section>"""
+def _hero(kicker, h1, lede, bg, links=None):
+    return HK.hero(kicker, h1, lede, bg, links or [], CHECKED, CHECKED_HUMAN)
 
 
 def _subnav(active):
     items = [(HUB, "Overview"), (ANIMALS, "Animals"), (GUNS, "Guns"), (ITEMS, "Dummies & items"), (GUIDE, "Beginner guide"), (CODES, "Codes")]
-    return '<nav class="sfa-subnav" aria-label="Snipe For Animals pages">' + "".join(
-        f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in items) + "</nav>"
+    return HK.subnav(items, active, "Snipe For Animals pages")
 
 
 def _rarity_table(data):
@@ -253,18 +248,11 @@ def hub_body(data):
     vid, vtitle, vch, _ = VIDEO
     lede = (f"Every rarity, all {c['named']} confirmed animals, {c['guns']} guns, {c['dummies']} training dummies and the Robux store for Marde Studios' sniping tycoon, "
             "with each fact checked against two sources.")
-    extra = (f'<p class="hh-links"><a href="{ANIMALS}">Animals</a><a href="{GUNS}">Guns</a><a href="{ITEMS}">Dummies &amp; items</a><a href="{GUIDE}">Beginner guide</a><a href="{CODES}">Codes</a>'
-             f'<a href="{GAME_URL}" rel="noopener" target="_blank">Play on Roblox ↗</a></p>')
+    extra = [(ANIMALS, "Animals"), (GUNS, "Guns"), (ITEMS, "Dummies & items"), (GUIDE, "Beginner guide"), (CODES, "Codes"), (GAME_URL, "Play on Roblox", True)]
     return f"""{_hero("Roblox game hub · Marde Studios", "Snipe For Animals <b>Wiki &amp; Hub</b>", lede, "assets/snipe/official-thumb-cloud-dragon.webp", extra)}
-<div class="wrap sfa-page">
+<div class="wrap hub-page sfa-page">
 {_subnav(HUB)}
-<div class="sfa-stats" role="list">
-<div role="listitem"><b>{c['rarities'] - 1}</b><span>rarities + Mystery</span></div>
-<div role="listitem"><b>{c['named']}</b><span>animals named</span></div>
-<div role="listitem"><b>{c['areas'] + 1}</b><span>Index tabs</span></div>
-<div role="listitem"><b>{c['guns']}</b><span>guns</span></div>
-<div role="listitem"><b>{c['dummies']}</b><span>dummies</span></div>
-</div>
+{HK.stats([(c["rarities"] - 1, "rarities + Mystery"), (c["named"], "animals named"), (c["areas"] + 1, "Index tabs"), (c["guns"], "guns"), (c["dummies"], "dummies")])}
 <section class="sx" aria-labelledby="about-sfa"><div class="sx-h"><h2 id="about-sfa">What Is Snipe For Animals?</h2></div>
 <p>Snipe For Animals is a Roblox tycoon from Marde Studios that went up on November 14, 2026. By early December it was one of the biggest games on the platform, with around 80,000 people online at once and more than 18 million visits. Servers hold six players, and each player gets a plot with a pen, a training dummy and a ledge that looks down a long lane of themed areas.</p>
 <p>The idea is simple. You aim down the lane, hit an animal, and your gun rolls dice that decide how lucky the catch is. The egg then hatches into an animal with a size and sometimes a mutation, and you put it in your pen, where it pays you cash every second. That cash buys better guns, which roll more dice, and better dummies, which raise your Range faster. Range is the only thing that opens the next area, and each area has rarer animals than the last. Everything on this hub exists to help you move through that loop with fewer wasted purchases.</p>
@@ -340,7 +328,7 @@ def animals_body(data):
             r = a["rarity"]
             nm = esc(a["name"]) + ("<sup>*</sup>" if a["translated"] else "")
             rows.append(f'<tr data-area="{esc(ar["area"])}" data-rar="{esc(r or "")}" data-name="{esc(a["name"].lower())}">'
-                        f'<th scope="row">{nm}</th><td data-sort="{order.index(r) if r else 99}">{swatch(data, r)}</td>'
+                        f'<th scope="row"><span class="sfa-nm"><span>{nm}</span></span></th><td data-sort="{order.index(r) if r else 99}">{swatch(data, r)}</td>'
                         f'<td data-sort="{ai}"><a href="#{_aid(ar["area"])}">{esc(ar["area"])}</a></td><td>{esc(ar["range"] or "—")}</td></tr>')
     th = "".join(f'<th scope="col"><button type="button">{h}</button></th>' for h in ["Animal", "Rarity", "Area", "Area Range gate"])
     chips = '<button type="button" class="sfa-chip" data-rar="" aria-pressed="true">All</button>' + "".join(
@@ -349,12 +337,12 @@ def animals_body(data):
     opts = '<option value="">All areas</option>' + "".join(f'<option>{esc(ar["area"])}</option>' for ar in data["areas"])
     sections = []
     for ar in data["areas"]:
-        tiles = "".join(f'<li class="sfa-tile" style="--rar:{rc(data, a["rarity"])}"><b>{esc(a["name"])}{"*" if a["translated"] else ""}</b><span>{esc(a["rarity"] or "rarity unconfirmed")}</span></li>' for a in ar["animals"])
+        tiles = "".join(f'<li class="sfa-tile" style="--rar:{rc(data, a["rarity"])}"><div><b>{esc(a["name"])}{"*" if a["translated"] else ""}</b><span>{esc(a["rarity"] or "rarity unconfirmed")}</span></div></li>' for a in ar["animals"])
         note = f'<p class="small">{esc(ar["note"])}</p>' if ar["note"] else ""
         sections.append(f'<section class="sfa-area" aria-labelledby="{_aid(ar["area"])}"><h3 id="{_aid(ar["area"])}">{esc(ar["area"])} <small>Range: {esc(ar["range"] or "—")} · {len(ar["animals"])} of 8 named</small></h3><ul class="sfa-tiles">{tiles}</ul>{note}</section>')
     mystery_note = next((ar for ar in []), None)
     return f"""{_hero("Snipe For Animals wiki", "Snipe For Animals Animals List: <b>Every Rarity</b>", f"All {c['named']} confirmed animals from the Animal Index, sorted by area with their in-game rarity colours. Filter by rarity, area or name.", "assets/snipe/official-thumb-shadow-dragon.webp")}
-<div class="wrap sfa-page">
+<div class="wrap hub-page sfa-page">
 {_subnav(ANIMALS)}
 <p class="lead">The Animal Index is the game's own checklist: 18 areas of eight animals each, plus an 18-slot Mystery tab, for 162 in total. We read every tab in two complete gameplay recordings and kept only names and rarities that both show, or that one shows and another guide confirms. That leaves {c['named']} named animals. The rest are counted below so you know exactly what is missing and why.</p>
 <h2 id="table-h">All Snipe For Animals Animals</h2>
@@ -399,12 +387,12 @@ def guns_faq():
 def guns_body(data):
     rows = []
     for name, r, price, sv, dice, note in GUN_ROWS:
-        rows.append(f'<tr><th scope="row">{esc(name)}</th><td data-sort="{GUN_RARITY_ORDER.index(r)}">{swatch(data, r)}</td>'
+        rows.append(f'<tr><th scope="row"><span class="sfa-nm"><span>{esc(name)}</span></span></th><td data-sort="{GUN_RARITY_ORDER.index(r)}">{swatch(data, r)}</td>'
                     f'<td data-sort="{sv if sv is not None else ""}">{esc(price)}</td><td data-sort="{dice if dice != "—" else ""}">{esc(dice)}</td><td>{esc(note)}</td></tr>')
     th = "".join(f'<th scope="col"><button type="button">{h}</button></th>' for h in ["Gun", "Rarity", "Price (cash)", "Dice", "Notes"])
     priced = sum(1 for g in GUN_ROWS if g[3] is not None)
     return f"""{_hero("Snipe For Animals wiki", "Snipe For Animals Guns List: <b>Prices &amp; Dice</b>", f"All {len(GUN_ROWS)} guns in Gun Shop order with rarity, cash price and dice count, cross-checked across four guides and gameplay.", "assets/snipe/official-thumb-rifle.webp")}
-<div class="wrap sfa-page">
+<div class="wrap hub-page sfa-page">
 {_subnav(GUNS)}
 <p class="lead">Guns in Snipe For Animals do one job: they decide how many dice roll after a hit, and the dice multiply into the luck number that shapes your catch. They never add Range. The Gun Shop next to your plot sells all {len(GUN_ROWS)} for in-game cash, and a "NEW GUN UNLOCKED!" popup appears when the next one is ready to buy. {priced} prices are confirmed by two or more sources.</p>
 <h2 id="list">All Snipe For Animals Guns</h2>
@@ -445,12 +433,12 @@ def items_faq():
 
 
 def items_body(data):
-    drows = "".join(f'<tr><th scope="row">{esc(n)}</th><td data-sort="{sv}">{esc(p)}</td><td data-sort="{r.strip("+") if r != "—" else ""}">{esc(r)}</td></tr>' for n, p, sv, r in DUMMIES)
+    drows = "".join(f'<tr><th scope="row"><span class="sfa-nm"><span>{esc(n)}</span></span></th><td data-sort="{sv}">{esc(p)}</td><td data-sort="{r.strip("+") if r != "—" else ""}">{esc(r)}</td></tr>' for n, p, sv, r in DUMMIES)
     dth = "".join(f'<th scope="col"><button type="button">{h}</button></th>' for h in ["Dummy", "Price (cash)", "Range per shot"])
     store = "".join(f'<li class="sfa-store"><span class="sfa-store-ic">{_img("assets/snipe/" + ic + ".webp", n + " icon from the Snipe For Animals store", 128, 128)}</span><span><b>{esc(n)}</b><small>{esc(" or ".join("R$" + x.strip() for x in rb.split("/")))}</small><em>{esc(w)}</em></span></li>' for n, rb, ic, w in STORE)
     badges = "".join(f'<li class="sfa-store"><span class="sfa-store-ic">{_img("assets/snipe/badge-" + ic + ".webp", n + " badge icon", 96, 96)}</span><span><b>{esc(n)}</b><em>{esc(how)}</em></span></li>' for n, ic, how in BADGES)
     return f"""{_hero("Snipe For Animals wiki", "Snipe For Animals Items: <b>Dummies, Store &amp; Badges</b>", f"Every training dummy with its price and Range per shot, the sizes and mutations, all {len(STORE)} Robux store items and the {len(BADGES)} badges.", "assets/snipe/official-thumb-scope-phoenix.webp")}
-<div class="wrap sfa-page">
+<div class="wrap hub-page sfa-page">
 {_subnav(ITEMS)}
 <p class="lead">Guns get the attention, but the things on this page decide how fast you actually progress. Your dummy sets how quickly Range grows, sizes and mutations set what a catch is worth, and the free rewards and store items speed both up. Prices for dummies come from the game's upgrade signs as reported by at least two sources. Store prices and badges come straight from Roblox.</p>
 <h2 id="dummies">Training Dummies and Range per Shot</h2>
@@ -489,24 +477,11 @@ def items_body(data):
 
 CSS = r"""
 /* ===== Snipe For Animals hub ===== */
-.sfa-hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--hl);padding:18px 0 34px;background:#0a0f14}
-.sfa-hero-bg{position:absolute;inset:-12px;z-index:-2;background:center 45%/cover no-repeat;filter:blur(4px) saturate(1.15);opacity:.55}
-.sfa-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,15,20,.97) 0,rgba(10,15,20,.82) 45%,rgba(10,15,20,.35) 100%),linear-gradient(0deg,#0a0f14 0,rgba(10,15,20,0) 40%)}
-.sfa-hero-in{max-width:680px;margin-top:18px}
-.sfa-hero h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:0 0 14px}
-.sfa-hero h1 b{color:var(--acc)}
-.sfa-page{line-height:1.6}
-.sfa-subnav{display:flex;gap:6px;overflow-x:auto;padding:14px 0;margin:0 0 6px;border-bottom:1px solid var(--hl);scrollbar-width:thin}
-.sfa-subnav a{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--hl2);font-weight:700;font-size:.88rem;text-decoration:none;color:#cbd8e3}
-.sfa-subnav a:hover,.sfa-subnav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--ink)}
-.sfa-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:22px 0 0}
-.sfa-stats div{background:var(--card);border:1px solid var(--hl);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}
-.sfa-stats b{font-size:1.5rem;color:var(--acc);line-height:1.1}.sfa-stats span{font-size:.8rem;color:var(--mut)}
 .sfa-wide{width:100%;height:auto;border-radius:14px;border:1px solid var(--hl);margin:8px 0 4px}
 .sfa-rar{display:inline-flex;align-items:center;gap:7px;font-weight:700;white-space:nowrap}
 .sfa-rar i{width:.95em;height:.95em;border-radius:4px;background:var(--rar);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 8px var(--rar)}
 .sfa-table th[scope=row]{text-align:left}
-.sfa-filter{display:flex;flex-direction:column;gap:10px;margin:0 0 12px;position:sticky;top:60px;z-index:5;background:rgba(10,15,20,.94);padding:10px 0;border-bottom:1px solid var(--hl)}
+.sfa-filter{display:flex;flex-direction:column;gap:10px;margin:0 0 12px;z-index:3;background:rgba(10,15,20,.94);padding:10px 0;border-bottom:1px solid var(--hl)}
 .sfa-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .sfa-chip{flex:none;cursor:pointer;font:inherit;font-size:.8rem;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--hl2);background:transparent;color:#e6eef5;border-left:4px solid var(--rar,var(--acc))}
 .sfa-chip[aria-pressed=true]{background:var(--hl2);border-color:var(--rar,var(--acc))}
@@ -523,7 +498,7 @@ CSS = r"""
 .sfa-store-ic img{width:48px;height:48px;object-fit:contain}
 .sfa-store b{display:block;font-size:.95rem}.sfa-store small{color:var(--acc);font-weight:700}.sfa-store em{display:block;font-style:normal;font-size:.84rem;color:#b3c4d2}
 @media(min-width:640px){.sfa-tiles{grid-template-columns:repeat(4,1fr)}.sfa-store-list{grid-template-columns:repeat(2,1fr)}.sfa-filter{flex-direction:row;flex-wrap:wrap;align-items:center}.sfa-chips{flex:1 1 100%}}
-@media(min-width:900px){.sfa-hero{padding:22px 0 48px}}
+@media(min-width:900px){.sfa-filter{position:sticky;top:118px}}
 """
 
 JS = r"""(function(){var f=document.querySelector('.sfa-filter');if(!f)return;var t=document.getElementById(f.getAttribute('data-target'));if(!t)return;

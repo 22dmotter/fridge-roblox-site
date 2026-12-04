@@ -46,7 +46,6 @@ nav.main a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--acc)}
 nav.main .nav-dd-label{border-radius:8px}
 nav.main a.nav-dd-link{border-radius:8px 0 0 8px}nav.main .nav-dd-btn{border-radius:0 8px 8px 0}
 nav.main .nav-dd-label:hover,nav.main .nav-dd:hover>.nav-dd-label,nav.main .nav-dd:focus-within>.nav-dd-label,nav.main .nav-dd.is-open>.nav-dd-label,nav.main .nav-dd-label.is-current{color:#fff;background:var(--hl)}
-nav.main .nav-dd-panel a:hover,nav.main .nav-dd-panel a:focus-visible,nav.main .nav-dd-panel a[aria-current=page]{color:#fff;background:var(--hl2)}
 form.hs input{border-radius:10px;border-color:var(--hl2);background:rgba(255,255,255,.04)}
 footer.site{margin-top:72px;background:#0c1218;border-top:1px solid var(--hl);padding:44px 0 34px}
 footer.site .cols{gap:32px}

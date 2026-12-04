@@ -1,20 +1,4 @@
-(function(){
-var dds=[].slice.call(document.querySelectorAll('.nav-dd'));
-if(!dds.length)return;
-function closeAll(except){dds.forEach(function(dd){if(dd===except)return;var b=dd.querySelector('.nav-dd-btn');if(b)b.setAttribute('aria-expanded','false');dd.classList.remove('is-open');});}
-dds.forEach(function(dd){
-  var btn=dd.querySelector('.nav-dd-btn');
-  if(!btn)return;
-  btn.addEventListener('click',function(e){
-    e.stopPropagation();
-    var open=btn.getAttribute('aria-expanded')==='true';
-    closeAll();
-    if(!open){btn.setAttribute('aria-expanded','true');dd.classList.add('is-open');}
-  });
-});
-document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd'))closeAll();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();}});
-})();
+
 (function(){
 document.querySelectorAll('.yt[data-id]').forEach(function(box){var a=box.querySelector('a');if(!a)return;a.addEventListener('click',function(e){e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+box.dataset.id+'?autoplay=1&rel=0';f.title=box.dataset.title||'YouTube video';f.allow='accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture';f.allowFullscreen=true;f.loading='lazy';box.innerHTML='';box.appendChild(f);});});
 var input=document.getElementById('guide-search');if(!input)return;
@@ -117,4 +101,31 @@ pop.forEach(function(p){p.hidden=!!filtering;});
 secs.forEach(function(s){var any=s.querySelector('.card[data-search]:not([hidden])');s.hidden=!any;});}
 input.addEventListener('input',sync);[].slice.call(document.querySelectorAll('.filters button')).forEach(function(b){b.addEventListener('click',function(){setTimeout(sync,0);});});
 setTimeout(sync,0);
+})();
+
+(function(){
+var dd=document.querySelector('.nav-games');if(!dd)return;
+var btn=dd.querySelector('.nav-dd-btn'),panel=dd.querySelector('.gm-panel'),f=dd.querySelector('.gm-filter'),empty=dd.querySelector('.gm-empty');
+if(f)f.hidden=false;
+var mq=window.matchMedia?window.matchMedia('(min-width:900px) and (hover:hover)'):{matches:false},t;
+function set(o){btn.setAttribute('aria-expanded',o?'true':'false');dd.classList.toggle('is-open',o);}
+function items(){return [].slice.call(panel.querySelectorAll('.gm-i')).filter(function(a){return !a.parentNode.hidden;});}
+function filter(){var q=(f.value||'').trim().toLowerCase(),n=0;[].slice.call(panel.querySelectorAll('.gm-list li')).forEach(function(li){var a=li.firstChild,ok=!q||a.getAttribute('data-n').indexOf(q)>-1;li.hidden=!ok;if(ok)n++;});[].slice.call(panel.querySelectorAll('.gm-sec')).forEach(function(s){s.hidden=!s.querySelector('li:not([hidden])');});if(empty)empty.hidden=n>0;}
+if(f)f.addEventListener('input',filter);
+btn.addEventListener('click',function(e){e.stopPropagation();var o=btn.getAttribute('aria-expanded')==='true';set(!o);if(!o&&e.detail===0){var t=f||items()[0];if(t)t.focus();}});
+dd.addEventListener('mouseenter',function(){if(mq.matches){clearTimeout(t);set(true);}});
+dd.addEventListener('mouseleave',function(){if(mq.matches){t=setTimeout(function(){if(!dd.contains(document.activeElement)||document.activeElement===btn)set(false);},180);}});
+document.addEventListener('click',function(e){if(!dd.contains(e.target))set(false);});
+dd.addEventListener('focusout',function(e){if(e.relatedTarget&&!dd.contains(e.relatedTarget))set(false);});
+dd.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){if(btn.getAttribute('aria-expanded')==='true'){set(false);btn.focus();e.stopPropagation();}return;}
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+ if(btn.getAttribute('aria-expanded')!=='true'){if(e.target===btn&&e.key==='ArrowDown'){set(true);e.preventDefault();var a=f||items()[0];if(a)a.focus();}return;}
+ var seq=(f?[f]:[]).concat(items()),i=seq.indexOf(document.activeElement);
+ if(i<0&&document.activeElement!==btn)return;
+ e.preventDefault();var cols=(e.target.classList&&e.target.classList.contains('gm-i'))?(getComputedStyle(panel.querySelector('.gm-list')).gridTemplateColumns.split(' ').length||1):1;
+ var step=e.key==='ArrowDown'?cols:-cols,n=document.activeElement===btn?0:i+step;
+ if(f&&seq[i]===f)n=e.key==='ArrowDown'?1:0;
+ if(n<0)n=0;if(n>=seq.length)n=seq.length-1;seq[n].focus();
+});
 })();

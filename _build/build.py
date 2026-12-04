@@ -234,13 +234,6 @@ nav.main .nav-dd-btn{display:flex;align-items:center;justify-content:center;marg
 nav.main .nav-dd-btn .caret{display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor}
 nav.main .nav-dd-label:hover,nav.main .nav-dd:hover>.nav-dd-label,nav.main .nav-dd:focus-within>.nav-dd-label,nav.main .nav-dd.is-open>.nav-dd-label,nav.main .nav-dd-label.is-current{color:var(--ink);background:var(--acc)}
 nav.main .nav-dd-btn:focus-visible,nav.main a.nav-dd-link:focus-visible{outline:2px solid var(--acc2);outline-offset:2px;z-index:1}
-nav.main .nav-dd-panel{display:none;margin:0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 28px rgba(0,0,0,.45);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-nav.main .nav-dd-panel::-webkit-scrollbar{width:8px}
-nav.main .nav-dd-panel::-webkit-scrollbar-track{background:transparent}
-nav.main .nav-dd-panel::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px}
-nav.main .nav-dd-panel a{display:flex;align-items:center;padding:6px 10px;border-radius:6px;color:var(--txt);text-decoration:none;font-weight:600;font-size:.9rem;line-height:1.25;white-space:nowrap}
-nav.main .nav-dd-panel li:first-child{position:sticky;top:0;z-index:1;background:var(--card)}
-nav.main .nav-dd-panel a:hover,nav.main .nav-dd-panel a:focus-visible,nav.main .nav-dd-panel a[aria-current=page]{color:var(--ink);background:var(--acc)}
 .games-page h1{font-size:clamp(1.8rem,5vw,2.5rem);margin:.15em 0 .9em}
 .game-icons{display:grid;gap:16px 10px;grid-template-columns:repeat(3,1fr);margin:0 0 48px}
 .game-icon{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--txt);text-align:center;min-width:0;padding:2px;border-radius:16px}
@@ -258,14 +251,9 @@ nav.main .nav-dd-panel a:hover,nav.main .nav-dd-panel a:focus-visible,nav.main .
 @media(max-width:899px){
 nav.main{overflow:visible;position:relative}
 nav.main>ul{flex-wrap:wrap}
-.nav-dd-panel{position:absolute;left:0;right:0;top:100%;z-index:8;margin-top:6px;max-height:70vh}
-nav.main .nav-dd-panel a{box-sizing:border-box;min-height:40px;padding:10px 12px}
-.nav-dd.is-open>.nav-dd-panel,.nav-dd:focus-within>.nav-dd-panel{display:block}
 }
 @media(min-width:900px){
 nav.main .nav-dd{position:relative}
-nav.main .nav-dd-panel{position:absolute;top:calc(100% + 6px);left:0;min-width:11.5rem;max-height:60vh;z-index:8}
-nav.main .nav-dd:hover>.nav-dd-panel,nav.main .nav-dd:focus-within>.nav-dd-panel,nav.main .nav-dd.is-open>.nav-dd-panel{display:block}
 }
 
 /* Fisch wiki: rods use portrait icons and their own in-game name color (Fisch rods have no rarity tiers) */
@@ -364,6 +352,10 @@ CSS += CBL.CSS
 CSS += GL.CSS
 CSS += GML.CSS
 CSS += MH.CSS
+import hubkit as HK
+import gamesmenulib as GM
+CSS += GM.CSS
+CSS += HK.CSS
 import snipewikilib
 CSS += snipewikilib.CSS
 def minify_css(c):
@@ -371,23 +363,7 @@ def minify_css(c):
     c = re.sub(r"\s*([{};,>])\s*", r"\1", c); c = re.sub(r";}", "}", c)
     return c.strip()
 
-JS = r"""(function(){
-var dds=[].slice.call(document.querySelectorAll('.nav-dd'));
-if(!dds.length)return;
-function closeAll(except){dds.forEach(function(dd){if(dd===except)return;var b=dd.querySelector('.nav-dd-btn');if(b)b.setAttribute('aria-expanded','false');dd.classList.remove('is-open');});}
-dds.forEach(function(dd){
-  var btn=dd.querySelector('.nav-dd-btn');
-  if(!btn)return;
-  btn.addEventListener('click',function(e){
-    e.stopPropagation();
-    var open=btn.getAttribute('aria-expanded')==='true';
-    closeAll();
-    if(!open){btn.setAttribute('aria-expanded','true');dd.classList.add('is-open');}
-  });
-});
-document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd'))closeAll();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();}});
-})();
+JS = r"""
 (function(){
 document.querySelectorAll('.yt[data-id]').forEach(function(box){var a=box.querySelector('a');if(!a)return;a.addEventListener('click',function(e){e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+box.dataset.id+'?autoplay=1&rel=0';f.title=box.dataset.title||'YouTube video';f.allow='accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture';f.allowFullscreen=true;f.loading='lazy';box.innerHTML='';box.appendChild(f);});});
 var input=document.getElementById('guide-search');if(!input)return;
@@ -484,38 +460,18 @@ tables.forEach(function(table){
 """""
 
 JS += "\n" + TL.JS_EXTRA
+JS += "\n" + GM.JS
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides icon</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g fill="#0a0f14"><path transform="translate(3.942 44.920) scale(0.019356 -0.019356)" d="M96 0V1490H738Q904 1490 1028.5 1429.5Q1153 1369 1222.5 1255.5Q1292 1142 1292 984Q1292 824 1221.0 714.0Q1150 604 1022.0 548.0Q894 492 724 492H340V806H642Q714 806 765.0 824.0Q816 842 843.0 881.0Q870 920 870 984Q870 1048 843.0 1088.0Q816 1128 765.0 1147.0Q714 1166 642 1166H500V0ZM902 0 538 684H968L1342 0Z"/><path transform="translate(29.747 44.920) scale(0.019356 -0.019356)" d="M800 -20Q583 -20 418.5 72.5Q254 165 162.0 336.0Q70 507 70 742Q70 988 168.5 1159.5Q267 1331 432.0 1420.5Q597 1510 798 1510Q930 1510 1043.5 1472.5Q1157 1435 1245.0 1366.0Q1333 1297 1386.5 1203.5Q1440 1110 1452 998H1044Q1035 1036 1014.5 1066.0Q994 1096 963.5 1116.5Q933 1137 893.5 1147.5Q854 1158 806 1158Q705 1158 633.0 1109.5Q561 1061 523.5 969.0Q486 877 486 748Q486 617 522.0 524.0Q558 431 628.5 381.5Q699 332 804 332Q896 332 957.5 359.0Q1019 386 1049.5 435.5Q1080 485 1080 552L1150 544H810V832H1470V626Q1470 422 1384.0 277.5Q1298 133 1146.5 56.5Q995 -20 800 -20Z"/></g></svg>"""
 LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g fill="#0a0f14"><path transform="translate(4.824 44.085) scale(0.018503 -0.018503)" d="M96 0V1490H738Q904 1490 1028.5 1429.5Q1153 1369 1222.5 1255.5Q1292 1142 1292 984Q1292 824 1221.0 714.0Q1150 604 1022.0 548.0Q894 492 724 492H340V806H642Q714 806 765.0 824.0Q816 842 843.0 881.0Q870 920 870 984Q870 1048 843.0 1088.0Q816 1128 765.0 1147.0Q714 1166 642 1166H500V0ZM902 0 538 684H968L1342 0Z"/><path transform="translate(30.200 44.085) scale(0.018503 -0.018503)" d="M800 -20Q583 -20 418.5 72.5Q254 165 162.0 336.0Q70 507 70 742Q70 988 168.5 1159.5Q267 1331 432.0 1420.5Q597 1510 798 1510Q930 1510 1043.5 1472.5Q1157 1435 1245.0 1366.0Q1333 1297 1386.5 1203.5Q1440 1110 1452 998H1044Q1035 1036 1014.5 1066.0Q994 1096 963.5 1116.5Q933 1137 893.5 1147.5Q854 1158 806 1158Q705 1158 633.0 1109.5Q561 1061 523.5 969.0Q486 877 486 748Q486 617 522.0 524.0Q558 431 628.5 381.5Q699 332 804 332Q896 332 957.5 359.0Q1019 386 1049.5 435.5Q1080 485 1080 552L1150 544H810V832H1470V626Q1470 422 1384.0 277.5Q1298 133 1146.5 56.5Q995 -20 800 -20Z"/></g></svg>"""
 
-NAV_TRENDING = [("snipe-for-animals-guide.html","Snipe For Animals"),("anime-crusaders-x-codes.html","Anime Crusaders X"),("sols-rng-ado-event-guide.html","Sol's RNG x Ado")]
-GAME_PAGES = {"games.html", "roblox-the-forge.html", "roblox-fisch.html", "roblox-snipe-for-animals.html", "snipe-for-animals-animals.html", "snipe-for-animals-guns.html", "snipe-for-animals-items.html"}
 
-def nav(active):
+def nav(active, prefix=""):
     before = [("index.html","Home"),("guides.html","Guides"),("tag-codes.html","Codes")]
     after = [("tag-events.html","Events"),("tag-tips.html","Tips"),("tag-macro.html","Macro"),("about.html","About")]
     def item(h,t):
         return f'<li><a href="{h}"{" aria-current=\"page\"" if h==active else ""}>{t}</a></li>'
-    games_on = active in GAME_PAGES
-    games_cur = ' aria-current="page"' if active=="games.html" else ""
-    label_cur = " is-current" if games_on else ""
-    all_cur = ' aria-current="page"' if active=="games.html" else ""
-    forge_cur = ' aria-current="page"' if active=="roblox-the-forge.html" else ""
-    fisch_cur = ' aria-current="page"' if active=="roblox-fisch.html" else ""
-    sfa_cur = ' aria-current="page"' if active=="roblox-snipe-for-animals.html" else ""
-    games = (
-        '<li class="nav-dd">'
-        f'<div class="nav-dd-label{label_cur}">'
-        f'<a class="nav-dd-link" href="games.html"{games_cur}>Games</a>'
-        '<button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-games-menu" aria-haspopup="true" aria-label="Games menu"><span class="caret" aria-hidden="true"></span></button>'
-        '</div>'
-        '<ul id="nav-games-menu" class="nav-dd-panel">'
-        f'<li><a href="games.html"{all_cur}>All Games</a></li>'
-        f'<li><a href="roblox-the-forge.html"{forge_cur}>The Forge</a></li>'
-        f'<li><a href="roblox-fisch.html"{fisch_cur}>Fisch</a></li>'
-        f'<li><a href="roblox-snipe-for-animals.html"{sfa_cur}>Snipe For Animals</a></li>'
-        + "".join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV_TRENDING)
-        + '</ul></li>'
-    )
+    # The Games dropdown is rendered from the game catalog at write() time (gamesmenulib.fill).
+    games = f"<!--GM:{prefix}|{active}-->"
     return "".join(item(h,t) for h,t in before) + games + "".join(item(h,t) for h,t in after)
 
 def _asset_ver():
@@ -572,7 +528,7 @@ def head(title, desc, path, og_type="website", image=None, image_alt=None, extra
 """
 
 def header(active, prefix=""):
-    n = nav(active)
+    n = nav(active, prefix)
     if prefix: n = re.sub(r'href="', f'href="{prefix}', n)
     return f"""<header class="top"><div class="wrap bar">
 <a class="brand" href="{prefix}index.html" aria-label="Roblox Guides home"><img src="{prefix}assets/logo.svg?v=rg3" width="34" height="34" alt=""><span><b>Roblox</b> Guides</span></a>
@@ -698,8 +654,13 @@ def _promo_rel(m):
         vals = [v for v in want if v not in vals] + vals
         return tag[:r.start()] + f' rel="{" ".join(vals)}"' + tag[r.end():]
     return tag[:-1] + f' rel="{" ".join(want + ["noopener"])}">'
+_GM_PENDING = []
 def write(path, s):
     if path.endswith(".html"):
+        if "_all_games" in globals():
+            s = GM.fill(s, _all_games, GAME_HUB_NAMES, esc, OUT)
+        elif "<!--GM:" in s:
+            _GM_PENDING.append(path)   # filled right after the game catalog exists
         s = re.sub(r'<a\s[^>]*href="(https?://(?:www\.)?([a-z0-9.-]+))[^"]*"[^>]*>',
                    lambda m: _promo_rel(m) if any(m.group(2).lower().endswith(h) for h in PROMO_HOSTS + AFFILIATE_HOSTS) else m.group(0), s)
     with open(os.path.join(OUT, path), "w") as f: f.write(s)
@@ -906,6 +867,8 @@ GAME_ORDER = [
     "99 Nights in the Forest",
     "Throw Food For Animals",
 ]
+# Games with a full hub page. Add a name here (and its hub path in GAME_HUBS) and it leads the header menu and games.html automatically.
+GAME_HUB_NAMES = ("The Forge", "Fisch", "Snipe For Animals")
 GAME_HUBS = {
     "The Forge": "roblox-the-forge.html",
     "Fisch": "roblox-fisch.html",
@@ -1060,6 +1023,11 @@ def game_icon(item):
     return f'<a class="game-icon" href="{item["hub"]}" title="{name}">{art}<span class="game-icon-name">{name}</span>{meta}</a>'
 
 _all_games = _build_game_catalog()
+for _pp in _GM_PENDING:
+    _fp = os.path.join(OUT, _pp)
+    with open(_fp) as _f: _t = _f.read()
+    with open(_fp, "w") as _f: _f.write(GM.fill(_t, _all_games, GAME_HUB_NAMES, esc, OUT))
+_GM_PENDING.clear()
 # ---------- index (homepage layout lives in homelib.py) ----------
 _home_counts = dict(CODE_COUNTS)
 codes_table()  # folds each codes module's code_count into CODE_COUNTS
@@ -1111,7 +1079,7 @@ write("guides.html", (lambda h: h.replace("<body>", '<body class="home cxp">', 1
     [("Home","index.html"),("Guides","guides.html")], _gl_body, active="guides.html", ld=_gl_ld)))
 
 # ---------- games library (games.html; layout lives in gameslib.py) ----------
-_HUB_NAMES = ("The Forge", "Fisch", "Snipe For Animals")
+_HUB_NAMES = GAME_HUB_NAMES
 _gm_body, _gm = GML.build_games(dict(esc=esc, human=human, BY=BY, guides=guides, all_games=_all_games,
     game_of=_game_name_for, g_mod=g_mod, code_counts=_home_counts, CBL=CBL, popular=POPULAR,
     hub_names=_HUB_NAMES, asset_ver=_asset_ver, today=TODAY))
@@ -1181,27 +1149,39 @@ _forge_wiki_cats = f"""
 <a class="wiki-cat" role="listitem" href="the-forge-armor-guide.html">Armor<small>Guide</small></a>
 <a class="wiki-cat" role="listitem" href="the-forge-codes.html">Codes<small>Codes page</small></a>
 </div>"""
-_forge_body = f"""<div class="wrap">{{CRUMBS}}
+_FORGE_GAME_URL = "https://www.roblox.com/games/76558904092080/"
+_forge_n_guides = sum(1 for g in guides if g["game"]=="The Forge" and g["cat"]!="Codes" and not g.get("robots"))
+_forge_working = CODE_COUNTS.get("the-forge-codes")
+_forge_stats = [(_ORE_PAGE_COUNT, "ores listed"), (_forge_n_guides, "walkthrough guides")] + ([(_forge_working, "working codes")] if _forge_working is not None else [])
+_forge_lede = (f"The written companion to Fridge's The Forge videos: a {_ORE_PAGE_COUNT}-ore list with two-source stats, working codes and walkthroughs for forging, races, pickaxes, armor and money.")
+_forge_hero = HK.hero("Roblox game hub · The Forge Community", "Roblox <b>The Forge</b>", _forge_lede, "assets/forge/hub-hero.webp",
+    [("the-forge-ores.html","Ores"),("the-forge-beginners-guide.html","Beginner guide"),("the-forge-codes.html","Codes"),(_FORGE_GAME_URL,"Play on Roblox",True)], TODAY, MOD_HUMAN)
+_forge_tabs = HK.subnav([("roblox-the-forge.html","Overview"),("the-forge-ores.html","Ores"),("the-forge-races-guide.html","Races"),("the-forge-pickaxe-progression.html","Pickaxes"),("the-forge-runes-guide.html","Runes"),("the-forge-armor-guide.html","Armor"),("the-forge-codes.html","Codes")],"roblox-the-forge.html","The Forge pages")
+_forge_body = f"""{_forge_hero}
+<div class="wrap hub-page">
+{_forge_tabs}
+{HK.stats(_forge_stats)}
 <article>
-<h1>Roblox The Forge</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{TODAY}">{MOD_HUMAN}</time></strong></p>
 <p>This is the Roblox The Forge hub on Roblox Guides, the written companion to Fridge's The Forge videos. Use it to jump to the ores list, codes, and the walkthroughs already on the site. Every ore stat on the ores list was checked against at least two independent sources; where sources disagree, the list shows a dash and explains why instead of guessing.</p>
-<h2 id="wiki">The Forge Wiki</h2>
+<div class="sx-h"><h2 id="wiki">The Forge Wiki</h2></div>
 <p>The ores wiki now covers 114 confirmed ores, from Stonewake's Cross through Goblin Cave, Frostspire Expanse, The Peak, Raven Cave, Bamboo Forest, and the Holy Tree, with official icons and two-source stats.</p>
 {_forge_wiki_cats}
 <p>New players should start with the <a href="the-forge-beginners-guide.html">beginner guide</a>, then the <a href="the-forge-forging-guide.html">forging guide</a> and <a href="the-forge-money-guide.html">money guide</a>. Planned next: weapons and a fuller armor list, added only once each entry has two agreeing sources.</p>
 <div class="grid">{_guides_card}{''.join(_forge_cards)}</div>
 </article>
 </div>"""
-write("roblox-the-forge.html", page(
+write("roblox-the-forge.html", (lambda h: h.replace("<body>", '<body class="home hubp">', 1))(page(
     "roblox-the-forge.html",
     "Roblox The Forge Hub | Codes and Guides",
     _forge_hub_desc,
     [("Home","index.html"),("Games","games.html"),("Roblox The Forge","roblox-the-forge.html")],
     _forge_body,
     active="roblox-the-forge.html",
-    ld=[{"@context":"https://schema.org","@type":"WebPage","name":"Roblox The Forge","url":BASE+"roblox-the-forge.html","dateModified":TODAY,"publisher":ORG}],
-))
+    image=BASE+"assets/forge/hub-hero.webp",
+    image_alt="Official The Forge artwork from Roblox",
+    ld=[{"@context":"https://schema.org","@type":"WebPage","name":"Roblox The Forge","url":BASE+"roblox-the-forge.html","dateModified":TODAY,"publisher":ORG,
+         "about":{"@type":"VideoGame","name":"The Forge","gamePlatform":"Roblox","url":_FORGE_GAME_URL}}],
+)))
 
 # ---------- The Forge wiki pilot (data-driven from forge_data.json) ----------
 import forgewikilib
@@ -1226,21 +1206,30 @@ if "fisch-macro" in BY:
 _fisch_rules_card = card(BY["is-macroing-allowed-in-fisch"], "h2") if "is-macroing-allowed-in-fisch" in BY else ""
 _fisch_exo_card = card(BY["fisch-exopanda-macro"], "h2") if "fisch-exopanda-macro" in BY else ""
 _FISCH_HUB_MOD = max([_FISCH_CHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch","fisch-exopanda-macro") if x in BY])
-_fisch_body = f"""<div class="wrap">{{CRUMBS}}
+_FISCH_GAME_URL = "https://www.roblox.com/games/16732694052/Fisch"
+_fisch_n_guides = sum(1 for g in guides if g["game"]=="Fisch" and g["cat"]!="Codes" and not g.get("robots"))
+_fisch_working = CODE_COUNTS.get("fisch-codes")
+_fisch_stats = [(len(fischwikilib.load_rods()), "rods"), (len(fischwikilib.load_baits()), "baits"), (_fisch_n_guides, "walkthrough guides")] + ([(_fisch_working, "working codes")] if _fisch_working is not None else [])
+_fisch_lede = f"Every Fisch rod with two-source stats, a best-rods progression list, the bait list, working codes and the AFK macro guide, from the written companion to Fridge's Fisch videos."
+_fisch_hero = HK.hero("Roblox game hub · Fisching", "Roblox <b>Fisch</b>", _fisch_lede, "assets/fisch/hub-hero.webp",
+    [("fisch-rods.html","Rods"),("fisch-best-rods.html","Best rods"),("fisch-bait.html","Bait"),("fisch-codes.html","Codes"),(_FISCH_GAME_URL,"Play on Roblox",True)], _FISCH_HUB_MOD, human(_FISCH_HUB_MOD))
+_fisch_tabs = HK.subnav([("roblox-fisch.html","Overview"),("fisch-rods.html","Rods"),("fisch-best-rods.html","Best rods"),("fisch-bait.html","Bait"),("fisch-codes.html","Codes"),("fisch-macro.html","Macro")],"roblox-fisch.html","Fisch pages")
+_fisch_body = f"""{_fisch_hero}
+<div class="wrap hub-page">
+{_fisch_tabs}
+{HK.stats(_fisch_stats)}
 <article>
-<h1>Roblox Fisch</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{_FISCH_HUB_MOD}">{human(_FISCH_HUB_MOD)}</time></strong></p>
 <p>Fisch is a Roblox fishing adventure published by the <strong>Fisching</strong> group. The official Roblox game page describes it as a fishing adventure focused on exploration and progression, with many possible fish variations. The <a href="https://fischipedia.org/wiki/Fisch_Wiki" rel="noopener" target="_blank">Official Fisch Wiki</a> likewise calls it an open-world adventure and exploration fishing game.</p>
 <p>Play the official experience on <a href="https://www.roblox.com/games/16732694052/Fisch" rel="noopener" target="_blank">Roblox: Fisch</a>. This page is the Fisch hub on <a href="games.html">Roblox Guides</a>.</p>
 <p class="small">Game icon © Fisching, via Roblox. We do not hotlink the live CDN file; the copy on this site was downloaded from the official 512×512 Roblox thumbnail.</p>
-<h2 id="wiki">Fisch Wiki</h2>
+<div class="sx-h"><h2 id="wiki">Fisch Wiki</h2></div>
 <p>Our Fisch wiki covers every obtainable <a href="fisch-rods.html">fishing rod</a> with two-source stats, a <a href="fisch-best-rods.html">best rods progression list</a> and the <a href="fisch-bait.html">bait list</a>, alongside the checked codes list, the macro guide and a page on Fisch's macro rules. Stats were last checked {fischwikilib.CHECKED_HUMAN}.</p>
 {fischwikilib.wiki_cats_html()}
-<h2 id="rods">Fisch Rods</h2>
+<div class="sx-h"><h2 id="rods">Fisch Rods</h2></div>
 <p>Start with the <a href="fisch-best-rods.html">best Fisch rods (2026)</a> progression list if you want to know what to buy next, or open the <a href="fisch-rods.html">full Fisch rods list</a> to sort every rod by Luck, Lure Speed, Control, Resilience and max weight. Popular rod guides: {fischwikilib.popular_links_html()}.</p>
 <p>Working codes are on the <a href="fisch-codes.html">Fisch codes</a> guide, last updated {human(g_mod(BY["fisch-codes"])) if "fisch-codes" in BY else "November 16, 2026"}. The <a href="fisch-macro.html">Fisch macro</a> page pairs Fridge's November 16, 2026 AFK macro video with unofficial auto-fishing tools and the ban risk; it is not an official Fisch feature. Wondering whether you can macro at all? <a href="is-macroing-allowed-in-fisch.html">Is macroing allowed in Fisch?</a> sums up what Fisch's rules say and why memory-reading tools are treated differently. If you do decide to automate, the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a> covers setup, documented settings and fixes.</p>
 <div class="grid">{_fisch_codes_card}{_fisch_macro_card}{_fisch_exo_card}{_fisch_rules_card}</div>
-<h2 id="src-h">Sources</h2>
+<div class="sx-h"><h2 id="src-h">Sources</h2></div>
 <ul>
 <li><a href="https://www.roblox.com/games/16732694052/Fisch" rel="noopener" target="_blank">Official Roblox game page: Fisch</a> (place 16732694052, universe 5750914919; publisher listed as the Fisching group; description and genre fetched from the Roblox games API on {_FISCH_CHECKED_HUMAN})</li>
 <li><a href="https://fischipedia.org/wiki/Fisch_Wiki" rel="noopener" target="_blank">Official Fisch Wiki (fischipedia.org)</a> and the <a href="https://fischipedia.org/wiki/Fisch" rel="noopener" target="_blank">Fisch</a> article (checked {_FISCH_CHECKED_HUMAN}), including the main-page category navigation and Popular sidebar</li>
@@ -1248,21 +1237,21 @@ _fisch_body = f"""<div class="wrap">{{CRUMBS}}
 </ul>
 </article>
 </div>"""
-write("roblox-fisch.html", page(
+write("roblox-fisch.html", (lambda h: h.replace("<body>", '<body class="home hubp">', 1))(page(
     "roblox-fisch.html",
     _fisch_title,
     _fisch_desc,
     [("Home","index.html"),("Games","games.html"),("Fisch","roblox-fisch.html")],
     _fisch_body,
     active="roblox-fisch.html",
-    image=_fisch_icon,
-    image_alt="Official Roblox game icon for Fisch",
+    image=BASE+"assets/fisch/hub-hero.webp",
+    image_alt="Official Fisch artwork from Roblox",
     ld=[
         {"@context":"https://schema.org","@type":"WebPage","name":"Roblox Fisch","url":BASE+"roblox-fisch.html","dateModified":_FISCH_CHECKED,"publisher":ORG,
          "about":{"@type":"VideoGame","name":"Fisch","gamePlatform":"Roblox","url":"https://www.roblox.com/games/16732694052/Fisch","author":{"@type":"Organization","name":"Fisching"}}},
         {"@context":"https://schema.org","@type":"VideoGame","name":"Fisch","gamePlatform":"Roblox","url":"https://www.roblox.com/games/16732694052/Fisch","author":{"@type":"Organization","name":"Fisching"},"image":_fisch_icon},
     ],
-))
+)))
 
 
 # ---------- about / legal ----------
