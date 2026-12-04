@@ -17,7 +17,7 @@ G = make(
     related=["best-roblox-macros", "fisch-exopanda-macro", "bee-swarm-simulator-codes", "what-is-a-roblox-macro", "grow-a-garden-macro", "fisch-macro", "tag-macro"],
     lead="A Bee Swarm Simulator macro runs the game's core loop for you. You fill your bag in a field, walk home, turn pollen into honey, and repeat. That loop is exactly what a macro is good at. Our #1 pick for Bee Swarm is ExoPanda's free Apiarist macro. Below you'll find what it does, which fields to point it at as your swarm grows, a few hive basics that make AFK sessions pay off, and a step-by-step setup.",
     sections=[
-        ("top", "#1 Bee Swarm macro: ExoPanda", MH.feature_html("h3", "top-pick", compact=True)),
+        ("top", "#1 Bee Swarm macro: ExoPanda", MH.feature_html("h3", "top-pick", compact=True, guide_btn=("See all recommended Roblox macros", "best-roblox-macros.html"))),
         ("what", "What a Bee Swarm macro actually does",
          f"""<p>Every Bee Swarm session follows the same rhythm. Your bees collect pollen in a field until your bag is full, then you carry it back to your hive and convert it into honey. Honey buys bags, tools, eggs and hive slots, so the faster that loop runs, the faster your swarm grows. A macro takes over the walking and collecting so the loop keeps running while you're away from the keyboard.</p>
 <p>According to <a href="{EXO_BSS}" rel="nofollow noopener" target="_blank">ExoPanda's Bee Swarm guide</a>, its Apiarist macro:</p>

@@ -95,13 +95,16 @@ body.mxp .hh-in{max-width:720px}
 .mx-sub-h{font-size:1.02rem;margin:22px 0 12px;color:#cbd8e3;font-weight:700}
 """
 
-def cta_buttons(label="Get ExoPanda (official site)", guide=True, safe=False):
-    g = '<a class="btn ghost" href="fisch-exopanda-macro.html">Read the full ExoPanda Fisch guide</a>' if guide else ""
+GUIDE_BTN = ("Read the full ExoPanda Fisch guide", "fisch-exopanda-macro.html")
+
+def cta_buttons(label="Get ExoPanda (official site)", guide=True, safe=False, guide_btn=None):
+    gl, gh = guide_btn or GUIDE_BTN
+    g = f'<a class="btn ghost" href="{gh}">{gl}</a>' if guide else ""
     s = '<a class="btn ghost" href="is-exopanda-safe.html">Is ExoPanda safe?</a>' if safe else ""
     return (f'<div class="mx-cta"><a class="btn" href="{ML.EXO_CTA_URL}" rel="{ML.EXO_CTA_REL}" target="_blank">{label}</a>{g}{s}</div>'
             f'<p class="mx-disc">{ML.EXO_CTA_DISCLOSURE}</p>')
 
-def feature_html(heading_tag="h2", hid="top-pick", sec_attrs="", compact=False):
+def feature_html(heading_tag="h2", hid="top-pick", sec_attrs="", compact=False, guide_btn=None):
     """The '#1 Recommended: ExoPanda' block. Used on tag-macro.html and best-roblox-macros.html."""
     fig2 = "" if compact else (
         f'<figure class="mx-fig small"><img src="{BANNER_IMG}" alt="{_html.escape(BANNER_ALT)}" loading="lazy" width="480" height="270">'
@@ -116,7 +119,7 @@ def feature_html(heading_tag="h2", hid="top-pick", sec_attrs="", compact=False):
 <li>Per ExoPanda: screen-based detection that runs outside Roblox, signed releases, public VirusTotal reports for the Windows installer and app, and an Apple-notarized macOS build (<a href="https://exopanda.com/downloads" rel="nofollow noopener" target="_blank">downloads page</a>).</li>
 <li>Free version and no account, per its homepage. Setup and troubleshooting guides cover each game.</li>
 </ul>
-{cta_buttons(safe=not compact)}
+{cta_buttons(safe=not compact, guide_btn=guide_btn)}
 </div>
 <div><figure class="mx-fig"><img src="{HUB_IMG}" alt="{_html.escape(HUB_ALT)}" loading="lazy" width="1200" height="675">
 <figcaption><b>The ExoPanda hub</b> (Home tab, version 1.1.3 as published on exopanda.com), with game and tool tiles, a Quick Info panel and suggested guides. Image: exopanda.com</figcaption></figure>{fig2}</div>
