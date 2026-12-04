@@ -722,6 +722,24 @@
       "iconSource": "https://tr.rbxcdn.com/180DAY-2dde6bce6c382535fe11413d0cd68b45/512/512/Image/Png/noFilter",
       "source": "Roblox explore-api top-playing-now sort + games API, checked 2026-12-03",
       "note": null
+    },
+    {
+      "name": "One Block Horrors But Gun",
+      "slug": "one-block-horrors-but-gun",
+      "placeId": 101616003958148,
+      "universeId": 10777355901,
+      "robloxName": "One Block Horrors But Gun",
+      "rootPlaceId": 101616003958148,
+      "playing": null,
+      "visits": null,
+      "creatorName": "Sillymine Studios",
+      "creatorType": null,
+      "creatorId": null,
+      "gameUrl": "https://www.roblox.com/games/101616003958148/One-Block-Horrors-But-Gun",
+      "icon": "assets/game-icons/one-block-horrors-but-gun.webp",
+      "iconSource": "https://tr.rbxcdn.com/180DAY-f33b53b1adcd580b2c9320f18509d363/512/512/Image/Png/noFilter",
+      "source": "Roblox CDN icon URL listed on the BloxNew guide page (Roblox's thumbnails API refuses guests for this game), checked 2026-12-04",
+      "note": null
     }
   ]
 }

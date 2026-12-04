@@ -6,8 +6,8 @@ and code counts exist."""
 
 SLUG = "games.html"
 TITLE = "Roblox Games: Hubs, Guides & Codes | Fridge"
-DESC = ("Browse every Roblox game on Fridge: The Forge, Fisch and Snipe For Animals hubs, "
-        "plus codes and walkthroughs one click away. Pick a game now!")
+DESC = ("Browse every Roblox game on Fridge: One Block Horrors But Gun, The Forge, Fisch and Snipe For Animals hubs, "
+        "plus codes and guides. Pick a game now!")
 H1 = "Roblox Games on Roblox Guides"
 
 CSS = r"""

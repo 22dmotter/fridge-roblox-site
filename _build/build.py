@@ -358,6 +358,8 @@ CSS += GM.CSS
 CSS += HK.CSS
 import snipewikilib
 CSS += snipewikilib.CSS
+import obhbglib
+CSS += obhbglib.CSS
 def minify_css(c):
     c = re.sub(r"/\*.*?\*/", "", c, flags=re.S); c = re.sub(r"\s+", " ", c)
     c = re.sub(r"\s*([{};,>])\s*", r"\1", c); c = re.sub(r";}", "}", c)
@@ -854,6 +856,7 @@ GAME_PAGE_ALIASES = {
 # The Forge is pinned first on the icon grid; remaining titles follow this
 # coverage-first order, then the rest alphabetically.
 GAME_ORDER = [
+    "One Block Horrors But Gun",
     "The Forge",
     "Fisch",
     "Snipe For Animals",
@@ -868,8 +871,9 @@ GAME_ORDER = [
     "Throw Food For Animals",
 ]
 # Games with a full hub page. Add a name here (and its hub path in GAME_HUBS) and it leads the header menu and games.html automatically.
-GAME_HUB_NAMES = ("The Forge", "Fisch", "Snipe For Animals")
+GAME_HUB_NAMES = ("One Block Horrors But Gun", "The Forge", "Fisch", "Snipe For Animals")
 GAME_HUBS = {
+    "One Block Horrors But Gun": "roblox-one-block-horrors-but-gun.html",
     "The Forge": "roblox-the-forge.html",
     "Fisch": "roblox-fisch.html",
     "Snipe For Animals": "roblox-snipe-for-animals.html",
@@ -1191,6 +1195,7 @@ _WIKI_PATHS, _WIKI_CHECKED = forgewikilib.write_pages(page, write, BASE, ORG, PE
 import fischwikilib
 _FISCH_WIKI_PATHS, _FISCH_CHECKED = fischwikilib.write_pages(page, write, BASE, ORG, PERSON)
 _SNIPE_PATHS, _SNIPE_CHECKED = snipewikilib.write_pages(page, write, BASE, ORG, PERSON)
+_OBH_PATHS, _OBH_CHECKED = obhbglib.write_pages(page, write, BASE, ORG, PERSON)
 _FISCH_CHECKED_HUMAN = "November 16, 2026"  # hub sources (Roblox API, wiki nav); rod data uses fischwikilib.CHECKED_HUMAN
 _fisch_title = "Roblox Fisch Hub: Rods, Bait, Codes & Guides"
 _fisch_desc = "Roblox Fisch hub: every rod with two-source stats, the best rods progression list, bait list, working codes and the AFK macro guide. Open the Fisch hub!"
@@ -1303,7 +1308,8 @@ urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.
        [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items() if v[0]!="guides.html"] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, _FISCH_CHECKED, "0.7", "weekly") for p in _FISCH_WIKI_PATHS] + \
-       [(p, _SNIPE_CHECKED, "0.7", "weekly") for p in _SNIPE_PATHS]
+       [(p, _SNIPE_CHECKED, "0.7", "weekly") for p in _SNIPE_PATHS] + \
+       [(p, _OBH_CHECKED, "0.7", "weekly") for p in _OBH_PATHS]
 urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u,d,p,c in urls) + "</urlset>\n"

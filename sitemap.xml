@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://robloxguides.org/</loc><lastmod>2026-12-03</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://robloxguides.org/guides.html</loc><lastmod>2026-12-03</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://robloxguides.org/games.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robloxguides.org/</loc><lastmod>2026-12-04</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://robloxguides.org/guides.html</loc><lastmod>2026-12-04</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://robloxguides.org/games.html</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://robloxguides.org/about.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://robloxguides.org/privacy-policy.html</loc><lastmod>2026-12-01</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://robloxguides.org/terms.html</loc><lastmod>2026-11-12</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
@@ -14,6 +14,7 @@
   <url><loc>https://robloxguides.org/tag-events.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://robloxguides.org/tag-tips.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://robloxguides.org/tag-macro.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://robloxguides.org/one-block-horrors-but-gun-guide.html</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://robloxguides.org/snipe-for-animals-codes.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://robloxguides.org/snipe-for-animals-guide.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://robloxguides.org/anime-crusaders-x-codes.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -153,4 +154,9 @@
   <url><loc>https://robloxguides.org/snipe-for-animals-animals.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://robloxguides.org/snipe-for-animals-guns.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://robloxguides.org/snipe-for-animals-items.html</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://robloxguides.org/roblox-one-block-horrors-but-gun.html</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://robloxguides.org/one-block-horrors-but-gun-guns.html</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://robloxguides.org/one-block-horrors-but-gun-classes.html</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://robloxguides.org/one-block-horrors-but-gun-passes.html</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://robloxguides.org/one-block-horrors-but-gun-monsters.html</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

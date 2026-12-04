@@ -1,9 +1,9 @@
 """Homepage (index.html) layout: one hero, then six sections that share one heading, intro and card style. build.py calls build_home(env) after the guides, codes and games data exist.
 Slug lists live here so the page can be re-curated without touching build.py."""
 
-HOME_MOD = "2026-12-03"              # last time the homepage layout/content was edited (ISO, shown as Last updated)
-HOME_MOD_HUMAN = "December 3, 2026"
-TRENDING_CHECKED_HUMAN = "December 3, 2026"   # date the trending picks were checked against Roblox's charts
+HOME_MOD = "2026-12-04"              # last time the homepage layout/content was edited (ISO, shown as Last updated)
+HOME_MOD_HUMAN = "December 4, 2026"
+TRENDING_CHECKED_HUMAN = "December 4, 2026"   # date the trending picks were checked against Roblox's charts
 
 TRENDING_CARDS = ["snipe-for-animals-guide", "snipe-for-animals-codes", "anime-crusaders-x-codes"]
 TRENDING_MORE = ["sols-rng-ado-event-guide", "sols-rng-codes"]
@@ -281,6 +281,15 @@ SNIPE_HUB_CARD = ('<article class="hc"><div class="hc-m" aria-hidden="true"><spa
                   '<span class="hc-u">Updated <time datetime="2026-12-03">December 3, 2026</time></span></div></article>')
 
 
+# Trending card for the One Block Horrors But Gun hub (a wiki hub page, not a guide in BY)
+OBH_HUB_CARD = ('<article class="hc"><div class="hc-m" aria-hidden="true"><span class="hc-art"><img class="bg" src="assets/obhbg/official-thumb-gold-deagle.webp" alt="" width="768" height="432" loading="lazy">'
+                '<img class="fg" src="assets/game-icons/one-block-horrors-but-gun.webp" alt="" width="96" height="96" loading="lazy"></span></div>'
+                '<div class="hc-b"><div class="hc-k"><span>Game hub</span></div>'
+                '<h3><a href="roblox-one-block-horrors-but-gun.html">One Block Horrors But Gun Wiki &amp; Hub</a></h3>'
+                '<p class="hc-d">Classes, passes, shop prices, Night 1 monsters, all ten badges and a beginner guide for the one-block survival shooter.</p>'
+                '<span class="hc-u">Updated <time datetime="2026-12-04">December 4, 2026</time></span></div></article>')
+
+
 def build_home(env):
     esc, human, game_icon = env["esc"], env["human"], env["game_icon"]
     BY, guides, all_games, counts = env["BY"], env["guides"], env["all_games"], env["code_counts"]
@@ -319,14 +328,14 @@ def build_home(env):
 <h1>Roblox <b>Codes &amp; Guides</b></h1>
 <p class="hh-lede">Working Roblox codes, step-by-step guides and event coverage from the Fridge YouTube channel. Every code and stat is checked against at least two sources.</p>
 <form class="hh-search" action="guides.html" method="get" role="search"><label class="skip" for="home-q">Search all guides</label><input id="home-q" name="q" type="search" placeholder="Search guides, e.g. Fisch rods or Blox Fruits codes" autocomplete="off"><button type="submit">Search</button></form>
-<p class="hh-links"><a href="{CODES_HUB}.html">All codes</a><a href="roblox-the-forge.html">The Forge</a><a href="roblox-fisch.html">Fisch</a><a href="roblox-snipe-for-animals.html">Snipe For Animals</a><a href="tag-macro.html">Macros</a><a href="guides.html">Guides</a><a href="games.html">All games</a></p>
+<p class="hh-links"><a href="{CODES_HUB}.html">All codes</a><a href="roblox-one-block-horrors-but-gun.html">One Block Horrors But Gun</a><a href="roblox-the-forge.html">The Forge</a><a href="roblox-fisch.html">Fisch</a><a href="roblox-snipe-for-animals.html">Snipe For Animals</a><a href="tag-macro.html">Macros</a><a href="guides.html">Guides</a><a href="games.html">All games</a></p>
 <div class="hh-foot"><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a>
 <p class="hh-meta">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · {n_pages} guides · {n_codes} codes pages · {n_games} games · <strong>Last updated: <time datetime="{HOME_MOD}">{HOME_MOD_HUMAN}</time></strong></p></div>
 </div></div></section>"""
 
     trending = sec("trend-h", "Trending this week",
         f"Guides for the games climbing Roblox's Top Trending and Top Playing Now charts, checked on {TRENDING_CHECKED_HUMAN}.",
-        grid([x for x in TRENDING_CARDS if x != "snipe-for-animals-guide"]).replace('<div class="hgrid">', '<div class="hgrid">' + SNIPE_HUB_CARD, 1), ("games.html", "View all games"),
+        grid([x for x in TRENDING_CARDS if x != "snipe-for-animals-guide"]).replace('<div class="hgrid">', '<div class="hgrid">' + OBH_HUB_CARD + SNIPE_HUB_CARD, 1), ("games.html", "View all games"),
         after=f'<p class="sx-also">Also trending: {links(["snipe-for-animals-guide"] + TRENDING_MORE)}</p>')
 
     latest_codes = sec("codes-h", "Latest codes",
