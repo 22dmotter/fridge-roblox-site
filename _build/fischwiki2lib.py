@@ -897,6 +897,7 @@ def crafting_body(rods):
 <h2 id="table-h">All {n} Fisch Rod Crafting Recipes</h2>
 <p>Sort by level or C$ cost, or open a guide for the full material sources. Materials are shown as quantity × item.</p>
 {FC.overview_table(rods)}
+<p class="small wiki-credit" id="icon-credit">{FW.ICON_CREDIT}. Photo coverage: {sum(1 for x in cr if x.get("img"))} of {n} crafted rods have an icon.</p>
 <h2 id="how-h">How Does Crafting Work in Fisch?</h2>
 <p>Crafting rods happens at one station, the Crafting Anvil in the Ancient Archives. You open its menu, pick a rod and the anvil checks three things: your level, the items in your inventory and your C$. If all three are met, it takes the items and the fee and hands you the rod. Nothing is refunded if you craft the wrong rod, so read the recipe before you confirm.</p>
 <p>Materials come from very different places. Gems fall from meteors on Ancient Isle, wood and driftwood are fished up, thread comes from chests and rare catches, and several rods ask for parts that quest givers hand out. Some recipe lines need an item that carries a mutation, such as Atlantean Driftwood or a Mourned Moonstone. A plain copy of the item will not do, so check the name in your inventory.</p>
@@ -969,6 +970,12 @@ def write_pages(page, write, BASE, ORG, PERSON):
         wc = _words(body)
         ld = [article_ld(BASE, path, t, desc, og, PERSON, ORG), listld(t.split(":")[0], items), faq_ld(faq)]
         if path == CRAFT:
+            rod_imgs = [{"@type": "ImageObject", "url": BASE + x["img"], "caption": f"{x['name']} rod in Fisch",
+                         "creditText": "Official Fisch Wiki, CC BY-NC-SA 4.0",
+                         "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}
+                        for x in FC_._sort(rods) if x.get("img")]
+            if rod_imgs:
+                ld[0]["image"] = [BASE + og] + rod_imgs
             ld.append({"@context": "https://schema.org", "@type": "HowTo", "name": "How to craft a rod in Fisch", "description": "Reach the Ancient Archives anvil, open its door and craft a rod from its recipe in Roblox Fisch.",
                        "image": BASE + og, "tool": [{"@type": "HowToTool", "name": "Crafting Anvil (Ancient Archives)"}], "step": [
                            {"@type": "HowToStep", "position": 1, "name": "Collect the four fragments", "text": "Find the Deep Sea, Solar, Earth and Ancient fragments around Ancient Isle.", "url": BASE + path + "#fragments-h"},

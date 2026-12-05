@@ -317,7 +317,14 @@ def overview_table(rods):
         n = x["name"]
         c = C[n]
         mats = ", ".join(f"{q}× {m}" for m, q in c["mats"])
-        rows.append(f'<tr><th scope="row"><a href="{esc(x["slug"])}.html#craft">{esc(anchor(n))}</a></th><td data-sort="{c["level"]}">{esc(c["level"])}</td>'
+        col = esc(x.get("color") or "#9aaabe")
+        thumb = ""
+        if x.get("img"):
+            thumb = (f'<span class="sfa-th sfa-th-real rodth" style="--rar:{col}">'
+                     f'<img src="{esc(x["img"])}" alt="{esc(n)} rod in Fisch" width="56" height="56" loading="lazy" decoding="async">'
+                     f'</span>')
+        rows.append(f'<tr><th scope="row"><span class="sfa-nm">{thumb}<a href="{esc(x["slug"])}.html#craft">{esc(anchor(n))}</a></span></th>'
+                    f'<td data-sort="{c["level"]}">{esc(c["level"])}</td>'
                     f'<td data-sort="{c["cost"]}">{esc(cost_txt(n))}</td><td>{esc(mats)}</td></tr>')
     return ('<div class="table-wrap"><table class="wiki-sort sfa-table" id="craft-table"><caption>Every crafted Fisch rod: level, C$ cost and materials (checked ' + CCHECKED_HUMAN + ')</caption>'
             '<thead><tr><th scope="col"><button type="button">Rod recipe</button></th><th scope="col"><button type="button">Level</button></th><th scope="col"><button type="button">C$ cost</button></th><th scope="col">Materials</th></tr></thead>'
