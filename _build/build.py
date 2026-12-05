@@ -257,11 +257,10 @@ nav.main .nav-dd{position:relative}
 }
 
 /* Fisch wiki: rods use portrait icons and their own in-game name color (Fisch rods have no rarity tiers) */
-.fisch-rod-art{display:flex;flex-direction:column;align-items:center;padding-top:12px}
-.fisch-rod-art img{width:auto;max-width:100%;height:360px;aspect-ratio:auto;object-fit:contain;box-shadow:none!important}
-.wiki-art.fisch-rod-art img{box-shadow:none!important}
+.fisch-rod-art{display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.wiki-art.fisch-rod-art img,.fisch-rod-art img{width:auto;max-width:100%;height:180px;aspect-ratio:auto;object-fit:contain;box-shadow:none!important}
 .fisch-rod-art{border-top:4px solid var(--rarity)}
-@media(max-width:899px){.fisch-rod-art img{height:240px}}
+@media(max-width:899px){.wiki-art.fisch-rod-art img,.fisch-rod-art img{height:160px}}
 .rod-tile{max-width:120px;aspect-ratio:3/4}
 .rod-tile img{object-fit:contain!important;padding:6px;box-sizing:border-box}
 .rod-swatch{display:inline-block;width:.8em;height:.8em;border-radius:3px;background:var(--rarity);box-shadow:0 0 6px var(--rarity-glow);margin-right:7px;vertical-align:-1px}
@@ -286,12 +285,12 @@ nav.main .nav-dd{position:relative}
 .wiki-infobox{order:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .wiki-art{margin:0;background:#0e1620}
 .wiki-art img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.wiki-art figcaption{padding:8px 14px 0;font-size:.75rem;color:var(--mut)}
-.wiki-ibox-body{padding:8px 16px 16px}
+.wiki-art figcaption{padding:6px 12px 0;font-size:.75rem;color:var(--mut)}
+.wiki-ibox-body{padding:6px 14px 12px}
 .wiki-ibox-kicker{margin:0;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .wiki-ibox-name{margin:2px 0 8px;font-size:1.25rem;font-weight:800}
 .wiki-infobox dl{margin:0}
-.wiki-infobox dl div{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.wiki-infobox dl div{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:6px 0;border-top:1px solid var(--line)}
 .wiki-infobox dt{margin:0;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
 .wiki-infobox dd{margin:0;font-weight:700;text-align:right}
 .wiki-icons{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px;margin:8px 0 24px}
@@ -335,7 +334,8 @@ a.wiki-cat:hover,a.wiki-cat:focus-visible{border-color:var(--acc);color:var(--ac
 .wiki-item{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"head box" "main box";gap:8px 28px;align-items:start}
 .wiki-head{grid-area:head;order:0}
 .wiki-main{grid-area:main;order:0}
-.wiki-infobox{grid-area:box;order:0;position:sticky;top:84px}
+.wiki-infobox{grid-area:box;order:0;position:sticky;top:84px;max-height:calc(100vh - 13rem);max-height:calc(100dvh - 13rem);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}.wiki-infobox{scrollbar-width:thin;scrollbar-color:#5a6d7c transparent}.wiki-infobox::-webkit-scrollbar{width:8px}.wiki-infobox::-webkit-scrollbar-thumb{background:#5a6d7c;border-radius:8px}
+.wiki-infobox .wiki-art:not(.fisch-rod-art) img{max-height:200px;width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;margin-inline:auto}
 .wiki-cats{grid-template-columns:repeat(6,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
