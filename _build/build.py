@@ -258,9 +258,9 @@ nav.main .nav-dd{position:relative}
 
 /* Fisch wiki: rods use portrait icons and their own in-game name color (Fisch rods have no rarity tiers) */
 .fisch-rod-art{display:flex;flex-direction:column;align-items:center;padding-top:4px}
-.wiki-art.fisch-rod-art img,.fisch-rod-art img{width:auto;max-width:100%;height:116px;aspect-ratio:auto;object-fit:contain;box-shadow:none!important}
+.wiki-art.fisch-rod-art img,.fisch-rod-art img{width:auto;max-width:100%;height:150px;aspect-ratio:auto;object-fit:contain;box-shadow:none!important}
 .fisch-rod-art{border-top:4px solid var(--rarity)}
-@media(max-width:899px){.wiki-art.fisch-rod-art img,.fisch-rod-art img{height:110px}}
+@media(max-width:899px){.wiki-art.fisch-rod-art img,.fisch-rod-art img{height:140px}}
 .rod-tile{max-width:120px;aspect-ratio:3/4}
 .rod-tile img{object-fit:contain!important;padding:6px;box-sizing:border-box}
 .rod-swatch{display:inline-block;width:.8em;height:.8em;border-radius:3px;background:var(--rarity);box-shadow:0 0 6px var(--rarity-glow);margin-right:7px;vertical-align:-1px}
