@@ -129,3 +129,24 @@ dd.addEventListener('keydown',function(e){
  if(n<0)n=0;if(n>=seq.length)n=seq.length-1;seq[n].focus();
 });
 })();
+
+(function(){
+function wikiFitInfobox(){
+  var box=document.querySelector(".wiki-infobox");
+  if(!box) return;
+  if(!window.matchMedia("(min-width: 900px)").matches){
+    box.classList.remove("wiki-infobox-unstick");
+    return;
+  }
+  box.classList.remove("wiki-infobox-unstick");
+  var top=parseFloat(getComputedStyle(box).top);
+  if(isNaN(top)) top=84;
+  var budget=window.innerHeight-top-16;
+  if(box.offsetHeight>budget) box.classList.add("wiki-infobox-unstick");
+}
+var wikiFitT;
+function wikiFitSoon(){ clearTimeout(wikiFitT); wikiFitT=setTimeout(wikiFitInfobox,100); }
+if(document.readyState==="complete") wikiFitInfobox();
+else window.addEventListener("load", wikiFitInfobox);
+window.addEventListener("resize", wikiFitSoon);
+})();

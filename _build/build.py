@@ -257,10 +257,10 @@ nav.main .nav-dd{position:relative}
 }
 
 /* Fisch wiki: rods use portrait icons and their own in-game name color (Fisch rods have no rarity tiers) */
-.fisch-rod-art{display:flex;flex-direction:column;align-items:center;padding-top:8px}
-.wiki-art.fisch-rod-art img,.fisch-rod-art img{width:auto;max-width:100%;height:180px;aspect-ratio:auto;object-fit:contain;box-shadow:none!important}
+.fisch-rod-art{display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.wiki-art.fisch-rod-art img,.fisch-rod-art img{width:auto;max-width:100%;height:116px;aspect-ratio:auto;object-fit:contain;box-shadow:none!important}
 .fisch-rod-art{border-top:4px solid var(--rarity)}
-@media(max-width:899px){.wiki-art.fisch-rod-art img,.fisch-rod-art img{height:160px}}
+@media(max-width:899px){.wiki-art.fisch-rod-art img,.fisch-rod-art img{height:110px}}
 .rod-tile{max-width:120px;aspect-ratio:3/4}
 .rod-tile img{object-fit:contain!important;padding:6px;box-sizing:border-box}
 .rod-swatch{display:inline-block;width:.8em;height:.8em;border-radius:3px;background:var(--rarity);box-shadow:0 0 6px var(--rarity-glow);margin-right:7px;vertical-align:-1px}
@@ -285,14 +285,14 @@ nav.main .nav-dd{position:relative}
 .wiki-infobox{order:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .wiki-art{margin:0;background:#0e1620}
 .wiki-art img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.wiki-art figcaption{padding:6px 12px 0;font-size:.75rem;color:var(--mut)}
-.wiki-ibox-body{padding:6px 14px 12px}
-.wiki-ibox-kicker{margin:0;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
-.wiki-ibox-name{margin:2px 0 8px;font-size:1.25rem;font-weight:800}
+.wiki-art figcaption{padding:3px 10px 0;font-size:.58rem;line-height:1.25;color:var(--mut);text-align:center}
+.wiki-ibox-body{padding:4px 12px 8px}
+.wiki-ibox-kicker{margin:0;font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.wiki-ibox-name{margin:1px 0 4px;font-size:1.05rem;font-weight:800}
 .wiki-infobox dl{margin:0}
-.wiki-infobox dl div{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:6px 0;border-top:1px solid var(--line)}
-.wiki-infobox dt{margin:0;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
-.wiki-infobox dd{margin:0;font-weight:700;text-align:right}
+.wiki-infobox dl div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:6px 0;border-top:1px solid var(--line);align-items:start}
+.wiki-infobox dt{margin:0;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);white-space:nowrap;padding-top:.12em}
+.wiki-infobox dd{margin:0;font-size:.88rem;font-weight:700;text-align:right;line-height:1.3;overflow-wrap:anywhere}
 .wiki-icons{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px;margin:8px 0 24px}
 .wiki-icons-lg{margin-bottom:8px}
 .wiki-icon{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--txt);text-align:center;min-width:0}
@@ -334,8 +334,10 @@ a.wiki-cat:hover,a.wiki-cat:focus-visible{border-color:var(--acc);color:var(--ac
 .wiki-item{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"head box" "main box";gap:8px 28px;align-items:start}
 .wiki-head{grid-area:head;order:0}
 .wiki-main{grid-area:main;order:0}
-.wiki-infobox{grid-area:box;order:0;position:sticky;top:84px;max-height:calc(100vh - 13rem);max-height:calc(100dvh - 13rem);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}.wiki-infobox{scrollbar-width:thin;scrollbar-color:#5a6d7c transparent}.wiki-infobox::-webkit-scrollbar{width:8px}.wiki-infobox::-webkit-scrollbar-thumb{background:#5a6d7c;border-radius:8px}
-.wiki-infobox .wiki-art:not(.fisch-rod-art) img{max-height:200px;width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;margin-inline:auto}
+.wiki-infobox{grid-area:box;order:0;position:sticky;top:84px}
+.wiki-infobox.wiki-infobox-unstick{position:static;top:auto}
+.wiki-art.fisch-rod-art figcaption{white-space:nowrap}
+.wiki-infobox .wiki-art:not(.fisch-rod-art) img{max-height:116px;width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;margin-inline:auto}
 .wiki-cats{grid-template-columns:repeat(6,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -470,6 +472,29 @@ tables.forEach(function(table){
 
 JS += "\n" + TL.JS_EXTRA
 JS += "\n" + GM.JS
+
+JS += r"""
+(function(){
+function wikiFitInfobox(){
+  var box=document.querySelector(".wiki-infobox");
+  if(!box) return;
+  if(!window.matchMedia("(min-width: 900px)").matches){
+    box.classList.remove("wiki-infobox-unstick");
+    return;
+  }
+  box.classList.remove("wiki-infobox-unstick");
+  var top=parseFloat(getComputedStyle(box).top);
+  if(isNaN(top)) top=84;
+  var budget=window.innerHeight-top-16;
+  if(box.offsetHeight>budget) box.classList.add("wiki-infobox-unstick");
+}
+var wikiFitT;
+function wikiFitSoon(){ clearTimeout(wikiFitT); wikiFitT=setTimeout(wikiFitInfobox,100); }
+if(document.readyState==="complete") wikiFitInfobox();
+else window.addEventListener("load", wikiFitInfobox);
+window.addEventListener("resize", wikiFitSoon);
+})();
+"""
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides icon</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g fill="#0a0f14"><path transform="translate(3.942 44.920) scale(0.019356 -0.019356)" d="M96 0V1490H738Q904 1490 1028.5 1429.5Q1153 1369 1222.5 1255.5Q1292 1142 1292 984Q1292 824 1221.0 714.0Q1150 604 1022.0 548.0Q894 492 724 492H340V806H642Q714 806 765.0 824.0Q816 842 843.0 881.0Q870 920 870 984Q870 1048 843.0 1088.0Q816 1128 765.0 1147.0Q714 1166 642 1166H500V0ZM902 0 538 684H968L1342 0Z"/><path transform="translate(29.747 44.920) scale(0.019356 -0.019356)" d="M800 -20Q583 -20 418.5 72.5Q254 165 162.0 336.0Q70 507 70 742Q70 988 168.5 1159.5Q267 1331 432.0 1420.5Q597 1510 798 1510Q930 1510 1043.5 1472.5Q1157 1435 1245.0 1366.0Q1333 1297 1386.5 1203.5Q1440 1110 1452 998H1044Q1035 1036 1014.5 1066.0Q994 1096 963.5 1116.5Q933 1137 893.5 1147.5Q854 1158 806 1158Q705 1158 633.0 1109.5Q561 1061 523.5 969.0Q486 877 486 748Q486 617 522.0 524.0Q558 431 628.5 381.5Q699 332 804 332Q896 332 957.5 359.0Q1019 386 1049.5 435.5Q1080 485 1080 552L1150 544H810V832H1470V626Q1470 422 1384.0 277.5Q1298 133 1146.5 56.5Q995 -20 800 -20Z"/></g></svg>"""
 LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g fill="#0a0f14"><path transform="translate(4.824 44.085) scale(0.018503 -0.018503)" d="M96 0V1490H738Q904 1490 1028.5 1429.5Q1153 1369 1222.5 1255.5Q1292 1142 1292 984Q1292 824 1221.0 714.0Q1150 604 1022.0 548.0Q894 492 724 492H340V806H642Q714 806 765.0 824.0Q816 842 843.0 881.0Q870 920 870 984Q870 1048 843.0 1088.0Q816 1128 765.0 1147.0Q714 1166 642 1166H500V0ZM902 0 538 684H968L1342 0Z"/><path transform="translate(30.200 44.085) scale(0.018503 -0.018503)" d="M800 -20Q583 -20 418.5 72.5Q254 165 162.0 336.0Q70 507 70 742Q70 988 168.5 1159.5Q267 1331 432.0 1420.5Q597 1510 798 1510Q930 1510 1043.5 1472.5Q1157 1435 1245.0 1366.0Q1333 1297 1386.5 1203.5Q1440 1110 1452 998H1044Q1035 1036 1014.5 1066.0Q994 1096 963.5 1116.5Q933 1137 893.5 1147.5Q854 1158 806 1158Q705 1158 633.0 1109.5Q561 1061 523.5 969.0Q486 877 486 748Q486 617 522.0 524.0Q558 431 628.5 381.5Q699 332 804 332Q896 332 957.5 359.0Q1019 386 1049.5 435.5Q1080 485 1080 552L1150 544H810V832H1470V626Q1470 422 1384.0 277.5Q1298 133 1146.5 56.5Q995 -20 800 -20Z"/></g></svg>"""
 
