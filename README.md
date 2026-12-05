@@ -4,7 +4,16 @@ The official guide site for the **Fridge** Roblox YouTube channel ([@Fridgethere
 
 **Live site:** https://robloxguides.org/
 
-Legal pages: [Privacy Policy](https://robloxguides.org/privacy-policy.html), [Terms of Use](https://robloxguides.org/terms.html), [Contact](https://robloxguides.org/contact.html), [About](https://robloxguides.org/about.html). `ads.txt` is a placeholder until an AdSense publisher ID is added. Do not invent a pub ID or add AdSense script tags before approval.
+Legal pages: [About](https://robloxguides.org/about.html), [Contact](https://robloxguides.org/contact.html), [Editorial policy](https://robloxguides.org/editorial-policy.html), [Privacy Policy](https://robloxguides.org/privacy-policy.html), [Terms of Use](https://robloxguides.org/terms.html). `ads.txt` lists the AdSense publisher ID.
+
+The build writes `robots.txt` (including explicit Allow rules for major AI and search crawlers) and `llms.txt` at the site root. After a production deploy, IndexNow is notified so Bing and other participating engines can pick up new or changed URLs quickly:
+
+```bash
+python3 _build/indexnow.py --changed          # HTML pages changed since HEAD~1 that are in the sitemap
+python3 _build/indexnow.py --sitemap          # every URL in sitemap.xml
+```
+
+The IndexNow key is `_build/indexnow.key`. `build.py` publishes it at `https://robloxguides.org/<key>.txt`. The deploy workflow runs `--changed` (or `--sitemap` when there is no previous SHA) after the new container is live.
 
 A fast, dark-themed (amber / yellow-orange accent: `#FFB020`, hover `#E8890C`), mobile-first static site, modeled on the content-hub layout of cocajola.com: a homepage with a hero and latest-guides grid, a searchable guide listing, category (tag) pages, and one SEO-optimized article per video. No frameworks, one minified CSS file, one small deferred JS file.
 

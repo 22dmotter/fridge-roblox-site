@@ -9,8 +9,8 @@ EFFECTIVE = "November 12, 2026"
 EFFECTIVE_ISO = "2026-11-12"
 PRIVACY_UPDATED = "December 1, 2026"
 PRIVACY_UPDATED_ISO = "2026-12-01"
-TRUST_UPDATED = "December 1, 2026"
-TRUST_UPDATED_ISO = "2026-12-01"
+TRUST_UPDATED = "December 4, 2026"
+TRUST_UPDATED_ISO = "2026-12-04"
 
 EMAIL = "blazingblox49@gmail.com"
 def email_link(text=None):
@@ -98,7 +98,7 @@ def terms_body():
 <p>Content on the Site is for general information. Roblox games, codes, events, menus and rules change often. We work to keep guides accurate, but we do not warrant that every page is complete, current or error-free. You use the Site and any information on it at your own risk. Nothing on the Site is legal, security or account-recovery advice, and nothing here is an official statement from Roblox or a game studio.</p>
 
 <h2 id="editorial">Editorial standards</h2>
-<p>Our editorial approach is described on the <a href="about.html">About</a> page. In summary: a Roblox code is listed as working only when we can find at least two agreeing sources or an official channel; we do not invent codes, leaks, items or dates; expired or disputed codes are labeled; and when a game has no code system, we say so. Visible “Last updated” dates appear on guides. You should still re-check official sources before relying on a code or event detail.</p>
+<p>Our editorial approach is described in the <a href="editorial-policy.html">editorial and corrections policy</a> and on the <a href="about.html">About</a> page. In summary: a Roblox code is listed as working only when we can find at least two agreeing sources or an official channel; we do not invent codes, leaks, items or dates; expired or disputed codes are labeled; and when a game has no code system, we say so. Visible “Last updated” dates appear on guides. You should still re-check official sources before relying on a code or event detail.</p>
 
 <h2 id="conduct">Acceptable use</h2>
 <p>You may browse and share links to our pages for lawful, personal purposes. You may not: attempt to disrupt or overload the Site; scrape the Site in a way that impairs it; misrepresent yourself as us; use our content to build a competing copy without permission; or use the Site to commit fraud, harassment, or any violation of law or of Roblox’s own terms. Automated access that harms the service is not allowed.</p>
@@ -128,7 +128,7 @@ def contact_body():
     return f"""<div class="wrap">{{CRUMBS}}
 <article class="post">
 <h1>Contact Roblox Guides</h1>
-<p class="updated"><strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
 <p class="lead">The primary way to reach Roblox Guides is by email at {email_link()}. The Fridge YouTube channel is a secondary public contact method.</p>
 
 <h2 id="email">Email (primary contact)</h2>
@@ -151,7 +151,7 @@ def contact_body():
 <p>We cannot reset a Roblox account, restore Robux, or override a game ban. For those issues, use official Roblox Support. We also cannot provide private “undetected” tools or downloads.</p>
 
 <h2 id="more">More about this site</h2>
-<p>Learn who runs Roblox Guides and how we check codes on the <a href="about.html">About</a> page. Legal terms are in the <a href="terms.html">Terms of Use</a>. Cookie and advertising disclosures are in the <a href="privacy-policy.html">Privacy Policy</a>.</p>
+<p>Learn who runs Roblox Guides on the <a href="about.html">About</a> page, and how we check codes and handle fixes in the <a href="editorial-policy.html">editorial and corrections policy</a>. Legal terms are in the <a href="terms.html">Terms of Use</a>. Cookie and advertising disclosures are in the <a href="privacy-policy.html">Privacy Policy</a>.</p>
 <p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe to Fridge on YouTube</a> <a class="btn ghost" href="about.html">About this site</a></p>
 </article></div>"""
 
@@ -159,11 +159,11 @@ def about_body():
     return f"""<div class="wrap">{{CRUMBS}}
 <article class="post">
 <h1>About Roblox Guides and Fridge</h1>
-<p class="updated"><strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
 <p class="lead">Roblox Guides is an independent site of Roblox codes, walkthroughs, event coverage and practical tips. It is written as the companion to the Fridge YouTube channel (<a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>) and is operated by Daniel Motter. It is not affiliated with Roblox Corporation or with any game developer.</p>
 
 <h2 id="who">Who runs this site</h2>
-<p>Roblox Guides is run by <strong>Daniel Motter</strong>, the creator behind the Fridge YouTube channel, <a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>. Daniel has been an independent Roblox creator since August 2025 and is based in Georgia, United States. The channel makes Roblox guides, code roundups and event videos, and it passed 30,000 subscribers in October 2026.</p>
+<p>Roblox Guides is run by <strong>Daniel Motter</strong>, the creator behind the Fridge YouTube channel, <a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>. Daniel has been an independent Roblox creator since August 2025 and is based in Georgia, United States. The channel grew from zero to more than 30,000 subscribers (it passed 30,000 in October 2026) and covers Roblox games such as Fisch, Scrooms, Steal an Egg, Anime Dice and The Forge.</p>
 <p>The website exists so the research behind each video can be read, searched and checked without scrubbing through a video. When a guide is paired with a Fridge video, the written steps follow what the video shows and add sourced details the video does not cover. Guides carry the byline “Daniel Motter (Fridge).” Roblox Guides is the site name; Fridge is the channel name.</p>
 
 <h2 id="covers">What the site covers</h2>
@@ -175,17 +175,8 @@ def about_body():
 </ul>
 <p>Some pages also discuss unofficial tools that people search for, such as macros or launchers. Those articles explain risks and official alternatives. They do not host downloads of exploits or executors, and they are not permission to break Roblox’s rules.</p>
 
-<h2 id="editorial">Editorial and verification policy</h2>
-<p>Accuracy matters more than being first. These are the standing rules for every page:</p>
-<ul>
-<li><strong>Two-source rule.</strong> A code is listed as working, and a stat or reward is published as fact, only when at least two independent sources agree or an official channel confirms it (for example the game’s official wiki, Roblox game page, Discord or X account). A wiki list and that same wiki’s item page count as one source, as do two pages from the same outlet.</li>
-<li><strong>Disagreements are shown, not hidden.</strong> If sources conflict, the page shows a dash (—) and explains which sources say what. Details found in only one source are left out or placed in a clearly labeled “unverified” list.</li>
-<li><strong>No invented codes, leaks, items, stats or dates.</strong> Rumors and leaks are labeled as such and are never presented as confirmed.</li>
-<li><strong>Expired codes are moved, not deleted.</strong> When at least two sources show a code as expired, it moves to the expired list with the date we have.</li>
-<li><strong>Games with no codes.</strong> If an experience has no redeem system, the page says so instead of padding a fake list.</li>
-<li><strong>Videos and descriptions.</strong> When a page pairs with a Fridge video, we only add settings or numbers that appear in the video description or in two other sources.</li>
-<li><strong>Visible dates and sources.</strong> Guides show a published date, a “Last updated” date and a Sources list linking to what we checked.</li>
-</ul>
+<h2 id="editorial">How we research and date our pages</h2>
+<p>A code, stat or date is published as fact only when at least two independent sources agree, or an official channel confirms it. Codes pages are rechecked and carry a visible last-checked date. When sources disagree, the page says so instead of guessing. The full rules, including how expired codes are handled and how to send a correction, are in the <a href="editorial-policy.html">editorial and corrections policy</a>.</p>
 
 <h2 id="process">How a page is checked</h2>
 <ol>
@@ -197,14 +188,14 @@ def about_body():
 <p>Thin reference pages that cannot yet meet this standard, such as individual ore entries that are mostly a stat table, are kept available for readers but marked noindex until they have enough original writing.</p>
 
 <h2 id="corrections">Corrections</h2>
-<p>Found something wrong or out of date? Email {email_link()} with the page link. Corrections are re-checked against sources before the page changes, and the page’s “Last updated” date changes with the fix.</p>
+<p>Found something wrong or out of date? Email {email_link()} with the page link, or read the <a href="editorial-policy.html">corrections process</a>. We re-check the claim against the original sources before the page changes, and the “Last updated” date changes with the fix.</p>
 
 <h2 id="ads">Ads, affiliates and independence</h2>
 <p>The Site may display advertisements, including Google ads, to help support the work. Ads will be identifiable as ads. Links to third-party sites or tools (including ExoPanda) are for context and are not sponsored unless a page says otherwise. We do not accept payment to invent a “working” code or to hide a ban risk.</p>
 
 <h2 id="watch">Watch and subscribe</h2>
 <p>New videos are posted on the Fridge channel. The written guides often include a click-to-play player when a matching video exists. If a page does not have a video yet, you can still follow the written steps and subscribe for future uploads.</p>
-<p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe to Fridge</a> <a class="btn ghost" href="{YT}/videos" rel="noopener" target="_blank">See all videos</a> <a class="btn ghost" href="contact.html">Contact</a></p>
+<p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe to Fridge</a> <a class="btn ghost" href="{YT}/videos" rel="noopener" target="_blank">See all videos</a> <a class="btn ghost" href="contact.html">Contact</a> <a class="btn ghost" href="editorial-policy.html">Editorial policy</a></p>
 
 <h2 id="disclaimer">Disclaimer</h2>
 <p class="small">See the full <a href="disclaimer.html">Disclaimer</a>. In short: Daniel Motter, Fridge and Roblox Guides are independent and are not affiliated with Roblox Corporation or any game developer. Game names, logos and assets belong to their owners. Code rewards, menus and event details can change at any time. Use of unofficial third-party software is at your own risk and may violate Roblox’s Terms of Use. See the <a href="terms.html">Terms of Use</a> and <a href="privacy-policy.html">Privacy Policy</a>.</p>
@@ -235,4 +226,42 @@ def disclaimer_body():
 
 <h2 id="contact">Questions</h2>
 <p>Email {email_link()} or see the <a href="contact.html">Contact</a> page. Related pages: <a href="about.html">About</a>, <a href="terms.html">Terms of Use</a>, <a href="privacy-policy.html">Privacy Policy</a>.</p>
+</article></div>"""
+
+def editorial_body():
+    return f"""<div class="wrap">{{CRUMBS}}
+<article class="post">
+<h1>Editorial and Corrections Policy</h1>
+<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
+<p class="lead">This page explains how Roblox Guides researches codes and guides, how often those pages are rechecked, and how a reader can ask for a fix. The short version: we would rather be accurate than first, and we do not invent codes, stats or dates.</p>
+
+<h2 id="who">Who is responsible</h2>
+<p>Daniel Motter (Fridge) writes and edits Roblox Guides as the written companion to the <a href="{YT}" rel="noopener" target="_blank">Fridge YouTube channel</a>. There is no separate newsroom. If a page is wrong, the same person who published it is the person who will recheck it.</p>
+
+<h2 id="two-sources">The two-source rule</h2>
+<p>A Roblox code is listed as working, and a reward, stat or date is stated as fact, only when at least two independent sources agree, or when an official channel confirms it. Official channels include a game’s Roblox description, its official wiki, or a developer post on Discord or X.</p>
+<p>Two pages from the same outlet, or a wiki’s list and that same wiki’s item entry, count as one source. A single forum post, a screenshot with no second check, or a “leaked” list is not enough to put a code in the working table.</p>
+
+<h2 id="disputed">When sources disagree</h2>
+<p>If reputable trackers or official pages conflict, the guide does not pick a winner in silence. The disputed detail is shown in its own list or marked with a dash, and the page names which sources say what. Claims that appear in only one place are left out, or filed under a clearly labeled unverified heading so a reader can try them without treating them as confirmed.</p>
+
+<h2 id="codes">How codes are dated and retired</h2>
+<p>Every codes page shows a last-checked date. After a game update, a new Fridge video, or a reader report, the list is compared again with the same two-source standard. When at least two sources show a code as expired, it moves to the expired list and stays there so people do not keep trying a dead code. If a game has no redeem system at all, the page says so instead of inventing a list.</p>
+
+<h2 id="leaks">Leaks, rumors and videos</h2>
+<p>Unconfirmed leaks and rumors are labeled as such and are never written as if they had already happened. When a written guide is paired with a Fridge video, settings or numbers are taken from the video description or from two other sources, not from memory.</p>
+
+<h2 id="dates">Visible dates and sources</h2>
+<p>Guides show a published date, a “Last updated” date, and, where we relied on outside pages, a Sources list. Thin reference pages that cannot yet meet this standard stay readable but are marked noindex until they have enough original writing.</p>
+
+<h2 id="corrections">How to request a correction</h2>
+<p>If a code has stopped working, a step has changed after an update, or a citation no longer matches what the source says, email {email_link()} and include the page link plus what you think is wrong. The claim is rechecked against the original sources before the page is changed. The “Last updated” date moves when the fix goes in. We do not add a new code or stat from one report alone.</p>
+<p>Account, Robux or ban problems have to go to official Roblox Support. We cannot override those, and we will not send private tools or downloads.</p>
+
+<h2 id="ads">Independence from ads</h2>
+<p>The site may show advertisements, including Google ads, to help pay for the work. Ads are labeled as ads. A link to another site or tool is not a sponsorship unless the page says it is. We do not take payment to list a code as working or to hide a ban risk.</p>
+
+<h2 id="more">Related pages</h2>
+<p>See also <a href="about.html">About</a>, <a href="contact.html">Contact</a>, the <a href="disclaimer.html">Disclaimer</a>, <a href="terms.html">Terms of Use</a> and the <a href="privacy-policy.html">Privacy Policy</a>.</p>
+<p><a class="btn" href="contact.html">Send a correction</a> <a class="btn ghost" href="about.html">About this site</a></p>
 </article></div>"""

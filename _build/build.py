@@ -507,7 +507,7 @@ def head(title, desc, path, og_type="website", image=None, image_alt=None, extra
 <link rel="canonical" href="{url}">
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#ffb020">
-<meta property="og:site_name" content="Fridge">
+<meta property="og:site_name" content="Roblox Guides">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{esc(title)}">
@@ -555,7 +555,7 @@ def footer(prefix=""):
 <div><h2>Latest guides</h2><ul>{latest}</ul></div>
 <div><h2>Categories</h2><ul>{cats}<li><a href="{prefix}games.html">Games</a></li><li><a href="{prefix}about.html">About Fridge</a></li><li><a href="{prefix}sitemap.xml">Sitemap</a></li></ul></div>
 </div><div class="wrap legal">
-<p class="legal-nav"><a href="{prefix}privacy-policy.html">Privacy Policy</a><a href="{prefix}terms.html">Terms of Use</a><a href="{prefix}disclaimer.html">Disclaimer</a><a href="{prefix}contact.html">Contact</a><a href="{prefix}about.html">About</a></p>
+<p class="legal-nav"><a href="{prefix}about.html">About</a><a href="{prefix}contact.html">Contact</a><a href="{prefix}editorial-policy.html">Editorial policy</a><a href="{prefix}privacy-policy.html">Privacy Policy</a><a href="{prefix}terms.html">Terms of Use</a><a href="{prefix}disclaimer.html">Disclaimer</a></p>
 <p class="small">Site email: {email_link()}</p>
 <p class="small disclosure"><strong>Disclosure:</strong> This site may display advertisements, including ads served by Google. Links to third-party tools such as ExoPanda are provided for context and are not sponsored unless a page says otherwise. We are not affiliated with those vendors or with Roblox Corporation.</p>
 <p class="small">If you are in the EEA, the UK or Switzerland, Google requires a Google-certified consent management platform before personalized ads can be shown. We have not added an unofficial cookie banner. After AdSense approval, the operator intends to enable Google's Privacy &amp; messaging GDPR (and applicable US state) messages. See the <a href="{prefix}privacy-policy.html">Privacy Policy</a> for cookies, ads and your choices.</p>
@@ -673,13 +673,21 @@ def write(path, s):
                    lambda m: _promo_rel(m) if any(m.group(2).lower().endswith(h) for h in PROMO_HOSTS + AFFILIATE_HOSTS) else m.group(0), s)
     with open(os.path.join(OUT, path), "w") as f: f.write(s)
 
-ORG = {"@type":"Organization","name":"Fridge","url":BASE,"logo":BASE+"assets/icon-512.png","sameAs":[YT]}
-PERSON = {"@type":"Person","name":"Daniel Motter","alternateName":"Fridge","url":BASE+"about.html","jobTitle":"Roblox YouTube creator","sameAs":[YT]}
+ORG = {"@type":"Organization","@id":BASE+"#organization","name":"Roblox Guides","alternateName":"Fridge","url":BASE,"logo":BASE+"assets/icon-512.png","sameAs":[YT],"founder":{"@type":"Person","name":"Daniel Motter","url":BASE+"about.html"}}
+PERSON = {"@type":"Person","@id":BASE+"about.html#person","name":"Daniel Motter","alternateName":"Fridge","url":BASE+"about.html","jobTitle":"Roblox YouTube creator","sameAs":[YT],"worksFor":{"@id":BASE+"#organization"}}
+WEBSITE = {"@type":"WebSite","@id":BASE+"#website","name":"Roblox Guides","url":BASE,"publisher":{"@id":BASE+"#organization"},"sameAs":[YT],
+           "potentialAction":{"@type":"SearchAction","target":BASE+"guides.html?q={search_term_string}","query-input":"required name=search_term_string"}}
+
+def site_ld():
+    """Organization, WebSite and Person, included on every page."""
+    return [{"@context":"https://schema.org", **WEBSITE},
+            {"@context":"https://schema.org", **ORG},
+            {"@context":"https://schema.org", **PERSON}]
 
 # Pages written with robots="noindex,follow" stay reachable for readers but are left out of the sitemap.
 NOINDEX = set()
 def page(path, title, desc, crumbs_items, body, active=None, og_type="website", image=None, image_alt=None, ld=None, robots=None):
-    ld = (ld or []) + [bc_ld(crumbs_items, path)]
+    ld = site_ld() + (ld or []) + [bc_ld(crumbs_items, path)]
     if robots and "noindex" in robots:
         NOINDEX.add(path)
     return head(title, desc, path, og_type, image, image_alt, ld, robots=robots or "index,follow,max-image-preview:large") + header(active or path) + body.replace("{CRUMBS}", bc_html(crumbs_items)) + footer()
@@ -1044,9 +1052,7 @@ _GM_PENDING.clear()
 _home_counts = dict(CODE_COUNTS)
 codes_table()  # folds each codes module's code_count into CODE_COUNTS
 _home_counts.update(CODE_COUNTS)
-idx_ld = [{"@context":"https://schema.org","@type":"WebSite","name":"Roblox Guides","url":BASE,"potentialAction":{"@type":"SearchAction","target":BASE+"guides.html?q={search_term_string}","query-input":"required name=search_term_string"}},
-          dict({"@context":"https://schema.org"}, **ORG),
-          {"@context":"https://schema.org","@type":"CollectionPage","name":"Roblox Codes & Guides by Fridge","url":BASE,"dateModified":HL.HOME_MOD,"author":PERSON,"publisher":ORG}]
+idx_ld = [{"@context":"https://schema.org","@type":"CollectionPage","name":"Roblox Codes & Guides by Fridge","url":BASE,"dateModified":HL.HOME_MOD,"author":PERSON,"publisher":ORG}]
 idx_body = HL.build_home(dict(esc=esc, human=human, game_icon=game_icon, BY=BY, guides=guides, all_games=_all_games,
     code_counts=_home_counts, SUB=SUB, YT=YT, email_link=email_link, codes_checked=CODES_CHECKED_HUMAN,
     g_img=g_img, g_img_alt=g_img_alt, game_of=_game_name_for, card_mod=_card_mod, hub_names=GAME_HUB_NAMES))
@@ -1289,15 +1295,15 @@ write("roblox-fisch.html", (lambda h: h.replace("<body>", '<body class="home hub
 
 
 # ---------- about / legal ----------
-from legalpages import privacy_body, terms_body, contact_body, about_body, disclaimer_body
+from legalpages import privacy_body, terms_body, contact_body, about_body, disclaimer_body, editorial_body
 import legalpages
 
 def write_legal(path, title, desc, crumb, body, page_type="WebPage"):
-    ld = [{"@context":"https://schema.org","@type":page_type,"name":title.split("|")[0].strip(),"url":BASE+path,"dateModified":"2026-12-01","publisher":ORG}]
+    ld = [{"@context":"https://schema.org","@type":page_type,"name":title.split("|")[0].strip(),"url":BASE+path,"dateModified":legalpages.TRUST_UPDATED_ISO,"publisher":ORG,"author":PERSON}]
     if path == "about.html":
-        ld[0]["mainEntity"] = {**PERSON, "@context":"https://schema.org", "description":"Independent Roblox creator since August 2025 who runs the Fridge YouTube channel and Roblox Guides.",
+        ld[0]["mainEntity"] = {**PERSON,
+                               "description":"Independent YouTube creator since August 2025. Grew from 0 to 30,000+ subscribers on the Fridge channel and runs Roblox Guides.",
                                "homeLocation":{"@type":"Place","name":"Georgia, United States"}}
-        ld.append({"@context":"https://schema.org","@type":"Organization","name":"Roblox Guides","alternateName":"Fridge","url":BASE,"logo":BASE+"assets/icon-512.png","founder":{"@type":"Person","name":"Daniel Motter"},"sameAs":[YT]})
     write(path, page(path, title, desc, [("Home","index.html"),(crumb,path)], body, active="about.html" if path=="about.html" else path, ld=ld))
 
 ab_ld_name = "About Roblox Guides and Fridge"
@@ -1321,6 +1327,11 @@ write_legal("contact.html",
     "Contact Roblox Guides | Fridge on YouTube",
     "Contact Roblox Guides by email for corrections, expired codes, privacy requests or feedback, or reach Fridge on YouTube. The address is on this page!",
     "Contact", contact_body())
+_ed_desc = "How Roblox Guides researches codes and guides: a two-source rule, dated rechecks, and how to send a correction. Read the editorial policy now!"
+write_legal("editorial-policy.html",
+    "Editorial Policy | Roblox Guides",
+    _ed_desc,
+    "Editorial policy", editorial_body())
 
 # ---------- 404 (absolute paths so it works at any depth) ----------
 P = "/"
@@ -1333,7 +1344,7 @@ nf += header("", prefix=P) + f"""<div class="wrap">{bc_html([("Home",P+"index.ht
 write("404.html", nf)
 
 # ---------- sitemap / robots ----------
-urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
+urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("editorial-policy.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
        [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items() if v[0]!="guides.html"] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, fischwikilib.LASTMOD.get(p, _FISCH_CHECKED), "0.7", "weekly") for p in _FISCH_WIKI_PATHS] + \
@@ -1346,7 +1357,49 @@ urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u,d,p,c in urls) + "</urlset>\n"
 write("sitemap.xml", sm)
-write("robots.txt", f"User-agent: Mediapartners-Google\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
+_AI_BOTS = (
+    "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User",
+    "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended", "Bingbot",
+)
+_robots = "User-agent: Mediapartners-Google\nAllow: /\n\n"
+_robots += "".join(f"User-agent: {b}\nAllow: /\n\n" for b in _AI_BOTS)
+_robots += f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n"
+write("robots.txt", _robots)
+
+_llms_wikis = "\n".join(
+    f"- [{n} wiki]({BASE}{GAME_HUBS[n]}): Full written wiki for {n} on Roblox Guides."
+    for n in GAME_HUB_NAMES if n in GAME_HUBS
+)
+write("llms.txt", f"""# Roblox Guides
+
+> Independent Roblox codes, game wikis and written guides by Daniel Motter (Fridge), the companion to the Fridge YouTube channel.
+
+Roblox Guides (https://robloxguides.org/) publishes working-code lists, game wikis and step-by-step guides. It is not affiliated with Roblox Corporation or with any game developer. A code, stat or date is published as fact only when at least two independent sources agree. Codes pages are rechecked and show a last-checked date.
+
+Daniel Motter has been an independent YouTube creator since August 2025. The Fridge channel, https://www.youtube.com/@Fridgetherealone, grew from 0 to 30,000+ subscribers and covers Roblox games such as Fisch, Scrooms, Steal an Egg, Anime Dice and The Forge.
+
+## Key pages
+
+- [All Roblox codes]({BASE}{CBL.HUB_SLUG}.html): Working and expired codes, listed only when two sources agree.
+- [Games]({BASE}games.html): Every game the site covers, including game wikis.
+- [Guides]({BASE}guides.html): Searchable walkthroughs, event pages, tips and Roblox help.
+- [Macros]({BASE}tag-macro.html): What macros are, with a Roblox Terms of Use and malware warning.
+
+## Game wikis
+
+{_llms_wikis}
+
+## About the site
+
+- [About]({BASE}about.html): Who runs Roblox Guides and how pages are researched.
+- [Editorial and corrections policy]({BASE}editorial-policy.html): The two-source rule, dating, and how to send a correction.
+- [Contact]({BASE}contact.html): Public email for corrections and questions.
+- [Sitemap]({BASE}sitemap.xml): Every indexable URL on the site.
+""")
+
+_indexnow_key = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "indexnow.key"), encoding="utf-8").read().strip()
+write(_indexnow_key + ".txt", _indexnow_key + "\n")
+
 write("ads.txt", """# ads.txt for robloxguides.org
 google.com, pub-6703417075646187, DIRECT, f08c47fec0942fa0
 """)
