@@ -365,6 +365,7 @@ import halfpunchlib
 CSS += halfpunchlib.CSS
 import nightslib
 CSS += nightslib.CSS
+CSS += ".fq-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0;padding:0}.fq-facts div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.fq-facts dt{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}.fq-facts dd{margin:2px 0 0;font-weight:700}.fq-figs{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 4px;align-items:flex-start}.fq-fig{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:160px}.fq-fig.fq-wide{max-width:480px;flex:1 1 280px}.fq-fig img{width:100%;height:auto}.fq-fig figcaption{font-size:.8rem;color:var(--mut);padding:6px 8px}.fq-link{font-size:.82rem;font-weight:700;white-space:nowrap}.fq-links{columns:2 240px;padding-left:18px}.fq-links li{break-inside:avoid;margin:2px 0}.fq-links.fq-inline{columns:auto;display:block;padding:0;margin:4px 0 0;list-style:none}.fq-links.fq-inline li{display:inline;margin:0}.fq-links.fq-inline li:not(:last-child):after{content:' · ';color:var(--mut)}.fq-links.fq-inline .small{display:none}#rods-table td .fq-link{display:inline-block;margin-top:2px}"
 def minify_css(c):
     c = re.sub(r"/\*.*?\*/", "", c, flags=re.S); c = re.sub(r"\s+", " ", c)
     c = re.sub(r"\s*([{};,>])\s*", r"\1", c); c = re.sub(r";}", "}", c)
@@ -1234,7 +1235,7 @@ if "fisch-macro" in BY:
     _fisch_macro_card = card(BY["fisch-macro"], "h2")
 _fisch_rules_card = card(BY["is-macroing-allowed-in-fisch"], "h2") if "is-macroing-allowed-in-fisch" in BY else ""
 _fisch_exo_card = card(BY["fisch-exopanda-macro"], "h2") if "fisch-exopanda-macro" in BY else ""
-_FISCH_HUB_MOD = max([_FISCH_CHECKED, _FISCH2_CHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch","fisch-exopanda-macro") if x in BY])
+_FISCH_HUB_MOD = max([_FISCH_CHECKED, _FISCH2_CHECKED, fischwikilib.FQ.QCHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch","fisch-exopanda-macro") if x in BY])
 _FISCH_GAME_URL = "https://www.roblox.com/games/16732694052/Fisch"
 _fisch_n_guides = sum(1 for g in guides if g["game"]=="Fisch" and g["cat"]!="Codes" and not g.get("robots"))
 _fisch_working = CODE_COUNTS.get("fisch-codes")
@@ -1257,6 +1258,9 @@ _fisch_body = f"""{_fisch_hero}
 {fischwikilib.wiki_cats_html()}
 <div class="sx-h"><h2 id="rods">Fisch Rods</h2></div>
 <p>Start with the <a href="fisch-best-rods.html">best Fisch rods (2026)</a> progression list if you want to know what to buy next, or open the <a href="fisch-rods.html">full Fisch rods list</a> to sort every rod by Luck, Lure Speed, Control, Resilience and max weight. Popular rod guides: {fischwikilib.popular_links_html()}.</p>
+<div class="sx-h"><h2 id="rod-quests">Rod Quest Guides</h2></div>
+<p>{len(fischwikilib.FQ.Q)} Fisch rods come from NPC questlines. Each guide covers where the quest giver stands, every stage in order, the catches and mutations you need, the reward and the mistakes that cost people hours. Pick a rod:</p>
+{fischwikilib.quest_links_html()}
 <p>Working codes are on the <a href="fisch-codes.html">Fisch codes</a> guide, last updated {human(g_mod(BY["fisch-codes"])) if "fisch-codes" in BY else "November 16, 2026"}. The <a href="fisch-macro.html">Fisch macro</a> page pairs Fridge's November 16, 2026 AFK macro video with unofficial auto-fishing tools and the ban risk; it is not an official Fisch feature. Wondering whether you can macro at all? <a href="is-macroing-allowed-in-fisch.html">Is macroing allowed in Fisch?</a> sums up what Fisch's rules say and why memory-reading tools are treated differently. If you do decide to automate, the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a> covers setup, documented settings and fixes.</p>
 <div class="grid">{_fisch_codes_card}{_fisch_macro_card}{_fisch_exo_card}{_fisch_rules_card}</div>
 <div class="sx-h"><h2 id="src-h">Sources</h2></div>
@@ -1332,8 +1336,8 @@ write("404.html", nf)
 urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
        [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items() if v[0]!="guides.html"] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
-       [(p, _FISCH_CHECKED, "0.7", "weekly") for p in _FISCH_WIKI_PATHS] + \
-       [(p, _FISCH2_CHECKED, "0.7", "weekly") for p in _FISCH2_PATHS] + \
+       [(p, fischwikilib.LASTMOD.get(p, _FISCH_CHECKED), "0.7", "weekly") for p in _FISCH_WIKI_PATHS] + \
+       [(p, fischwikilib.LASTMOD.get(p, _FISCH2_CHECKED), "0.7", "weekly") for p in _FISCH2_PATHS] + \
        [(p, _SNIPE_CHECKED, "0.7", "weekly") for p in _SNIPE_PATHS] + \
        [(p, _OBH_CHECKED, "0.7", "weekly") for p in _OBH_PATHS] + \
        [(p, _HP_CHECKED, "0.7", "weekly") for p in _HP_PATHS] + \

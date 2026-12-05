@@ -367,6 +367,8 @@ def loc_faq():
 
 def locations_body():
     d = D(); c = counts(); li = loc_info()
+    import fisch_quests as FQ
+    qloc = [(r["name"], r["slug"], (FQ._loc_for(FQ.Q[r["name"]]["area"]) or {}).get("n")) for r in d["rods"] if FQ.has(r["name"])]
     trs = []
     for x in sorted(li, key=lambda y: -len(y["fish"])):
         top = max((f["r"] for f in x["fish"]), key=rank, default="—")
@@ -392,6 +394,9 @@ def locations_body():
         if x["rods"]:
             rr = ", ".join(f'<a href="{esc(r["slug"])}.html">{esc(r["name"])}</a>' for r in sorted(x["rods"], key=lambda r: r["name"])[:8]); more = f" and {len(x['rods']) - 8} more" if len(x["rods"]) > 8 else ""
             parts.append(f"Rods tied to this place: {rr}{more}.")
+        qhere = [(rn, rs) for rn, rs, ln in qloc if ln == nm]
+        if qhere:
+            parts.append("Rod quest guides that start here: " + ", ".join(f'<a href="{esc(rs)}.html#quest">{esc(FQ.anchor(rn))}</a>' for rn, rs in qhere) + ".")
         link = f' <a href="{FISH}?area={esc(nm)}">See every fish here</a>.' if fl else ""
         pic = (f'<img class="fw-loc" src="{IMG}loc/{x["i"]}.webp" alt="{esc(nm)} in Fisch" width="480" height="270" loading="lazy" decoding="async">' if x["i"] else "")
         secs.append(f'<section class="sfa-area" aria-labelledby="{slug(nm)}"><h3 id="{slug(nm)}">{esc(nm)} <small>{len(fl)} fish · {len(x["npcs"])} NPCs</small></h3>{pic}<p>{" ".join(parts)}{link}</p></section>')
@@ -611,13 +616,20 @@ def npc_faq():
 
 def npcs_body():
     d = D(); nn = d["npc"]; c = counts()
+    import fisch_quests as FQ
+    qg = {}
+    for r in d["rods"]:
+        if FQ.has(r["name"]):
+            qg.setdefault(FQ.npc_short(r["name"]), []).append((r["name"], r["slug"]))
     loc_slugs = {slug(x["n"]) for x in loc_info()}
     locs = collections.Counter(x["l"] for x in nn)
     rows = []
     for x in nn:
         col = "#ffb02e" if x["q"] else "#4aa3ff"
         lk = f'<a href="{LOCS}#{slug(x["l"])}">{esc(x["l"])}</a>' if slug(x["l"]) in loc_slugs else esc(x["l"])
-        rows.append(f'<tr data-q="{"Quest giver" if x["q"] else "Service or other"}" data-loc="{esc(x["l"])}" data-name="{esc(x["n"].lower())}"><th scope="row"><span class="sfa-nm">{thumb("npc", x["n"], x["i"], col, "person")}<span>{esc(x["n"])}</span></span></th>'
+        ql = qg.get(x["n"], [])
+        qlh = "".join(f'<br><a class="fq-link" href="{esc(rs)}.html#quest">{esc(FQ.anchor(rn))}</a>' for rn, rs in ql)
+        rows.append(f'<tr data-q="{"Quest giver" if x["q"] else "Service or other"}" data-loc="{esc(x["l"])}" data-name="{esc(x["n"].lower())}"><th scope="row"><span class="sfa-nm">{thumb("npc", x["n"], x["i"], col, "person")}<span>{esc(x["n"])}{qlh}</span></span></th>'
                     f'<td data-sort="{esc(x["l"].lower())}">{lk}</td><td>{"Quest giver" if x["q"] else "—"}</td></tr>')
     th = "".join(f'<th scope="col"><button type="button">{h}</button></th>' for h in ["NPC", "Location", "Quests"])
     bar = filter_bar("npc-table", [("Quest giver", "#ffb02e"), ("Service or other", "#4aa3ff")], [("loc", "All locations", sorted(locs))], "Search an NPC, e.g. Appraiser", "NPCs", chip_key="q")
@@ -634,7 +646,7 @@ def npcs_body():
 <p>The busiest locations in our directory are listed below. If you are new, Moosewood is the best place to learn the ropes because the Merchant, Appraiser, Angler and Inn Keeper are all near the village. Sailing to a new island usually means meeting its own shopkeeper and quest giver.</p>
 <div class="table-wrap"><table class="sfa-table"><caption>Locations with the most regular NPCs</caption><thead><tr><th scope="col">Location</th><th scope="col">NPCs</th></tr></thead><tbody>{tt}</tbody></table></div>
 <h2 id="quests-h">How NPC Quests Work</h2>
-<p>Quest givers hand out tasks that usually ask you to catch or turn in something and reward you with items, rods or progress. Several rods in the game unlock this way, so use the <a href="{RODS}#special-h">special rod unlocks</a> guide to see which NPC to visit. The Angler appears on several islands and gives repeatable fish quests. Browse the <a href="{FISH}">fish list</a> to see what you can catch for him.</p>
+<p>Quest givers hand out tasks that usually ask you to catch or turn in something and reward you with items, rods or progress. Several rods in the game unlock this way, so use the <a href="{RODS}#special-h">special rod unlocks</a> guide to see which NPC to visit. Quest givers who hand out a rod link straight to that rod's quest guide in the table above. The Angler appears on several islands and gives repeatable fish quests. Browse the <a href="{FISH}">fish list</a> to see what you can catch for him.</p>
 {left_out(["Event NPCs and removed NPCs, even when the wiki still has a page for them.", "155 wiki NPC pages that have no matching entry in the second database or a different location, plus 250 more that are event-only or removed.", "Quest steps and dialogue, which are long and change with updates."])}
 <p class="small wiki-credit">{IMG_CREDIT} Photo coverage: {photo_cov()['NPCs'][0]} of {photo_cov()['NPCs'][1]} NPCs.</p>
 <h2 id="src-h">Sources</h2>
@@ -726,6 +738,14 @@ def rods_faq(rods):
     ]
 
 
+def _qlink(x, short=False):
+    import fisch_quests as FQ
+    if not FQ.has(x["name"]):
+        return ""
+    a = FQ.anchor(x["name"])
+    return (f'<br><a class="fq-link" href="{esc(x["slug"])}.html#quest" title="{esc(a)}" aria-label="{esc(a)}">Quest guide →</a>')
+
+
 def rods_body(rods):
     d = D(); c = counts()
     rows = []
@@ -736,7 +756,7 @@ def rods_body(rods):
         rows.append(f'<tr data-grp="{GSHORT[x["group"]]}" data-loc="{esc(x.get("location") or "")}" data-name="{esc(x["name"].lower())}" data-price="{x.get("price") or 0}" data-luck="{nv("luck")}" data-lure="{nv("lure")}" data-control="{nv("control")}" data-resil="{nv("resilience")}" data-kg="{nv("max_weight")}">'
                     f'<th scope="row"><span class="sfa-nm"><span class="sfa-th sfa-th-real rodth" style="--rar:{esc(col)}"><img src="{esc(x["img"])}" alt="{esc(x["name"])} rod icon" width="48" height="48" loading="lazy" decoding="async"></span><a href="{esc(x["slug"])}.html">{esc(x["name"])}</a></span></th>'
                     f'<td><span class="sfa-rar" style="--rar:{GCOL[x["group"]]}"><i></i>{GSHORT[x["group"]]}</span></td>'
-                    f'<td data-sort="{x.get("price") or 0}">{esc(FW.cost_text(x))}</td><td>{esc(FW.how_short(x))}</td><td>{esc(x.get("location") or "—")}</td>'
+                    f'<td data-sort="{x.get("price") or 0}">{esc(FW.cost_text(x))}{_qlink(x)}</td><td>{esc(FW.how_short(x))}</td><td>{esc(x.get("location") or "—")}</td>'
                     f'<td data-sort="{nv("lure")}">{esc(FW.fmt_pct(s.get("lure")))}</td><td data-sort="{nv("luck")}">{esc(FW.fmt_pct(s.get("luck")))}</td>'
                     f'<td data-sort="{nv("control")}">{esc(FW.fmt_ctrl(s.get("control")))}</td><td data-sort="{nv("resilience")}">{esc(FW.fmt_pct(s.get("resilience")))}</td>'
                     f'<td data-sort="{nv("max_weight")}">{esc(FW.fmt_kg(s.get("max_weight")))}</td><td>{esc(FW._short_passive(x))}</td></tr>')
@@ -757,7 +777,7 @@ def rods_body(rods):
     st_t = f'<div class="table-wrap"><table class="sfa-table"><caption>Fisch rods by stage (full reasoning on the best rods page)</caption><thead><tr><th scope="col">Stage</th><th scope="col">Rods in order</th><th scope="col">What you are doing</th></tr></thead><tbody>{"".join(st_rows)}</tbody></table></div>'
     # special unlocks
     q = sorted([x for x in rods if x["group"] == "quest"], key=lambda x: (x.get("location") or "", x["name"]))
-    qrows = "".join(f'<tr><th scope="row"><a href="{esc(x["slug"])}.html">{esc(x["name"])}</a></th><td>{esc((x.get("hint") or FW.how_short(x)).rstrip("."))}</td><td>{esc(x.get("location") or "—")}</td><td>{esc(FW.cost_text(x))}</td></tr>' for x in q)
+    qrows = "".join(f'<tr><th scope="row"><a href="{esc(x["slug"])}.html">{esc(x["name"])}</a></th><td>{esc((x.get("hint") or FW.how_short(x)).rstrip("."))}</td><td>{esc(x.get("location") or "—")}</td><td>{esc(FW.cost_text(x))}{_qlink(x)}</td></tr>' for x in q)
     b = sorted([x for x in rods if x["group"] == "bestiary"], key=lambda x: (x.get("price") or 0))
     brows = "".join(f'<tr><th scope="row"><a href="{esc(x["slug"])}.html">{esc(x["name"])}</a></th><td>{esc((x.get("hint") or reword_bestiary(x.get("source")) or "").rstrip("."))}</td><td>{esc(x.get("location") or "—")}</td><td>{esc(FW.cost_text(x))}</td></tr>' for x in b)
     cr = sorted([x for x in rods if x["group"] == "crafted"], key=lambda x: (x.get("level") or 0, x["name"]))
@@ -788,6 +808,7 @@ def rods_body(rods):
 <h2 id="special-h">How to Unlock Special, Quest and Bestiary Rods</h2>
 <p>Some of the best rods are not in a shop. They come from a quest, a finished Bestiary or a crafting station. Below, every such rod has the step that unlocks it and where to go.</p>
 <h3 id="quest-h">Quest and NPC rods ({len(q)})</h3>
+<p>Every quest rod now has a full walkthrough: tap <strong>Quest guide →</strong> in the Cost column for the NPC, each stage in order, the catches you need and the reward. Quick links: {FW.quest_links_html(rods, " fq-inline")}</p>
 {tbl("Quest and NPC rods and who gives them", ["Rod", "How to unlock", "Where", "Cost or level"], qrows)}
 <h3 id="bestiary-h">Bestiary rods ({len(b)})</h3>
 {tbl("Bestiary rods and their requirements", ["Rod", "Requirement", "Where to buy", "Cost or level"], brows)}
