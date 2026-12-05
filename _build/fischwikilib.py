@@ -7,6 +7,7 @@ without two agreeing sources is stored as null and rendered as a dash with a not
 """
 import json, os, html, re
 import fisch_quests as FQ
+import fisch_craft as FC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(HERE, "fisch_data.json")
@@ -237,7 +238,7 @@ def is_full(r):
 
 def prose_words(r):
     g = GUIDES.get(r["name"])
-    q = FQ.prose_words(r) if FQ.has(r["name"]) else 0
+    q = FQ.prose_words(r) if FQ.has(r["name"]) else (FC.prose_words(r) if FC.has(r["name"]) else 0)
     if not g:
         return q
     txt = " ".join([g.get("intro", ""), " ".join(g.get("steps", [])), g.get("passive", ""), g.get("who", ""), g.get("fit", ""), " ".join(g.get("tips", []))])
@@ -249,6 +250,8 @@ def rod_title(r):
     n = r["name"]
     if FQ.has(n):
         return FQ.title(r)
+    if FC.has(n):
+        return FC.title(r)
     for t in (f"{n} Fisch: How to Get, Stats & Passive (2026)",
               f"{n} Fisch: How to Get & Stats (2026)",
               f"{n} in Fisch: Stats & How to Get",
@@ -282,6 +285,10 @@ def rod_desc(r):
         return _DESC_CACHE[n]
     if FQ.has(n):
         _DESC_CACHE[n] = FQ.desc(r)
+        _USED_DESCS.add(_DESC_CACHE[n])
+        return _DESC_CACHE[n]
+    if FC.has(n):
+        _DESC_CACHE[n] = FC.desc(r)
         _USED_DESCS.add(_DESC_CACHE[n])
         return _DESC_CACHE[n]
     s = r["stats"]
@@ -438,7 +445,7 @@ def _verify_block(r):
     nu = len(r.get("passive_unverified") or [])
     if nu:
         items.append(f"<li>{nu} passive detail{'s' if nu != 1 else ''} appear{'' if nu != 1 else 's'} only on the Official Fisch Wiki. No second source confirmed {'them' if nu != 1 else 'it'}, so {'they are' if nu != 1 else 'it is'} left out of this page.</li>")
-    if r.get("recipe") and r["recipe"].get("items") and r["name"] not in ("Wisdom Rod",):
+    if r.get("recipe") and r["recipe"].get("items") and r["name"] not in ("Wisdom Rod",) and not FC.has(r["name"]):
         items.append(f"<li>Crafting recipe ({esc(', '.join(r['recipe']['items']))}) is as listed by the Official Fisch Wiki; we did not find a second source that lists the ingredient counts.</li>")
     unv = ("<h3>Unverified or disputed</h3><ul>" + "".join(items) + "</ul>") if items else "<p>No disputed values for this rod: every source we checked that lists it agrees.</p>"
     return (f"<h3>Confirmed</h3><p>Lure Speed, Luck, Control, Resilience and max weight were checked on {CHECKED_HUMAN} against the Official Fisch Wiki and {esc(agree) or 'other trackers'}. "
@@ -451,15 +458,15 @@ def _faq(r, rods):
     s = r["stats"]
     g = GUIDES.get(n, {})
     how = " ".join(g["steps"]) if g.get("steps") else _auto_steps_text(r)
-    faqs = FQ.faq(r) if FQ.has(n) else [(f"How do you get the {n} in Fisch?", how)]
+    faqs = FQ.faq(r) if FQ.has(n) else (FC.faq(r) if FC.has(n) else [(f"How do you get the {n} in Fisch?", how)])
     c = cost_text(r)
-    faqs.append((f"How much does the {n} cost in Fisch?",
+    faqs.append(((f"What is the C$ price of the {n}?" if FC.has(n) else f"How much does the {n} cost in Fisch?"),
                  f"The {n} costs {c}." if r.get("price") else f"The {n} is not bought with C$ from a shop: {c}."))
     stat_bits = []
     for key, lab, f in (("luck", "Luck", fmt_pct), ("lure", "Lure Speed", fmt_pct), ("resilience", "Resilience", fmt_pct), ("control", "Control", fmt_ctrl), ("max_weight", "max weight", fmt_kg)):
         if s.get(key) is not None:
             stat_bits.append(f"{f(s.get(key))} {lab}")
-    faqs.append((f"What are the {n} stats in Fisch?", "Its numbers: " + ", ".join(stat_bits) + f". We confirmed these with at least two sources on {CHECKED_HUMAN}."))
+    faqs.append(((f"Which stats does the {n} have?" if FC.has(n) else f"What are the {n} stats in Fisch?"), "Its numbers: " + ", ".join(stat_bits) + f". We confirmed these with at least two sources on {CHECKED_HUMAN}."))
     if r.get("passive"):
         prow, _nl = passive_rows(r)
         auto = ("Confirmed effects: " + "; ".join((e if t == "Always active" else f"{t}: {e}") for t, e in prow[:6]) + ".") if prow else \
@@ -543,8 +550,11 @@ def rod_body(r, rods):
         intro = esc(f"The {n} is one of the {grp.lower()} in Fisch" + (f", listed under {r['location']}" if r.get("location") else "") +
                     f". It has {', '.join(bits)}. Cost: {cost_text(r)}.")
     isq = FQ.has(n)
+    isc = FC.has(n)
     if isq:
         intro = FQ.lead(r) + (f"</p><p>{esc(g['intro'])}" if g else "")
+    if isc:
+        intro = FC.lead(r) + (f"</p><p>{esc(g['intro'])}" if g else "")
     if r.get("ingame_desc"):
         intro += f'</p><p class="small">What the game\'s own blurb says, put in our words: {esc(r["ingame_desc"])}'
     cost_p = (f"The {esc(n)} costs <strong>{esc(fmt_c(r['price'], r.get('currency')))}</strong>" + (f" and needs <strong>Level {esc(r['level'])}</strong>" if r.get("level") else "") + "."
@@ -578,12 +588,17 @@ def rod_body(r, rods):
 <li><a href="fisch-macro.html">Fisch macro guide</a>, <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro setup</a> and <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a></li>
 <li><a href="{HUB}">Fisch wiki</a></li>
 </ul>"""
-    h1 = esc(FQ.h1(r)) if isq else f"{esc(n)} in Fisch: How to Get It, Stats and Passive"
-    upd, upd_h = (FQ.QCHECKED, FQ.QCHECKED_HUMAN) if isq else (CHECKED, CHECKED_HUMAN)
-    get_html = (FQ.sections(r, rods) if isq else f'<h2 id="get">How Do You Get the {esc(n)} in Fisch?</h2>\n{steps_html}')
-    stats_h = f"{esc(n)} Stats" if isq else f"What Are the {esc(n)} Stats?"
+    h1 = esc(FQ.h1(r)) if isq else (esc(FC.h1(r)) if isc else f"{esc(n)} in Fisch: How to Get It, Stats and Passive")
+    upd, upd_h = (FQ.QCHECKED, FQ.QCHECKED_HUMAN) if (isq or isc) else (CHECKED, CHECKED_HUMAN)
+    get_html = (FQ.sections(r, rods) if isq else (FC.sections(r, rods) if isc else f'<h2 id="get">How Do You Get the {esc(n)} in Fisch?</h2>\n{steps_html}'))
+    stats_h = f"{esc(n)} Stats" if (isq or isc) else f"What Are the {esc(n)} Stats?"
     if isq:
         related = related.replace("<ul>\n", f'<ul>\n<li><a href="{RODS_LIST}#quest-h">All Fisch rod quest guides</a></li>\n', 1)
+    if isc:
+        related = related.replace("<ul>\n", f'<ul>\n<li><a href="{FC.CRAFT_PAGE}">All Fisch rod crafting recipes</a> and the <a href="{RODS_LIST}#crafted-h">crafted rods table</a></li>\n', 1)
+    cx = _craft_related(r, rods)
+    if cx:
+        related = related.replace("<ul>\n", f'<ul>\n{cx}\n', 1)
     return f"""<div class="wrap wiki-page">{{CRUMBS}}
 <article>
 <div class="wiki-item">
@@ -624,8 +639,37 @@ def rod_body(r, rods):
 </div>"""
 
 
+def _craft_related(r, rods):
+    """Links to crafting recipes that are close to this rod: its progression neighbours and any crafted rod that needs it."""
+    by = {x["name"]: x for x in rods}
+    out = []
+    n = r["name"]
+    if FC.has(n):
+        return ""
+    prev, nxt, _on = _neighbors(r, rods)
+    for lab, o in (("Next step up", nxt), ("Step before", prev)):
+        if o and FC.has(o["name"]):
+            out.append(f'<li>{lab}: <a href="{esc(o["slug"])}.html#craft">{esc(FC.anchor(o["name"]))}</a></li>')
+    for cn in FC.USED_BY.get(n, []):
+        if cn in by:
+            out.append(f'<li>Used in a recipe: <a href="{esc(by[cn]["slug"])}.html#craft">{esc(FC.anchor(cn))}</a></li>')
+    return "\n".join(out)
+
+
 def _rod_ld(r, rods, BASE, ORG, PERSON):
     url = BASE + r["slug"] + ".html"
+    if FC.has(r["name"]):
+        n = r["name"]
+        return [
+            {"@context": "https://schema.org", "@type": "Article", "headline": FC.h1(r)[:110],
+             "description": rod_desc(r), "image": [BASE + r["img"]], "datePublished": CHECKED, "dateModified": FC.CCHECKED,
+             "author": PERSON, "publisher": ORG, "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+             "articleSection": "Fisch Wiki", "keywords": f"how to craft {n.lower()} in fisch, {n.lower()} crafting recipe, how to get {n.lower()} fisch, {n.lower()} materials, {n.lower()} stats",
+             "about": [{"@type": "VideoGame", "name": "Fisch", "gamePlatform": "Roblox"}, {"@type": "Thing", "name": f"{n} crafting recipe"}]},
+            FC.howto_ld(r, url, BASE + r["img"]),
+            {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _faq(r, rods)]},
+        ]
     if FQ.has(r["name"]):
         n = r["name"]
         ql = FQ.qlabel(n)
@@ -774,6 +818,8 @@ def best_body(rods):
             s = r["stats"]
             note = GUIDES.get(nm, {}).get("path_note", "")
             ql = (f' <a class="small" href="{esc(r["slug"])}.html#quest">{esc(FQ.anchor(nm))} →</a>' if FQ.has(nm) else "")
+            if FC.has(nm):
+                ql = f' <a class="small" href="{esc(r["slug"])}.html#craft">{esc(FC.anchor(nm))} →</a>'
             cards.append(f"""<li class="best-step"><a class="best-ic rarity-rod" style="{_rod_style(r)}" href="{esc(r['slug'])}.html"><img src="{esc(r['img'])}" width="239" height="450" alt="{esc(nm)} icon" loading="lazy"></a>
 <div><h3><a href="{esc(r['slug'])}.html">{n}. {esc(nm)}</a></h3>
 <p class="small">{esc(cost_text(r))} · Luck {esc(fmt_pct(s.get('luck')))} · Lure {esc(fmt_pct(s.get('lure')))} · Control {esc(fmt_ctrl(s.get('control')))} · Max {esc(fmt_kg(s.get('max_weight')))}</p>
@@ -806,6 +852,9 @@ def best_body(rods):
 <h2 id="quest-guides">Rod Quest Guides</h2>
 <p>Many rods on this path, and plenty off it, come from NPC questlines rather than a shop. Each guide below walks through one quest from the first conversation to the reward.</p>
 {quest_links_html(rods)}
+<h2 id="craft-guides">Rod Crafting Recipes</h2>
+<p>Several rods are crafted at the Ancient Archives anvil instead of bought. Each recipe guide lists every material, where to get it, the level and the C$ cost. The <a href="fisch-crafting.html">crafting overview</a> puts all {len([x for x in rods if FC.has(x["name"])])} recipes in one table.</p>
+{craft_links_html(rods)}
 <h2 id="why">Why This Order?</h2>
 <p>Early rods are about getting out of Moosewood and earning C$: the Magma Rod is free, and the Midas Rod's guaranteed Midas mutation raises every sale. The Wisdom Rod is an XP rod for level gates. Mid-game rods open the deep sea (Fallen Rod in Tidefall, Rod Of The Depths in The Depths maze). Late-game rods add big Luck and passives with slashes or extra fish, and endgame rods need high levels, multiple bestiaries and millions of C$. Skipping steps usually means grinding with a weaker rod for longer.</p>
 <h2 id="tips">Rod Progression Tips</h2>
@@ -996,6 +1045,11 @@ def quest_links_html(rods=None, cls=""):
     return f'<ul class="fq-links{cls}">' + "".join(f'<li><a href="{esc(x["slug"])}.html#quest">{esc(FQ.anchor(x["name"]))}</a> <span class="small">({esc(FQ.qlabel(x["name"]))}, {esc(FQ.npc_short(x["name"]))})</span></li>' for x in qs) + "</ul>"
 
 
+def craft_links_html(rods=None, cls=""):
+    """Keyword-anchored links to every rod crafting guide (rods table, best rods, hub)."""
+    return FC.links_html(rods or load_rods(), cls)
+
+
 def write_pages(page, write, BASE, ORG, PERSON):
     rods = load_rods()
     paths = []
@@ -1050,11 +1104,13 @@ def write_pages(page, write, BASE, ORG, PERSON):
         _check_seo(t, d, path)
         indexable = prose_words(r) >= INDEX_MIN_PROSE
         write(path, page(path, t, d, hub_crumb + [("Rods", RODS_LIST), (r["name"], path)], rod_body(r, rods), active=HUB, og_type="article",
-                         image=BASE + r["img"], image_alt=(f"{r['name']} rod icon, the reward for the {FQ.qlabel(r['name'])} at {FQ.Q[r['name']]['area']} in Fisch" if FQ.has(r["name"]) else f"{r['name']} rod icon from Fisch"), ld=_rod_ld(r, rods, BASE, ORG, PERSON),
+                         image=BASE + r["img"], image_alt=(f"{r['name']} rod icon, the reward for the {FQ.qlabel(r['name'])} at {FQ.Q[r['name']]['area']} in Fisch" if FQ.has(r["name"]) else (f"{r['name']} rod icon, crafted at the Ancient Archives anvil in Fisch" if FC.has(r["name"]) else f"{r['name']} rod icon from Fisch")), ld=_rod_ld(r, rods, BASE, ORG, PERSON),
                          robots=None if indexable else "noindex,follow"))
         (paths if indexable else noindex).append(path)
         if FQ.has(r["name"]):
             LASTMOD[path] = FQ.QCHECKED
+        if FC.has(r["name"]):
+            LASTMOD[path] = FC.CCHECKED
     print(f"fisch rods: {len(rods)} rod pages, {len(paths) - 2} indexed, {len(noindex)} noindex (prose < {INDEX_MIN_PROSE} words)")
     for r in rods:
         if is_full(r) and prose_words(r) < INDEX_MIN_PROSE:

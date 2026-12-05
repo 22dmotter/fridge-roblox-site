@@ -10,6 +10,7 @@ CHECKED, CH = "2026-12-04", "December 4, 2026"
 HUB, RODS, BEST, BAIT, CODES, MACRO = "roblox-fisch.html", "fisch-rods.html", "fisch-best-rods.html", "fisch-bait.html", "fisch-codes.html", "fisch-macro.html"
 FISH, LOCS, MUTS, ENCH, NPCS, EVTS, TOTS = ("fisch-fish.html", "fisch-locations.html", "fisch-mutations.html", "fisch-enchantments.html",
                                               "fisch-npcs.html", "fisch-events.html", "fisch-totems.html")
+CRAFT = "fisch-crafting.html"
 GAME_URL = "https://www.roblox.com/games/16732694052/Fisch"
 HERO_BG = "assets/fisch/hub-hero.webp"
 IMG = "assets/fisch/img/"
@@ -77,7 +78,7 @@ def src_list(keys, extra=()):
 
 
 def subnav(active):
-    items = [(HUB, "Overview"), (RODS, "Rods"), (BEST, "Best rods"), (BAIT, "Bait"), (FISH, "Fish"), (LOCS, "Locations"), (MUTS, "Mutations"),
+    items = [(HUB, "Overview"), (RODS, "Rods"), (CRAFT, "Crafting"), (BEST, "Best rods"), (BAIT, "Bait"), (FISH, "Fish"), (LOCS, "Locations"), (MUTS, "Mutations"),
              (ENCH, "Enchantments"), (TOTS, "Totems"), (NPCS, "NPCs"), (EVTS, "Events"), (CODES, "Codes"), (MACRO, "Macro")]
     return HK.subnav(items, active, "Fisch wiki pages")
 
@@ -253,7 +254,7 @@ def left_out(items):
 
 def related(keys):
     names = {FISH: "Fish by location", LOCS: "Locations", MUTS: "Mutations", ENCH: "Enchantments", TOTS: "Totems", NPCS: "NPCs", EVTS: "Events", RODS: "All rods",
-             BEST: "Best rods", BAIT: "Bait", CODES: "Codes", HUB: "Fisch wiki"}
+             BEST: "Best rods", BAIT: "Bait", CODES: "Codes", HUB: "Fisch wiki", CRAFT: "Rod crafting recipes"}
     return "<p><strong>Keep exploring the Fisch wiki:</strong> " + " · ".join(f'<a href="{k}">{names[k]}</a>' for k in keys) + "</p>"
 
 
@@ -394,6 +395,15 @@ def locations_body():
         if x["rods"]:
             rr = ", ".join(f'<a href="{esc(r["slug"])}.html">{esc(r["name"])}</a>' for r in sorted(x["rods"], key=lambda r: r["name"])[:8]); more = f" and {len(x['rods']) - 8} more" if len(x["rods"]) > 8 else ""
             parts.append(f"Rods tied to this place: {rr}{more}.")
+        import fisch_craft as FC_
+        if nm == "Ancient Archives":
+            parts.append("Crafting recipes for the rods made at the anvil here: " + ", ".join(f'<a href="{esc(r["slug"])}.html#craft">{esc(FC_.anchor(r["name"]))}</a>' for r in FC_._sort(d["rods"])) + f'. All of them are in the <a href="{CRAFT}">rod crafting recipes table</a>.')
+        else:
+            chere = [r for r in FC_._sort(d["rods"]) if r.get("location") == nm]
+            if chere:
+                parts.append("Rod crafting recipes tied to this place: " + ", ".join(f'<a href="{esc(r["slug"])}.html#craft">{esc(FC_.anchor(r["name"]))}</a>' for r in chere) + ".")
+            if nm == "Ancient Isle":
+                parts.append(f'Every crafted rod is made in the Ancient Archives cave behind the waterfall here; see the <a href="{CRAFT}">Fisch rod crafting recipes</a> for the anvil, the fragment door and all recipes.')
         qhere = [(rn, rs) for rn, rs, ln in qloc if ln == nm]
         if qhere:
             parts.append("Rod quest guides that start here: " + ", ".join(f'<a href="{esc(rs)}.html#quest">{esc(FQ.anchor(rn))}</a>' for rn, rs in qhere) + ".")
@@ -746,6 +756,14 @@ def _qlink(x, short=False):
     return (f'<br><a class="fq-link" href="{esc(x["slug"])}.html#quest" title="{esc(a)}" aria-label="{esc(a)}">Quest guide →</a>')
 
 
+def _clink(x):
+    import fisch_craft as FC
+    if not FC.has(x["name"]):
+        return ""
+    a = FC.anchor(x["name"])
+    return (f'<br><a class="fq-link" href="{esc(x["slug"])}.html#craft" title="{esc(a)}" aria-label="{esc(a)}">Crafting guide →</a>')
+
+
 def rods_body(rods):
     d = D(); c = counts()
     rows = []
@@ -756,7 +774,7 @@ def rods_body(rods):
         rows.append(f'<tr data-grp="{GSHORT[x["group"]]}" data-loc="{esc(x.get("location") or "")}" data-name="{esc(x["name"].lower())}" data-price="{x.get("price") or 0}" data-luck="{nv("luck")}" data-lure="{nv("lure")}" data-control="{nv("control")}" data-resil="{nv("resilience")}" data-kg="{nv("max_weight")}">'
                     f'<th scope="row"><span class="sfa-nm"><span class="sfa-th sfa-th-real rodth" style="--rar:{esc(col)}"><img src="{esc(x["img"])}" alt="{esc(x["name"])} rod icon" width="48" height="48" loading="lazy" decoding="async"></span><a href="{esc(x["slug"])}.html">{esc(x["name"])}</a></span></th>'
                     f'<td><span class="sfa-rar" style="--rar:{GCOL[x["group"]]}"><i></i>{GSHORT[x["group"]]}</span></td>'
-                    f'<td data-sort="{x.get("price") or 0}">{esc(FW.cost_text(x))}{_qlink(x)}</td><td>{esc(FW.how_short(x))}</td><td>{esc(x.get("location") or "—")}</td>'
+                    f'<td data-sort="{x.get("price") or 0}">{esc(FW.cost_text(x))}{_qlink(x)}</td><td>{esc(FW.how_short(x))}{_clink(x)}</td><td>{esc(x.get("location") or "—")}</td>'
                     f'<td data-sort="{nv("lure")}">{esc(FW.fmt_pct(s.get("lure")))}</td><td data-sort="{nv("luck")}">{esc(FW.fmt_pct(s.get("luck")))}</td>'
                     f'<td data-sort="{nv("control")}">{esc(FW.fmt_ctrl(s.get("control")))}</td><td data-sort="{nv("resilience")}">{esc(FW.fmt_pct(s.get("resilience")))}</td>'
                     f'<td data-sort="{nv("max_weight")}">{esc(FW.fmt_kg(s.get("max_weight")))}</td><td>{esc(FW._short_passive(x))}</td></tr>')
@@ -781,7 +799,7 @@ def rods_body(rods):
     b = sorted([x for x in rods if x["group"] == "bestiary"], key=lambda x: (x.get("price") or 0))
     brows = "".join(f'<tr><th scope="row"><a href="{esc(x["slug"])}.html">{esc(x["name"])}</a></th><td>{esc((x.get("hint") or reword_bestiary(x.get("source")) or "").rstrip("."))}</td><td>{esc(x.get("location") or "—")}</td><td>{esc(FW.cost_text(x))}</td></tr>' for x in b)
     cr = sorted([x for x in rods if x["group"] == "crafted"], key=lambda x: (x.get("level") or 0, x["name"]))
-    crows = "".join(f'<tr><th scope="row"><a href="{esc(x["slug"])}.html">{esc(x["name"])}</a></th><td>{esc(", ".join((x.get("recipe") or {}).get("items") or []) or "—")}</td><td>{esc(x.get("location") or "—")}</td><td>{esc(("Level " + str(x["level"])) if x.get("level") else "—")}</td></tr>' for x in cr)
+    crows = "".join(f'<tr><th scope="row"><a href="{esc(x["slug"])}.html">{esc(x["name"])}</a>{_clink(x)}</th><td>{esc(", ".join((x.get("recipe") or {}).get("items") or []) or "—")}</td><td>{esc(x.get("location") or "—")}</td><td>{esc(("Level " + str(x["level"])) if x.get("level") else "—")}</td></tr>' for x in cr)
     def tbl(cap, h, body):
         return f'<div class="table-wrap"><table class="wiki-sort sfa-table"><caption>{cap}</caption><thead><tr>{"".join(f"<th scope=col><button type=button>{x}</button></th>" for x in h)}</tr></thead><tbody>{body}</tbody></table></div>'
     tiles = []
@@ -814,6 +832,8 @@ def rods_body(rods):
 <h3 id="bestiary-h">Bestiary rods ({len(b)})</h3>
 {tbl("Bestiary rods and their requirements", ["Rod", "Requirement", "Where to buy", "Cost or level"], brows)}
 <h3 id="crafted-h">Crafted rods ({len(cr)})</h3>
+<p>Every crafted rod now has a full recipe guide: tap <strong>Crafting guide →</strong> for the materials, where to get each one, the level, the C$ cost and the steps at the anvil. All recipes in one table are on the <a href="{CRAFT}">Fisch rod crafting recipes</a> page. Quick links:</p>
+{FW.craft_links_html(rods, " fq-inline")}
 {tbl("Crafted rods and their materials", ["Rod", "Materials", "Where", "Level"], crows)}
 <h2 id="gallery-h">Rods on the Progression Path</h2>
 <p>These {len(tiles)} rods form the standard path from the starter Flimsy Rod to the Stellarwave Melody. Pictures are the rod icons from the wiki.</p>
@@ -839,6 +859,85 @@ def rods_body(rods):
     return f'{hero_h}\n<div class="wrap hub-page sfa-page">\n{subnav(RODS)}\n{HK.stats(stats)}\n<article>\n{inner}\n</article>\n</div>'
 
 
+
+# ---------------- crafting overview ----------------
+def craft_faq():
+    import fisch_craft as FC
+    n = len(FC.C)
+    free = [k for k, v in FC.C.items() if not v["cost"]]
+    return [
+        ("How many rods can you craft in Fisch?", f"We list {n} crafted rods with a recipe that two sources agree on. {len(free)} of them cost no C$ and only need materials."),
+        ("Where do you craft rods in Fisch?", "At the Crafting Anvil at the end of the Ancient Archives, the cave behind the waterfall on the west side of Ancient Isle (GPS 5870, 160, 415)."),
+        ("How do you open the Ancient Archives door?", "Place the Ancient, Solar, Earth and Deep Sea fragments on their matching pillars and turn each one to face front during an Eclipse. Current guides say a single player can do it, and the door then stays open."),
+        ("What do you need to craft a rod in Fisch?", "The level shown in the recipe, the listed materials and, for some rods, a C$ fee. Items that must carry a mutation have to be that mutated version."),
+        ("Which crafted rod is the cheapest to make?", "The Precision Rod: Level 25, no C$ cost, one Amethyst, two Driftwood and one Magic Thread."),
+        ("Which crafted rod costs the most?", "That would be the Requiem. Its 15,000,000 C$ fee comes with a Level 1000 requirement and a pile of rare parts: five Requis Essence, one Requiem Core, an Awakened Omnithal and a Fossilized Plesiosaur."),
+    ]
+
+
+def crafting_body(rods):
+    import fisch_craft as FC
+    cr = FC._sort(rods)
+    by = {x["name"]: x for x in cr}
+    n = len(cr)
+    free = [x for x in cr if not FC.C[x["name"]]["cost"]]
+    cheap = [x for x in cr if 0 < FC.C[x["name"]]["cost"] <= 200000]
+    mid = [x for x in cr if 200000 < FC.C[x["name"]]["cost"] <= 1000000]
+    big = [x for x in cr if FC.C[x["name"]]["cost"] > 1000000]
+    lk = lambda xs: ", ".join(f'<a href="{esc(x["slug"])}.html#craft">{esc(FC.anchor(x["name"]))}</a> (Level {esc(FC.C[x["name"]]["level"])})' for x in xs)
+    idx = FC.material_index(rods)
+    shared = sorted([(m, v) for m, v in idx.items() if len(v) > 1], key=lambda kv: (-len(kv[1]), kv[0]))
+    srows = "".join(
+        f'<tr><th scope="row">{esc(m)}</th><td>{len(v)}</td><td>{", ".join(f"""<a href="{esc(x["slug"])}.html#craft">{esc(x["name"])}</a> ({q}×)""" for x, q in v)}</td></tr>'
+        for m, v in shared)
+    lead = (f"Crafting is how you get {n} of Fisch's rods: you gather a short list of materials, reach the level shown in the recipe and use one anvil in the Ancient Archives. "
+            f"This page puts every recipe in a single sortable table, explains where the anvil is and how to open its door, and links to a full guide for each rod. "
+            f"Recipes follow the Official Fisch Wiki and game.guide, which agree on all {n}; where older guides differ, the rod's own guide says so.")
+    inner = f"""<p class="lead">{lead}</p>
+<h2 id="table-h">All {n} Fisch Rod Crafting Recipes</h2>
+<p>Sort by level or C$ cost, or open a guide for the full material sources. Materials are shown as quantity × item.</p>
+{FC.overview_table(rods)}
+<h2 id="how-h">How Does Crafting Work in Fisch?</h2>
+<p>Crafting rods happens at one station, the Crafting Anvil in the Ancient Archives. You open its menu, pick a rod and the anvil checks three things: your level, the items in your inventory and your C$. If all three are met, it takes the items and the fee and hands you the rod. Nothing is refunded if you craft the wrong rod, so read the recipe before you confirm.</p>
+<p>Materials come from very different places. Gems fall from meteors on Ancient Isle, wood and driftwood are fished up, thread comes from chests and rare catches, and several rods ask for parts that quest givers hand out. Some recipe lines need an item that carries a mutation, such as Atlantean Driftwood or a Mourned Moonstone. A plain copy of the item will not do, so check the name in your inventory.</p>
+<h2 id="station-h">Where Is the Fisch Crafting Station?</h2>
+<p>Sail to Ancient Isle and find the waterfall on the island's west side. Behind it is a cave (GPS 5870, 160, 415) with a rope that drops into a chamber of four pillars. The anvil is at the far end of the archive beyond a round stone door, past a bridge with gaps. A glider makes the crossing easy.</p>
+<h3 id="fragments-h">How do you open the Ancient Archives door?</h3>
+<p>Four fragments open the door. Put each one on the pillar of its colour and turn the pillars to face front during an Eclipse. Older guides say it takes four players; the Official Fisch Wiki says it has needed only one person since update 1.75.0. After the first time, the door stays open for you.</p>
+<ul>
+<li><strong>Deep Sea Fragment:</strong> underwater at the western waterfall of Ancient Isle. Diving gear helps.</li>
+<li><strong>Solar Fragment:</strong> at the top of the island, reachable by zipline. You can pick it up only during a Solar Eclipse.</li>
+<li><strong>Earth Fragment:</strong> in a hidden leafy cave southwest of the peak, next to a small shop.</li>
+<li><strong>Ancient Fragment:</strong> fished up around Ancient Isle. It is the rare one, so start early.</li>
+</ul>
+<p>Our <a href="{LOCS}#ancient-archives">Ancient Archives location entry</a> lists the rods tied to the cave, and <a href="{LOCS}#ancient-isle">Ancient Isle</a> shows the fish around the island.</p>
+<h2 id="first-h">Which Crafted Rod Should You Make First?</h2>
+<p>Start with the recipes that cost no C$: {lk(free)}. They need only materials, so you can make several as you level.</p>
+<p>The next tier costs up to 200,000 C$: {lk(cheap)}. Mid-price crafts run to 1,000,000 C$: {lk(mid)}. The most expensive recipes cost over a million: {lk(big)}.</p>
+<h2 id="shared-h">Materials Shared by More Than One Rod</h2>
+<p>Farm these in bulk, because more than one recipe wants them.</p>
+<div class="table-wrap"><table class="sfa-table"><caption>Crafting materials used by two or more rods</caption><thead><tr><th scope="col">Material</th><th scope="col">Rods</th><th scope="col">Used by</th></tr></thead><tbody>{srows}</tbody></table></div>
+<h2 id="mistakes-h">Common Crafting Mistakes</h2>
+<ul>
+<li>Arriving at the anvil one item short. Count every line, including the C$ fee.</li>
+<li>Handing in a plain item where the recipe asks for a mutated one.</li>
+<li>Believing an old price or level. Several rods were rebalanced, and each guide lists where sources disagree.</li>
+<li>Selling gems or thread you picked up by chance. Most recipes reuse them.</li>
+</ul>
+{left_out(["Drop rates quoted by only one guide.", "Sources for crafting items that no two guides agree on, such as Spiritbinder's Spirit items and Requis Essence.", "Limited-time or event-only crafts that are not in the standard recipe table."])}
+<h2 id="src-h">Sources</h2>
+<ul class="small">
+<li><a href="https://fischipedia.org/wiki/Crafting" rel="noopener" target="_blank">Official Fisch Wiki: Crafting</a> (read {CH})</li>
+<li><a href="https://www.game.guide/fisch-crafting" rel="noopener" target="_blank">Game.guide: Fisch crafting recipes</a></li>
+<li><a href="https://fisch.wiki/wiki/ancient-archives/" rel="noopener" target="_blank">Fisch Wiki (fisch.wiki): Ancient Archives</a></li>
+<li><a href="https://www.videogameschronicle.com/guide/fisch-ancient-archives-fragments/" rel="noopener" target="_blank">Video Games Chronicle: Ancient Archives fragments</a></li>
+<li><a href="https://beebom.com/fisch-ancient-archives-fragments-guide/" rel="noopener" target="_blank">Beebom: Ancient Archives door</a></li>
+</ul>
+{related([RODS, BEST, LOCS, FISH, NPCS, HUB])}
+<section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Fisch Rod Crafting FAQ</h2>{faq_html(craft_faq())}</section>"""
+    return wrap(CRAFT, hero("Fisch <b>Rod Crafting</b>", f"All {n} crafted rods with level, C$ cost and materials, plus how to reach the anvil.", [(RODS, "Rods"), (BEST, "Best rods"), (LOCS, "Locations"), (FISH, "Fish")]), inner)
+
+
 # ---------------- writer ----------------
 def _words(body_html):
     t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", body_html, flags=re.S)
@@ -849,6 +948,7 @@ def _words(body_html):
 
 def write_pages(page, write, BASE, ORG, PERSON):
     d = D(); c = counts(); rods = d["rods"]
+    import fisch_craft as FC_
     write("assets/fisch/wikifilter.js", JS)
     js_tag = f'<script src="{_ver("assets/fisch/wikifilter.js")}" defer></script>'
     crumbs = [("Home", "index.html"), ("Games", "games.html"), ("Fisch", HUB)]
@@ -860,6 +960,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
         (ENCH, "Fisch Enchantments (2026): Effects by Relic Set", f"All {c['ench']} Fisch enchantments with their effects by relic set, plus how the Keepers Altar works, what to enchant first and what to skip. Pick your next relic!", "Enchantments", enchant_body(), [e["n"] for e in d["ench"]], ench_faq(), True),
         (TOTS, "Fisch Totems (2026): Effects, Prices & Where to Buy", f"All {c['tot']} obtainable Fisch totems with what each does, which kind it is and the price both sources agree on, plus when a totem is worth using. See the list!", "Totems", totems_body(), [t["n"] for t in d["tot"]], tot_faq(), True),
         (NPCS, "Fisch NPCs (2026): Locations & Quest Givers", f"Directory of {c['npc']} Fisch NPCs by location, with {c['quest']} quest givers, where the wiki and a second source agree. Search or filter to find who to visit!", "NPCs", npcs_body(), [x["n"] for x in d["npc"]], npc_faq(), True),
+        (CRAFT, "Fisch Rod Crafting Recipes (2026): All Materials", f"Every crafted Fisch rod in one table: {len(FC_.C)} recipes with level, C$ cost and materials, plus where the Ancient Archives anvil is and how to open it. See all!", "Crafting", crafting_body(rods), [k for k in FC_.names()], craft_faq(), True),
         (EVTS, "Fisch Events (2026): Timeline, Dates & Totems", f"Dated timeline of {c['ev']} Fisch events with start and end days two sources agree on, plus the totems that start weather and hunts. See what you missed!", "Events", events_body(), [e["wn"] for e in d["ev"]], ev_faq(), False),
     ]
     paths = []; report = {}
@@ -867,6 +968,13 @@ def write_pages(page, write, BASE, ORG, PERSON):
         _check(t, desc, path)
         wc = _words(body)
         ld = [article_ld(BASE, path, t, desc, og, PERSON, ORG), listld(t.split(":")[0], items), faq_ld(faq)]
+        if path == CRAFT:
+            ld.append({"@context": "https://schema.org", "@type": "HowTo", "name": "How to craft a rod in Fisch", "description": "Reach the Ancient Archives anvil, open its door and craft a rod from its recipe in Roblox Fisch.",
+                       "image": BASE + og, "tool": [{"@type": "HowToTool", "name": "Crafting Anvil (Ancient Archives)"}], "step": [
+                           {"@type": "HowToStep", "position": 1, "name": "Collect the four fragments", "text": "Find the Deep Sea, Solar, Earth and Ancient fragments around Ancient Isle.", "url": BASE + path + "#fragments-h"},
+                           {"@type": "HowToStep", "position": 2, "name": "Open the Ancient Archives door", "text": "Place each fragment on its pillar and turn it to face front during an Eclipse.", "url": BASE + path + "#fragments-h"},
+                           {"@type": "HowToStep", "position": 3, "name": "Gather the materials", "text": "Collect every item in the rod's recipe and the C$ cost.", "url": BASE + path + "#table-h"},
+                           {"@type": "HowToStep", "position": 4, "name": "Craft the rod", "text": "Cross the bridge to the Crafting Anvil, select the rod and confirm the craft.", "url": BASE + path + "#station-h"}], "inLanguage": "en"})
         h = page(path, t, desc, crumbs + [(crumb, path)], body, active=HUB, og_type="article", image=BASE + _ver(og), image_alt="Official Fisch artwork from Roblox", ld=ld,
                  robots=None if wc >= 250 else "noindex,follow")
         h = h.replace("<body>", '<body class="home hubp sfa">', 1)

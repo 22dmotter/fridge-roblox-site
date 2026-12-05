@@ -1077,7 +1077,7 @@
 "p": [
 "75% chance of Silver",
 "25% chance of Titanium",
-"While the fish is in the bar, every 0.5 seconds a 35% chance to slash for 5% progress and stun the fish for 0.15 seconds",
+"With a fish inside the bar, it rolls a 35% chance every half second to slash, adding 5% progress and stunning the fish for 0.15 seconds",
 "30% faster progress"
 ]
 },

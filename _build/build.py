@@ -1241,7 +1241,7 @@ if "fisch-macro" in BY:
     _fisch_macro_card = card(BY["fisch-macro"], "h2")
 _fisch_rules_card = card(BY["is-macroing-allowed-in-fisch"], "h2") if "is-macroing-allowed-in-fisch" in BY else ""
 _fisch_exo_card = card(BY["fisch-exopanda-macro"], "h2") if "fisch-exopanda-macro" in BY else ""
-_FISCH_HUB_MOD = max([_FISCH_CHECKED, _FISCH2_CHECKED, fischwikilib.FQ.QCHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch","fisch-exopanda-macro") if x in BY])
+_FISCH_HUB_MOD = max([_FISCH_CHECKED, _FISCH2_CHECKED, fischwikilib.FQ.QCHECKED, fischwikilib.FC.CCHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch","fisch-exopanda-macro") if x in BY])
 _FISCH_GAME_URL = "https://www.roblox.com/games/16732694052/Fisch"
 _fisch_n_guides = sum(1 for g in guides if g["game"]=="Fisch" and g["cat"]!="Codes" and not g.get("robots"))
 _fisch_working = CODE_COUNTS.get("fisch-codes")
@@ -1267,6 +1267,9 @@ _fisch_body = f"""{_fisch_hero}
 <div class="sx-h"><h2 id="rod-quests">Rod Quest Guides</h2></div>
 <p>{len(fischwikilib.FQ.Q)} Fisch rods come from NPC questlines. Each guide covers where the quest giver stands, every stage in order, the catches and mutations you need, the reward and the mistakes that cost people hours. Pick a rod:</p>
 {fischwikilib.quest_links_html()}
+<div class="sx-h"><h2 id="rod-crafting">Rod Crafting Recipes</h2></div>
+<p>{len(fischwikilib.FC.C)} Fisch rods are crafted at the Ancient Archives anvil. Each recipe guide lists every material and where to get it, the level, the C$ cost and the steps. See all of them in one table on the <a href="fisch-crafting.html">Fisch rod crafting recipes</a> page, or pick a rod:</p>
+{fischwikilib.craft_links_html()}
 <p>Working codes are on the <a href="fisch-codes.html">Fisch codes</a> guide, last updated {human(g_mod(BY["fisch-codes"])) if "fisch-codes" in BY else "November 16, 2026"}. The <a href="fisch-macro.html">Fisch macro</a> page pairs Fridge's November 16, 2026 AFK macro video with unofficial auto-fishing tools and the ban risk; it is not an official Fisch feature. Wondering whether you can macro at all? <a href="is-macroing-allowed-in-fisch.html">Is macroing allowed in Fisch?</a> sums up what Fisch's rules say and why memory-reading tools are treated differently. If you do decide to automate, the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a> covers setup, documented settings and fixes.</p>
 <div class="grid">{_fisch_codes_card}{_fisch_macro_card}{_fisch_exo_card}{_fisch_rules_card}</div>
 <div class="sx-h"><h2 id="src-h">Sources</h2></div>
