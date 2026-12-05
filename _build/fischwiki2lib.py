@@ -808,7 +808,8 @@ def rods_body(rods):
 <h2 id="special-h">How to Unlock Special, Quest and Bestiary Rods</h2>
 <p>Some of the best rods are not in a shop. They come from a quest, a finished Bestiary or a crafting station. Below, every such rod has the step that unlocks it and where to go.</p>
 <h3 id="quest-h">Quest and NPC rods ({len(q)})</h3>
-<p>Every quest rod now has a full walkthrough: tap <strong>Quest guide →</strong> in the Cost column for the NPC, each stage in order, the catches you need and the reward. Quick links: {FW.quest_links_html(rods, " fq-inline")}</p>
+<p>Every quest rod now has a full walkthrough: tap <strong>Quest guide →</strong> in the Cost column for the NPC, each stage in order, the catches you need and the reward. Quick links:</p>
+{FW.quest_links_html(rods, " fq-inline")}
 {tbl("Quest and NPC rods and who gives them", ["Rod", "How to unlock", "Where", "Cost or level"], qrows)}
 <h3 id="bestiary-h">Bestiary rods ({len(b)})</h3>
 {tbl("Bestiary rods and their requirements", ["Rod", "Requirement", "Where to buy", "Cost or level"], brows)}
