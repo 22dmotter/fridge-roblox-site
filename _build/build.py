@@ -722,7 +722,7 @@ def page(path, title, desc, crumbs_items, body, active=None, og_type="website", 
     return head(title, desc, path, og_type, image, image_alt, ld, robots=robots or "index,follow,max-image-preview:large") + header(active or path) + body.replace("{CRUMBS}", bc_html(crumbs_items)) + footer()
 
 # working-code counts per codes page (from each page's verified table); None = game has no code system
-CODE_COUNTS = {"steal-an-egg-codes":None,"blox-fruits-codes":24,"rivals-codes":6,"99-nights-in-the-forest-codes":3,"jujutsu-shenanigans-codes":1,
+CODE_COUNTS = {"steal-an-egg-codes":None,"blox-fruits-codes":24,"rivals-codes":5,"99-nights-in-the-forest-codes":3,"jujutsu-shenanigans-codes":1,
  "murder-mystery-2-codes":0,"adopt-me-codes":0,"brookhaven-codes":None,"throw-food-for-animals-codes":None,"break-and-steal-an-egg-codes":None,
  "anime-adventures-codes":6,"forsaken-codes":None,"dandys-world-codes":2,"fisch-codes":2,"survive-your-ideas-codes":2,"fish-it-codes":2,
  "violence-district-codes":None,"dont-splash-codes":2,"steal-a-brainrot-codes":1,"catalog-avatar-creator-codes":0,"the-strongest-battlegrounds-codes":None,
