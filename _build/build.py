@@ -198,6 +198,10 @@ article.post{min-width:0}article.post h1{font-size:clamp(1.7rem,5vw,2.5rem);marg
 .chapters{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:18px 0}.chapters h2{margin:0 0 4px;font-size:1.2rem}.chapters ol{margin:8px 0 0;padding-left:22px}.chapters .ts{display:inline-block;min-width:3.2em;font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700}
 .callout.warn{border-left-color:#ff6b3d;background:rgba(255,107,61,.10)}.callout.warn strong:first-child{color:#ff9a75}.side-box ul{margin:0;padding-left:20px}
 .table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px}
+.table-wrap,nav.main,.sfa-chips{scrollbar-width:thin;scrollbar-color:#5a6670 transparent}
+.table-wrap::-webkit-scrollbar,nav.main::-webkit-scrollbar,.sfa-chips::-webkit-scrollbar{height:6px;width:6px}
+.table-wrap::-webkit-scrollbar-track,nav.main::-webkit-scrollbar-track,.sfa-chips::-webkit-scrollbar-track{background:transparent}
+.table-wrap::-webkit-scrollbar-thumb,nav.main::-webkit-scrollbar-thumb,.sfa-chips::-webkit-scrollbar-thumb{background:#5a6670;border-radius:6px}
 table{border-collapse:collapse;width:100%;font-size:.95rem}caption{text-align:left;padding:10px 12px;color:var(--mut);font-size:.85rem;caption-side:top}
 th,td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--bg2);color:var(--acc2)}
 code{background:#2a1d06;color:var(--acc2);padding:2px 7px;border-radius:6px;font-size:.92em;user-select:all}kbd{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.85em}
@@ -498,6 +502,32 @@ function wikiFitSoon(){ clearTimeout(wikiFitT); wikiFitT=setTimeout(wikiFitInfob
 if(document.readyState==="complete") wikiFitInfobox();
 else window.addEventListener("load", wikiFitInfobox);
 window.addEventListener("resize", wikiFitSoon);
+})();
+"""
+
+JS += r"""
+(function(){
+function bindSubnav(wrap){
+  var nav=wrap.querySelector(".hub-subnav");
+  if(!nav) return;
+  var prev=wrap.querySelector(".hub-subnav-btn.prev");
+  var next=wrap.querySelector(".hub-subnav-btn.next");
+  function sync(){
+    var max=nav.scrollWidth-nav.clientWidth;
+    wrap.classList.toggle("can-left", nav.scrollLeft>2);
+    wrap.classList.toggle("can-right", max>2 && nav.scrollLeft<max-2);
+  }
+  function go(dir){ nav.scrollBy({left:dir*Math.max(180,nav.clientWidth*0.7),behavior:"smooth"}); }
+  if(prev) prev.addEventListener("click",function(){go(-1);});
+  if(next) next.addEventListener("click",function(){go(1);});
+  nav.addEventListener("scroll",sync,{passive:true});
+  window.addEventListener("resize",sync);
+  var cur=nav.querySelector("[aria-current=page]");
+  if(cur) cur.scrollIntoView({inline:"center",block:"nearest",behavior:"auto"});
+  sync();
+  requestAnimationFrame(function(){ if(cur) cur.scrollIntoView({inline:"center",block:"nearest",behavior:"auto"}); sync(); });
+}
+document.querySelectorAll(".hub-subnav-wrap").forEach(bindSubnav);
 })();
 """
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Roblox Guides icon</title><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc966"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><g fill="#0a0f14"><path transform="translate(3.942 44.920) scale(0.019356 -0.019356)" d="M96 0V1490H738Q904 1490 1028.5 1429.5Q1153 1369 1222.5 1255.5Q1292 1142 1292 984Q1292 824 1221.0 714.0Q1150 604 1022.0 548.0Q894 492 724 492H340V806H642Q714 806 765.0 824.0Q816 842 843.0 881.0Q870 920 870 984Q870 1048 843.0 1088.0Q816 1128 765.0 1147.0Q714 1166 642 1166H500V0ZM902 0 538 684H968L1342 0Z"/><path transform="translate(29.747 44.920) scale(0.019356 -0.019356)" d="M800 -20Q583 -20 418.5 72.5Q254 165 162.0 336.0Q70 507 70 742Q70 988 168.5 1159.5Q267 1331 432.0 1420.5Q597 1510 798 1510Q930 1510 1043.5 1472.5Q1157 1435 1245.0 1366.0Q1333 1297 1386.5 1203.5Q1440 1110 1452 998H1044Q1035 1036 1014.5 1066.0Q994 1096 963.5 1116.5Q933 1137 893.5 1147.5Q854 1158 806 1158Q705 1158 633.0 1109.5Q561 1061 523.5 969.0Q486 877 486 748Q486 617 522.0 524.0Q558 431 628.5 381.5Q699 332 804 332Q896 332 957.5 359.0Q1019 386 1049.5 435.5Q1080 485 1080 552L1150 544H810V832H1470V626Q1470 422 1384.0 277.5Q1298 133 1146.5 56.5Q995 -20 800 -20Z"/></g></svg>"""

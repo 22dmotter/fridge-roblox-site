@@ -34,8 +34,15 @@ def hero(kicker, h1_html, lede, bg, links, iso, human, crumbs="{CRUMBS}"):
 
 
 def subnav(items, active, label):
-    return (f'<nav class="hub-subnav" aria-label="{esc(label)}">' + "".join(
-        f'<a href="{esc(h)}"' + (' aria-current="page"' if h == active else "") + f'>{esc(t)}</a>' for h, t in items) + "</nav>")
+    links = "".join(
+        f'<a href="{esc(h)}"' + (' aria-current="page"' if h == active else "") + f'>{esc(t)}</a>' for h, t in items)
+    chev = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M10.2 2.2 4.4 8l5.8 5.8 1.4-1.4L7.2 8l4.4-4.4z"/></svg>'
+    return (f'<div class="hub-subnav-wrap">'
+            f'<button type="button" class="hub-subnav-btn prev" aria-label="Scroll tabs left">{chev}</button>'
+            f'<nav class="hub-subnav" aria-label="{esc(label)}">{links}</nav>'
+            f'<button type="button" class="hub-subnav-btn next" aria-label="Scroll tabs right">'
+            f'<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M5.8 2.2 4.4 3.6 8.8 8l-4.4 4.4 1.4 1.4L11.6 8z"/></svg>'
+            f'</button></div>')
 
 
 def stats(pairs):
@@ -52,13 +59,20 @@ CSS = r"""
 .hub-hero h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:0 0 14px}
 .hub-hero h1 b{color:var(--acc)}
 .hub-page{line-height:1.6}
-.hub-subnav{display:flex;gap:6px;overflow-x:auto;padding:14px 0;margin:0 0 6px;border-bottom:1px solid var(--hl);scrollbar-width:thin;background:#0a0f14}
+.hub-subnav-wrap{display:flex;align-items:center;gap:4px;position:relative;margin:0 0 6px;border-bottom:1px solid var(--hl);background:#0a0f14}
+.hub-subnav{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;padding:14px 0;margin:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;mask-image:linear-gradient(90deg,#000,#000)}
+.hub-subnav::-webkit-scrollbar{display:none;width:0;height:0}
+.hub-subnav-wrap.can-right .hub-subnav{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 32px),transparent 100%)}
+.hub-subnav-wrap.can-left .hub-subnav{mask-image:linear-gradient(90deg,transparent 0,#000 32px,#000 100%)}
+.hub-subnav-wrap.can-left.can-right .hub-subnav{mask-image:linear-gradient(90deg,transparent 0,#000 32px,#000 calc(100% - 32px),transparent 100%)}
 .hub-subnav a{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--hl2);font-weight:700;font-size:.88rem;text-decoration:none;color:#cbd8e3}
 .hub-subnav a:hover,.hub-subnav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.hub-subnav-btn{display:none;flex:none;width:28px;height:28px;padding:0;border:1px solid var(--hl2);border-radius:50%;background:#121920;color:#cbd8e3;cursor:pointer;align-items:center;justify-content:center}
+.hub-subnav-btn:hover{background:var(--acc);color:var(--ink);border-color:var(--acc)}
 .hub-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:22px 0 0}
 .hub-stats div{background:var(--card);border:1px solid var(--hl);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}
 .hub-stats b{font-size:1.5rem;color:var(--acc);line-height:1.1}.hub-stats span{font-size:.8rem;color:var(--mut)}
 .hub-page .sx:first-of-type{margin-top:28px}
 .hub-page .wiki-cats{margin:14px 0}
-@media(min-width:900px){.hub-hero{padding:22px 0 48px}.hub-subnav{position:sticky;top:57px;z-index:4;margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}}
+@media(min-width:900px){.hub-hero{padding:22px 0 48px}.hub-subnav-wrap{position:sticky;top:57px;z-index:4;margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}.hub-subnav-wrap.can-left .hub-subnav-btn.prev,.hub-subnav-wrap.can-right .hub-subnav-btn.next{display:flex}}
 """
