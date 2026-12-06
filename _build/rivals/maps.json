@@ -1,0 +1,369 @@
+{
+ "maps": [
+  {
+   "n": "Arena",
+   "grp": "Regular",
+   "diff": "Easy",
+   "creator": "@Nosniy",
+   "ranked": [
+    "1v1",
+    "2v2"
+   ],
+   "img": "arena",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Arena_Icon.png",
+   "note": "Simple mirrored arena with matching spawns, ramps, and no special hazards.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Backrooms",
+   "grp": "Regular",
+   "diff": "Easy",
+   "creator": "@Nosniy",
+   "ranked": [],
+   "img": "backrooms",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Backrooms_Icon.png",
+   "note": "Dark maze-like mirrored map inspired by Backrooms Level 0.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Battleground",
+   "grp": "Regular",
+   "diff": "Easy",
+   "creator": "@GreatGuyBoom with contributions from @ShadowTrojan",
+   "ranked": [
+    "2v2",
+    "3v3"
+   ],
+   "img": "battleground",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Battleground_Icon.png",
+   "note": "Mirrored facility with a center bridge and buttons that can close the middle path.",
+   "ranked_unsure": true
+  },
+  {
+   "n": "Bridge",
+   "grp": "Regular",
+   "diff": "Easy",
+   "creator": "@GreatGuyBoom",
+   "ranked": [
+    "1v1",
+    "2v2",
+    "3v3"
+   ],
+   "img": "bridge",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Bridge_Icon.png",
+   "note": "Seoul bridge-themed arena with bus cover, tight obstacles, out-of-bounds areas, and a Jump Shard.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Chess",
+   "grp": "Regular",
+   "diff": null,
+   "creator": null,
+   "ranked": [],
+   "img": "chess",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Chess_Icon.png",
+   "note": null,
+   "ranked_unsure": false
+  },
+  {
+   "n": "Construction",
+   "grp": "Regular",
+   "diff": "Hard",
+   "creator": "@Nosniy",
+   "ranked": [
+    "1v1",
+    "2v2",
+    "3v3"
+   ],
+   "img": "construction",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Construction_Icon.png",
+   "note": "Hard construction-site map with gaps, crane high ground, blimps, fall risk, and a Jump Shard.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Crossroads",
+   "grp": "Regular",
+   "diff": "Medium",
+   "creator": "@ShadowTrojan",
+   "ranked": [
+    "1v1",
+    "2v2",
+    "3v3"
+   ],
+   "img": "crossroads",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Crossroads_Icon.png",
+   "note": "Classic Crossroads-inspired arena with larger open spaces and a Jump Shard route.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Dimension",
+   "grp": "Regular",
+   "diff": "Hard",
+   "creator": "@GreatGuyBoom",
+   "ranked": [
+    "1v1",
+    "2v2"
+   ],
+   "img": "dimension",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Dimension_Icon.png",
+   "note": "Hard mirrored map with a central portal, stairs, glass, small platforms, and fall risk.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Docks",
+   "grp": "Regular",
+   "diff": "Medium",
+   "creator": "@Nosniy",
+   "ranked": [
+    "1v1",
+    "2v2",
+    "3v3"
+   ],
+   "img": "docks",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Docks_Icon.png",
+   "note": "Long-range dock map with buildings, breakable windows, water hazard, and a Jump Shard.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Graveyard",
+   "grp": "Regular",
+   "diff": null,
+   "creator": "@GreatGuyBoom",
+   "ranked": [],
+   "img": "graveyard",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Graveyard_Icon.png",
+   "note": "Non-mirrored cemetery and house map with match-point and sudden-death atmosphere changes.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Iceberg",
+   "grp": "Regular",
+   "diff": null,
+   "creator": null,
+   "ranked": [
+    "3v3"
+   ],
+   "img": "iceberg",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Iceberg_Icon.png",
+   "note": null,
+   "ranked_unsure": false
+  },
+  {
+   "n": "Museum",
+   "grp": "Regular",
+   "diff": null,
+   "creator": null,
+   "ranked": [
+    "2v2"
+   ],
+   "img": "museum",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Museum_Icon.png",
+   "note": null,
+   "ranked_unsure": false
+  },
+  {
+   "n": "Onyx",
+   "grp": "Regular",
+   "diff": "Hard",
+   "creator": "@ShadowTrojan",
+   "ranked": [
+    "1v1",
+    "2v2",
+    "3v3"
+   ],
+   "img": "onyx",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Onyx_Icon.png",
+   "note": "Hard lava map with pillar spawns, bounce/damage hazards, and a Jump Shard.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Playground",
+   "grp": "Regular",
+   "diff": "Medium",
+   "creator": "@GreatGuyBoom",
+   "ranked": [
+    "1v1",
+    "2v2",
+    "3v3"
+   ],
+   "img": "playground",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Playground_Icon.png",
+   "note": "Mirrored playground map with tires, boxes, wooden cover, and maze-like routes.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Sandbox",
+   "grp": "Regular",
+   "diff": null,
+   "creator": null,
+   "ranked": [],
+   "img": "sandbox",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Sandbox_Icon.png",
+   "note": null,
+   "ranked_unsure": false
+  },
+  {
+   "n": "Shooting Range",
+   "grp": "Regular",
+   "diff": "Medium",
+   "creator": null,
+   "ranked": [],
+   "img": "shooting-range",
+   "src": "https://robloxrivals.fandom.com/wiki/File:ShootingRange_Icon.png",
+   "note": "Long-range blocky map with large pillars and ziplines, also used in the lobby area.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Splash",
+   "grp": "Regular",
+   "diff": "Medium",
+   "creator": "@Nosniy",
+   "ranked": [
+    "1v1",
+    "2v2",
+    "3v3"
+   ],
+   "img": "splash",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Splash_Icon.png",
+   "note": "Medium inflatable arena on water, with a center trampoline and bounce behavior.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Station",
+   "grp": "Regular",
+   "diff": "Medium",
+   "creator": "@Nosniy with contributions from @GreatGuyBoom",
+   "ranked": [
+    "1v1",
+    "2v2",
+    "3v3"
+   ],
+   "img": "station",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Station_Icon.png",
+   "note": "Train-station map with two buildings, interiors, breakable windows, trains, and a Jump Shard.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Studio",
+   "grp": "Regular",
+   "diff": null,
+   "creator": null,
+   "ranked": [],
+   "img": "studio",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Studio_Icon.png",
+   "note": null,
+   "ranked_unsure": true
+  },
+  {
+   "n": "Village",
+   "grp": "Regular",
+   "diff": null,
+   "creator": null,
+   "ranked": [
+    "1v1",
+    "2v2"
+   ],
+   "img": "village",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Village_Icon.png",
+   "note": null,
+   "ranked_unsure": false
+  },
+  {
+   "n": "Westown",
+   "grp": "Regular",
+   "diff": null,
+   "creator": null,
+   "ranked": [
+    "2v2"
+   ],
+   "img": "westown",
+   "src": "https://robloxrivals.fandom.com/wiki/File:Westown_Icon.png",
+   "note": null,
+   "ranked_unsure": true
+  },
+  {
+   "n": "Big Arena",
+   "grp": "Big",
+   "diff": "Easy",
+   "creator": "@Nosniy",
+   "ranked": [
+    "3v3"
+   ],
+   "img": "big-arena",
+   "src": "https://robloxrivals.fandom.com/wiki/File:BigArena_Icon.png",
+   "note": "Larger mirrored Arena variant for bigger teams and arcade-style modes.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Big Backrooms",
+   "grp": "Big",
+   "diff": "Easy",
+   "creator": "@Nosniy",
+   "ranked": [],
+   "img": "big-backrooms",
+   "src": "https://robloxrivals.fandom.com/wiki/File:BigBackrooms_Icon.png",
+   "note": "Large Backrooms variant for bigger teams and FFA/TDM-style play.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Big Crossroads",
+   "grp": "Big",
+   "diff": "Medium",
+   "creator": "@GreatGuyBoom",
+   "ranked": [],
+   "img": "big-crossroads",
+   "src": "https://robloxrivals.fandom.com/wiki/File:BigCrossroads_Icon.png",
+   "note": "Larger Crossroads variant built for big duels and arcade-style modes.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Big Graveyard",
+   "grp": "Big",
+   "diff": "Medium",
+   "creator": "@GreatGuyBoom",
+   "ranked": [],
+   "img": "big-graveyard",
+   "src": "https://robloxrivals.fandom.com/wiki/File:BigGraveyard_Icon.png",
+   "note": "Larger Graveyard variant with a multi-story house, tunnel, cemetery area, and dark sightlines.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Big Onyx",
+   "grp": "Big",
+   "diff": "Hard",
+   "creator": "@ShadowTrojan",
+   "ranked": [],
+   "img": "big-onyx",
+   "src": "https://robloxrivals.fandom.com/wiki/File:BigOnyx_Icon.png",
+   "note": "Extended Onyx variant with multiple pillars and lava pressure.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Big Splash",
+   "grp": "Big",
+   "diff": "Medium",
+   "creator": "@Nosniy",
+   "ranked": [],
+   "img": "big-splash",
+   "src": "https://robloxrivals.fandom.com/wiki/File:BigSplash_Icon.png",
+   "note": "Large Splash variant with more obstacles, spawn areas, and an outer ring boundary.",
+   "ranked_unsure": false
+  },
+  {
+   "n": "Big Station",
+   "grp": "Big",
+   "diff": null,
+   "creator": null,
+   "ranked": [],
+   "img": "big-station",
+   "src": "https://robloxrivals.fandom.com/wiki/File:BigStation_Icon.png",
+   "note": null,
+   "ranked_unsure": false
+  }
+ ],
+ "notes": [
+  "Battleground: ranked ['1v1'] listed by only one source",
+  "Graveyard: difficulty Easy (Bloxodes) vs Medium (Fandom)",
+  "Westown: ranked ['1v1'] listed by only one source"
+ ]
+}

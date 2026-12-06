@@ -1,0 +1,1313 @@
+[
+ {
+  "n": "Distortion",
+  "slug": "distortion",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Distortion_Icon.png",
+  "cat": "Primary",
+  "type": "Contraband",
+  "mode_only": null,
+  "keys": 700,
+  "cost_src": [
+   "fd",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": null,
+   "mag": null,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Permafrost",
+  "slug": "permafrost",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Permafrost_Icon.png",
+  "cat": "Primary",
+  "type": "Contraband",
+  "mode_only": null,
+  "keys": 600,
+  "cost_src": [
+   "fd",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": true,
+  "stats": {
+   "damage": null,
+   "cooldown": null,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "Energy Rifle",
+  "slug": "energy-rifle",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:EnergyRifle_Icon.png",
+  "cat": "Primary",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 425,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 1299,
+   "name": "Energy Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": 20.0,
+   "cooldown": 0.3,
+   "mag": null,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Flamethrower",
+  "slug": "flamethrower",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Flamethrower_Icon.png",
+  "cat": "Primary",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 400,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 1899,
+   "name": "Heavy Duty Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.15,
+   "mag": 100.0,
+   "reload": null,
+   "move": -5.0
+  }
+ },
+ {
+  "n": "Grenade Launcher",
+  "slug": "grenade-launcher",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:GrenadeLauncher_Icon.png",
+  "cat": "Primary",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 425,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 1899,
+   "name": "Heavy Duty Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.6,
+   "mag": 6.0,
+   "reload": null,
+   "move": -10.0
+  }
+ },
+ {
+  "n": "Minigun",
+  "slug": "minigun",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Minigun_Icon.png",
+  "cat": "Primary",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 450,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 1899,
+   "name": "Heavy Duty Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": 8.0,
+   "cooldown": 0.05,
+   "mag": 300.0,
+   "reload": null,
+   "move": -25.0
+  }
+ },
+ {
+  "n": "Paintball Gun",
+  "slug": "paintball-gun",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:PaintballGun_Icon.png",
+  "cat": "Primary",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 475,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 1149,
+   "name": "Classic Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.15,
+   "mag": 16.0,
+   "reload": null,
+   "move": -10.0
+  }
+ },
+ {
+  "n": "Assault Rifle",
+  "slug": "assault-rifle",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:AssaultRifle_Icon.png",
+  "cat": "Primary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 0,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Free (default loadout)",
+  "retired_note": false,
+  "stats": {
+   "damage": 12.0,
+   "cooldown": 0.1,
+   "mag": 20.0,
+   "reload": null,
+   "move": -10.0
+  }
+ },
+ {
+  "n": "Bow",
+  "slug": "bow",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Bow_Icon.png",
+  "cat": "Primary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 15,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 30.0,
+   "cooldown": null,
+   "mag": 1.0,
+   "reload": null,
+   "move": 5.0
+  }
+ },
+ {
+  "n": "Burst Rifle",
+  "slug": "burst-rifle",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:BurstRifle_Icon.png",
+  "cat": "Primary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 25,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 20.0,
+   "cooldown": null,
+   "mag": null,
+   "reload": null,
+   "move": -10.0
+  }
+ },
+ {
+  "n": "Crossbow",
+  "slug": "crossbow",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Crossbow_Icon.png",
+  "cat": "Primary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 35,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 37.5,
+   "cooldown": 1.0,
+   "mag": 1.0,
+   "reload": null,
+   "move": 5.0
+  }
+ },
+ {
+  "n": "Gunblade",
+  "slug": "gunblade",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Gunblade_Icon.png",
+  "cat": "Primary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 45,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.75,
+   "mag": 12.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "RPG",
+  "slug": "rpg",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:RPG_Icon.png",
+  "cat": "Primary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 25,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 124,
+   "name": "RPG Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": 50.0,
+   "cooldown": 0.25,
+   "mag": 1.0,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "Shotgun",
+  "slug": "shotgun",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Shotgun_Icon.png",
+  "cat": "Primary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 20,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.7,
+   "mag": 7.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Wildcat",
+  "slug": "wildcat",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Wildcat_Icon.png",
+  "cat": "Primary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 35,
+  "cost_src": [
+   "fd",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": true,
+  "stats": {
+   "damage": null,
+   "cooldown": null,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "Sniper",
+  "slug": "sniper",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Sniper_Icon.png",
+  "cat": "Primary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 75,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 50.0,
+   "cooldown": 1.5,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "Scepter",
+  "slug": "scepter",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Scepter_Icon.png",
+  "cat": "Primary",
+  "type": "Contraband",
+  "mode_only": "RIVALS RNG",
+  "keys": null,
+  "route": "Mode-exclusive",
+  "retired_note": false,
+  "stats": {
+   "damage": 25.0,
+   "cooldown": null,
+   "mag": 30.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Warper",
+  "slug": "warper",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Warper_Icon.png",
+  "cat": "Secondary",
+  "type": "Contraband",
+  "mode_only": null,
+  "keys": 650,
+  "cost_src": [
+   "fd",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": true,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.25,
+   "mag": null,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Energy Pistols",
+  "slug": "energy-pistols",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:EnergyPistols_Icon.png",
+  "cat": "Secondary",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 400,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 1299,
+   "name": "Energy Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.03,
+   "mag": null,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Exogun",
+  "slug": "exogun",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Exogun_Icon.png",
+  "cat": "Secondary",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 350,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 649,
+   "name": "Exogun Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": 10.0,
+   "cooldown": 0.28,
+   "mag": 6.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Slingshot",
+  "slug": "slingshot",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Slingshot_Icon.png",
+  "cat": "Secondary",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 300,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 1149,
+   "name": "Classic Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.1,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "Daggers",
+  "slug": "daggers",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Daggers_Icon.png",
+  "cat": "Secondary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 30,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 20.0,
+   "cooldown": 0.6,
+   "mag": 2.0,
+   "reload": null,
+   "move": 10.0
+  }
+ },
+ {
+  "n": "Flare Gun",
+  "slug": "flare-gun",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:FlareGun_Icon.png",
+  "cat": "Secondary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 10,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.25,
+   "mag": 1.0,
+   "reload": null,
+   "move": 10.0
+  }
+ },
+ {
+  "n": "Handgun",
+  "slug": "handgun",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Handgun_Icon.png",
+  "cat": "Secondary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 0,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Free (default loadout)",
+  "retired_note": false,
+  "stats": {
+   "damage": 12.0,
+   "cooldown": 0.13,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "Revolver",
+  "slug": "revolver",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Revolver_Icon.png",
+  "cat": "Secondary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 25,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 30.0,
+   "cooldown": 0.4,
+   "mag": 6.0,
+   "reload": null,
+   "move": -5.0
+  }
+ },
+ {
+  "n": "Shorty",
+  "slug": "shorty",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Shorty_Icon.png",
+  "cat": "Secondary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 20,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 49,
+   "name": "Starter Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.12,
+   "mag": 2.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Spray",
+  "slug": "spray",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Spray_Icon.png",
+  "cat": "Secondary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 5,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": null,
+   "mag": 30.0,
+   "reload": null,
+   "move": 5.0
+  }
+ },
+ {
+  "n": "Uzi",
+  "slug": "uzi",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Uzi_Icon.png",
+  "cat": "Secondary",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 20,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 8.0,
+   "cooldown": 0.07,
+   "mag": null,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Glass Cannon",
+  "slug": "glass-cannon",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:GlassCannon_Icon.png",
+  "cat": "Secondary",
+  "type": "Contraband",
+  "mode_only": "RIVALS RNG and Gun Game",
+  "keys": null,
+  "route": "Mode-exclusive",
+  "retired_note": false,
+  "stats": {
+   "damage": 150.0,
+   "cooldown": null,
+   "mag": 1.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Maul",
+  "slug": "maul",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Maul_Icon.png",
+  "cat": "Melee",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 550,
+  "cost_src": [
+   "fd",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": true,
+  "stats": {
+   "damage": null,
+   "cooldown": null,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "Spear",
+  "slug": "spear",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Spear_Icon.png",
+  "cat": "Melee",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 300,
+  "cost_src": [
+   "fd",
+   "stealthy",
+   "timesaver"
+  ],
+  "route": "Keys",
+  "retired_note": true,
+  "stats": {
+   "damage": null,
+   "cooldown": null,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "Trowel",
+  "slug": "trowel",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Trowel_Icon.png",
+  "cat": "Melee",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 200,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 1149,
+   "name": "Classic Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": 50.0,
+   "cooldown": 0.6,
+   "mag": null,
+   "reload": null,
+   "move": 10.0
+  }
+ },
+ {
+  "n": "Battle Axe",
+  "slug": "battle-axe",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:BattleAxe_Icon.png",
+  "cat": "Melee",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 50,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.7,
+   "mag": null,
+   "reload": null,
+   "move": -10.0
+  }
+ },
+ {
+  "n": "Chainsaw",
+  "slug": "chainsaw",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Chainsaw_Icon.png",
+  "cat": "Melee",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 15,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 60.0,
+   "cooldown": 0.6,
+   "mag": 150.0,
+   "reload": null,
+   "move": -10.0
+  }
+ },
+ {
+  "n": "Fists",
+  "slug": "fists",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Fists_Icon.png",
+  "cat": "Melee",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 0,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Free (default loadout)",
+  "retired_note": false,
+  "stats": {
+   "damage": 30.0,
+   "cooldown": 0.35,
+   "mag": null,
+   "reload": null,
+   "move": 5.0
+  }
+ },
+ {
+  "n": "Katana",
+  "slug": "katana",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Katana_Icon.png",
+  "cat": "Melee",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 45,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 45.0,
+   "cooldown": 0.7,
+   "mag": null,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Knife",
+  "slug": "knife",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Knife_Icon.png",
+  "cat": "Melee",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 20,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 40.0,
+   "cooldown": 0.6,
+   "mag": null,
+   "reload": null,
+   "move": 10.0
+  }
+ },
+ {
+  "n": "Riot Shield",
+  "slug": "riot-shield",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:RiotShield_Icon.png",
+  "cat": "Melee",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 45,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 25.0,
+   "cooldown": 0.7,
+   "mag": null,
+   "reload": null,
+   "move": -10.0
+  }
+ },
+ {
+  "n": "Scythe",
+  "slug": "scythe",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Scythe_Icon.png",
+  "cat": "Melee",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 40,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 35.0,
+   "cooldown": 0.7,
+   "mag": null,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Glast Shard",
+  "slug": "glast-shard",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:GlastShard_Icon.png",
+  "cat": "Melee",
+  "type": "Contraband",
+  "mode_only": "RIVALS RNG and Gun Game",
+  "keys": null,
+  "route": "Mode-exclusive",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.6,
+   "mag": null,
+   "reload": null,
+   "move": 10.0
+  }
+ },
+ {
+  "n": "Grappler",
+  "slug": "grappler",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Grappler_Icon.png",
+  "cat": "Utility",
+  "type": "Contraband",
+  "mode_only": null,
+  "keys": 575,
+  "cost_src": [
+   "fd",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": true,
+  "stats": {
+   "damage": null,
+   "cooldown": null,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "Medkit",
+  "slug": "medkit",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Medkit_Icon.png",
+  "cat": "Utility",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 300,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 90.0,
+   "mag": null,
+   "reload": null,
+   "move": -10.0
+  }
+ },
+ {
+  "n": "Subspace Tripmine",
+  "slug": "subspace-tripmine",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:SubspaceTripmine_Icon.png",
+  "cat": "Utility",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 250,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "bundle": {
+   "robux": 1149,
+   "name": "Classic Bundle"
+  },
+  "retired_note": false,
+  "stats": {
+   "damage": 149.0,
+   "cooldown": 0.5,
+   "mag": 2.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Warpstone",
+  "slug": "warpstone",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Warpstone_Icon.png",
+  "cat": "Utility",
+  "type": "Prime",
+  "mode_only": null,
+  "keys": 400,
+  "cost_src": [
+   "fd",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 30.0,
+   "mag": null,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Flashbang",
+  "slug": "flashbang",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Flashbang_Icon.png",
+  "cat": "Utility",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 15,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.5,
+   "mag": 2.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Freeze Ray",
+  "slug": "freeze-ray",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:FreezeRay_Icon.png",
+  "cat": "Utility",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 45,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 0.0,
+   "cooldown": null,
+   "mag": 1.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Grenade",
+  "slug": "grenade",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Grenade_Icon.png",
+  "cat": "Utility",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 0,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Free (default loadout)",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 30.0,
+   "mag": null,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Holodome",
+  "slug": "holodome",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Holodome.png",
+  "cat": "Utility",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 40,
+  "cost_src": [
+   "fd",
+   "timesaver",
+   "u7buy",
+   "stealthy"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": null,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "Jump Pad",
+  "slug": "jump-pad",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:JumpPad_Icon.png",
+  "cat": "Utility",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": null,
+  "shards": 9,
+  "route": "Jump Shards",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.5,
+   "mag": 3.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Molotov",
+  "slug": "molotov",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Molotov_Icon.png",
+  "cat": "Utility",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 25,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 30.0,
+   "mag": null,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Satchel",
+  "slug": "satchel",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Satchel_Icon.png",
+  "cat": "Utility",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 35,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": 25.0,
+   "cooldown": 0.5,
+   "mag": 3.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "Smoke Grenade",
+  "slug": "smoke-grenade",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:SmokeGrenade_Icon.png",
+  "cat": "Utility",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 10,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx",
+   "rbx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 0.5,
+   "mag": 3.0,
+   "reload": null,
+   "move": 0.0
+  }
+ },
+ {
+  "n": "War Horn",
+  "slug": "war-horn",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:WarHorn_Icon.png",
+  "cat": "Utility",
+  "type": "Standard",
+  "mode_only": null,
+  "keys": 30,
+  "cost_src": [
+   "fd",
+   "mh",
+   "bx"
+  ],
+  "route": "Keys",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 45.0,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "Elixir",
+  "slug": "elixir",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:Elixir_Icon.png",
+  "cat": "Utility",
+  "type": "Contraband",
+  "mode_only": "RIVALS RNG",
+  "keys": null,
+  "route": "Mode-exclusive",
+  "retired_note": false,
+  "stats": {
+   "damage": 50.0,
+   "cooldown": 30.0,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ },
+ {
+  "n": "RNG Dice",
+  "slug": "rng-dice",
+  "img_src": "https://robloxrivals.fandom.com/wiki/File:RNGDice_Icon.png",
+  "cat": "Utility",
+  "type": "Contraband",
+  "mode_only": "RIVALS RNG",
+  "keys": null,
+  "route": "Mode-exclusive",
+  "retired_note": false,
+  "stats": {
+   "damage": null,
+   "cooldown": 4.0,
+   "mag": null,
+   "reload": null,
+   "move": null
+  }
+ }
+]
