@@ -370,6 +370,8 @@ import halfpunchlib
 CSS += halfpunchlib.CSS
 import nightslib
 CSS += nightslib.CSS
+import rivalslib
+CSS += rivalslib.CSS
 CSS += ".fq-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0;padding:0}.fq-facts div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.fq-facts dt{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}.fq-facts dd{margin:2px 0 0;font-weight:700}.fq-figs{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 4px;align-items:flex-start}.fq-fig{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:160px}.fq-fig.fq-wide{max-width:480px;flex:1 1 280px}.fq-fig img{width:100%;height:auto}.fq-fig figcaption{font-size:.8rem;color:var(--mut);padding:6px 8px}.fq-link{font-size:.82rem;font-weight:700;white-space:nowrap}.fq-links{columns:2 240px;padding-left:18px}.fq-links li{break-inside:avoid;margin:2px 0}.fq-links.fq-inline{columns:auto;display:block;padding:0;margin:4px 0 0;list-style:none}.fq-links.fq-inline li{display:inline;margin:0}.fq-links.fq-inline li:not(:last-child):after{content:' · ';color:var(--mut)}.fq-links.fq-inline .small{display:none}#rods-table td .fq-link{display:inline-block;margin-top:2px}"
 CSS += "#craft-table .sfa-th{width:56px;height:56px;flex:none}#craft-table .sfa-nm{display:flex;min-width:0;flex-wrap:nowrap;align-items:center}#craft-table .sfa-nm a{min-width:0;white-space:normal}#craft-table th[scope=row]{white-space:normal}"
 def minify_css(c):
@@ -903,6 +905,7 @@ GAME_ORDER = [
     "One Block Horrors But Gun",
     "The Forge",
     "Fisch",
+    "RIVALS",
     "Snipe For Animals",
     "Anime Crusaders X",
     "Sol's RNG",
@@ -915,7 +918,7 @@ GAME_ORDER = [
     "Throw Food For Animals",
 ]
 # Games with a full hub page. Add a name here (and its hub path in GAME_HUBS) and it leads the header menu and games.html automatically.
-GAME_HUB_NAMES = ("99 Nights in the Forest", "Half Punch", "One Block Horrors But Gun", "The Forge", "Fisch", "Snipe For Animals")
+GAME_HUB_NAMES = ("RIVALS", "99 Nights in the Forest", "Half Punch", "One Block Horrors But Gun", "The Forge", "Fisch", "Snipe For Animals")
 GAME_HUBS = {
     "Half Punch": "roblox-half-punch.html",
     "One Block Horrors But Gun": "roblox-one-block-horrors-but-gun.html",
@@ -930,6 +933,7 @@ GAME_HUBS = {
     "The Hollow": "roblox-hollow-event-guide.html",
     "+1 Speed Monkey Escape": "monkey-escape-sunken-shards.html",
     "99 Nights in the Forest": nightslib.HUB,
+    "RIVALS": rivalslib.HUB,
     "Throw Food For Animals": "throw-food-for-animals-codes.html",
 }
 _GAME_ICON_COLORS = ("#ffb020","#e8890c","#5b8def","#3dbe8c","#e36b6b","#b07cff","#f08ab8","#4ecdc4")
@@ -1255,6 +1259,7 @@ _SNIPE_PATHS, _SNIPE_CHECKED = snipewikilib.write_pages(page, write, BASE, ORG, 
 _OBH_PATHS, _OBH_CHECKED = obhbglib.write_pages(page, write, BASE, ORG, PERSON)
 _HP_PATHS, _HP_CHECKED = halfpunchlib.write_pages(page, write, BASE, ORG, PERSON)
 _N99_PATHS, _N99_CHECKED, _N99_REPORT = nightslib.write_pages(page, write, BASE, ORG, PERSON)
+_RIV_PATHS, _RIV_CHECKED, _RIV_REPORT = rivalslib.write_pages(page, write, BASE, ORG, PERSON)
 _FISCH_CHECKED_HUMAN = "November 16, 2026"  # hub sources (Roblox API, wiki nav); rod data uses fischwikilib.CHECKED_HUMAN
 _fisch_title = "Roblox Fisch Wiki: Rods, Fish, Bait & Codes"
 _F2C = fischwiki2lib.counts()
@@ -1384,7 +1389,8 @@ urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.
        [(p, _SNIPE_CHECKED, "0.7", "weekly") for p in _SNIPE_PATHS] + \
        [(p, _OBH_CHECKED, "0.7", "weekly") for p in _OBH_PATHS] + \
        [(p, _HP_CHECKED, "0.7", "weekly") for p in _HP_PATHS] + \
-       [(p, _N99_CHECKED, "0.7", "weekly") for p in _N99_PATHS]
+       [(p, _N99_CHECKED, "0.7", "weekly") for p in _N99_PATHS] + \
+       [(p, _RIV_CHECKED, "0.7", "weekly") for p in _RIV_PATHS]
 urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u,d,p,c in urls) + "</urlset>\n"
