@@ -1,0 +1,22 @@
+{
+ "checked": "2026-12-06",
+ "conflicts_majority_or_dash": [
+  "Turtle hatch chance: Fandom + Gamersberg 1.5%, Miraheze 3% -> 1.5% shown (majority)",
+  "Ride-A-Pet Potion price: potion page + Bloxodes 130 Robux, Fandom Pets page 150 Robux -> 130 shown, old price noted",
+  "Mistletoe Mimics round timer: Rosenberry + Roonby ~6 min, Fandom 10 min -> 6 min shown with note",
+  "Strawberry Stroller name: two guides vs Fandom 'Strawberry Basket Stroller' -> majority name with note",
+  "Christmas week 1 start minute: 12:05 vs 12:15 PM ET -> 'around midday ET'",
+  "Super Age-Up Potion status: Gamersberg retired vs Bloxodes may return -> 'no longer sold', both noted",
+  "Kitsune tricks: Fandom and Gamersberg differ -> trick table omitted",
+  "Neon colours / tricks for pets without a Gamersberg page -> dash / omitted",
+  "Hatch chance dash: Golden Dragon, Diamond Dragon, T-Rex, Phoenix, Cat (single-source numbers)"
+ ],
+ "single_source_left_out": [
+  "Pets: Queen Bee, Peacock, Griffin, Cotton Candy Bat Dragon, Snow Owl, Axolotl, Sugar Glider, Blazing Lion, Nessie, Hedgehog, Dalmatian, Penguin, Sloth, Reindeer",
+  "Per-pet odds: Golden/Diamond Dragon 33.3%, T-Rex 2.5%, Phoenix 2.5%, Cat 50% (Fandom only)",
+  "Tilcayo in Gemstone Egg; Basic/Crystal Egg pet pools (Fandom only)",
+  "Christmas pets in Basic/Admin Abuse Eggs (Fandom only); Ezo Flying Squirrel throwing activity; Gingerbread per activity; Mimics max payout 6,000; event end date Jan 2, 2027 (Fandom only)",
+  "Age-Up Potion renamed XP Potion (Nov 20, 2026) and new Bonus potions",
+  "Bucks daily cap 300/500 and x2 weekend amounts; job pay rates; Trading Hub listing cost 100 Bucks / slot 49 Robux; backpack viewing; Pet Pen details; non-Neon-able pets"
+ ]
+}

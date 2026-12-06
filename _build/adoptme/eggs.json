@@ -1,0 +1,1148 @@
+[
+ {
+  "n": "Starter Egg",
+  "slug": "starter-egg",
+  "status": "available",
+  "rel": "2019-06-15",
+  "until": null,
+  "price": "Free",
+  "tasks": "3",
+  "odds": [
+   100,
+   0,
+   0,
+   0,
+   0
+  ],
+  "pets": [
+   [
+    "Cat",
+    "Common"
+   ],
+   [
+    "Dog",
+    "Common"
+   ],
+   [
+    "Ant",
+    "Common"
+   ],
+   [
+    "Mouse",
+    "Common"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Starter Egg",
+    "https://adoptme.fandom.com/wiki/Starter_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Starter Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/starter-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Cracked Egg",
+  "slug": "cracked-egg",
+  "status": "available",
+  "rel": "2019-06-15",
+  "until": null,
+  "price": "350 Bucks",
+  "tasks": "4",
+  "odds": [
+   45,
+   33,
+   14.5,
+   6,
+   1.5
+  ],
+  "pets": [
+   [
+    "Alicorn",
+    "Legendary"
+   ],
+   [
+    "Ancient Dragon",
+    "Legendary"
+   ],
+   [
+    "Dragonfly",
+    "Legendary"
+   ],
+   [
+    "Corgi",
+    "Ultra-Rare"
+   ],
+   [
+    "Robot",
+    "Ultra-Rare"
+   ],
+   [
+    "Swordfish",
+    "Ultra-Rare"
+   ],
+   [
+    "Orangutan",
+    "Rare"
+   ],
+   [
+    "Parakeet",
+    "Rare"
+   ],
+   [
+    "Zebra",
+    "Rare"
+   ],
+   [
+    "Camel",
+    "Uncommon"
+   ],
+   [
+    "Donkey",
+    "Uncommon"
+   ],
+   [
+    "Poodle",
+    "Uncommon"
+   ],
+   [
+    "Ant",
+    "Common"
+   ],
+   [
+    "Mouse",
+    "Common"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Cracked Egg",
+    "https://adoptme.fandom.com/wiki/Cracked_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Cracked Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/cracked-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Pet Egg",
+  "slug": "pet-egg",
+  "status": "available",
+  "rel": "2019-06-15",
+  "until": null,
+  "price": "600 Bucks",
+  "tasks": "5",
+  "odds": [
+   20,
+   35,
+   27,
+   15,
+   3
+  ],
+  "pets": [
+   [
+    "Alicorn",
+    "Legendary"
+   ],
+   [
+    "Ancient Dragon",
+    "Legendary"
+   ],
+   [
+    "Dragonfly",
+    "Legendary"
+   ],
+   [
+    "Corgi",
+    "Ultra-Rare"
+   ],
+   [
+    "Robot",
+    "Ultra-Rare"
+   ],
+   [
+    "Swordfish",
+    "Ultra-Rare"
+   ],
+   [
+    "Orangutan",
+    "Rare"
+   ],
+   [
+    "Parakeet",
+    "Rare"
+   ],
+   [
+    "Zebra",
+    "Rare"
+   ],
+   [
+    "Camel",
+    "Uncommon"
+   ],
+   [
+    "Donkey",
+    "Uncommon"
+   ],
+   [
+    "Poodle",
+    "Uncommon"
+   ],
+   [
+    "Ant",
+    "Common"
+   ],
+   [
+    "Mouse",
+    "Common"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Pet Egg",
+    "https://adoptme.fandom.com/wiki/Pet_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Pet Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/pet-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Royal Egg",
+  "slug": "royal-egg",
+  "status": "available",
+  "rel": "2019-06-15",
+  "until": null,
+  "price": "1,450 Bucks",
+  "tasks": "6",
+  "odds": [
+   0,
+   25,
+   37,
+   30,
+   8
+  ],
+  "pets": [
+   [
+    "Alicorn",
+    "Legendary"
+   ],
+   [
+    "Ancient Dragon",
+    "Legendary"
+   ],
+   [
+    "Dragonfly",
+    "Legendary"
+   ],
+   [
+    "Corgi",
+    "Ultra-Rare"
+   ],
+   [
+    "Robot",
+    "Ultra-Rare"
+   ],
+   [
+    "Swordfish",
+    "Ultra-Rare"
+   ],
+   [
+    "Orangutan",
+    "Rare"
+   ],
+   [
+    "Parakeet",
+    "Rare"
+   ],
+   [
+    "Zebra",
+    "Rare"
+   ],
+   [
+    "Camel",
+    "Uncommon"
+   ],
+   [
+    "Donkey",
+    "Uncommon"
+   ],
+   [
+    "Poodle",
+    "Uncommon"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Royal Egg",
+    "https://adoptme.fandom.com/wiki/Royal_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Royal Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/royal-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Retired Egg",
+  "slug": "retired-egg",
+  "status": "available",
+  "rel": "2022-07-21",
+  "until": null,
+  "price": "600 Bucks",
+  "tasks": "5",
+  "odds": [
+   20,
+   35,
+   27,
+   15,
+   3
+  ],
+  "pets": [
+   [
+    "Dragon",
+    "Legendary"
+   ],
+   [
+    "Unicorn",
+    "Legendary"
+   ],
+   [
+    "Red Panda",
+    "Ultra-Rare"
+   ],
+   [
+    "Shiba Inu",
+    "Ultra-Rare"
+   ],
+   [
+    "Beaver",
+    "Rare"
+   ],
+   [
+    "Bunny",
+    "Rare"
+   ],
+   [
+    "Rabbit",
+    "Rare"
+   ],
+   [
+    "Snow Puma",
+    "Rare"
+   ],
+   [
+    "Chocolate Labrador",
+    "Uncommon"
+   ],
+   [
+    "Fennec Fox",
+    "Uncommon"
+   ],
+   [
+    "Puma",
+    "Uncommon"
+   ],
+   [
+    "Snow Cat",
+    "Uncommon"
+   ],
+   [
+    "Buffalo",
+    "Common"
+   ],
+   [
+    "Cat",
+    "Common"
+   ],
+   [
+    "Dog",
+    "Common"
+   ],
+   [
+    "Otter",
+    "Common"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Retired Egg",
+    "https://adoptme.fandom.com/wiki/Retired_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Retired Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/retired-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Fairytale Egg",
+  "slug": "fairytale-egg",
+  "status": "available",
+  "rel": "2026-08-29",
+  "until": null,
+  "price": "750 Bucks",
+  "tasks": "5",
+  "odds": [
+   35,
+   30,
+   20,
+   12,
+   3
+  ],
+  "pets": [
+   [
+    "Huntsman Robin",
+    "Legendary"
+   ],
+   [
+    "Three Blind Mice",
+    "Legendary"
+   ],
+   [
+    "Crimson Cape",
+    "Ultra-Rare"
+   ],
+   [
+    "Little Lamb",
+    "Ultra-Rare"
+   ],
+   [
+    "Clumpty",
+    "Rare"
+   ],
+   [
+    "Granny Wolf",
+    "Rare"
+   ],
+   [
+    "Budgie Witch",
+    "Uncommon"
+   ],
+   [
+    "Princess Mare",
+    "Uncommon"
+   ],
+   [
+    "Ms. Muffet",
+    "Common"
+   ],
+   [
+    "Pinkypillar",
+    "Common"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Fairytale Egg",
+    "https://adoptme.fandom.com/wiki/Fairytale_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Fairytale Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/fairytale-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Basic Egg",
+  "slug": "basic-egg",
+  "status": "available",
+  "rel": "2025-09-12",
+  "until": null,
+  "price": "400 Pet Releaser Tickets",
+  "tasks": "5",
+  "odds": [
+   59.75,
+   35,
+   4,
+   0.99,
+   0.26
+  ],
+  "pets": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Basic Egg",
+    "https://adoptme.fandom.com/wiki/Basic_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Basic Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/basic-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Crystal Egg",
+  "slug": "crystal-egg",
+  "status": "available",
+  "rel": "2025-09-12",
+  "until": null,
+  "price": "4,000 Pet Releaser Tickets",
+  "tasks": "5",
+  "odds": [
+   0,
+   0,
+   50,
+   44,
+   6
+  ],
+  "pets": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Crystal Egg",
+    "https://adoptme.fandom.com/wiki/Crystal_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Crystal Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/crystal-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Gemstone Egg",
+  "slug": "gemstone-egg",
+  "status": "available",
+  "rel": "2026-09-11",
+  "until": null,
+  "price": "28 Stars",
+  "tasks": "5",
+  "odds": [
+   0,
+   0,
+   0,
+   90,
+   10
+  ],
+  "pets": [
+   [
+    "Amethyst Penguin",
+    "Legendary"
+   ],
+   [
+    "Diamond Dragon",
+    "Legendary"
+   ],
+   [
+    "Diamond Griffin",
+    "Legendary"
+   ],
+   [
+    "Golden Dragon",
+    "Legendary"
+   ],
+   [
+    "Golden Griffin",
+    "Legendary"
+   ],
+   [
+    "Golden Unicorn",
+    "Legendary"
+   ],
+   [
+    "Ginger Cat",
+    "Ultra-Rare"
+   ],
+   [
+    "Orca",
+    "Ultra-Rare"
+   ],
+   [
+    "Pomeranian",
+    "Ultra-Rare"
+   ],
+   [
+    "Starfish",
+    "Ultra-Rare"
+   ],
+   [
+    "Toucan",
+    "Ultra-Rare"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Gemstone Egg",
+    "https://adoptme.fandom.com/wiki/Gemstone_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Gemstone Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/gemstone-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Endangered Egg",
+  "slug": "endangered-egg",
+  "status": "retired",
+  "rel": "2026-02-28",
+  "until": "2026-08-29",
+  "price": "750 Bucks",
+  "tasks": "5",
+  "odds": [
+   35,
+   30,
+   20,
+   12,
+   3
+  ],
+  "pets": [
+   [
+    "Blue Whale",
+    "Legendary"
+   ],
+   [
+    "Sea Turtle",
+    "Legendary"
+   ],
+   [
+    "Black-Footed Ferret",
+    "Ultra-Rare"
+   ],
+   [
+    "Pangolin",
+    "Ultra-Rare"
+   ],
+   [
+    "Black Rhino",
+    "Rare"
+   ],
+   [
+    "Mexican Wolf",
+    "Rare"
+   ],
+   [
+    "Black Tiger",
+    "Uncommon"
+   ],
+   [
+    "Kakapo",
+    "Uncommon"
+   ],
+   [
+    "California Condor",
+    "Common"
+   ],
+   [
+    "Galapagos Sea Lion",
+    "Common"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Endangered Egg",
+    "https://adoptme.fandom.com/wiki/Endangered_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Endangered Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/endangered-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Golden Egg",
+  "slug": "golden-egg",
+  "status": "retired",
+  "rel": "2020-03-20",
+  "until": "2026-09-11",
+  "price": "660 Stars",
+  "tasks": null,
+  "odds": [
+   0,
+   0,
+   0,
+   0,
+   100
+  ],
+  "pets": [
+   [
+    "Golden Griffin",
+    "Legendary"
+   ],
+   [
+    "Golden Dragon",
+    "Legendary"
+   ],
+   [
+    "Golden Unicorn",
+    "Legendary"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Golden Egg",
+    "https://adoptme.fandom.com/wiki/Golden_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Golden Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/golden-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Diamond Egg",
+  "slug": "diamond-egg",
+  "status": "retired",
+  "rel": "2020-03-20",
+  "until": "2026-09-11",
+  "price": "660 Stars",
+  "tasks": null,
+  "odds": [
+   0,
+   0,
+   0,
+   0,
+   100
+  ],
+  "pets": [
+   [
+    "Diamond Griffin",
+    "Legendary"
+   ],
+   [
+    "Diamond Dragon",
+    "Legendary"
+   ],
+   [
+    "Diamond Unicorn",
+    "Legendary"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Diamond Egg",
+    "https://adoptme.fandom.com/wiki/Diamond_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Diamond Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/diamond-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Mythic Egg",
+  "slug": "mythic-egg",
+  "status": "retired",
+  "rel": "2021-08-19",
+  "until": "2022-03-17",
+  "price": "750 Bucks",
+  "tasks": null,
+  "odds": [
+   22,
+   19,
+   34,
+   20,
+   5
+  ],
+  "pets": [
+   [
+    "Goldhorn",
+    "Legendary"
+   ],
+   [
+    "Phoenix",
+    "Legendary"
+   ],
+   [
+    "Hydra",
+    "Ultra-Rare"
+   ],
+   [
+    "Wyvern",
+    "Ultra-Rare"
+   ],
+   [
+    "Merhorse",
+    "Rare"
+   ],
+   [
+    "Sasquatch",
+    "Rare"
+   ],
+   [
+    "Kirin",
+    "Uncommon"
+   ],
+   [
+    "Wolpertinger",
+    "Common"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Mythic Egg",
+    "https://adoptme.fandom.com/wiki/Mythic_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Mythic Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/mythic-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Fossil Egg",
+  "slug": "fossil-egg",
+  "status": "retired",
+  "rel": "2020-10-10",
+  "until": "2021-04-16",
+  "price": "750 Bucks",
+  "tasks": null,
+  "odds": [
+   25,
+   30,
+   25,
+   15,
+   5
+  ],
+  "pets": [
+   [
+    "Dodo",
+    "Legendary"
+   ],
+   [
+    "T-Rex",
+    "Legendary"
+   ],
+   [
+    "Sabertooth",
+    "Ultra-Rare"
+   ],
+   [
+    "Deinonychus",
+    "Ultra-Rare"
+   ],
+   [
+    "Woolly Mammoth",
+    "Rare"
+   ],
+   [
+    "Dilophosaurus",
+    "Rare"
+   ],
+   [
+    "Pterodactyl",
+    "Rare"
+   ],
+   [
+    "Triceratops",
+    "Uncommon"
+   ],
+   [
+    "Stegosaurus",
+    "Uncommon"
+   ],
+   [
+    "Glyptodon",
+    "Uncommon"
+   ],
+   [
+    "Tasmanian Tiger",
+    "Common"
+   ],
+   [
+    "Ground Sloth",
+    "Common"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Fossil Egg",
+    "https://adoptme.fandom.com/wiki/Fossil_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Fossil Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/fossil-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Aussie Egg",
+  "slug": "aussie-egg",
+  "status": "retired",
+  "rel": "2020-02-29",
+  "until": "2020-10-10",
+  "price": "750 Bucks",
+  "tasks": null,
+  "odds": [
+   30,
+   25,
+   27,
+   15,
+   3
+  ],
+  "pets": [
+   [
+    "Kangaroo",
+    "Legendary"
+   ],
+   [
+    "Turtle",
+    "Legendary"
+   ],
+   [
+    "Frog",
+    "Ultra-Rare"
+   ],
+   [
+    "Koala",
+    "Ultra-Rare"
+   ],
+   [
+    "Australian Kelpie",
+    "Rare"
+   ],
+   [
+    "Emu",
+    "Rare"
+   ],
+   [
+    "Dingo",
+    "Uncommon"
+   ],
+   [
+    "Bandicoot",
+    "Common"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Aussie Egg",
+    "https://adoptme.fandom.com/wiki/Aussie_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Aussie Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/aussie-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Farm Egg",
+  "slug": "farm-egg",
+  "status": "retired",
+  "rel": "2019-11-22",
+  "until": "2020-02-29",
+  "price": "750 Bucks",
+  "tasks": null,
+  "odds": [
+   20,
+   35,
+   27,
+   15,
+   3
+  ],
+  "pets": [
+   [
+    "Crow",
+    "Legendary"
+   ],
+   [
+    "Owl",
+    "Legendary"
+   ],
+   [
+    "Llama",
+    "Ultra-Rare"
+   ],
+   [
+    "Turkey",
+    "Ultra-Rare"
+   ],
+   [
+    "Cow",
+    "Rare"
+   ],
+   [
+    "Pig",
+    "Rare"
+   ],
+   [
+    "Drake",
+    "Uncommon"
+   ],
+   [
+    "Silly Duck",
+    "Uncommon"
+   ],
+   [
+    "Chicken",
+    "Common"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Farm Egg",
+    "https://adoptme.fandom.com/wiki/Farm_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Farm Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/farm-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Christmas Egg",
+  "slug": "christmas-egg",
+  "status": "retired",
+  "rel": "2019-12-14",
+  "until": null,
+  "price": "Christmas Event (2019)",
+  "tasks": null,
+  "odds": [
+   45,
+   33,
+   14.5,
+   6,
+   1.5
+  ],
+  "pets": [
+   [
+    "Arctic Reindeer",
+    "Legendary"
+   ],
+   [
+    "Arctic Fox",
+    "Ultra-Rare"
+   ],
+   [
+    "Swan",
+    "Rare"
+   ],
+   [
+    "Polar Bear",
+    "Rare"
+   ],
+   [
+    "Wolf",
+    "Uncommon"
+   ],
+   [
+    "Robin",
+    "Common"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Christmas Egg",
+    "https://adoptme.fandom.com/wiki/Christmas_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Christmas Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/christmas-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Jungle Egg",
+  "slug": "jungle-egg",
+  "status": "retired",
+  "rel": "2019-08-31",
+  "until": "2019-11-22",
+  "price": "750 Bucks",
+  "tasks": "6",
+  "odds": [
+   0,
+   45,
+   37,
+   15,
+   3
+  ],
+  "pets": [
+   [
+    "Parrot",
+    "Legendary"
+   ],
+   [
+    "Crocodile",
+    "Ultra-Rare"
+   ],
+   [
+    "Platypus",
+    "Ultra-Rare"
+   ],
+   [
+    "Brown Bear",
+    "Rare"
+   ],
+   [
+    "Rhino",
+    "Rare"
+   ],
+   [
+    "Black Panther",
+    "Uncommon"
+   ],
+   [
+    "Capybara",
+    "Uncommon"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Jungle Egg",
+    "https://adoptme.fandom.com/wiki/Jungle_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Jungle Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/jungle-egg"
+   ]
+  ]
+ },
+ {
+  "n": "Safari Egg",
+  "slug": "safari-egg",
+  "status": "retired",
+  "rel": "2019-07-05",
+  "until": "2019-08-31",
+  "price": "750 Bucks",
+  "tasks": "6",
+  "odds": [
+   0,
+   45,
+   37,
+   15,
+   3
+  ],
+  "pets": [
+   [
+    "Giraffe",
+    "Legendary"
+   ],
+   [
+    "Flamingo",
+    "Ultra-Rare"
+   ],
+   [
+    "Lion",
+    "Ultra-Rare"
+   ],
+   [
+    "Elephant",
+    "Rare"
+   ],
+   [
+    "Hyena",
+    "Rare"
+   ],
+   [
+    "Meerkat",
+    "Uncommon"
+   ],
+   [
+    "Wild Boar",
+    "Uncommon"
+   ]
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Safari Egg",
+    "https://adoptme.fandom.com/wiki/Safari_Egg"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Safari Egg",
+    "https://www.gamersberg.com/adopt-me/wiki/eggs/safari-egg"
+   ]
+  ]
+ }
+]

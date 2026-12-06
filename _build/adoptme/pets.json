@@ -1,0 +1,1657 @@
+[
+ {
+  "n": "Shadow Dragon",
+  "slug": "shadow-dragon",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Halloween Event (2019)",
+  "price": "1,000 Robux",
+  "rel": "2019-10-18",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "light purple",
+   "horns, claws, tongue, inner wings and part of the spine"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Joy"
+   ],
+   [
+    "Teen",
+    "Jump"
+   ],
+   [
+    "Post-Teen",
+    "Dive"
+   ],
+   [
+    "Full Grown",
+    "Shadow Breath"
+   ]
+  ],
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Shadow Dragon",
+    "https://adoptme.fandom.com/wiki/Shadow_Dragon"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Shadow Dragon",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/shadow-dragon"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Bat Dragon",
+  "slug": "bat-dragon",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Halloween Event (2019)",
+  "price": "180,000 Candy",
+  "rel": "2019-10-25",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "deep orange and light orange",
+   "wings and tail tip (deep orange), horns, nose and tail spikes (light orange)"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Joy"
+   ],
+   [
+    "Teen",
+    "Jump"
+   ],
+   [
+    "Post-Teen",
+    "Twirl Around"
+   ],
+   [
+    "Full Grown",
+    "Triple Flip"
+   ]
+  ],
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Bat Dragon",
+    "https://adoptme.fandom.com/wiki/Bat_Dragon"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Bat Dragon",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/bat-dragon"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Frost Dragon",
+  "slug": "frost-dragon",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Christmas Event (2019)",
+  "price": "1,000 Robux",
+  "rel": "2019-12-20",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "light blue",
+   "wings, spikes, eyes, horns, feet, teeth and tongue"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Jump"
+   ],
+   [
+    "Teen",
+    "Joy"
+   ],
+   [
+    "Post-Teen",
+    "Dive"
+   ],
+   [
+    "Full Grown",
+    "Frost Breath"
+   ]
+  ],
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Frost Dragon",
+    "https://adoptme.fandom.com/wiki/Frost_Dragon"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Frost Dragon",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/frost-dragon"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Giraffe",
+  "slug": "giraffe",
+  "r": "Legendary",
+  "kind": "egg",
+  "origin": "Safari Egg",
+  "price": "750 Bucks (Safari Egg)",
+  "rel": "2019-07-05",
+  "status": "trade",
+  "chance": "3%",
+  "left": null,
+  "neon": [
+   "pale yellow",
+   "spots, hooves and inner ears"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Bounce"
+   ],
+   [
+    "Teen",
+    "Roll Over"
+   ],
+   [
+    "Post-Teen",
+    "Backflip"
+   ],
+   [
+    "Full Grown",
+    "Dance"
+   ]
+  ],
+  "eggs": [
+   "Safari Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Giraffe",
+    "https://adoptme.fandom.com/wiki/Giraffe"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Giraffe",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/giraffe"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Giraffe",
+    "https://adoptme.miraheze.org/wiki/Giraffe"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Owl",
+  "slug": "owl",
+  "r": "Legendary",
+  "kind": "egg",
+  "origin": "Farm Egg",
+  "price": "750 Bucks (Farm Egg)",
+  "rel": "2019-11-22",
+  "status": "trade",
+  "chance": "1.5%",
+  "left": null,
+  "neon": [
+   "bright peach",
+   "body and wings"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Bounce"
+   ],
+   [
+    "Teen",
+    "Joy"
+   ],
+   [
+    "Post-Teen",
+    "Dance 1"
+   ],
+   [
+    "Full Grown",
+    "Dance 2"
+   ]
+  ],
+  "eggs": [
+   "Farm Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Owl",
+    "https://adoptme.fandom.com/wiki/Owl"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Owl",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/owl"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Owl",
+    "https://adoptme.miraheze.org/wiki/Owl"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Parrot",
+  "slug": "parrot",
+  "r": "Legendary",
+  "kind": "egg",
+  "origin": "Jungle Egg",
+  "price": "750 Bucks (Jungle Egg)",
+  "rel": "2019-08-31",
+  "status": "trade",
+  "chance": "3%",
+  "left": null,
+  "neon": [
+   "its normal colours",
+   "wings, tail and talons"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Beg"
+   ],
+   [
+    "Teen",
+    "Headstand"
+   ],
+   [
+    "Post-Teen",
+    "Dance 1"
+   ],
+   [
+    "Full Grown",
+    "Dance 2"
+   ]
+  ],
+  "eggs": [
+   "Jungle Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Parrot",
+    "https://adoptme.fandom.com/wiki/Parrot"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Parrot",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/parrot"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Evil Unicorn",
+  "slug": "evil-unicorn",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Halloween Event (2019)",
+  "price": "108,000 Candy",
+  "rel": "2019-10-25",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "bright red",
+   "mane, horn and tail"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Bounce"
+   ],
+   [
+    "Teen",
+    "Roll Over"
+   ],
+   [
+    "Post-Teen",
+    "Backflip"
+   ],
+   [
+    "Full Grown",
+    "Dance"
+   ]
+  ],
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Evil Unicorn",
+    "https://adoptme.fandom.com/wiki/Evil_Unicorn"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Evil Unicorn",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/evil-unicorn"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Crow",
+  "slug": "crow",
+  "r": "Legendary",
+  "kind": "egg",
+  "origin": "Farm Egg",
+  "price": "750 Bucks (Farm Egg)",
+  "rel": "2019-11-22",
+  "status": "trade",
+  "chance": "1.5%",
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Farm Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Crow",
+    "https://adoptme.fandom.com/wiki/Crow"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Crow",
+    "https://adoptme.miraheze.org/wiki/Crow"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Unicorn",
+  "slug": "unicorn",
+  "r": "Legendary",
+  "kind": "retired",
+  "origin": "Retired Egg",
+  "price": "600 Bucks (Retired Egg)",
+  "rel": "2019-06-15",
+  "status": "available",
+  "chance": "1.5%",
+  "left": null,
+  "neon": [
+   "pink, with a pink, green and yellow mane",
+   "hooves, horn, tail and mane"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Bounce"
+   ],
+   [
+    "Teen",
+    "Roll Over"
+   ],
+   [
+    "Post-Teen",
+    "Backflip"
+   ],
+   [
+    "Full Grown",
+    "Dance"
+   ]
+  ],
+  "eggs": [
+   "Retired Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Unicorn",
+    "https://adoptme.fandom.com/wiki/Unicorn"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Unicorn",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/unicorn"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Unicorn",
+    "https://adoptme.miraheze.org/wiki/Unicorn"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Dragon",
+  "slug": "dragon",
+  "r": "Legendary",
+  "kind": "retired",
+  "origin": "Retired Egg",
+  "price": "600 Bucks (Retired Egg)",
+  "rel": "2019-06-15",
+  "status": "available",
+  "chance": "1.5%",
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Retired Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Dragon",
+    "https://adoptme.fandom.com/wiki/Dragon"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Dragon",
+    "https://adoptme.miraheze.org/wiki/Dragon"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Arctic Reindeer",
+  "slug": "arctic-reindeer",
+  "r": "Legendary",
+  "kind": "egg",
+  "origin": "Christmas Egg",
+  "price": "Christmas Egg (2019 event)",
+  "rel": "2019-12-14",
+  "status": "trade",
+  "chance": "1.5%",
+  "left": null,
+  "neon": [
+   "bright white",
+   "feet, antlers, tail and nose"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Joy"
+   ],
+   [
+    "Teen",
+    "Bounce"
+   ],
+   [
+    "Post-Teen",
+    "Trick 1"
+   ],
+   [
+    "Full Grown",
+    "Trick 2"
+   ]
+  ],
+  "eggs": [
+   "Christmas Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Arctic Reindeer",
+    "https://adoptme.fandom.com/wiki/Arctic_Reindeer"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Arctic Reindeer",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/arctic-reindeer"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Turtle",
+  "slug": "turtle",
+  "r": "Legendary",
+  "kind": "egg",
+  "origin": "Aussie Egg",
+  "price": "750 Bucks (Aussie Egg)",
+  "rel": "2020-02-29",
+  "status": "trade",
+  "chance": "1.5%",
+  "left": null,
+  "neon": [
+   "lime green",
+   "feet and the darker parts of the shell"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Jump"
+   ],
+   [
+    "Pre-Teen",
+    "Dig"
+   ],
+   [
+    "Teen",
+    "Joy"
+   ],
+   [
+    "Post-Teen",
+    "Trick 1"
+   ],
+   [
+    "Full Grown",
+    "Trick 2"
+   ]
+  ],
+  "eggs": [
+   "Aussie Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Turtle",
+    "https://adoptme.fandom.com/wiki/Turtle"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Turtle",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/turtle"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Turtle",
+    "https://adoptme.miraheze.org/wiki/Turtle"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Kangaroo",
+  "slug": "kangaroo",
+  "r": "Legendary",
+  "kind": "egg",
+  "origin": "Aussie Egg",
+  "price": "750 Bucks (Aussie Egg)",
+  "rel": "2020-02-29",
+  "status": "trade",
+  "chance": "1.5%",
+  "left": null,
+  "neon": [
+   "yellow",
+   "inner ears, nose, tail and feet"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Jump"
+   ],
+   [
+    "Teen",
+    "Beg"
+   ],
+   [
+    "Post-Teen",
+    "Trick 1"
+   ],
+   [
+    "Full Grown",
+    "Trick 2"
+   ]
+  ],
+  "eggs": [
+   "Aussie Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Kangaroo",
+    "https://adoptme.fandom.com/wiki/Kangaroo"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Kangaroo",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/kangaroo"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Balloon Unicorn",
+  "slug": "balloon-unicorn",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Summer State Fair (2024)",
+  "price": "1,000 Robux",
+  "rel": "2024-06-28",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "pink",
+   "mane, horn, tail and inner ears"
+  ],
+  "tricks": null,
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Balloon Unicorn",
+    "https://adoptme.fandom.com/wiki/Balloon_Unicorn"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Balloon Unicorn",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/balloon-unicorn"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Golden Dragon",
+  "slug": "golden-dragon",
+  "r": "Legendary",
+  "kind": "stars",
+  "origin": "Gemstone Egg",
+  "price": "28 Stars (Gemstone Egg)",
+  "rel": "2020-03-20",
+  "status": "available",
+  "chance": null,
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Basic Egg",
+   "Crystal Egg",
+   "Gemstone Egg",
+   "Golden Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Golden Dragon",
+    "https://adoptme.fandom.com/wiki/Golden_Dragon"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Diamond Dragon",
+  "slug": "diamond-dragon",
+  "r": "Legendary",
+  "kind": "stars",
+  "origin": "Gemstone Egg",
+  "price": "28 Stars (Gemstone Egg)",
+  "rel": "2020-03-20",
+  "status": "available",
+  "chance": null,
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Basic Egg",
+   "Crystal Egg",
+   "Gemstone Egg",
+   "Diamond Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Diamond Dragon",
+    "https://adoptme.fandom.com/wiki/Diamond_Dragon"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "T-Rex",
+  "slug": "t-rex",
+  "r": "Legendary",
+  "kind": "egg",
+  "origin": "Fossil Egg",
+  "price": "750 Bucks (Fossil Egg)",
+  "rel": "2020-10-10",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Fossil Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): T-Rex",
+    "https://adoptme.fandom.com/wiki/T-Rex"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Phoenix",
+  "slug": "phoenix",
+  "r": "Legendary",
+  "kind": "egg",
+  "origin": "Mythic Egg",
+  "price": "750 Bucks (Mythic Egg)",
+  "rel": "2021-08-19",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Mythic Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Phoenix",
+    "https://adoptme.fandom.com/wiki/Phoenix"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Cerberus",
+  "slug": "cerberus",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Halloween Event (2020)",
+  "price": "500 Robux",
+  "rel": "2020-10-28",
+  "status": "trade",
+  "chance": null,
+  "left": "2023-05-18",
+  "neon": [
+   "bright lavender",
+   "inner ears, chest fur and tail"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Beg"
+   ],
+   [
+    "Teen",
+    "Jump"
+   ],
+   [
+    "Post-Teen",
+    "Trick 1"
+   ],
+   [
+    "Full Grown",
+    "Trick 2"
+   ]
+  ],
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Cerberus",
+    "https://adoptme.fandom.com/wiki/Cerberus"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Cerberus",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/cerberus"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Cerberus",
+    "https://adoptme.miraheze.org/wiki/Cerberus"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Strawberry Shortcake Bat Dragon",
+  "slug": "strawberry-shortcake-bat-dragon",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Winter Event (2022)",
+  "price": "1,000 Robux",
+  "rel": "2022-12-01",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "pink",
+   "horns, teeth, freckles, ears, wing stripes and outline, feet, spikes and tail-tip strawberry"
+  ],
+  "tricks": null,
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Strawberry Shortcake Bat Dragon",
+    "https://adoptme.fandom.com/wiki/Strawberry_Shortcake_Bat_Dragon"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Strawberry Shortcake Bat Dragon",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/strawberry-shortcake-bat-dragon"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Strawberry Shortcake Bat Dragon",
+    "https://adoptme.miraheze.org/wiki/Strawberry_Shortcake_Bat_Dragon"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Kitsune",
+  "slug": "kitsune",
+  "r": "Legendary",
+  "kind": "robux",
+  "origin": "Pet Shop",
+  "price": "600 Robux",
+  "rel": "2020-07-10",
+  "status": "trade",
+  "chance": null,
+  "left": "2023-05-18",
+  "neon": [
+   "light blue",
+   "nose, forehead markings, inner ears, chest fur, feet and tail tips"
+  ],
+  "tricks": null,
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Kitsune",
+    "https://adoptme.fandom.com/wiki/Kitsune"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Kitsune",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/kitsune"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Lion",
+  "slug": "lion",
+  "r": "Ultra-Rare",
+  "kind": "egg",
+  "origin": "Safari Egg",
+  "price": "750 Bucks (Safari Egg)",
+  "rel": "2019-07-05",
+  "status": "trade",
+  "chance": "7.5%",
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Safari Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Lion",
+    "https://adoptme.fandom.com/wiki/Lion"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Flamingo",
+  "slug": "flamingo",
+  "r": "Ultra-Rare",
+  "kind": "egg",
+  "origin": "Safari Egg",
+  "price": "750 Bucks (Safari Egg)",
+  "rel": "2019-07-05",
+  "status": "trade",
+  "chance": "7.5%",
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Safari Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Flamingo",
+    "https://adoptme.fandom.com/wiki/Flamingo"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Elephant",
+  "slug": "elephant",
+  "r": "Rare",
+  "kind": "egg",
+  "origin": "Safari Egg",
+  "price": "750 Bucks (Safari Egg)",
+  "rel": "2019-07-05",
+  "status": "trade",
+  "chance": "18.5%",
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Safari Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Elephant",
+    "https://adoptme.fandom.com/wiki/Elephant"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Elephant",
+    "https://adoptme.miraheze.org/wiki/Elephant"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Blue Dog",
+  "slug": "blue-dog",
+  "r": "Uncommon",
+  "kind": "egg",
+  "origin": "Blue Egg",
+  "price": "Blue Egg (2019)",
+  "rel": "2019-06-15",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "ocean blue",
+   "ears, nose, paws and tail"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Bounce"
+   ],
+   [
+    "Teen",
+    "Roll Over"
+   ],
+   [
+    "Post-Teen",
+    "Backflip"
+   ],
+   [
+    "Full Grown",
+    "Dance"
+   ]
+  ],
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Blue Dog",
+    "https://adoptme.fandom.com/wiki/Blue_Dog"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Blue Dog",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/blue-dog"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Pink Cat",
+  "slug": "pink-cat",
+  "r": "Uncommon",
+  "kind": "egg",
+  "origin": "Pink Egg",
+  "price": "100 Bucks (Pink Egg)",
+  "rel": "2019-06-15",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "light pink",
+   "nose, paws, whiskers, inner ears and tail"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Lay Down"
+   ],
+   [
+    "Pre-Teen",
+    "Bounce"
+   ],
+   [
+    "Teen",
+    "Roll Over"
+   ],
+   [
+    "Post-Teen",
+    "Backflip"
+   ],
+   [
+    "Full Grown",
+    "Dance"
+   ]
+  ],
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Pink Cat",
+    "https://adoptme.fandom.com/wiki/Pink_Cat"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Pink Cat",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/pink-cat"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Cat",
+  "slug": "cat",
+  "r": "Common",
+  "kind": "starter",
+  "origin": "Starter Egg",
+  "price": "Free (Starter Egg) or 600 Bucks (Retired Egg)",
+  "rel": "2019-06-15",
+  "status": "available",
+  "chance": null,
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Starter Egg",
+   "Retired Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Cat",
+    "https://adoptme.fandom.com/wiki/Cat"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Cat",
+    "https://adoptme.miraheze.org/wiki/Cat"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Dog",
+  "slug": "dog",
+  "r": "Common",
+  "kind": "starter",
+  "origin": "Starter Egg",
+  "price": "Free (Starter Egg) or 600 Bucks (Retired Egg)",
+  "rel": "2019-06-15",
+  "status": "available",
+  "chance": null,
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Starter Egg",
+   "Retired Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Dog",
+    "https://adoptme.fandom.com/wiki/Dog"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Dog",
+    "https://adoptme.miraheze.org/wiki/Dog"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Strawberry Hatchlings",
+  "slug": "strawberry-hatchlings",
+  "r": "Legendary",
+  "kind": "xmas",
+  "origin": "Christmas Event (2026)",
+  "price": "1,000 Robux",
+  "rel": "2026-12-05",
+  "status": "event",
+  "chance": null,
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Strawberry Hatchlings",
+    "https://adoptme.fandom.com/wiki/Strawberry_Hatchlings"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Clockwork Mouse",
+  "slug": "clockwork-mouse",
+  "r": "Common",
+  "kind": "xmas",
+  "origin": "Christmas Event (2026)",
+  "price": "4,500 Gingerbread",
+  "rel": "2026-12-05",
+  "status": "event",
+  "chance": null,
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Basic Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Clockwork Mouse",
+    "https://adoptme.fandom.com/wiki/Clockwork_Mouse"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Teddy Bear Friend",
+  "slug": "teddy-bear-friend",
+  "r": "Uncommon",
+  "kind": "xmas",
+  "origin": "Christmas Event (2026)",
+  "price": "11,000 Gingerbread",
+  "rel": "2026-12-05",
+  "status": "event",
+  "chance": null,
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Basic Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Teddy Bear Friend",
+    "https://adoptme.fandom.com/wiki/Teddy_Bear_Friend"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Ezo Flying Squirrel",
+  "slug": "ezo-flying-squirrel",
+  "r": "Ultra-Rare",
+  "kind": "xmas",
+  "origin": "Christmas Event (2026)",
+  "price": "70,000 Gingerbread",
+  "rel": "2026-12-05",
+  "status": "event",
+  "chance": null,
+  "left": null,
+  "neon": null,
+  "tricks": null,
+  "eggs": [
+   "Basic Egg",
+   "Crystal Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Ezo Flying Squirrel",
+    "https://adoptme.fandom.com/wiki/Ezo_Flying_Squirrel"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Alicorn",
+  "slug": "alicorn",
+  "r": "Legendary",
+  "kind": "nursery",
+  "origin": "Nursery eggs",
+  "price": "350 to 1,450 Bucks (Cracked, Pet or Royal Egg)",
+  "rel": "2022-07-21",
+  "status": "available",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "light blue",
+   "mane, horn, hooves and wing edges"
+  ],
+  "tricks": null,
+  "eggs": [
+   "Cracked Egg",
+   "Pet Egg",
+   "Royal Egg",
+   "Basic Egg",
+   "Crystal Egg"
+  ],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Alicorn",
+    "https://adoptme.fandom.com/wiki/Alicorn"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Alicorn",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/alicorn"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Fairy Bat Dragon",
+  "slug": "fairy-bat-dragon",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Winter Festival (2024)",
+  "price": "1,000 Robux",
+  "rel": "2024-12-06",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "several shades of yellow",
+   "body patterns, wings, horns, nose, inner ears, feet, spikes and tail tip"
+  ],
+  "tricks": null,
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Fairy Bat Dragon",
+    "https://adoptme.fandom.com/wiki/Fairy_Bat_Dragon"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Fairy Bat Dragon",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/fairy-bat-dragon"
+   ],
+   [
+    "Adopt Me! Wiki (Miraheze): Fairy Bat Dragon",
+    "https://adoptme.miraheze.org/wiki/Fairy_Bat_Dragon"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Vampire Dragon",
+  "slug": "vampire-dragon",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Halloween Event (2023)",
+  "price": "1,000 Robux",
+  "rel": "2023-10-05",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "violet",
+   "head, wings and legs"
+  ],
+  "tricks": null,
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Vampire Dragon",
+    "https://adoptme.fandom.com/wiki/Vampire_Dragon"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Vampire Dragon",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/vampire-dragon"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Werewolf",
+  "slug": "werewolf",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Halloween Event (2023)",
+  "price": "600 Robux",
+  "rel": "2023-10-26",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "red",
+   "inner ears, nose, cheek fur and tail by day, with more glowing parts at night"
+  ],
+  "tricks": null,
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Werewolf",
+    "https://adoptme.fandom.com/wiki/Werewolf"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Werewolf",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/werewolf"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Cryptid",
+  "slug": "cryptid",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Halloween Event (2025)",
+  "price": "1,500 Robux",
+  "rel": "2025-10-17",
+  "status": "trade",
+  "chance": null,
+  "left": "2025-11-07",
+  "neon": [
+   "light blue (dog form) or light green (other forms)",
+   "a different set of parts for each form"
+  ],
+  "tricks": [
+   [
+    "Newborn",
+    "Sit"
+   ],
+   [
+    "Junior",
+    "Joyful"
+   ],
+   [
+    "Pre-Teen",
+    "Beg"
+   ],
+   [
+    "Teen",
+    "Jump"
+   ],
+   [
+    "Post-Teen",
+    "Trick 1"
+   ],
+   [
+    "Full Grown",
+    "Trick 2"
+   ]
+  ],
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Cryptid",
+    "https://adoptme.fandom.com/wiki/Cryptid"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Cryptid",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/cryptid"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Peppermint Penguin",
+  "slug": "peppermint-penguin",
+  "r": "Ultra-Rare",
+  "kind": "event",
+  "origin": "Winter Festival (2023)",
+  "price": "490 Robux",
+  "rel": "2023-12-07",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "mint green",
+   "back, freckles, feet, flippers and hair tuft"
+  ],
+  "tricks": null,
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Peppermint Penguin",
+    "https://adoptme.fandom.com/wiki/Peppermint_Penguin"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Peppermint Penguin",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/peppermint-penguin"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Grim Dragon",
+  "slug": "grim-dragon",
+  "r": "Legendary",
+  "kind": "event",
+  "origin": "Halloween Event (2024)",
+  "price": "1,000 Robux",
+  "rel": "2024-10-04",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "orange",
+   "horns, teeth, tail tip and wings"
+  ],
+  "tricks": null,
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Grim Dragon",
+    "https://adoptme.fandom.com/wiki/Grim_Dragon"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Grim Dragon",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/grim-dragon"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ },
+ {
+  "n": "Harp Seal",
+  "slug": "harp-seal",
+  "r": "Uncommon",
+  "kind": "event",
+  "origin": "Winter Festival (2023)",
+  "price": "10,000 Gingerbread",
+  "rel": "2023-12-21",
+  "status": "trade",
+  "chance": null,
+  "left": null,
+  "neon": [
+   "light blue",
+   "flippers and tail fins"
+  ],
+  "tricks": null,
+  "eggs": [],
+  "src": [
+   [
+    "Adopt Me! Wiki (Fandom): Harp Seal",
+    "https://adoptme.fandom.com/wiki/Harp_Seal"
+   ],
+   [
+    "Gamersberg Adopt Me wiki: Harp Seal",
+    "https://www.gamersberg.com/adopt-me/wiki/pets/harp-seal"
+   ],
+   [
+    "Bloxodes: all Adopt Me pets with rarity and source",
+    "https://bloxodes.com/wiki/adopt-me/pets"
+   ]
+  ]
+ }
+]
