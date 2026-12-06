@@ -3,7 +3,7 @@ slug="adopt-me-codes",
 title='Adopt Me Codes (December 2026) – Working & Expired',
 h1='Adopt Me Codes (December 2026): Any Working Codes and Free Bucks',
 desc='Adopt Me codes for December 2026: none are working right now, plus how the Safety Hub kiosk works, past official codes and free Bucks routes. Check it now!',
-cat="Codes", game="Adopt Me!", date="2026-11-11", modified="2026-12-03", videos=[],
+cat="Codes", game="Adopt Me!", date="2026-11-11", modified="2026-12-06", videos=[],
 kw_primary="adopt me codes",
 kw_secondary=["adopt me codes 2026","adopt me codes december 2026","how to redeem adopt me codes","adopt me free bucks","proudfrog code"],
 related=["murder-mystery-2-codes","brookhaven-codes","roblox-parental-controls-guide","recover-roblox-account"],
@@ -11,6 +11,7 @@ chapters=[("0:00","Intro","active"),("0:15","Working Adopt Me codes","active"),(
 sources=[("Adopt Me! on Roblox (official game page)","https://www.roblox.com/games/920587237/Adopt-Me"),("Adopt Me: official redeem page","https://playadopt.me/redeem"),("Roblox Den: Adopt Me codes","https://robloxden.com/game-codes/adopt-me"),("RBX Radar: Adopt Me codes","https://rbxradar.com/codes/adopt-me")],
 body="""
 <p class="lead">Here's the latest on <strong>Adopt Me codes</strong>, <strong>last checked <time datetime="2026-12-03">December 3, 2026</time></strong>. Adopt Me has a real in-game code kiosk, but codes are rare and short-lived. Right now <strong>there are no working codes</strong>: the last one, <code>PROUDFROG</code> (a sticker, not pets or Bucks), is now expired. Below are the redeem steps, past official codes, and the free Bucks routes that work every week.</p>
+<p class="callout">Looking for pets rather than codes? Our <a href="adopt-me-wiki.html">Adopt Me game wiki</a> has a <a href="adopt-me-pets.html">pets list</a> with 40 pet pages, every <a href="adopt-me-eggs.html">egg and its odds</a>, a <a href="adopt-me-bucks.html">Bucks guide</a> and the new <a href="adopt-me-christmas-update-2026.html">Christmas 2026 update</a>.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
