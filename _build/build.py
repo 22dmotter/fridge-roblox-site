@@ -1119,23 +1119,26 @@ _GM_PENDING.clear()
 _home_counts = dict(CODE_COUNTS)
 codes_table()  # folds each codes module's code_count into CODE_COUNTS
 _home_counts.update(CODE_COUNTS)
-idx_ld = [{"@context":"https://schema.org","@type":"CollectionPage","name":"Roblox Codes & Guides by Fridge","url":BASE,"dateModified":HL.HOME_MOD,"author":PERSON,"publisher":ORG}]
+idx_ld = []   # filled after the page body is built (needs the FAQ and the trending list)
 idx_body = HL.build_home(dict(esc=esc, human=human, game_icon=game_icon, BY=BY, guides=guides, all_games=_all_games,
     code_counts=_home_counts, SUB=SUB, YT=YT, email_link=email_link, codes_checked=CODES_CHECKED_HUMAN,
-    g_img=g_img, g_img_alt=g_img_alt, game_of=_game_name_for, card_mod=_card_mod, hub_names=GAME_HUB_NAMES))
+    g_img=g_img, g_img_alt=g_img_alt, game_of=_game_name_for, card_mod=_card_mod, hub_names=GAME_HUB_NAMES, OUT=OUT))
 _wk = [it for n in GAME_HUB_NAMES for it in _all_games if it["name"] == n]
+_idx_img = BASE + "assets/og-default.png"
+idx_ld.append({"@context":"https://schema.org","@type":"CollectionPage","@id":BASE+"#webpage","name":"Roblox Guides, Codes & Game Wikis","url":BASE,
+    "description":"Working Roblox codes, game wikis and step-by-step guides from Daniel Motter (Fridge), every code checked against two sources.",
+    "inLanguage":"en","dateModified":HL.HOME_MOD,"author":PERSON,"publisher":ORG,"isPartOf":{"@type":"WebSite","name":"Roblox Guides","url":BASE},
+    "primaryImageOfPage":{"@type":"ImageObject","url":_idx_img,"width":1200,"height":630},"image":_idx_img,
+    "about":[{"@type":"Thing","name":"Roblox"}]})
 idx_ld.append({"@context":"https://schema.org","@type":"ItemList","name":"Roblox game wikis on Roblox Guides","numberOfItems":len(_wk),
     "itemListElement":[{"@type":"ListItem","position":i+1,"name":it["name"]+" wiki","url":BASE+it["hub"]} for i,it in enumerate(_wk)]})
-_idx_title = "Fridge – Roblox Codes & Guides Hub (December 2026)"
-_wk_names = [it["name"] for it in _wk]
-def _idx_make(names):
-    return f"Roblox codes, game wikis and guides from Fridge: {', '.join(names)} and more. Every code is checked against two sources. Dive in!"
-_idx_desc = _idx_make(_wk_names[:1]) if _wk_names else "Roblox codes, game wikis and guides from Fridge, every code checked against two sources. Dive in!"
-for _n in range(2, len(_wk_names) + 1):
-    _c = _idx_make(_wk_names[:_n])
-    if len(_c) <= 160:
-        _idx_desc = _c
-assert len(_idx_title) < 60 and 140 <= len(_idx_desc) <= 160, (len(_idx_desc), _idx_desc)
+idx_ld.append({"@context":"https://schema.org","@type":"ItemList","name":"Popular on Roblox Guides this week","numberOfItems":len(HL.POPULAR_NOW),
+    "itemListElement":[{"@type":"ListItem","position":i+1,"name":x[1],"url":BASE+x[0]+".html"} for i,x in enumerate(HL.POPULAR_NOW)]})
+idx_ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in HL.HOME_FAQ]})
+_idx_title = "Roblox Guides, Codes & Game Wikis | Fridge"
+_idx_desc = "Working Roblox codes, game wikis and step-by-step guides from Daniel Motter (Fridge), every code checked against two sources. Explore the latest now!"
+assert len(_idx_title) < 60 and 140 <= len(_idx_desc) <= 160, (len(_idx_title), len(_idx_desc))
 write("index.html", (lambda h: h.replace("<body>", '<body class="home">', 1))(page("index.html", _idx_title, _idx_desc,
  [("Home","index.html")], idx_body, active="index.html", ld=idx_ld)))
 
