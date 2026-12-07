@@ -710,7 +710,7 @@ def short_embed(vid, title, date=None):
     return f"""<!-- YOUTUBE SHORT EMBED (vertical 9:16): Fridge Short "{esc(title)}" (ID {vid}). To swap it, replace the ID in the iframe src and the link. -->
 <figure class="short-slot"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" title="Fridge YouTube Short: {esc(title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption class="small"><a href="https://www.youtube.com/shorts/{vid}" rel="noopener" target="_blank">{esc(title)}</a>{d}</figcaption></figure>"""
 
-# Outbound promo/download links. Not affiliate links today, so rel="nofollow"; if Daniel adds an
+# Outbound promo/download links. Not affiliate links today, so rel="nofollow"; if an
 # affiliate or referral URL, list its host in AFFILIATE_HOSTS to get rel="sponsored nofollow".
 PROMO_HOSTS = ("exopanda.com",)
 import macrolib as _ML
@@ -736,8 +736,8 @@ def write(path, s):
                    lambda m: _promo_rel(m) if any(m.group(2).lower().endswith(h) for h in PROMO_HOSTS + AFFILIATE_HOSTS) else m.group(0), s)
     with open(os.path.join(OUT, path), "w") as f: f.write(s)
 
-ORG = {"@type":"Organization","@id":BASE+"#organization","name":"Roblox Guides","alternateName":"Fridge","url":BASE,"logo":BASE+"assets/icon-512.png","sameAs":[YT],"founder":{"@type":"Person","name":"Daniel Motter","url":BASE+"about.html"}}
-PERSON = {"@type":"Person","@id":BASE+"about.html#person","name":"Daniel Motter","alternateName":"Fridge","url":BASE+"about.html","jobTitle":"Roblox YouTube creator","sameAs":[YT],"worksFor":{"@id":BASE+"#organization"}}
+ORG = {"@type":"Organization","@id":BASE+"#organization","name":"Roblox Guides","alternateName":"Fridge","url":BASE,"logo":BASE+"assets/icon-512.png","sameAs":[YT],"founder":{"@type":"Person","name":"Fridge","url":BASE+"about.html"}}
+PERSON = {"@type":"Person","@id":BASE+"about.html#person","name":"Fridge","url":BASE+"about.html","jobTitle":"Roblox YouTube creator","sameAs":[YT],"worksFor":{"@id":BASE+"#organization"}}
 WEBSITE = {"@type":"WebSite","@id":BASE+"#website","name":"Roblox Guides","url":BASE,"publisher":{"@id":BASE+"#organization"},"sameAs":[YT],
            "potentialAction":{"@type":"SearchAction","target":BASE+"guides.html?q={search_term_string}","query-input":"required name=search_term_string"}}
 
@@ -839,7 +839,7 @@ for g in guides:
 <header>
 <a class="tag" href="{catp}">{g['cat']}</a>
 <h1>{esc(g['h1'])}</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Published <time datetime="{g['date']}">{human(g['date'])}</time> · <span class="rt">{TL.read_time(g)} min read</span> · <strong>Last updated: <time datetime="{g_mod(g)}">{human(g_mod(g))}</time></strong></p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · Published <time datetime="{g['date']}">{human(g['date'])}</time> · <span class="rt">{TL.read_time(g)} min read</span> · <strong>Last updated: <time datetime="{g_mod(g)}">{human(g_mod(g))}</time></strong></p>
 </header>
 {body_out}
 {sources_html}
@@ -894,7 +894,7 @@ for k,(p,n,intro) in CATS.items():
     extra = ""
     b = f"""<div class="wrap">{{CRUMBS}}
 <h1>{n} by Fridge</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated: <time datetime="{max([TODAY]+[g_mod(x) for x in gs])}">{human(max([TODAY]+[g_mod(x) for x in gs]))}</time></strong> · {len(gs)} guides</p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · <strong>Last updated: <time datetime="{max([TODAY]+[g_mod(x) for x in gs])}">{human(max([TODAY]+[g_mod(x) for x in gs]))}</time></strong> · {len(gs)} guides</p>
 <p>{intro}</p>
 {extra}
 {(f'<section aria-labelledby="tp-h"><h2 id="tp-h">Most Popular {n}</h2><div class="grid">' + popular_cards(only=lambda x: x["cat"]==k) + '</div></section>') if any(BY[x]["cat"]==k for x in POPULAR) else ""}
@@ -1126,7 +1126,7 @@ idx_body = HL.build_home(dict(esc=esc, human=human, game_icon=game_icon, BY=BY, 
 _wk = [it for n in GAME_HUB_NAMES for it in _all_games if it["name"] == n]
 _idx_img = BASE + "assets/og-default.png"
 idx_ld.append({"@context":"https://schema.org","@type":"CollectionPage","@id":BASE+"#webpage","name":"Roblox Guides, Codes & Game Wikis","url":BASE,
-    "description":"Working Roblox codes, game wikis and step-by-step guides from Daniel Motter (Fridge), every code checked against two sources.",
+    "description":"Working Roblox codes, game wikis and step-by-step guides from the Fridge YouTube channel, every code checked against two sources.",
     "inLanguage":"en","dateModified":HL.HOME_MOD,"author":PERSON,"publisher":ORG,"isPartOf":{"@type":"WebSite","name":"Roblox Guides","url":BASE},
     "primaryImageOfPage":{"@type":"ImageObject","url":_idx_img,"width":1200,"height":630},"image":_idx_img,
     "about":[{"@type":"Thing","name":"Roblox"}]})
@@ -1137,7 +1137,7 @@ idx_ld.append({"@context":"https://schema.org","@type":"ItemList","name":"Popula
 idx_ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in HL.HOME_FAQ]})
 _idx_title = "Roblox Guides, Codes & Game Wikis | Fridge"
-_idx_desc = "Working Roblox codes, game wikis and step-by-step guides from Daniel Motter (Fridge), every code checked against two sources. Explore the latest now!"
+_idx_desc = "Working Roblox codes, game wikis and step-by-step guides from the Fridge YouTube channel. Every code is checked against two sources. Explore the latest now!"
 assert len(_idx_title) < 60 and 140 <= len(_idx_desc) <= 160, (len(_idx_title), len(_idx_desc))
 write("index.html", (lambda h: h.replace("<body>", '<body class="home">', 1))(page("index.html", _idx_title, _idx_desc,
  [("Home","index.html")], idx_body, active="index.html", ld=idx_ld)))
@@ -1449,11 +1449,11 @@ _llms_wikis = "\n".join(
 )
 write("llms.txt", f"""# Roblox Guides
 
-> Independent Roblox codes, game wikis and written guides by Daniel Motter (Fridge), the companion to the Fridge YouTube channel.
+> Independent Roblox codes, game wikis and written guides from Fridge, the written companion to the Fridge YouTube channel.
 
 Roblox Guides (https://robloxguides.org/) publishes working-code lists, game wikis and step-by-step guides. It is not affiliated with Roblox Corporation or with any game developer. A code, stat or date is published as fact only when at least two independent sources agree. Codes pages are rechecked and show a last-checked date.
 
-Daniel Motter has been an independent YouTube creator since August 2025. The Fridge channel, https://www.youtube.com/@Fridgetherealone, grew from 0 to 30,000+ subscribers and covers Roblox games such as Fisch, Scrooms, Steal an Egg, Anime Dice and The Forge.
+Fridge has been an independent YouTube creator since August 2025. The Fridge channel, https://www.youtube.com/@Fridgetherealone, grew from 0 to 30,000+ subscribers and covers Roblox games such as Fisch, Scrooms, Steal an Egg, Anime Dice and The Forge.
 
 ## Key pages
 

@@ -605,7 +605,7 @@ def rod_body(r, rods):
 <header class="wiki-head">
 <p class="wiki-kicker"><a href="{RODS_LIST}">Fisch rods</a></p>
 <h1>{h1}</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{upd}">{upd_h}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · Last updated: <time datetime="{upd}">{upd_h}</time></p>
 </header>
 <div class="wiki-main">
 <p class="lead">{intro}</p>
@@ -767,14 +767,14 @@ def list_body(rods):
 <header>
 <p class="wiki-kicker"><a href="{HUB}">Fisch</a></p>
 <h1>All Fisch Rods: Stats, Passives and How to Get Each</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
 </header>
 <p class="lead">Every obtainable rod in Roblox Fisch, grouped by how you get it, with its cost, location, Lure Speed, Luck, Control, Resilience, max weight and confirmed passive. Each stat was checked on {CHECKED_HUMAN} against the Official Fisch Wiki and at least one other tracker (Bloxodes, Pocket Tactics, game.guide or BloxGuidesGG). Tap any rod for a full page with how to get it step by step.</p>
 {nav}
 <div class="callout"><strong>{len(rods)} obtainable rods:</strong> {esc(counts)}. Limited, event-only and unobtainable rods are not listed. Fisch has no rod rarity tiers, so each swatch and icon border uses the rod's own name color from the in-game rod menu. For {disputed} rods one tracker (almost always Pocket Tactics) lists an older figure for a stat; those notes are on each rod's page, and we show the value the other sources agree on.</div>
 <p><strong>Popular rod guides:</strong> {popular}</p>
 {''.join(secs)}
-<p class="small wiki-credit" id="icon-credit">{ICON_CREDIT}. Daniel Motter (Fridge) is not affiliated with Fisching or the wiki.</p>
+<p class="small wiki-credit" id="icon-credit">{ICON_CREDIT}. Fridge is not affiliated with Fisching or the wiki.</p>
 <h2 id="choose">How Do You Choose a Rod in Fisch?</h2>
 <p>Lure Speed decides how fast fish bite, Luck shifts catches toward rarer fish, Control widens the reeling bar, Resilience calms the fish while you reel, and max weight caps how heavy a fish you can land. Early on, a rod's passive (for example the Midas Rod's guaranteed Midas mutation) often matters more than raw Luck. Our <a href="{BEST}">best Fisch rods page</a> walks through the progression order that the Official Fisch Wiki, Fisch Calculator and How to Fisch agree on.</p>
 <h2 id="related">Related Fisch Guides</h2>
@@ -841,7 +841,7 @@ def best_body(rods):
 <header>
 <p class="wiki-kicker"><a href="{RODS_LIST}">Fisch rods</a></p>
 <h1>Best Fisch Rods (2026): Rod Progression Tier List</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
 </header>
 <p class="lead">The best rod in Fisch right now is the Olympian Godbreaker or the Stellarwave Melody, the two endgame picks the Official Fisch Wiki's progression guide ends with. Until you can reach them, the best rod for you is the next one on the path below. This order is the one that the Official Fisch Wiki Progression Guide, Fisch Calculator (checked October 29, 2026) and How to Fisch (September 2026) agree on, and every stat comes from our two-source <a href="{RODS_LIST}">Fisch rods list</a>.</p>
 <nav class="wiki-world-nav" aria-label="Jump to a stage"><a class="wiki-world-jump" href="#early-game">Early</a><a class="wiki-world-jump" href="#mid-game">Mid</a><a class="wiki-world-jump" href="#late-game">Late</a><a class="wiki-world-jump" href="#endgame">Endgame</a><a class="wiki-world-jump" href="{RODS_LIST}">All rods</a></nav>
@@ -970,7 +970,7 @@ def bait_list_body(baits):
 <header>
 <p class="wiki-kicker"><a href="{HUB}">Fisch</a></p>
 <h1>Fisch Bait List: Every Bait, Stats and Where to Get It</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
 </header>
 <p class="lead">All {len(baits)} non-limited Fisch baits we could confirm, grouped by their in-game rarity with the rarity colors the game uses. Each stat was checked on {CHECKED_HUMAN} against the Official Fisch Wiki and at least one other source; a dash means the sources did not agree.</p>
 {nav}

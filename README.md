@@ -86,7 +86,7 @@ A fast, dark-themed (amber / yellow-orange accent: `#FFB020`, hover `#E8890C`), 
 - `anime-dice-codes.html` refreshed Nov 11 (24 working, safety section, expiry notes)
 
 ### Video chapters
-Each guide can define `chapters=[("0:00","Title","section-id"), ...]` and put `{CHAPTERS}` in its body. The build renders a "Video Chapters" list linking to each numbered section, plus an HTML comment telling Daniel to paste the same lines into the YouTube description. When the matching video is uploaded, add its ID to `videos=[...]`, swap `{VIDEO_PLACEHOLDER}` for `{VIDEO0}`, and adjust the timestamps to the real video.
+Each guide can define `chapters=[("0:00","Title","section-id"), ...]` and put `{CHAPTERS}` in its body. The build renders a "Video Chapters" list linking to each numbered section, plus an HTML comment with the same lines to paste the same lines into the YouTube description. When the matching video is uploaded, add its ID to `videos=[...]`, swap `{VIDEO_PLACEHOLDER}` for `{VIDEO0}`, and adjust the timestamps to the real video.
 
 **Adding a video to an evergreen guide:** in its `_build/g/e*.py` file, set `videos=[("VIDEO_ID", "Video title")]` and replace `{VIDEO_PLACEHOLDER}` in the body with `{VIDEO0}`, then rebuild. The card thumbnail and `og:image` switch to the YouTube thumbnail automatically. These guides also have a `sources=[...]` list rendered as an "Official sources" box; re-check those pages whenever Roblox or Bloxstrap change something.
 

@@ -75,8 +75,8 @@ def insert_after_lead(body, block):
 
 AUTHOR_BOX = """<section class="author-box" aria-labelledby="author-h">
 <img src="assets/logo.svg" alt="Roblox Guides logo" width="64" height="64" loading="lazy">
-<div><h2 id="author-h" class="author-h">About the author: Daniel Motter (Fridge)</h2>
-<p>Daniel Motter runs Roblox Guides and the Fridge YouTube channel (<a href="https://www.youtube.com/@Fridgetherealone" rel="noopener" target="_blank">@Fridgetherealone</a>). He has been an independent Roblox creator since August 2025, and the channel passed 30,000 subscribers in October 2026. Every guide on this site follows the same two-source rule: a code, stat or date is published as fact only when two independent sources agree. Where they disagree, the page says so.</p>
+<div><h2 id="author-h" class="author-h">About the author: Fridge</h2>
+<p>Fridge is the independent Roblox YouTube channel behind Roblox Guides (<a href="https://www.youtube.com/@Fridgetherealone" rel="noopener" target="_blank">@Fridgetherealone</a>). Fridge has been an independent Roblox creator since August 2025, and the channel passed 30,000 subscribers in October 2026. Every guide on this site follows the same two-source rule: a code, stat or date is published as fact only when two independent sources agree. Where they disagree, the page says so.</p>
 <p class="small"><a href="about.html">How we research and update guides</a> · <a href="editorial-policy.html">Editorial policy</a> · <a href="contact.html">Report a correction</a></p></div>
 </section>"""
 

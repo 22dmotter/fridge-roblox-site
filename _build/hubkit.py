@@ -29,7 +29,7 @@ def hero(kicker, h1_html, lede, bg, links, iso, human, crumbs="{CRUMBS}"):
     return (f'<section class="hub-hero"><div class="hub-hero-bg" aria-hidden="true" style="background-image:url(\'{esc(_ver(bg))}\')"></div>'
             f'<div class="wrap">{crumbs}<div class="hub-hero-in">'
             f'<p class="hh-kicker">{esc(kicker)}</p><h1>{h1_html}</h1><p class="hh-lede">{lede}</p>{links_html}'
-            f'<p class="hh-meta">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · '
+            f'<p class="hh-meta">By <a href="about.html" rel="author">Fridge</a> · '
             f'<strong>Last updated: <time datetime="{iso}">{esc(human)}</time></strong></p></div></div></section>')
 
 

@@ -155,7 +155,7 @@ def credit(extra=""):
 
 
 def photo_slot(what):
-    """A visible, empty spot for Daniel's own gameplay screenshots (filled later by dropping a file in assets/rivals/shots/)."""
+    """A visible, empty spot for Fridge's own gameplay screenshots (filled later by dropping a file in assets/rivals/shots/)."""
     return ""
 
 
@@ -450,7 +450,7 @@ def weapon_body(w):
 <header class="wiki-head">
 <p class="wiki-kicker"><a href="{WPN}">RIVALS weapons</a> · {esc(w['cat'])}</p>
 <h1>{esc(weapon_title(w))}</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{CHECKED}">{CH}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · Last updated: <time datetime="{CHECKED}">{CH}</time></p>
 </header>
 <div class="wiki-main">
 <p class="lead">{esc(lead)}</p>
@@ -647,7 +647,7 @@ def modes_body():
 {faq_block("RIVALS Game Modes FAQ", modes_faq())}
 {left_out(["How often the rotating slot changes: the Fandom wiki says hourly and Bloxodes says daily, so we describe both.",
            "Gargoyle Tower and other past event modes that only one source covers in detail.",
-           "Mode screenshots: we found no licensed screenshots of the modes themselves. Daniel's own gameplay shots can go in each section later."])}
+           "Mode screenshots: we found no licensed screenshots of the modes themselves. Fridge's own gameplay shots can go in each section later."])}
 {related([RANK, MAPS, WPN, GUIDE])}
 {src_list(["fdmodes", "bxg", "rbx"])}"""
     return wrap(MODES, hero("RIVALS <b>Game Modes</b>", lede, links, "station"), inner)
@@ -960,7 +960,7 @@ def hub_body():
 <ol><li>Read the <a href="{GUIDE}">beginner guide</a> and the <a href="{CTRL}">controls page</a>.</li><li>Redeem the current <a href="{CODES}">RIVALS codes</a> for free Keys.</li>
 <li>Pick your first weapon with the <a href="{TIER}">tier list</a>, then test it in the Shooting Range.</li><li>When you meet the requirements, climb the <a href="{RANK}">Ranked ladder</a>.</li></ol></section>
 <section class="sx" aria-labelledby="how-h"><div class="sx-h"><h2 id="how-h">How This Wiki Is Made</h2></div>
-<p>Every price, stat and rule on these pages was checked against at least two sources, mainly the RIVALS Fandom and Miraheze wikis, Bloxodes and the Roblox Fandom wiki, on {CH}. Where they disagree we either go with the majority and say so, or show a dash. All the writing is our own, the tier list is clearly our opinion, and weapon, map and rank pictures come from the RIVALS Fandom wiki under its CC BY-SA licence. Daniel's own gameplay screenshots will be added over time.</p></section>
+<p>Every price, stat and rule on these pages was checked against at least two sources, mainly the RIVALS Fandom and Miraheze wikis, Bloxodes and the Roblox Fandom wiki, on {CH}. Where they disagree we either go with the majority and say so, or show a dash. All the writing is our own, the tier list is clearly our opinion, and weapon, map and rank pictures come from the RIVALS Fandom wiki under its CC BY-SA licence. Fridge's own gameplay screenshots will be added over time.</p></section>
 {faq_block("RIVALS Wiki FAQ", hub_faq())}
 {credit()}
 {src_list(["game", "fd", "mh", "bxw", "rbx"])}"""

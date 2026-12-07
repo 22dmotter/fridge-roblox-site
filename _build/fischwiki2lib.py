@@ -838,7 +838,7 @@ def rods_body(rods):
 <h2 id="gallery-h">Rods on the Progression Path</h2>
 <p>These {len(tiles)} rods form the standard path from the starter Flimsy Rod to the Stellarwave Melody. Pictures are the rod icons from the wiki.</p>
 {gal}
-<p class="small wiki-credit" id="icon-credit">{FW.ICON_CREDIT}. Photo coverage: {len(rods)} of {len(rods)} rods have an icon. Daniel Motter (Fridge) is not affiliated with Fisching or the wiki.</p>
+<p class="small wiki-credit" id="icon-credit">{FW.ICON_CREDIT}. Photo coverage: {len(rods)} of {len(rods)} rods have an icon. Fridge is not affiliated with Fisching or the wiki.</p>
 <h2 id="choose">How Do You Choose a Rod in Fisch?</h2>
 <p>Lure Speed decides how fast fish bite, Luck shifts catches toward rarer fish, Control widens the reeling bar, Resilience calms the fish while you reel, and max weight caps how heavy a fish you can land. Early on, a rod's passive matters more than raw stats: the Midas Rod's guaranteed mutation raises every sale. Later, pair a rod with the right <a href="{BAIT}">bait</a>, an <a href="{ENCH}">enchantment</a> and a <a href="{MUTS}">mutation</a> plan, and fish where your rod's stats shine, which the <a href="{FISH}">fish list</a> and <a href="{LOCS}">locations</a> pages show.</p>
 {left_out(["Limited, event-only and unobtainable rods.", "Any stat or passive where fewer than two sources agree. These show a dash or are left off the rod page.", "Pocket Tactics numbers that disagree with every other source, which often come from before a rebalance."])}

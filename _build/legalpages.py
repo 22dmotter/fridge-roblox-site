@@ -7,10 +7,10 @@ ABOUTADS = "https://www.aboutads.info"
 YOC = "https://www.youronlinechoices.eu/"
 EFFECTIVE = "November 12, 2026"
 EFFECTIVE_ISO = "2026-11-12"
-PRIVACY_UPDATED = "December 1, 2026"
-PRIVACY_UPDATED_ISO = "2026-12-01"
-TRUST_UPDATED = "December 4, 2026"
-TRUST_UPDATED_ISO = "2026-12-04"
+PRIVACY_UPDATED = "December 7, 2026"
+PRIVACY_UPDATED_ISO = "2026-12-07"
+TRUST_UPDATED = "December 7, 2026"
+TRUST_UPDATED_ISO = "2026-12-07"
 
 EMAIL = "blazingblox49@gmail.com"
 def email_link(text=None):
@@ -27,7 +27,7 @@ def privacy_body():
 <p class="lead">This Privacy Policy explains who operates Roblox Guides, what information is collected when you visit <a href="index.html">robloxguides.org</a>, how advertising and embedded videos may use cookies, and what choices you have. Please read it carefully.</p>
 
 <h2 id="who">Who we are</h2>
-<p>Roblox Guides is an independent informational website about Roblox codes, game guides, events and tips. It is the written companion to the Fridge YouTube channel (<a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>) and is operated by Daniel Motter. The site is not affiliated with, endorsed by, or sponsored by Roblox Corporation or any game developer. “Roblox” and related marks belong to their owners.</p>
+<p>Roblox Guides is an independent informational website about Roblox codes, game guides, events and tips. It is the written companion to the Fridge YouTube channel (<a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>) and is operated by Fridge. The site is not affiliated with, endorsed by, or sponsored by Roblox Corporation or any game developer. “Roblox” and related marks belong to their owners.</p>
 <p>For how to reach us, see the <a href="contact.html">Contact</a> page. There is no account system on this site.</p>
 
 <h2 id="collect">What this site collects</h2>
@@ -88,11 +88,11 @@ def terms_body():
     return f"""<div class="wrap">{{CRUMBS}}
 <article class="post">
 <h1>Terms of Use</h1>
-<p class="updated"><strong>Effective date:</strong> <time datetime="{EFFECTIVE_ISO}">{EFFECTIVE}</time> · <strong>Last updated:</strong> <time datetime="{EFFECTIVE_ISO}">{EFFECTIVE}</time></p>
+<p class="updated"><strong>Effective date:</strong> <time datetime="{EFFECTIVE_ISO}">{EFFECTIVE}</time> · <strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
 <p class="lead">These Terms of Use govern your use of Roblox Guides at robloxguides.org (the “Site”). By using the Site, you agree to these terms. If you do not agree, please do not use the Site.</p>
 
 <h2 id="who">The Site and the operator</h2>
-<p>Roblox Guides is an independent informational website operated by Daniel Motter. It accompanies the Fridge YouTube channel (<a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>). The Site is not affiliated with, endorsed by, or sponsored by Roblox Corporation or any game developer. Game names, logos and assets belong to their owners.</p>
+<p>Roblox Guides is an independent informational website operated by Fridge. It accompanies the Fridge YouTube channel (<a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>). The Site is not affiliated with, endorsed by, or sponsored by Roblox Corporation or any game developer. Game names, logos and assets belong to their owners.</p>
 
 <h2 id="informational">Informational use only</h2>
 <p>Content on the Site is for general information. Roblox games, codes, events, menus and rules change often. We work to keep guides accurate, but we do not warrant that every page is complete, current or error-free. You use the Site and any information on it at your own risk. Nothing on the Site is legal, security or account-recovery advice, and nothing here is an official statement from Roblox or a game studio.</p>
@@ -128,7 +128,7 @@ def contact_body():
     return f"""<div class="wrap">{{CRUMBS}}
 <article class="post">
 <h1>Contact Roblox Guides</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · <strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
 <p class="lead">The primary way to reach Roblox Guides is by email at {email_link()}. The Fridge YouTube channel is a secondary public contact method.</p>
 
 <h2 id="email">Email (primary contact)</h2>
@@ -159,12 +159,12 @@ def about_body():
     return f"""<div class="wrap">{{CRUMBS}}
 <article class="post">
 <h1>About Roblox Guides and Fridge</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
-<p class="lead">Roblox Guides is an independent site of Roblox codes, walkthroughs, event coverage and practical tips. It is written as the companion to the Fridge YouTube channel (<a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>) and is operated by Daniel Motter. It is not affiliated with Roblox Corporation or with any game developer.</p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · <strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
+<p class="lead">Roblox Guides is an independent site of Roblox codes, walkthroughs, event coverage and practical tips. It is written as the companion to the Fridge YouTube channel (<a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>) and is operated by Fridge. It is not affiliated with Roblox Corporation or with any game developer.</p>
 
 <h2 id="who">Who runs this site</h2>
-<p>Roblox Guides is run by <strong>Daniel Motter</strong>, the creator behind the Fridge YouTube channel, <a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>. Daniel has been an independent Roblox creator since August 2025 and is based in Georgia, United States. The channel grew from zero to more than 30,000 subscribers (it passed 30,000 in October 2026) and covers Roblox games such as Fisch, Scrooms, Steal an Egg, Anime Dice and The Forge.</p>
-<p>The website exists so the research behind each video can be read, searched and checked without scrubbing through a video. When a guide is paired with a Fridge video, the written steps follow what the video shows and add sourced details the video does not cover. Guides carry the byline “Daniel Motter (Fridge).” Roblox Guides is the site name; Fridge is the channel name.</p>
+<p>Roblox Guides is run by <strong>Fridge</strong>, the independent Roblox YouTube channel <a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>. Fridge has been an independent Roblox creator since August 2025 and is based in Georgia, United States. The channel grew from zero to more than 30,000 subscribers (it passed 30,000 in October 2026) and covers Roblox games such as Fisch, Scrooms, Steal an Egg, Anime Dice and The Forge.</p>
+<p>The website exists so the research behind each video can be read, searched and checked without scrubbing through a video. When a guide is paired with a Fridge video, the written steps follow what the video shows and add sourced details the video does not cover. Guides carry the byline “Fridge.” Roblox Guides is the site name.</p>
 
 <h2 id="covers">What the site covers</h2>
 <ul>
@@ -198,7 +198,7 @@ def about_body():
 <p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe to Fridge</a> <a class="btn ghost" href="{YT}/videos" rel="noopener" target="_blank">See all videos</a> <a class="btn ghost" href="contact.html">Contact</a> <a class="btn ghost" href="editorial-policy.html">Editorial policy</a></p>
 
 <h2 id="disclaimer">Disclaimer</h2>
-<p class="small">See the full <a href="disclaimer.html">Disclaimer</a>. In short: Daniel Motter, Fridge and Roblox Guides are independent and are not affiliated with Roblox Corporation or any game developer. Game names, logos and assets belong to their owners. Code rewards, menus and event details can change at any time. Use of unofficial third-party software is at your own risk and may violate Roblox’s Terms of Use. See the <a href="terms.html">Terms of Use</a> and <a href="privacy-policy.html">Privacy Policy</a>.</p>
+<p class="small">See the full <a href="disclaimer.html">Disclaimer</a>. In short: Fridge and Roblox Guides are independent and are not affiliated with Roblox Corporation or any game developer. Game names, logos and assets belong to their owners. Code rewards, menus and event details can change at any time. Use of unofficial third-party software is at your own risk and may violate Roblox’s Terms of Use. See the <a href="terms.html">Terms of Use</a> and <a href="privacy-policy.html">Privacy Policy</a>.</p>
 </article></div>"""
 
 
@@ -207,10 +207,10 @@ def disclaimer_body():
 <article class="post">
 <h1>Disclaimer</h1>
 <p class="updated"><strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
-<p class="lead">Roblox Guides (robloxguides.org) is an independent fan site run by Daniel Motter, the creator of the Fridge YouTube channel. Please read this disclaimer before relying on any page.</p>
+<p class="lead">Roblox Guides (robloxguides.org) is an independent fan site from the Fridge YouTube channel. Please read this disclaimer before relying on any page.</p>
 
 <h2 id="affiliation">Not affiliated with Roblox</h2>
-<p>Roblox Guides, Fridge and Daniel Motter are not affiliated with, endorsed by, sponsored by or otherwise connected to Roblox Corporation or any Roblox game developer or studio. “Roblox” and related names and logos are trademarks of Roblox Corporation. Game names, icons, artwork and screenshots belong to their respective owners and are used for identification and commentary.</p>
+<p>Roblox Guides and Fridge are not affiliated with, endorsed by, sponsored by or otherwise connected to Roblox Corporation or any Roblox game developer or studio. “Roblox” and related names and logos are trademarks of Roblox Corporation. Game names, icons, artwork and screenshots belong to their respective owners and are used for identification and commentary.</p>
 
 <h2 id="accuracy">Accuracy of codes and game information</h2>
 <p>Roblox games change often. Developers can add, disable or change codes, rewards, drop rates and menus at any time and without notice. We publish a code, stat or reward only when two independent sources agree or an official channel confirms it, and every guide shows when it was last checked. Even so, information can become outdated after a page was checked. Always confirm in-game before you rely on a code or a value.</p>
@@ -232,11 +232,11 @@ def editorial_body():
     return f"""<div class="wrap">{{CRUMBS}}
 <article class="post">
 <h1>Editorial and Corrections Policy</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · <strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · <strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
 <p class="lead">This page explains how Roblox Guides researches codes and guides, how often those pages are rechecked, and how a reader can ask for a fix. The short version: we would rather be accurate than first, and we do not invent codes, stats or dates.</p>
 
 <h2 id="who">Who is responsible</h2>
-<p>Daniel Motter (Fridge) writes and edits Roblox Guides as the written companion to the <a href="{YT}" rel="noopener" target="_blank">Fridge YouTube channel</a>. There is no separate newsroom. If a page is wrong, the same person who published it is the person who will recheck it.</p>
+<p>Fridge writes and edits Roblox Guides as the written companion to the <a href="{YT}" rel="noopener" target="_blank">Fridge YouTube channel</a>. There is no separate newsroom. If a page is wrong, the same person who published it is the person who will recheck it.</p>
 
 <h2 id="two-sources">The two-source rule</h2>
 <p>A Roblox code is listed as working, and a reward, stat or date is stated as fact, only when at least two independent sources agree, or when an official channel confirms it. Official channels include a game’s Roblox description, its official wiki, or a developer post on Discord or X.</p>

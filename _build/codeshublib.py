@@ -225,7 +225,7 @@ def current_note(phrase, href):
 def byline_html(updated_iso, updated_human, published=None, extra=""):
     pub = f' · Published <time datetime="{published[0]}">{published[1]}</time>' if published else ""
     mid = f" · {extra}" if extra else ""
-    return (f'By <a href="about.html" rel="author">Daniel Motter (Fridge)</a>{pub}{mid}'
+    return (f'By <a href="about.html" rel="author">Fridge</a>{pub}{mid}'
             f' · <strong>Last updated: <time datetime="{updated_iso}">{updated_human}</time></strong>')
 
 # --- parsing the codes pages ---------------------------------------------------------------------

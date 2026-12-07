@@ -477,7 +477,7 @@ def pet_body(p):
 <header class="wiki-head">
 <p class="wiki-kicker"><a href="{PETS}">Adopt Me pets</a> · {esc(p['r'])}</p>
 <h1>{esc(pet_title(p))}</h1>
-<p class="updated">By <a href="about.html" rel="author">Daniel Motter (Fridge)</a> · Last updated: <time datetime="{CHECKED}">{CH}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · Last updated: <time datetime="{CHECKED}">{CH}</time></p>
 </header>
 <div class="wiki-main">
 <p class="lead">{esc(lead)}</p>

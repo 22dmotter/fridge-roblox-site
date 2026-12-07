@@ -1,4 +1,4 @@
-"""Video screenshots: frames taken from Daniel's (Fridge) own YouTube videos, inserted into guides.
+"""Video screenshots: frames taken from Fridge's own YouTube videos, inserted into guides.
 
 The data lives in screenshots.json (one entry per slug). Each shot names the section it belongs to, the file in
 assets/shots/, the video and timestamp it came from, and what the frame shows. build.py calls insert() for every
