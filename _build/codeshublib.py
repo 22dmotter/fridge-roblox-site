@@ -72,15 +72,15 @@ body.cxp main .sx{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px
 .cg-code{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 10px;padding:8px 10px;background:var(--bg2);border:1px solid var(--hl);border-radius:10px}
 .cg-code .rw{font-size:.86rem;color:#b3c4d2;line-height:1.35;min-width:0;overflow-wrap:anywhere}
 .cx-pill{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 8px;white-space:nowrap}
-.cx-pill.ok{color:var(--ok);background:rgba(95,214,138,.12)}
-.cx-pill.old{color:var(--mut);background:rgba(255,255,255,.06)}
-.cx-code{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:#0b1118;border:1px solid var(--hl2);border-radius:8px;padding:0 0 0 10px;color:#fff;font:inherit}
-.cx-code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;font-weight:700;color:#fff;background:none;padding:6px 0;overflow-wrap:anywhere;user-select:all}
+.cx-pill.ok{color:var(--ok);background:rgba(74,222,128,.12)}
+.cx-pill.old{color:var(--bad);background:rgba(248,113,113,.12)}.cx-pill.maybe{color:var(--warn);background:rgba(251,191,36,.12)}
+.cx-code{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:#0b1118;border:1px solid rgba(74,222,128,.35);border-radius:8px;padding:0 0 0 10px;color:var(--ok);font:inherit}
+.cx-code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;font-weight:700;color:var(--ok);background:none;padding:6px 0;overflow-wrap:anywhere;user-select:all}
 .cx-copy{border:0;border-left:1px solid var(--hl2);background:transparent;color:var(--mut);font:inherit;font-size:.74rem;font-weight:700;padding:0 10px;align-self:stretch;cursor:pointer;border-radius:0 8px 8px 0}
 .cx-copy:hover,.cx-copy:focus-visible{color:var(--ink);background:var(--acc)}
 .cx-copy.done{color:var(--ink);background:var(--ok)}
 .cx-copy[hidden]{display:none}
-.cx-code.is-old{border-style:dashed;padding-right:10px}.cx-code.is-old code{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(159,179,196,.6);user-select:text}
+.cx-code.is-old{border-style:dashed;border-color:rgba(248,113,113,.4);padding-right:10px;color:var(--bad)}.cx-code.is-old code{color:var(--bad);text-decoration:line-through;text-decoration-color:rgba(248,113,113,.7);user-select:text}
 .cg details{margin-top:10px}
 .cg summary{cursor:pointer;font-size:.84rem;font-weight:700;color:#cbd8e3;list-style:none;padding:4px 0}
 .cg summary::-webkit-details-marker{display:none}
@@ -229,7 +229,7 @@ def byline_html(updated_iso, updated_human, published=None, extra=""):
             f' · <strong>Last updated: <time datetime="{updated_iso}">{updated_human}</time></strong>')
 
 # --- parsing the codes pages ---------------------------------------------------------------------
-_ROW = re.compile(r'<tr>\s*<td><code>(.*?)</code></td>\s*<td>(.*?)</td>', re.S)
+_ROW = re.compile(r'<tr>\s*<td><code(?:\s[^>]*)?>(.*?)</code></td>\s*<td>(.*?)</td>', re.S)
 
 def _txt(s):
     return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
@@ -255,7 +255,7 @@ def parse_codes(body):
             parts.append(tb)
     seen = {c for c, _ in working}
     for p in parts:
-        for c in re.findall(r"<code>(.*?)</code>", p, re.S):
+        for c in re.findall(r"<code(?:\s[^>]*)?>(.*?)</code>", p, re.S):
             c = _txt(c)
             if c and c not in seen:
                 seen.add(c); expired.append(c)
@@ -297,8 +297,8 @@ def build_hub(env, g):
     def code_chip(code, old=False):
         c = esc(code)
         if old:
-            return f'<span class="cx-code is-old"><code>{c}</code></span>'
-        return (f'<span class="cx-code"><code>{c}</code><button type="button" class="cx-copy" data-copy="{c}" aria-label="Copy code {c}" hidden>Copy</button></span>')
+            return f'<span class="cx-code is-old"><code class="code-off">{c}</code></span>'
+        return (f'<span class="cx-code"><code class="code-on">{c}</code><button type="button" class="cx-copy" data-copy="{c}" aria-label="Copy code {c}" hidden>Copy</button></span>')
 
     def code_row(code, reward):
         return (f'<li class="cg-code">{code_chip(code)}<span class="rw">{esc(reward) if reward else "Reward listed on the game page"}</span>'
@@ -328,7 +328,7 @@ def build_hub(env, g):
         why = NO_CODE_REASON.get(r["count"], NO_CODE_REASON[0])
         search = (r["name"] + " no codes").lower()
         return (f'<li id="g-{r["slug"]}" data-card data-search="{esc(search)}">{ic(r, "r")}<div><a href="{r["slug"]}.html">{esc(r["name"])} codes</a>'
-                f'<small>{why} · checked <time datetime="{r["date"]}">{human(r["date"])}</time></small></div></li>')
+                f'<small><span class="status-off">{why}</span> · checked <time datetime="{r["date"]}">{human(r["date"])}</time></small></div></li>')
 
     trend_slugs = [s for s in HL.TRENDING_CARDS + HL.TRENDING_MORE if s in BY and BY[s]["cat"] == "Codes"]
     with_codes = [r for r in games if r["working"]]

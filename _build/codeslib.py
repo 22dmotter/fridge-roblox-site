@@ -7,8 +7,8 @@ def _tbl(cap, head, rows):
 def make(slug, game, short, kw, title, h1, desc, kw2, related, place_url, universe, rd_slug, extra_sources,
          players, rank_note, active, disputed, expired, redeem, req, expiry, about, tips, newcodes, links_html, faq_extra=(), checked="2026-12-03", chk_human="December 3, 2026", month="December 2026", pub="2026-11-11"):
     n=len(active)
-    act_rows=[(f"<code>{c}</code>", r, v) for c,r,v in active]
-    dis_rows=[(f"<code>{c}</code>", r, w) for c,r,w in disputed]
+    act_rows=[(f'<code class="code-on">{c}</code>', r, v) for c,r,v in active]
+    dis_rows=[(f'<code class="code-maybe">{c}</code>', r, w) for c,r,w in disputed]
     sources=[(f"{game} on Roblox (official game page)", place_url)]+list(extra_sources)+[
         (f"Roblox Den: {game} codes", f"https://robloxden.com/game-codes/{rd_slug}")]
     newest = active[0][0] if active else ""
@@ -34,7 +34,7 @@ def make(slug, game, short, kw, title, h1, desc, kw2, related, place_url, univer
 <p>Disputed codes cost nothing to try, but don't be surprised if they fail.</p>
 
 <h2 id="expired">Expired {short} Codes</h2>
-<p>These no longer work, according to Roblox Den's expired list and the other sources we checked: {', '.join(f'<code>{c}</code>' for c in expired)}. If a code says invalid or expired, it's gone for good.</p>
+<p>These no longer work, according to Roblox Den's expired list and the other sources we checked: {', '.join(f'<code class="code-off">{c}</code>' for c in expired)}. If a code says invalid or expired, it's gone for good.</p>
 
 <h2 id="fix">Code Not Working? Quick Fixes</h2>
 <ul>

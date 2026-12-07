@@ -23,7 +23,7 @@ def make(*, slug, game, short, dev, icon_slug, title, h1, desc, kw, kw2, related
          empty_row=None, active_note="", extra_after_active="", expired_note="", expired_intro=""):
     n = len(active)
     if n:
-        rows = [(f"<code>{c}</code>", r, s) for c, r, s in active]
+        rows = [(f'<code class="code-on">{c}</code>', r, s) for c, r, s in active]
         act_html = _table(f"Active codes confirmed by at least two sources, last checked {checked_human}", cols, rows)
     else:
         act_html = _table(f"Active codes, last checked {checked_human}", cols, [(f'<em>{empty_row}</em>', "", "")])
@@ -33,10 +33,10 @@ def make(*, slug, game, short, dev, icon_slug, title, h1, desc, kw, kw2, related
     dis = ""
     if disputed:
         dis = (f'<h2 id="disputed">{short} Codes With Conflicting Reports</h2>' + (f"<p>{disputed_note}</p>" if disputed_note else "") +
-               _table("Disputed codes, not counted as working", ["Code", "Listed reward", "Why it's disputed"], [(f"<code>{c}</code>", r, w) for c, r, w in disputed]) +
+               _table("Disputed codes, not counted as working", ["Code", "Listed reward", "Why it's disputed"], [(f'<code class="code-maybe">{c}</code>', r, w) for c, r, w in disputed]) +
                "<p>Disputed codes cost nothing to try. Paste each one, and if the game says invalid or expired, move on.</p>")
     unv = f'<h2 id="unverified">Single-Source Codes We Left Out</h2><p>{unverified}</p>' if unverified else ""
-    exp_codes = ", ".join(f"<code>{c}</code>" for c in expired)
+    exp_codes = ", ".join(f'<code class="code-off">{c}</code>' for c in expired)
     if expired:
         exp_block = f'{expired_intro or "<p>These no longer work, according to at least two of the sources we checked:"} {exp_codes}.{expired_note or " If a code says invalid or expired, it is gone for good."}</p>'
     else:

@@ -143,7 +143,7 @@ CSS = r"""
 .shorts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin:18px 0}.shorts-grid .short-slot{margin:0;max-width:none}
 .short-slot iframe{aspect-ratio:9/16;width:100%;height:auto;border:0;border-radius:18px}.short-slot figcaption{text-align:center;margin-top:6px}
 figure.shot{margin:20px 0;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}figure.shot img{width:100%;height:auto;display:block;background:#000}figure.shot figcaption{padding:10px 14px;font-size:.85rem;color:var(--mut);line-height:1.45}figure.shot figcaption a{font-weight:700}
-:root{--bg:#0a0f14;--bg2:#101821;--card:#131d28;--line:#1f2e3d;--txt:#e6eef5;--mut:#9fb3c4;--acc:#ffb020;--acc2:#ffc966;--accd:#e8890c;--acc3:#f5a623;--ink:#1a1000;--r:14px;--max:1160px}
+:root{--bg:#0a0f14;--bg2:#101821;--card:#131d28;--line:#1f2e3d;--txt:#e6eef5;--mut:#9fb3c4;--acc:#ffb020;--acc2:#ffc966;--accd:#e8890c;--acc3:#f5a623;--ink:#1a1000;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--r:14px;--max:1160px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
 a{color:var(--acc)}a:hover{color:var(--accd)}img{max-width:100%;height:auto;display:block}
@@ -204,7 +204,7 @@ article.post{min-width:0}article.post h1{font-size:clamp(1.7rem,5vw,2.5rem);marg
 .table-wrap::-webkit-scrollbar-thumb,nav.main::-webkit-scrollbar-thumb,.sfa-chips::-webkit-scrollbar-thumb{background:#5a6670;border-radius:6px}
 table{border-collapse:collapse;width:100%;font-size:.95rem}caption{text-align:left;padding:10px 12px;color:var(--mut);font-size:.85rem;caption-side:top}
 th,td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--bg2);color:var(--acc2)}
-code{background:#2a1d06;color:var(--acc2);padding:2px 7px;border-radius:6px;font-size:.92em;user-select:all}kbd{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.85em}
+code{background:#2a1d06;color:var(--acc2);padding:2px 7px;border-radius:6px;font-size:.92em;user-select:all}code.code-on,.code-on{color:var(--ok);background:rgba(74,222,128,.12)}code.code-off,.code-off{color:var(--bad);background:rgba(248,113,113,.12)}code.code-maybe,.code-maybe{color:var(--warn);background:rgba(251,191,36,.12)}.status-on{color:var(--ok);font-weight:700}.status-off{color:var(--bad);font-weight:700}.status-maybe{color:var(--warn);font-weight:700}kbd{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.85em}
 .small{font-size:.85rem;color:var(--mut)}
 .updated{display:inline-block;font-size:.85rem;color:var(--mut);margin-bottom:6px}.updated strong{color:var(--acc)}
 .yt{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line);margin:14px 0}
@@ -350,6 +350,7 @@ a.wiki-cat:hover,a.wiki-cat:focus-visible{border-color:var(--acc);color:var(--ac
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 """
 import templatelib as TL
+import codecolor as CC
 import homelib as HL
 import codeshublib as CBL
 import guideslib as GL
@@ -750,6 +751,7 @@ def site_ld():
 # Pages written with robots="noindex,follow" stay reachable for readers but are left out of the sitemap.
 NOINDEX = set()
 def page(path, title, desc, crumbs_items, body, active=None, og_type="website", image=None, image_alt=None, ld=None, robots=None):
+    body = CC.colorize(body)
     ld = site_ld() + (ld or []) + [bc_ld(crumbs_items, path)]
     if robots and "noindex" in robots:
         NOINDEX.add(path)
@@ -767,7 +769,7 @@ def codes_table():
     rows=[]
     for x in sorted([x for x in guides if x["cat"]=="Codes" and x["slug"] in CODE_COUNTS], key=lambda x:(CODE_COUNTS[x["slug"]] is None, -(CODE_COUNTS[x["slug"]] or 0), x["game"].lower())):
         c=CODE_COUNTS[x["slug"]]
-        cnt = "No code system" if c is None else (f"{c} working" if c else "0 confirmed right now")
+        cnt = ('<span class="status-off">No code system</span>' if c is None else (f'<span class="status-on">{c} working</span>' if c else '<span class="status-off">0 confirmed right now</span>'))
         rows.append(f'<tr><td>{esc(x["game"])}</td><td>{cnt}</td><td><a href="{x["slug"]}.html">{esc(x["game"])} codes</a></td></tr>')
     return '<div class="table-wrap"><table><caption>Every Fridge codes page, sorted by working codes (checked '+CODES_CHECKED_HUMAN+')</caption><thead><tr><th scope="col">Game</th><th scope="col">Working codes</th><th scope="col">Page</th></tr></thead><tbody>'+"".join(rows)+'</tbody></table></div>'
 report = []

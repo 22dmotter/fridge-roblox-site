@@ -57,7 +57,7 @@ _ICONS = {
 
 CSS = r"""
 /* ===== Homepage polish (scoped to body.home unless noted) ===== */
-:root{--hl:rgba(255,255,255,.07);--hl2:rgba(255,255,255,.12);--ok:#5fd68a;--sh:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.18)}
+:root{--hl:rgba(255,255,255,.07);--hl2:rgba(255,255,255,.12);--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--sh:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.18)}
 /* shared header and footer: quieter, less orange (applies site-wide) */
 header.top{background:rgba(10,15,20,.88);border-bottom:1px solid var(--hl)}
 header.top .bar{padding:10px 16px}
@@ -123,7 +123,7 @@ body.home{line-height:1.6}
 .hc-art.ic svg{width:34%;height:auto;fill:none;stroke:#9fb3c4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .hc-b{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1;padding:2px 4px 2px 0}
 .hc-k{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
-.hc-k .ok{color:var(--ok)}.hc-k .no{color:var(--mut)}
+.hc-k .ok{color:var(--ok)}.hc-k .no{color:var(--bad)}
 .hc h3{margin:0;font-size:.98rem;line-height:1.3;font-weight:700;letter-spacing:-.005em}
 .hc h3 a{color:var(--txt);text-decoration:none}
 .hc h3 a:after{content:"";position:absolute;inset:0;border-radius:14px}
