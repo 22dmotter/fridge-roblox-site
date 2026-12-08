@@ -14,6 +14,7 @@ def recheck_phrase():
     return f"rechecked {CODES_RECHECK_CADENCE}" if CODES_RECHECK_CADENCE else "rechecked regularly"
 
 HUB_SLUG = "roblox-codes-november-2026"      # slug kept so the live URL does not change
+PROMO_SLUG = "roblox-promo-codes"             # Roblox's own promo codes: shown as the promo box, not as a "game"
 FEATURED_MAX_SHOWN = 6                        # codes shown per game before "Show all"
 EXPIRED_MAX_SHOWN = 10
 
@@ -42,6 +43,9 @@ body.cxp .hh h1{font-size:clamp(1.8rem,5.4vw,2.7rem)}
 .cx-chips::-webkit-scrollbar{display:none}
 .cx-chips li{flex:none;scroll-snap-align:start}
 .cx-chips li.cx-sep{width:1px;background:var(--hl2);margin:4px 2px}
+.cx-chips li.cx-grp{align-self:center;padding:0 2px 0 10px;margin-left:2px;border-left:1px solid var(--hl2);font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.cx-chips li.cx-grp:first-child{border-left:0;padding-left:2px;margin-left:0}
+.cx-chip.is-promo{border-color:rgba(74,222,128,.4)}.cx-chip.is-promo small{color:var(--ok)}
 .cx-chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px 0 6px;background:var(--bg2);border:1px solid var(--hl);border-radius:999px;color:#cbd8e3;font-size:.84rem;font-weight:600;text-decoration:none;white-space:nowrap}
 .cx-chip:hover,.cx-chip:focus-visible{color:#fff;border-color:var(--hl2);background:#16212c}
 .cx-chip[aria-current=true]{color:#fff;border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
@@ -82,8 +86,25 @@ body.cxp main .sx{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px
 .cx-copy[hidden]{display:none}
 .cx-code.is-old{border-style:dashed;border-color:rgba(248,113,113,.4);padding-right:10px;color:var(--bad)}.cx-code.is-old code{color:var(--bad);text-decoration:line-through;text-decoration-color:rgba(248,113,113,.7);user-select:text}
 .cx-code.is-maybe{border-color:rgba(251,191,36,.45)}.cx-code.is-maybe code{color:var(--warn)}
+/* "On this page" section navigation under the hero */
+.cx-toc{padding:18px 0 0}
+.cx-toc-box{border:1px solid var(--hl);border-radius:14px;background:var(--card);padding:14px 16px 12px;display:grid;gap:12px}
+.cx-toc-k{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cx-toc-row{display:grid;gap:8px}
+.cx-toc-row>span{font-size:.8rem;font-weight:700;color:#e6eef5}
+.cx-toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cx-toc a{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 13px;background:var(--bg2);border:1px solid var(--hl);border-radius:999px;color:#cbd8e3;font-size:.84rem;font-weight:600;text-decoration:none}
+.cx-toc a:hover,.cx-toc a:focus-visible{color:#fff;border-color:var(--hl2);background:#16212c}
+.cx-toc a small{color:var(--mut);font-weight:700;font-size:.74rem}
+.cx-toc a.is-promo{border-color:rgba(74,222,128,.4)}.cx-toc a.is-promo small{color:var(--ok)}
+@media(min-width:820px){.cx-toc-row{grid-template-columns:130px 1fr;align-items:center}}
 /* featured platform promo box at the top of the codes hub */
-.cx-feat{padding:22px 0 4px}
+.cx-feat{padding:18px 0 4px;scroll-margin-top:calc(var(--hh,60px) + 12px)}
+/* alphabetical stand-in for a game that is already shown in Trending now */
+.cg.cg-ref{padding:12px 14px;border-style:dashed;box-shadow:none;background:transparent}
+.cg-ref .cg-h{margin:0}
+.cg-ref .cg-m a{color:var(--acc);text-decoration:none;font-weight:700}.cg-ref .cg-m a:hover{text-decoration:underline}
+.cx-sub{color:var(--mut);font-weight:600}
 .cx-feat-box{display:grid;gap:16px;border:1px solid rgba(255,176,32,.5);border-radius:18px;padding:20px;background:linear-gradient(135deg,rgba(255,176,32,.13),rgba(255,255,255,.02) 60%);box-shadow:var(--sh)}
 .cx-feat-k{margin:0 0 6px;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
 .cx-feat h2{margin:0 0 8px;font-size:1.35rem;line-height:1.2;font-weight:800;letter-spacing:-.015em}
@@ -181,11 +202,13 @@ if(input||fchips.length){
  var items=input?$$(input.getAttribute('data-items')):$$('[data-card],[data-card-chip]'),secs=$$('[data-cx-sec]'),wraps=$$('[data-cx-wrap]'),empty=$('#cx-empty'),count=$('#cx-count');
  var total=items.filter(function(e){return e.hasAttribute('data-card')}).length||items.length;
  function kindOk(e){if(filt==='all')return true;var k=' '+(e.getAttribute('data-kind')||'')+' ';return k.indexOf(' '+filt+' ')>-1}
- function run(){var q=input?input.value.trim().toLowerCase():'',terms=q?q.split(/\s+/):[],shown=0,filtering=!!q||filt!=='all';
-  items.forEach(function(e){var s=e.getAttribute('data-search')||'',ok=terms.every(function(t){return s.indexOf(t)>-1})&&kindOk(e);e.hidden=!ok;if(ok&&(e.hasAttribute('data-card')||!d.querySelector('[data-card]')))shown++});
-  secs.forEach(function(s){var any=$$('[data-card]',s).some(function(e){return !e.hidden});s.hidden=!any&&filtering});
+ function run(){var q=input?input.value.trim().toLowerCase():'',terms=q?q.split(/\s+/):[],shown=0,hits=0,filtering=!!q||filt!=='all';
+  items.forEach(function(e){var s=e.getAttribute('data-search')||'',ok=terms.every(function(t){return s.indexOf(t)>-1})&&kindOk(e);e.hidden=!ok;if(ok&&(e.hasAttribute('data-card')||!d.querySelector('[data-card]')))shown++;if(ok&&(e.hasAttribute('data-card')||e.hasAttribute('data-promo')||!d.querySelector('[data-card]')))hits++});
+  secs.forEach(function(s){var any=$$('[data-card],[data-ref]',s).some(function(e){return !e.hidden});s.hidden=!any&&filtering});
+  /* hide a chip-group label when every chip under it is filtered out */
+  var lis=$$('.cx-chips>li');lis.forEach(function(l,i){if(!l.hasAttribute('data-grp'))return;var any=false;for(var j=i+1;j<lis.length&&!lis[j].hasAttribute('data-grp');j++){if(!lis[j].hidden){any=true;break}}l.hidden=!any&&filtering});
   wraps.forEach(function(w){w.hidden=!$$('[data-cx-sec]',w).some(function(s){return !s.hidden})&&filtering});
-  if(empty)empty.classList.toggle('show',filtering&&shown===0);
+  if(empty)empty.classList.toggle('show',filtering&&hits===0);
   if(count)count.textContent=filtering?(shown+' of '+total+' games'):'';
  }
  fchips.forEach(function(c){c.addEventListener('click',function(ev){ev.preventDefault();var f=c.getAttribute('data-filter');setFilt(filt===f&&f!=='all'?'all':f);run()})});
@@ -225,9 +248,9 @@ def hero_html(kicker, h1, lede, stats, note, byline):
 <p class="hh-meta">{byline}</p>
 </div></div></section>"""
 
-def bar_html(chips, placeholder="Search a game or a code", label="Jump to a game"):
+def bar_html(chips, placeholder="Search a game or a code", label="Jump to a game", items="[data-card],[data-card-chip]"):
     return f"""<div class="cx-bar" role="navigation" aria-label="{label}"><div class="wrap">
-<form class="cx-find" role="search" onsubmit="return false"><label for="cx-q">Search games or codes</label><input id="cx-q" type="search" placeholder="{placeholder}" autocomplete="off" data-cx-filter data-items="[data-card],[data-card-chip]"><span class="cx-count" id="cx-count" aria-live="polite"></span></form>
+<form class="cx-find" role="search" onsubmit="return false"><label for="cx-q">Search games or codes</label><input id="cx-q" type="search" placeholder="{placeholder}" autocomplete="off" data-cx-filter data-items="{items}"><span class="cx-count" id="cx-count" aria-live="polite"></span></form>
 <ul class="cx-chips">{chips}</ul></div></div>"""
 
 def current_note(phrase, href):
@@ -273,6 +296,14 @@ def parse_codes(body):
                 seen.add(c); expired.append(c)
     return working, expired, rows
 
+_PROMO_ROW = re.compile(r'<tr>\s*<td>(?:<span[^>]*>)?<code(?:\s[^>]*)?>(.*?)</code>.*?</td>\s*<td>(.*?)</td>', re.S)
+
+def _promo_working(body):
+    """Working codes from the first table under id="active" of the promo page (its code cells are wrapped in a span)."""
+    m = re.search(r'<h2 id="active">.*?</h2>(.*?)(?=<h2 )', body, re.S)
+    t = re.search(r"<table>(.*?)</table>", m.group(1), re.S) if m else None
+    return [(_txt(c), _txt(r)) for c, r in _PROMO_ROW.findall(t.group(1))] if t else []
+
 NO_CODE_REASON = {None: "No code system in the game", 0: "No working codes confirmed right now"}
 
 def build_hub(env, g):
@@ -282,9 +313,18 @@ def build_hub(env, g):
     checked = env["codes_checked"]
     icons = {i["name"]: i for i in all_games}
 
+    # The Roblox promo codes page is platform codes (roblox.com/redeem), not a game, so it is not listed
+    # as a game with or without codes. Its one working code is read from the page and shown in the promo box.
+    promo_pg = BY[PROMO_SLUG]
+    promo_work = _promo_working(promo_pg["body"])
+    if len(promo_work) != 1:
+        raise SystemExit(f"codes hub: the promo box is written for exactly one working promo code, {PROMO_SLUG} lists {len(promo_work)}; update build_hub")
+    promo_code, promo_reward = promo_work[0]
+    promo_date = g_mod(promo_pg)
+
     games = []
     for x in guides:
-        if x["cat"] != "Codes" or x["slug"] == HUB_SLUG:
+        if x["cat"] != "Codes" or x["slug"] in (HUB_SLUG, PROMO_SLUG):
             continue
         working, expired, rows = parse_codes(x["body"])
         c = counts.get(x["slug"], x.get("code_count"))
@@ -349,13 +389,23 @@ def build_hub(env, g):
     nocodes = [r for r in games if not r["working"]]
     total_codes = sum(len(r["working"]) for r in with_codes)
 
-    def chip(r, group=None):
+    def chip(r, anchor=True):
         n = len(r["working"])
-        return (f'<li data-card-chip data-search="{esc(r["name"].lower())}"><a class="cx-chip" href="#g-{r["slug"]}" data-for="g-{r["slug"]}">'
+        # a game that is also in Trending now keeps its scroll-spy link on the trending chip only
+        attrs = f' data-for="g-{r["slug"]}"' if anchor else ""
+        return (f'<li data-card-chip data-search="{esc(r["name"].lower())}"><a class="cx-chip" href="#g-{r["slug"]}"{attrs}>'
                 f'{ic(r, "s")}{esc(r["name"])}{f" <small>{n}</small>" if n else ""}</a></li>')
 
-    chip_items = "".join(chip(r) for r in trending) + ('<li class="cx-sep" aria-hidden="true"></li>' if trending else "") + \
-        "".join(chip(r) for r in az) + ('<li class="cx-sep" aria-hidden="true"></li>' if nocodes else "") + "".join(chip(r) for r in nocodes)
+    def grp(label):
+        return f'<li class="cx-grp" data-grp aria-hidden="true">{label}</li>'
+
+    promo_chip = ('<li data-card-chip data-search="roblox promo codes promo code redeem '
+                  + esc(promo_code.lower()) + '"><a class="cx-chip is-promo is-text" href="#promo">Roblox promo codes <small>1</small></a></li>')
+    az_all = with_codes   # every game with working codes, alphabetical; trending ones are included
+    chip_items = (grp("Promo") + promo_chip
+                  + (grp("Trending") + "".join(chip(r) for r in trending) if trending else "")
+                  + grp("A–Z") + "".join(chip(r, anchor=r not in trending) for r in az_all)
+                  + (grp("No codes") + "".join(chip(r) for r in nocodes) if nocodes else ""))
 
     def sec(sid, title, intro, body, extra="", filt=False):
         return (f'<section class="sx" id="{sid}" aria-labelledby="{sid}-h"{" data-cx-sec" if filt else ""}><div class="sx-h"><h2 id="{sid}-h">{title}</h2>'
@@ -366,21 +416,29 @@ def build_hub(env, g):
     checked_iso = env.get("codes_checked_iso") or "2026-12-03"
     hero = hero_html(
         "Codes hub · December 2026", esc(g["h1"]),
-        f"Copy working codes for {len(with_codes)} Roblox games in one place. Codes are updated frequently, and every one is confirmed by at least two sources before it appears here.",
-        [(total_codes, "working codes"), (len(with_codes), "games with codes"), (len(games), "games tracked"),
-         (f'<time datetime="{checked_iso}">{checked}</time>', "latest check")],
+        f"Copy working codes for {len(with_codes)} Roblox games in one place. Codes are updated frequently, and every one is confirmed by at least two sources before it appears here. Roblox's own promo codes are listed separately below.",
+        [(total_codes, "working game codes"), (len(with_codes), "games with codes"), (len(games), "games tracked"),
+         (f'<time datetime="{checked_iso}">{checked}</time>', "game codes last checked")],
         current_note(phrase, "#how"),
         byline_html(g_mod(g), human(g_mod(g)), published=(g["date"], human(g["date"]))))
-    bar = bar_html(chip_items)
+    bar = bar_html(chip_items, items="[data-card],[data-card-chip],[data-ref],[data-promo]")
+
+    def ref_card(r):
+        n = len(r["working"])
+        return (f'<article class="cg cg-ref" data-ref data-search="{esc(r["name"].lower())}"><header class="cg-h">{ic(r, "m")}<div>'
+                f'<h3><a href="#g-{r["slug"]}">{esc(r["name"])} codes</a></h3>'
+                f'<p class="cg-m"><span class="ok">{n} working code{"s" if n != 1 else ""}</span> · listed in <a href="#trending">Trending now</a> ↑</p></div></header></article>')
 
     sections = ""
     if trending:
         sections += sec("trending", "Trending now",
-            f"Games on Roblox's trending charts when we checked on {HL.TRENDING_CHECKED_HUMAN}, with codes that are working today.",
+            f"Games on Roblox's trending charts when we checked on {HL.TRENDING_CHECKED_HUMAN}, with codes that are working today. They also appear in the A to Z list below.",
             f'<div class="cg-grid">{"".join(card(r) for r in trending)}</div>', filt=True)
     sections += sec("games", "All games, A to Z",
-        f"{len(az)} more games with working codes, in alphabetical order. Each card links to the game's own codes page.",
-        f'<div class="cg-grid">{"".join(card(r) for r in az)}</div>', filt=True)
+        f"All {len(az_all)} games with working codes, in alphabetical order. "
+        + (f"The {len(trending)} trending games ({', '.join(esc(r['name']) for r in trending)}) have their codes in Trending now above, so here they link up to their cards. " if trending else "")
+        + "Each card links to the game's own codes page.",
+        f'<div class="cg-grid">{"".join(ref_card(r) if r in trending else card(r) for r in az_all)}</div>', filt=True)
     sections += sec("nocodes", "No working codes right now",
         "These games either have no code system or have no code that two sources confirm today. They stay listed so you can check back.",
         f'<ul class="cx-none">{"".join(none_row(r) for r in nocodes)}</ul>', filt=True)
@@ -388,13 +446,26 @@ def build_hub(env, g):
     empty = '<p class="cx-empty" id="cx-empty">No game or code matches that search. Try a shorter name, or <a href="tag-codes.html">browse every codes page</a>.</p>'
 
     # Featured platform promo box: sits right after the hero (H1 + intro), before the game chips.
-    promo = f"""<section class="cx-feat" id="promo" aria-labelledby="promo-h"><div class="wrap"><div class="cx-feat-box">
+    promo = f"""<section class="cx-feat" id="promo" aria-labelledby="promo-h" data-promo data-search="roblox promo codes promo code redeem {esc(promo_code.lower())} {esc(promo_reward.lower())}"><div class="wrap"><div class="cx-feat-box">
 <div><p class="cx-feat-k">Featured · Roblox promo codes</p>
 <h2 id="promo-h">Roblox promo codes for Roblox itself</h2>
-<p>Platform promo codes come from Roblox and are redeemed at <strong>roblox.com/redeem</strong>, not inside a game. As of December 8, 2026, SPIDERCOLA is the only one that the trackers we checked agree still works.</p>
-<a class="cx-feat-more" href="roblox-promo-codes.html">All Roblox promo codes: working, expired and disputed <span aria-hidden="true">→</span></a></div>
-<div class="cx-feat-code"><span class="cx-code"><code class="code-on">SPIDERCOLA</code><button type="button" class="cx-copy" data-copy="SPIDERCOLA" aria-label="Copy code SPIDERCOLA" hidden>Copy</button></span><span class="cx-pill ok">Working</span><span class="rw">Spider Cola shoulder pet</span></div>
+<p>Platform promo codes come from Roblox and are redeemed at <strong>roblox.com/redeem</strong>, not inside a game. As of {human(promo_date)}, {esc(promo_code)} is the only one that the trackers we checked agree still works.</p>
+<a class="cx-feat-more" href="{PROMO_SLUG}.html">All Roblox promo codes: working, expired and disputed <span aria-hidden="true">→</span></a></div>
+<div class="cx-feat-code"><span class="cx-code"><code class="code-on">{esc(promo_code)}</code><button type="button" class="cx-copy" data-copy="{esc(promo_code)}" aria-label="Copy code {esc(promo_code)}" hidden>Copy</button></span><span class="cx-pill ok">Working</span><span class="rw">{esc(promo_reward)}</span></div>
 </div></div></section>"""
+
+    def toc_link(href, label, extra="", cls=""):
+        return f'<li><a href="{href}"{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>{label}{f" <small>{extra}</small>" if extra else ""}</a></li>'
+    toc = ('<nav class="cx-toc" aria-label="On this page"><div class="wrap"><div class="cx-toc-box"><p class="cx-toc-k">On this page</p>'
+           '<div class="cx-toc-row"><span>Find codes</span><ul>'
+           + toc_link("#promo", "Roblox promo code", "1 working", "is-promo")
+           + (toc_link("#trending", "Trending now", f"{len(trending)} games") if trending else "")
+           + toc_link("#games", "All games, A to Z", f"{len(az_all)} games")
+           + (toc_link("#nocodes", "No working codes", f"{len(nocodes)} games") if nocodes else "")
+           + '</ul></div><div class="cx-toc-row"><span>How it works</span><ul>'
+           + toc_link("#how", "How we check") + toc_link("#redeem", "How to redeem") + toc_link("#new", "Where codes come from")
+           + toc_link("#expired", "Why codes expire") + toc_link("#safety", "Safety") + toc_link("#faq", "FAQ") + toc_link("#sources", "Sources")
+           + '</ul></div></div></div></nav>')
 
     steps = [
         ("Collect", "We read each game's official channels, such as its Roblox page, Discord and X account, plus several public code trackers. The sources we used are listed on every game's own page."),
@@ -405,7 +476,7 @@ def build_hub(env, g):
         ("Take corrections", 'Spotted a dead code or a new one? <a href="contact.html">Send us a correction</a> and we will check it against our two-source rule before changing a page.'),
     ]
     how = sec("how", "How we check and update codes",
-        f"Every code on this page comes from the same process. The most recent full check was on {checked}.",
+        f"Every code on this page comes from the same process. The most recent full check of the game codes was on {checked}. The Roblox promo codes page was last checked on {human(promo_date)}.",
         '<ol class="cx-how">' + "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in steps) + "</ol>")
 
     redeem = sec("redeem", "How to redeem Roblox game codes", None, """<div class="cx-prose"><ol class="steps">
@@ -429,14 +500,14 @@ def build_hub(env, g):
 
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in g["faq"])
     faq = f'<section class="sx faq" id="faq" aria-labelledby="faq-h"><div class="sx-h"><h2 id="faq-h">Roblox codes FAQ</h2><a class="sx-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></div>{faq_html}</section>'
-    srcs = '<section class="sx" aria-labelledby="src-h"><div class="sx-h"><h2 id="src-h">Sources</h2></div><ul>' + "".join(
+    srcs = '<section class="sx" id="sources" aria-labelledby="src-h"><div class="sx-h"><h2 id="src-h">Sources</h2><a class="sx-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></div><ul>' + "".join(
         f'<li><a href="{u}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in g["sources"]) + "</ul></section>"
     more = ('<p class="sx-also" style="margin-top:28px">Want pages instead of codes? <a href="tag-codes.html">Roblox Codes by Game</a> lists every codes page and walkthrough. '
             'Looking for more? Browse <a href="guides.html">all guides</a> or <a href="games.html">every game</a>.</p>')
 
     main = f'<main class="wrap" id="cx-main">{empty}{sections}{how}{redeem}{new}{expired}{safety}{faq}{srcs}{more}</main>'
     top = '<a class="cx-top" href="#top" aria-label="Back to top">↑</a>'
-    return hero + promo + bar + main + top + f'<script src="assets/codes-hub.js?v={env["asset_ver"]()}" defer></script>', games, trending, az, nocodes
+    return hero + toc + promo + bar + main + top + f'<script src="assets/codes-hub.js?v={env["asset_ver"]()}" defer></script>', games, trending, az, nocodes
 
 
 INDEX_H1 = "Roblox Codes by Game: Every Codes Page"

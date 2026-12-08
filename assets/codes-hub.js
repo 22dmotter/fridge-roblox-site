@@ -14,11 +14,13 @@ if(input||fchips.length){
  var items=input?$$(input.getAttribute('data-items')):$$('[data-card],[data-card-chip]'),secs=$$('[data-cx-sec]'),wraps=$$('[data-cx-wrap]'),empty=$('#cx-empty'),count=$('#cx-count');
  var total=items.filter(function(e){return e.hasAttribute('data-card')}).length||items.length;
  function kindOk(e){if(filt==='all')return true;var k=' '+(e.getAttribute('data-kind')||'')+' ';return k.indexOf(' '+filt+' ')>-1}
- function run(){var q=input?input.value.trim().toLowerCase():'',terms=q?q.split(/\s+/):[],shown=0,filtering=!!q||filt!=='all';
-  items.forEach(function(e){var s=e.getAttribute('data-search')||'',ok=terms.every(function(t){return s.indexOf(t)>-1})&&kindOk(e);e.hidden=!ok;if(ok&&(e.hasAttribute('data-card')||!d.querySelector('[data-card]')))shown++});
-  secs.forEach(function(s){var any=$$('[data-card]',s).some(function(e){return !e.hidden});s.hidden=!any&&filtering});
+ function run(){var q=input?input.value.trim().toLowerCase():'',terms=q?q.split(/\s+/):[],shown=0,hits=0,filtering=!!q||filt!=='all';
+  items.forEach(function(e){var s=e.getAttribute('data-search')||'',ok=terms.every(function(t){return s.indexOf(t)>-1})&&kindOk(e);e.hidden=!ok;if(ok&&(e.hasAttribute('data-card')||!d.querySelector('[data-card]')))shown++;if(ok&&(e.hasAttribute('data-card')||e.hasAttribute('data-promo')||!d.querySelector('[data-card]')))hits++});
+  secs.forEach(function(s){var any=$$('[data-card],[data-ref]',s).some(function(e){return !e.hidden});s.hidden=!any&&filtering});
+  /* hide a chip-group label when every chip under it is filtered out */
+  var lis=$$('.cx-chips>li');lis.forEach(function(l,i){if(!l.hasAttribute('data-grp'))return;var any=false;for(var j=i+1;j<lis.length&&!lis[j].hasAttribute('data-grp');j++){if(!lis[j].hidden){any=true;break}}l.hidden=!any&&filtering});
   wraps.forEach(function(w){w.hidden=!$$('[data-cx-sec]',w).some(function(s){return !s.hidden})&&filtering});
-  if(empty)empty.classList.toggle('show',filtering&&shown===0);
+  if(empty)empty.classList.toggle('show',filtering&&hits===0);
   if(count)count.textContent=filtering?(shown+' of '+total+' games'):'';
  }
  fchips.forEach(function(c){c.addEventListener('click',function(ev){ev.preventDefault();var f=c.getAttribute('data-filter');setFilt(filt===f&&f!=='all'?'all':f);run()})});
