@@ -1460,6 +1460,7 @@ Fridge has been an independent YouTube creator since August 2025. The Fridge cha
 ## Key pages
 
 - [All Roblox codes]({BASE}{CBL.HUB_SLUG}.html): Working and expired codes, listed only when two sources agree.
+- [Roblox promo codes]({BASE}roblox-promo-codes.html): Platform promo codes from Roblox itself, redeemed at roblox.com/redeem, with working, disputed and expired lists.
 - [Games]({BASE}games.html): Every game the site covers, including game wikis.
 - [Guides]({BASE}guides.html): Searchable walkthroughs, event pages, tips and Roblox help.
 - [Macros]({BASE}tag-macro.html): What macros are, with a Roblox Terms of Use and malware warning.

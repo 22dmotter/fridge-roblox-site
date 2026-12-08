@@ -322,6 +322,15 @@ body.home .about-wide .btn.ghost{color:#e6eef5;border-color:var(--hl2)}body.home
 @media(min-width:640px){body.home .about-wide{padding:30px 32px}}
 @media(min-width:900px){.ab-grid{grid-template-columns:1.6fr 1fr;gap:48px}}
 @media(prefers-reduced-motion:reduce){.pn a,.ev-m img,.hc,.wk,.tile{transition:none}.ev:hover .ev-m img{transform:none}}
+.hh-links a.is-feat{border-color:rgba(255,176,32,.6);background:rgba(255,176,32,.12);color:#ffd27a}
+body.home .promo-feat{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0 0 18px;padding:14px 16px;border:1px solid rgba(255,176,32,.45);border-radius:14px;background:linear-gradient(135deg,rgba(255,176,32,.12),rgba(255,255,255,.02));text-decoration:none;color:var(--txt);transition:border-color .18s,transform .18s}
+body.home .promo-feat:hover,body.home .promo-feat:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+body.home .promo-feat .pf-k{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+body.home .promo-feat b{font-size:1rem}
+body.home .promo-feat .pf-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:220px}
+body.home .promo-feat small{color:var(--mut);font-size:.84rem}
+body.home .promo-feat .pf-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--ok);background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);border-radius:8px;padding:6px 10px}
+body.home .promo-feat .pf-go{color:var(--acc);font-weight:700}
 """.replace("HERO_SHOT", HERO_SHOT)
 
 def make_cards(env):
@@ -442,7 +451,7 @@ def build_home(env):
 <h1>Roblox <b>Guides, Codes &amp; Game Wikis</b></h1>
 <p class="hh-lede">Copy working Roblox codes, look up stats and follow step-by-step guides without scrubbing through a video. Every code, stat and date is checked against at least two sources.</p>
 <form class="hh-search" action="guides.html" method="get" role="search"><label class="skip" for="home-q">Search all guides</label><input id="home-q" name="q" type="search" placeholder="Search guides, e.g. Fisch rods or Blox Fruits codes" autocomplete="off"><button type="submit">Search</button></form>
-<p class="hh-links"><span>Jump to</span><a href="{CODES_HUB}.html">All codes</a><a href="#wikis">Game wikis</a><a href="fisch-rods.html">Fisch rods</a><a href="steal-an-egg-codes.html">Steal an Egg codes</a><a href="{EVENT_SLUG}.html">Christmas event</a></p>
+<p class="hh-links"><span>Jump to</span><a href="{CODES_HUB}.html">All codes</a><a class="is-feat" href="roblox-promo-codes.html">Roblox promo codes</a><a href="#wikis">Game wikis</a><a href="fisch-rods.html">Fisch rods</a><a href="steal-an-egg-codes.html">Steal an Egg codes</a><a href="{EVENT_SLUG}.html">Christmas event</a></p>
 <ul class="cx-stats"><li><b>{total_working}</b>working codes</li><li><b>{len(wikis)}</b>game wikis</li><li><b>{n_pages}</b>guides and codes pages</li><li><b>{n_games}</b>games covered</li></ul>
 <div class="hh-cred"><img src="assets/fridge-avatar.webp" alt="Fridge YouTube channel icon" width="48" height="48" decoding="async"><p>By <strong><a href="about.html" rel="author">Fridge</a></strong>, an independent Roblox creator with <strong>30,000+ subscribers</strong> on <a href="{YT}" rel="noopener" target="_blank">YouTube</a>.</p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe</a></div>
 <p class="hh-meta"><strong>Last updated: <time datetime="{HOME_MOD}">{HOME_MOD_HUMAN}</time></strong> · codes rechecked {codes_checked}</p>
@@ -489,9 +498,12 @@ def build_home(env):
     cand = [g for g in code_pages if (n_working(g) or 0) > 0 and g["slug"] not in pop_set]
     cand.sort(key=lambda g: (card_mod(g), n_working(g), g["slug"]), reverse=True)
     latest_slugs = [g["slug"] for g in cand[:6]]
+    promo_feat = ('<a class="promo-feat" href="roblox-promo-codes.html"><span class="pf-t"><span class="pf-k">Featured · Roblox promo codes</span>'
+                  '<b>Roblox promo codes for Roblox itself</b><small>SPIDERCOLA is the only working platform promo code as of December 8, 2026. Redeem it at roblox.com/redeem.</small></span>'
+                  '<span class="pf-code">SPIDERCOLA</span><span class="pf-go" aria-hidden="true">→</span></a>')
     latest_codes = sec("codes-h", "Latest codes",
         f"Codes pages with working codes, newest first, each with the date it was last checked. A code is listed as working only when two sources agree.",
-        '<div class="hgrid">' + "".join(hc(x, label="Last checked") for x in latest_slugs) + '</div>', (CODES_HUB + ".html", "View the codes hub"))
+        promo_feat + '<div class="hgrid">' + "".join(hc(x, label="Last checked") for x in latest_slugs) + '</div>', (CODES_HUB + ".html", "View the codes hub"))
 
     # --- Popular right now: ranked by the site's own 7-day page views (order fixed in POPULAR_NOW) ---
     def pn_item(slug, title, label, game, blurb):

@@ -21,7 +21,7 @@ body="""
 <p class="small">Counts come from each linked page's working-codes table. Disputed codes (only one source, or sources disagree) aren't counted.</p>
 
 <h2 id="promo">Roblox Promo Codes for Roblox Itself</h2>
-<p>Platform promo codes are different from game codes. As of December 3, 2026 only one works: <code>SPIDERCOLA</code>, for the Spider Cola shoulder accessory. CodesHub and AppsAPK (both December 2026) list it as the only working site-wide code. Redeem it at <strong>roblox.com/redeem</strong> in a browser. See <a href="how-to-get-free-items-in-roblox.html">how to get free items in Roblox</a> for more freebies.</p>
+<p>Platform promo codes are different from game codes. As of December 3, 2026 only one works: <code>SPIDERCOLA</code>, for the Spider Cola shoulder pet. CodesHub and AppsAPK (both December 2026) list it as the only working site-wide code. Redeem it at <strong>roblox.com/redeem</strong> in a browser. See <a href="how-to-get-free-items-in-roblox.html">how to get free items in Roblox</a> for more freebies.</p>
 
 <h2 id="redeem">How to Redeem Roblox Game Codes</h2>
 <ol class="steps">
@@ -51,7 +51,7 @@ faq=[
 ("How often are Roblox codes updated?","Codes on this page are updated frequently and rechecked regularly. Each game card shows the date we last checked it. We don't promise a fixed schedule, because developers add and retire codes on their own timing."),
 ("How do you know a Roblox code works?","A code is listed as working only when at least two independent sources agree it works, or the developer posted it. Codes that only one source lists are kept off the working list."),
 ("What happens to expired Roblox codes?","When sources mark a code expired or the game rejects it, we move it out of the working list and into that game's expired list on its own codes page."),
-("Is there a Roblox promo code right now?","Yes, SPIDERCOLA for the Spider Cola shoulder accessory, redeemed at roblox.com/redeem."),
+("Is there a Roblox promo code right now?","Yes, SPIDERCOLA for the Spider Cola shoulder pet, redeemed at roblox.com/redeem."),
 ("Why don't my Roblox codes work?","The code may be expired, mistyped, already used, for a different game, or locked behind a level requirement."),
 ("Do any Roblox codes give free Robux?","No. Roblox says free Robux codes don't exist, and any site offering them is a scam."),
 ],

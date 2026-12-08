@@ -81,6 +81,18 @@ body.cxp main .sx{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px
 .cx-copy.done{color:var(--ink);background:var(--ok)}
 .cx-copy[hidden]{display:none}
 .cx-code.is-old{border-style:dashed;border-color:rgba(248,113,113,.4);padding-right:10px;color:var(--bad)}.cx-code.is-old code{color:var(--bad);text-decoration:line-through;text-decoration-color:rgba(248,113,113,.7);user-select:text}
+.cx-code.is-maybe{border-color:rgba(251,191,36,.45)}.cx-code.is-maybe code{color:var(--warn)}
+/* featured platform promo box at the top of the codes hub */
+.cx-feat{padding:22px 0 4px}
+.cx-feat-box{display:grid;gap:16px;border:1px solid rgba(255,176,32,.5);border-radius:18px;padding:20px;background:linear-gradient(135deg,rgba(255,176,32,.13),rgba(255,255,255,.02) 60%);box-shadow:var(--sh)}
+.cx-feat-k{margin:0 0 6px;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.cx-feat h2{margin:0 0 8px;font-size:1.35rem;line-height:1.2;font-weight:800;letter-spacing:-.015em}
+.cx-feat p{margin:0;color:#cbd8e3;font-size:.94rem}
+.cx-feat-code{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px;border-radius:14px;background:rgba(10,15,20,.55);border:1px solid var(--hl2)}
+.cx-feat-code .rw{flex:1;min-width:180px;color:#e6eef5;font-size:.92rem}
+.cx-feat-more{display:inline-block;margin-top:12px;font-weight:700;color:var(--acc);text-decoration:none}
+.cx-feat-more:hover{text-decoration:underline}
+@media(min-width:820px){.cx-feat-box{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding:24px 26px}.cx-feat h2{font-size:1.5rem}}
 .cg details{margin-top:10px}
 .cg summary{cursor:pointer;font-size:.84rem;font-weight:700;color:#cbd8e3;list-style:none;padding:4px 0}
 .cg summary::-webkit-details-marker{display:none}
@@ -375,10 +387,14 @@ def build_hub(env, g):
 
     empty = '<p class="cx-empty" id="cx-empty">No game or code matches that search. Try a shorter name, or <a href="tag-codes.html">browse every codes page</a>.</p>'
 
-    spider = ('<div class="cx-promo"><span class="cx-code"><code>SPIDERCOLA</code><button type="button" class="cx-copy" data-copy="SPIDERCOLA" aria-label="Copy code SPIDERCOLA" hidden>Copy</button></span>'
-              '<span class="cx-pill ok">Working</span><p>Spider Cola shoulder accessory. Redeem it at <strong>roblox.com/redeem</strong> in a browser, not inside a game.</p></div>')
-    promo = sec("promo", "Roblox promo codes for Roblox itself",
-        None, spider + '<div class="cx-prose"><p>Platform promo codes are different from game codes. As of December 3, 2026 only one works: <code>SPIDERCOLA</code>. CodesHub and AppsAPK (both December 2026) list it as the only working site-wide code. See <a href="how-to-get-free-items-in-roblox.html">how to get free items in Roblox</a> for more freebies.</p></div>')
+    # Featured platform promo box: sits right after the hero (H1 + intro), before the game chips.
+    promo = f"""<section class="cx-feat" id="promo" aria-labelledby="promo-h"><div class="wrap"><div class="cx-feat-box">
+<div><p class="cx-feat-k">Featured · Roblox promo codes</p>
+<h2 id="promo-h">Roblox promo codes for Roblox itself</h2>
+<p>Platform promo codes come from Roblox and are redeemed at <strong>roblox.com/redeem</strong>, not inside a game. As of December 8, 2026, SPIDERCOLA is the only one that the trackers we checked agree still works.</p>
+<a class="cx-feat-more" href="roblox-promo-codes.html">All Roblox promo codes: working, expired and disputed <span aria-hidden="true">→</span></a></div>
+<div class="cx-feat-code"><span class="cx-code"><code class="code-on">SPIDERCOLA</code><button type="button" class="cx-copy" data-copy="SPIDERCOLA" aria-label="Copy code SPIDERCOLA" hidden>Copy</button></span><span class="cx-pill ok">Working</span><span class="rw">Spider Cola shoulder pet</span></div>
+</div></div></section>"""
 
     steps = [
         ("Collect", "We read each game's official channels, such as its Roblox page, Discord and X account, plus several public code trackers. The sources we used are listed on every game's own page."),
@@ -418,9 +434,9 @@ def build_hub(env, g):
     more = ('<p class="sx-also" style="margin-top:28px">Want pages instead of codes? <a href="tag-codes.html">Roblox Codes by Game</a> lists every codes page and walkthrough. '
             'Looking for more? Browse <a href="guides.html">all guides</a> or <a href="games.html">every game</a>.</p>')
 
-    main = f'<main class="wrap" id="cx-main">{empty}{sections}{promo}{how}{redeem}{new}{expired}{safety}{faq}{srcs}{more}</main>'
+    main = f'<main class="wrap" id="cx-main">{empty}{sections}{how}{redeem}{new}{expired}{safety}{faq}{srcs}{more}</main>'
     top = '<a class="cx-top" href="#top" aria-label="Back to top">↑</a>'
-    return hero + bar + main + top + f'<script src="assets/codes-hub.js?v={env["asset_ver"]()}" defer></script>', games, trending, az, nocodes
+    return hero + promo + bar + main + top + f'<script src="assets/codes-hub.js?v={env["asset_ver"]()}" defer></script>', games, trending, az, nocodes
 
 
 INDEX_H1 = "Roblox Codes by Game: Every Codes Page"
@@ -534,3 +550,11 @@ def build_index(env, pages, hc):
     main = f'<main class="wrap" id="cx-main">{cta}{empty}<div class="cx-letters">{"".join(groups)}</div>{footer}</main>'
     top = '<a class="cx-top" href="#top" aria-label="Back to top">↑</a>'
     return hero + bar + main + top + f'<script src="assets/codes-hub.js?v={env["asset_ver"]()}" defer></script>', n_pages, n_with, n_codes
+
+CSS += r"""
+/* promo codes page: keep each code on one line next to its Copy button */
+.post .cx-code{white-space:nowrap}
+.post .cx-code code{white-space:nowrap;overflow-wrap:normal}
+/* promo codes tables: keep columns wide enough on phones so notes don't stretch rows */
+.table-wrap:has(> table > caption:first-child):has(.cx-code) > table{min-width:720px}
+"""
