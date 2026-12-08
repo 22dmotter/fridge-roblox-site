@@ -1,25 +1,26 @@
 G = dict(
 slug="huzz-valley-codes",
-title='Huzz Valley Codes (December 2026) – 10 Free Spins & Gems',
+title='Huzz Valley Codes (December 2026) – 11 Working Codes',
 h1='Huzz Valley Codes (December 2026): All Working Codes for Free Spins',
 desc='Working Huzz Valley (Huss Valley) codes for December 2026: free Wheel Spins, Gems, boosts and an Emote Crate. See how to redeem them and claim rewards now!',
-cat="Codes", game="Huzz Valley", date="2026-10-21", modified="2026-12-03",
+cat="Codes", game="Huzz Valley", date="2026-10-21", modified="2026-12-08",
 videos=[("aQiNgABeUtg","ALL WORKING Codes in Huzz Valley! (2026) FREE Spins")],
 kw_primary="huzz valley codes",
 kw_secondary=["huss valley codes december 2026","huzz valley roblox codes","huss valley codes roblox","huzz valley free spins","how to redeem huss valley codes"],
 related=["anime-dice-codes","steal-an-egg-codes","monkey-escape-sunken-shards","roblox-hollow-event-guide"],
 body="""
-<p class="lead">Here are all the working <strong>Huzz Valley codes</strong> for December 2026. Whether you spell it Huzz Valley or Huss Valley (the official Roblox name), these codes give you free Wheel Spins, Gems, coin and gem boosts, and a free Emote Crate. There are <strong>10 working codes</strong> right now. We checked them against current code trackers on <time datetime="2026-12-03">December 3, 2026</time>, and we only list codes that at least two independent sources agree are still active.</p>
+<p class="lead">Here are all the working <strong>Huzz Valley codes</strong> for December 2026. Whether you spell it Huzz Valley or Huss Valley (the official Roblox name), these codes give you free Wheel Spins, Gems, coin and gem boosts, and a free Emote Crate. There are <strong>11 working codes</strong> right now, including the new <code>ITSCHRISTMAS</code>. We checked them against current code trackers on <time datetime="2026-12-08">December 8, 2026</time>, and we only list codes that at least two independent sources agree are still active.</p>
 
 <div class="callout"><strong>Huzz or Huss?</strong> Players search for both, but the game on Roblox is listed as <em>Huss Valley</em>. There's also a separate game called <em>Escape Huss Valley</em> with its own codes that give Huss Coins. The codes below are for Huss Valley, the game Fridge covers in his free spins video. Codes don't transfer between the two games.</div>
 
 <h2 id="active">All Working Huzz Valley Codes (December 2026)</h2>
 <div class="table-wrap"><table>
-<caption>Active Huzz Valley (Huss Valley) codes – last checked December 3, 2026</caption>
+<caption>Active Huzz Valley (Huss Valley) codes – last checked December 8, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Status</th></tr></thead>
 <tbody>
-<tr><td><code>ADVENT</code></td><td>2x Coin and Gem Boost (15 min)</td><td>New</td></tr>
-<tr><td><code>THANKSGIVING</code></td><td>50 Gems, 500 Coins</td><td>New</td></tr>
+<tr><td><code>ITSCHRISTMAS</code></td><td>Christmas Emote Crate (Roblox Den); Beebom lists 2x Coin and Gem Boosts (15 min)</td><td>New</td></tr>
+<tr><td><code>ADVENT</code></td><td>2x Coin and Gem Boost (15 min)</td><td>Active</td></tr>
+<tr><td><code>THANKSGIVING</code></td><td>50 Gems, 500 Coins</td><td>Active</td></tr>
 <tr><td><code>HUSSHUSSHUSS</code></td><td>2x Coin Boost (20 min)</td><td>Active</td></tr>
 <tr><td><code>BOUNTYTIME</code></td><td>50 Gems, 500 Coins</td><td>Active</td></tr>
 <tr><td><code>HUSSYORK</code></td><td>100 Gems</td><td>Active</td></tr>
@@ -29,10 +30,10 @@ body="""
 <tr><td><code>HUSS4CODE</code></td><td>2x Coin Boost (15 min), 2x Gem Boost (15 min), "First" title</td><td>Active</td></tr>
 <tr><td><code>FIRSTCODEEVER</code></td><td>Random Emote, 2x Gem Boost (15 min), 100 Gems</td><td>Active</td></tr>
 </tbody></table></div>
-<p class="small">Sources checked on December 2–3, 2026: Beebom (December 2), Tech Nerdiness (December 2), TechWiser (December 2), GamesRadar+ (December 1), Radio Times (December 1) and Roblox Den. <code>ADVENT</code> is listed by Beebom, Tech Nerdiness and TechWiser; <code>THANKSGIVING</code> by GamesRadar+, Beebom and Tech Nerdiness; the other eight by at least two of these, including Roblox Den. Roblox Den lists <code>SPIKEIT</code> with 300 Coins, but GamesRadar+, Beebom and Radio Times say 500, so we use 500. Codes are reported as not case-sensitive, but typing them exactly as shown is the safest bet.</p>
+<p class="small">Sources rechecked on December 8, 2026: <a href="https://robloxden.com/game-codes/huss-valley-3v9n" rel="nofollow noopener">Roblox Den</a> (December 8), <a href="https://getrobloxcodes.com/huss-valley-codes" rel="nofollow noopener">CodesHub</a> (December 8), <a href="https://beebom.com/huss-valley-codes/" rel="nofollow noopener">Beebom</a> (December 6) and <a href="https://www.pockettactics.com/huss-valley-codes" rel="nofollow noopener">Pocket Tactics</a> (December 2). Earlier checks also used Tech Nerdiness, TechWiser, GamesRadar+ and Radio Times (December 1–2). <code>ITSCHRISTMAS</code>, <code>ADVENT</code> and <code>THANKSGIVING</code> are listed by Roblox Den and Beebom; the other eight by at least three of these, including Roblox Den and Beebom. The two sources differ on the <code>ITSCHRISTMAS</code> reward, so we show both. Roblox Den lists <code>SPIKEIT</code> with 300 Coins, but GamesRadar+, Beebom and Radio Times say 500, so we use 500. Codes are reported as not case-sensitive, but typing them exactly as shown is the safest bet.</p>
 
 <h3 id="unverified">Unverified</h3>
-<p><code>creatorexchange</code> (1 Wheel Spin, 50 Gems, 100 Coins) is listed as active by Roblox Den and Radio Times, but GamesRadar+, Beebom, Tech Nerdiness and TechWiser (December 1–2) do not list it, so we don't count it as working. It costs nothing to try.</p>
+<p><code class="code-maybe">creatorexchange</code> (1 Wheel Spin, 50 Gems, 100 Coins) was listed as active by Radio Times on December 1 and is still on Roblox Den's list, but on December 8 Beebom, CodesHub and Pocket Tactics did not list it, so we don't count it as working. It costs nothing to try.</p>
 
 <h3 id="expired">Expired codes</h3>
 <p>The Halloween codes have rotated out now that spooky season is over. Beebom and Tech Nerdiness list them as expired (Roblox Den marks them "check"). These no longer work:</p>
@@ -40,12 +41,12 @@ body="""
 <caption>Expired codes (Halloween 2026 batch)</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Old reward</th></tr></thead>
 <tbody>
-<tr><td><code>BOSSISHERE!</code></td><td>Ghost Key, 500 Candy Corn</td></tr>
-<tr><td><code>GhostKey</code></td><td>Ghost Key, 250 Candy Corn</td></tr>
-<tr><td><code>SPOOKYSEASON</code></td><td>200 Candy Corn, 2 Wheel Spins</td></tr>
-<tr><td><code>TRICKORTREAT</code></td><td>150 Candy Corn</td></tr>
-<tr><td><code>INFECTION</code></td><td>150 Candy Corn, 500 Coins</td></tr>
-<tr><td><code>CANDY</code></td><td>150 Candy Corn, 500 Coins</td></tr>
+<tr><td><code class="code-off">BOSSISHERE!</code></td><td>Ghost Key, 500 Candy Corn</td></tr>
+<tr><td><code class="code-off">GhostKey</code></td><td>Ghost Key, 250 Candy Corn</td></tr>
+<tr><td><code class="code-off">SPOOKYSEASON</code></td><td>200 Candy Corn, 2 Wheel Spins</td></tr>
+<tr><td><code class="code-off">TRICKORTREAT</code></td><td>150 Candy Corn</td></tr>
+<tr><td><code class="code-off">INFECTION</code></td><td>150 Candy Corn, 500 Coins</td></tr>
+<tr><td><code class="code-off">CANDY</code></td><td>150 Candy Corn, 500 Coins</td></tr>
 </tbody></table></div>
 
 <h2 id="redeem">How to Redeem Huzz Valley Codes</h2>
@@ -94,7 +95,7 @@ body="""
 """,
 faq=[
 ("Are Huzz Valley and Huss Valley the same game?","Yes. Players often spell it Huzz Valley, but the game on Roblox is called Huss Valley. Escape Huss Valley is a different game with different codes."),
-("What Huzz Valley codes work right now?","As of December 3, 2026, ten codes work: ADVENT, THANKSGIVING, HUSSHUSSHUSS, BOUNTYTIME, HUSSYORK, SPIKEIT, ITSGYMTIME, TUESDAYSROCK, HUSS4CODE and FIRSTCODEEVER."),
+("What Huzz Valley codes work right now?","As of December 8, 2026, eleven codes work: ITSCHRISTMAS, ADVENT, THANKSGIVING, HUSSHUSSHUSS, BOUNTYTIME, HUSSYORK, SPIKEIT, ITSGYMTIME, TUESDAYSROCK, HUSS4CODE and FIRSTCODEEVER."),
 ("What is the best Huzz Valley code?","TUESDAYSROCK is the best for spins, giving 5 free Wheel Spins. HUSS4CODE is great for farming because it gives 2x Coin and 2x Gem boosts plus the First title."),
 ("How do I redeem codes in Huzz Valley?","Click the Menu button on the left side of the screen, choose Codes, type the code into the Enter Code box and press Redeem."),
 ("Why did my Huzz Valley code not work?","It has most likely expired. The Halloween codes like SPOOKYSEASON and GhostKey stopped working after the event ended."),

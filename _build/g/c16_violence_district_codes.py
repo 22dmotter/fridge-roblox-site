@@ -3,20 +3,20 @@ slug="violence-district-codes",
 title='Violence District Codes (December 2026): No Codes',
 h1='Violence District Codes (December 2026): Does It Have Codes?',
 desc='Violence District codes for December 2026: the game has no codes or redeem box. See what we checked, which fake codes to ignore and how to earn Screws. Read on!',
-cat="Codes", game="Violence District", date="2026-11-11", modified="2026-12-03", videos=[],
+cat="Codes", game="Violence District", date="2026-11-11", modified="2026-12-08", videos=[],
 kw_primary="violence district codes",
 kw_secondary=["violence district roblox codes","violence district screws","violence district codes 2026","how to redeem violence district codes","violence district butcher"],
 related=["forsaken-codes","dandys-world-codes","murder-mystery-2-codes","99-nights-in-the-forest-codes"],
 chapters=[("0:00","Does Violence District have codes?","active"),("0:20","What we checked","checked"),("0:45","Fake codes to ignore","fake"),("1:05","Earn Screws fast","screws"),("1:40","Where codes would appear","future")],
-sources=[("Violence District on Roblox (official game page)","https://www.roblox.com/games/93978595733734/Violence-District"),("RBX Radar: Violence District codes (Dec 3, 2026)","https://rbxradar.com/codes/violence-district"),("Bloxstatus: Violence District codes (Dec 3, 2026)","https://bloxstatus.com/games/violence-district/codes/"),("Timesaver: Violence District codes (Nov 8, 2026)","https://timesaver.gg/blog/violence-district-codes"),("CodesHub: Violence District codes","https://getrobloxcodes.com/violence-district-codes"),("UrGameTips: Are there any Violence District codes?","https://urgametips.com/violence-district-codes/")],
+sources=[("Violence District on Roblox (official game page)","https://www.roblox.com/games/93978595733734/Violence-District"),("RBX Radar: Violence District codes (Dec 8, 2026)","https://rbxradar.com/codes/violence-district"),("Bloxstatus: Violence District codes (Dec 8, 2026)","https://bloxstatus.com/games/violence-district/codes/"),("Timesaver: Violence District codes (Nov 8, 2026)","https://timesaver.gg/blog/violence-district-codes"),("CodesHub: Violence District codes","https://getrobloxcodes.com/violence-district-codes"),("UrGameTips: Are there any Violence District codes?","https://urgametips.com/violence-district-codes/")],
 body="""
-<p class="lead">Searching for <strong>Violence District codes</strong>? As of <strong>last checked <time datetime="2026-12-03">December 3, 2026</time></strong>, there are <strong>none</strong>, and the game has <strong>no code redemption system</strong>. There's no Codes button or code field, and no code has ever been released. Violence District, a Dead by Daylight style horror game, was the <strong>#16 most-played game on Roblox</strong> on November 11, with about 61,000 players online during its "Week 3 x Butcher" Halloween event.</p>
+<p class="lead">Searching for <strong>Violence District codes</strong>? As of <strong>last checked <time datetime="2026-12-08">December 8, 2026</time></strong>, there are <strong>none</strong>, and the game has <strong>no code redemption system</strong>. There's no Codes button or code field, and no code has ever been released. Violence District, a Dead by Daylight style horror game, was the <strong>#16 most-played game on Roblox</strong> on November 11, with about 61,000 players online during its "Week 3 x Butcher" Halloween event.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
 <h2 id="active">Working Violence District Codes</h2>
 <div class="table-wrap"><table>
-<caption>Violence District codes – last checked December 3, 2026</caption>
+<caption>Violence District codes – last checked December 8, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Status</th></tr></thead>
 <tbody><tr><td>None</td><td>–</td><td>No code system exists</td></tr></tbody></table></div>
 <h3 id="expired">Expired codes</h3>
@@ -26,7 +26,7 @@ body="""
 <ul>
 <li><strong>The official Roblox game page</strong> describes the survivor-versus-killer gameplay (pallets included) and sends players to the Discord, with no word about codes.</li>
 <li><strong>Timesaver</strong> (checked November 8, 2026) found 0 active and 0 expired codes. The verified VIOLENCE DISTRICT group has no code posts, and the community wiki has no Codes page.</li>
-<li><strong>RBX Radar and Bloxstatus</strong> (both checked December 3, 2026) list no working codes, and CodesHub and UrGameTips agreed in November.</li>
+<li><strong>RBX Radar and Bloxstatus</strong> (both checked December 8, 2026) list no working codes, and CodesHub and UrGameTips agreed in November.</li>
 <li>Older checks by TheTechBasket, TechWiser and Beebom (cited by Timesaver) agree the game has no redeem system.</li>
 </ul>
 
@@ -61,7 +61,7 @@ body="""
 <p>Violence District is an asymmetrical horror game in the style of Dead by Daylight. Five survivors repair generators and escape while one killer hunts them, and pallets are used to stun the killer. It was created on October 31, 2024, and the community wiki lists nine killers: The Slasher, The Stalker, The Killer, The Masked, The Hidden, The Abysswalker, The Veil, The Cure and The Butcher. Two optional game passes exist, V.I.P (599 Robux) and 2x Emotes (149 Robux), but neither is needed to play.</p>
 """,
 faq=[
-("Are there any Violence District codes?","No. We checked on December 3, 2026: the game has no code box, and no developer has released a code."),
+("Are there any Violence District codes?","No. We checked on December 8, 2026: the game has no code box, and no developer has released a code."),
 ("Does VIOLENCE10 work in Violence District?","No. Those three (VIOLENCE10, KILLERBOOST and ESCAPEPLAN) came from an unofficial look-alike site, and the game has no box to type them into."),
 ("How do you get Screws fast in Violence District?","Repair generators, stun the killer with pallets, survive chases and escape as a survivor, or spike and kill survivors as the killer."),
 ("Where would Violence District codes be posted?","Most likely in the official VIOLENCE DISTRICT Discord and the verified Roblox group."),

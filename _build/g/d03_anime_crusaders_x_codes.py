@@ -1,32 +1,39 @@
 _ACTIVE = [
- ("DSISCOMINGYO","35 Trait Remnants","Destructoid, Roblox Den"),
- ("ETOSHINYSOON","12 Curse Tokens, 12 Stat Cubes, 25 Perfect Stat Cubes, 100 Trait Remnants, 2,500 Gems, 25,000 Gold","GamesRadar+, Roblox Den, Destructoid, RBX Codes"),
- ("LETSGOGHOULS","12 Curse Tokens, 25 Stat Cubes, 25 Perfect Stat Cubes, 100 Trait Remnants, 2,500 Gems, 25,000 Gold","GamesRadar+, Roblox Den, Destructoid, RBX Codes"),
- ("GHOULYEAR","12 Curse Tokens, 12 Relic Cubes, 12 Stat Cubes, 25 Perfect Stat Cubes, 100 Trait Remnants, 2,500 Gems, 25,000 Gold","GamesRadar+, Roblox Den, Destructoid, RBX Codes"),
- ("NEWUPDATETOKYO","12 Curse Tokens, 25 Perfect Stat Cubes, 100 Trait Remnants, 2,500 Gems, 25,000 Gold, plus Stat Cubes (12 or 25: sources differ)","GamesRadar+, Roblox Den, Destructoid, RBX Codes"),
- ("HAPPYTHANKSGIVINGAC","75 Trait Remnants, 15,000 Anniversary Stars, 1,500 Gems","GamesRadar+, Roblox Den, RBX Codes"),
- ("THANKSFORTHESUPPORT","100 Trait Remnants","GamesRadar+, Roblox Den"),
- ("PS5GIVEAWAYG","25 Trait Remnants","Destructoid, Roblox Den"),
- ("GHOULUPDATESOON","50 Trait Remnants, 1,000 Gems","Destructoid, RBX Codes"),
- ("100KBABY","150 Trait Remnants, 10,000 Anniversary Stars, 2,500 Gems (level 15 required)","Destructoid, RBX Codes, Roblox Den"),
- ("WECAREFORYOUGUYS","75 Perfect Stat Cubes, 200 Trait Remnants, 10,000 Anniversary Stars, 5,000 Gems","Destructoid, RBX Codes, Roblox Den"),
- ("PIRATEKING","50 Perfect Stat Cubes, 100 Trait Remnants, 10,000 Anniversary Stars","GamesRadar+, RBX Codes, Roblox Den"),
- ("ANNIVERSARYP2","100 Trait Remnants","GamesRadar+, Destructoid, RBX Codes, Roblox Den"),
- ("TOURNAMENTOFPOWER","50 Curse Tokens, 50 Relic Cubes, 50 Stat Cubes, 100 Trait Remnants, 5 Limit Breakers","GamesRadar+, Destructoid, RBX Codes, Roblox Den"),
- ("CLANHIDEOUT","100 Trait Remnants, 2,500 Gems, 50,000 Gold","GamesRadar+, Destructoid, RBX Codes, Roblox Den"),
- ("THANKYOUFOR50K","25 Curse Tokens, 25 Relic Cubes, 50 Stat Cubes, 50 Perfect Stat Cubes, 100 Trait Remnants","Destructoid, RBX Codes"),
- ("ThanksForStickingWithACX","100 Trait Remnants, 5,000 Gems (two sources also list 100,000 Gold)","Destructoid, RBX Codes"),
- ("RobloxVNGBACK","30 Trait Remnants, 1,000 Gems","Destructoid, RBX Codes, MobileMatters"),
- ("NEWACPEAKTHANKYOU","75 Trait Remnants, 4,600 Gems","Destructoid, RBX Codes, Roblox Den"),
+ ("SUNANDMOON","50 Trait Remnants, 1,000 Gems (Roblox Den lists a bigger bundle: 100 Trait Remnants, 50 Perfect Stat Cubes, 25 Stat Cubes, 2,500 Gems)","Roblox Den, Beebom, Game Codes Today, Bloxodes, RBX Codes"),
+ ("HASHIRAS","50 Trait Remnants, 1,000 Gems (Roblox Den lists 100 Trait Remnants, 25 Relic Cubes, 25 Curse Tokens, 5,000 Gems)","Roblox Den, Beebom, Game Codes Today, Bloxodes, RBX Codes"),
+ ("FIRSTLIGHT","50 Trait Remnants, 1,000 Gems (Roblox Den lists 100 Trait Remnants and 50,000 Gold)","Roblox Den, Beebom, Game Codes Today, Bloxodes, RBX Codes"),
+ ("NIGHTFALL","50 Trait Remnants, 1,000 Gems (Roblox Den lists 100 Trait Remnants and 50,000 Gold)","Roblox Den, Beebom, Game Codes Today, Bloxodes, RBX Codes"),
+ ("PS5GIVEAWAYG","25 Trait Remnants","Roblox Den, Game Codes Today, Bloxodes"),
+ ("LETSGOGHOULS","12 Curse Tokens, 25 Stat Cubes, 25 Perfect Stat Cubes, 100 Trait Remnants, 2,500 Gems, 25,000 Gold","Beebom, Game Codes Today, Bloxodes, RBX Codes, GamesRadar+"),
+ ("NEWUPDATETOKYO","12 Curse Tokens, 25 Perfect Stat Cubes, 100 Trait Remnants, 2,500 Gems, 25,000 Gold, plus Stat Cubes (12 or 25: sources differ)","Beebom, Game Codes Today, Bloxodes, RBX Codes, GamesRadar+"),
+ ("GHOULYEAR","12 Curse Tokens, 12 Relic Cubes, 12 Stat Cubes, 25 Perfect Stat Cubes, 100 Trait Remnants, 2,500 Gems, 25,000 Gold","Beebom, Game Codes Today, Bloxodes, RBX Codes, GamesRadar+"),
+ ("GHOULUPDATESOON","50 Trait Remnants, 1,000 Gems","Beebom, Bloxodes, RBX Codes"),
+ ("ETOSHINYSOON","12 Curse Tokens, 12 Stat Cubes, 25 Perfect Stat Cubes, 100 Trait Remnants, 2,500 Gems, 25,000 Gold","Beebom, Game Codes Today, Bloxodes, RBX Codes, GamesRadar+"),
+ ("HAPPYTHANKSGIVINGAC","75 Trait Remnants, 15,000 Anniversary Stars, 1,500 Gems","Beebom, Game Codes Today, Bloxodes, RBX Codes, GamesRadar+"),
+ ("100KBABY","150 Trait Remnants, 10,000 Anniversary Stars, 2,500 Gems (level 15 required)","Beebom, Game Codes Today, CodesHub, Bloxodes, RBX Codes"),
+ ("WECAREFORYOUGUYS","75 Perfect Stat Cubes, 200 Trait Remnants, 10,000 Anniversary Stars, 5,000 Gems","Beebom, Game Codes Today, CodesHub, Bloxodes, RBX Codes"),
+ ("PIRATEKING","50 Perfect Stat Cubes, 100 Trait Remnants, 10,000 Anniversary Stars","Beebom, Game Codes Today, CodesHub, Bloxodes, RBX Codes, GamesRadar+"),
+ ("ANNIVERSARYP2","100 Trait Remnants","Beebom, Game Codes Today, CodesHub, Bloxodes, RBX Codes, GamesRadar+"),
+ ("TOURNAMENTOFPOWER","50 Curse Tokens, 50 Relic Cubes, 50 Stat Cubes, 100 Trait Remnants, 5 Limit Breakers","Beebom, Game Codes Today, CodesHub, Bloxodes, RBX Codes, GamesRadar+"),
+ ("CLANHIDEOUT","100 Trait Remnants, 2,500 Gems, 50,000 Gold","Beebom, Game Codes Today, CodesHub, Bloxodes, RBX Codes, GamesRadar+"),
+ ("THANKYOUFOR50K","25 Curse Tokens, 25 Relic Cubes, 50 Stat Cubes, 50 Perfect Stat Cubes, 100 Trait Remnants","Beebom, Game Codes Today, CodesHub, Bloxodes, RBX Codes"),
+ ("JUSTTHESTART","50 Trait Remnants, 1,500 Gems (some trackers say 1,000 Gems)","Beebom, Pocket Tactics, Game Codes Today, CodesHub, Bloxodes, RBX Codes (GamesRadar+ lists it expired)"),
+ ("RobloxVNGBACK","30 Trait Remnants, 1,000 Gems","Beebom, Pocket Tactics, Game Codes Today, CodesHub, Bloxodes, RBX Codes"),
+ ("THANKYOUFOR30KMAJORFIXES","50 Trait Remnants, 1,000 Gems (Roblox Den lists the Gems only)","Beebom, Pocket Tactics, Game Codes Today, CodesHub, Bloxodes, RBX Codes"),
+ ("ACBESTTD2026","50 Curse Tokens, 50 Relic Cubes, 50 Stat Cubes, 5,000 Gems","Beebom, Pocket Tactics, Game Codes Today, CodesHub, Bloxodes, RBX Codes"),
+ ("SORRYFORSHUTDOWNEA2026","50 Trait Remnants","Beebom, Pocket Tactics, Game Codes Today, CodesHub, Bloxodes"),
+ ("WELCOMETOACX","200 Trait Remnants, 5,000 Gems","Beebom, Pocket Tactics, Game Codes Today, CodesHub, Bloxodes, RBX Codes"),
+ ("ACCOMEBACK","200 Trait Remnants (level 20 required)","Beebom, Pocket Tactics, Game Codes Today, CodesHub, Bloxodes"),
+ ("ANNIVERSARY","100 Trait Remnants (level 10 required)","Beebom, Pocket Tactics, Game Codes Today, CodesHub, Bloxodes"),
 ]
 _rows = "".join(f"<tr><td><code>{c}</code></td><td>{r}</td><td>{v}</td></tr>" for c,r,v in _ACTIVE)
 G = dict(
 slug="anime-crusaders-x-codes",
 ld_type=["Article","BlogPosting"],
-title="Anime Crusaders X Codes (December 2026): 19 Active",
+title="Anime Crusaders X Codes (December 2026): 26 Active",
 h1="Anime Crusaders X Codes (December 2026): All Active Codes",
-desc="19 Anime Crusaders X codes for December 2026, checked December 3 against five trackers: Gems, Trait Remnants and Stat Cubes, plus how to redeem. Claim them now!",
-cat="Codes", game="Anime Crusaders X", date="2026-12-03", videos=[],
+desc="26 Anime Crusaders X codes for December 2026, checked Dec 8 against eight trackers: Gems, Trait Remnants and Stat Cubes, plus how to redeem. Claim them now!",
+cat="Codes", game="Anime Crusaders X", date="2026-12-03", modified="2026-12-08", videos=[],
 code_count=len(_ACTIVE),
 kw_primary="anime crusaders x codes",
 kw_secondary=["anime crusaders codes","anime crusaders x codes december 2026","acx codes","anime crusaders x trait remnants","how to redeem anime crusaders x codes"],
@@ -35,10 +42,15 @@ sources=[
     ("Anime Crusaders X on Roblox (official game page, 32x)","https://www.roblox.com/games/107573139811370/Anime-Crusaders-X"),
     ("GamesRadar+: Anime Crusaders X codes (updated December 1, 2026)","https://www.gamesradar.com/games/strategy/anime-crusaders-x-codes/"),
     ("Destructoid: Anime Crusaders X codes (updated December 2, 2026)","https://www.destructoid.com/anime-crusaders-codes/"),
-    ("Roblox Den: Anime Crusaders codes (checked December 3, 2026)","https://robloxden.com/game-codes/anime-crusaders"),
-    ("RBX Codes: Anime Crusaders X codes (checked December 3, 2026)","https://roblox.gamesror.com/codes/anime-crusaders-x"),
+    ("Roblox Den: Anime Crusaders codes (checked December 8, 2026)","https://robloxden.com/game-codes/anime-crusaders"),
+    ("RBX Codes: Anime Crusaders X codes (checked December 8, 2026)","https://roblox.gamesror.com/codes/anime-crusaders-x"),
+    ("Beebom: Anime Crusaders codes (December 8, 2026)","https://beebom.com/anime-crusaders-codes/"),
+    ("Game Codes Today: Anime Crusaders codes (December 8, 2026)","https://gamecodestoday.com/anime-crusaders-codes"),
+    ("CodesHub: Anime Crusaders codes (December 8, 2026)","https://getrobloxcodes.com/anime-crusaders-x-codes"),
+    ("Pocket Tactics: Anime Crusaders codes (November 19, 2026)","https://www.pockettactics.com/anime-crusaders-codes"),
+
     ("MobileMatters: Anime Crusaders X codes (December 1, 2026)","https://mobilematters.gg/guides/redeem-codes/anime-crusaders-x"),
-    ("Bloxodes: Anime Crusaders codes (checked December 3, 2026)","https://bloxodes.com/codes/anime-crusaders"),
+    ("Bloxodes: Anime Crusaders codes (checked December 8, 2026)","https://bloxodes.com/codes/anime-crusaders"),
 ],
 howto=("How to redeem Anime Crusaders X codes", [
     ("Join the 32x group", "Join the 32x Roblox community. Codes may not work without it.", "redeem"),
@@ -48,22 +60,22 @@ howto=("How to redeem Anime Crusaders X codes", [
     ("Press Redeem", "Press Redeem to claim the rewards.", "redeem"),
 ]),
 body="""
-<p class="lead">Here are the working <strong>Anime Crusaders X codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-03">December 3, 2026</time></strong>. We found <strong>19 codes</strong> that at least two independent trackers list as active and that none of the trackers we read list as expired. Most give Trait Remnants and Gems, and the newest batch also adds Curse Tokens, Stat Cubes and Perfect Stat Cubes.</p>
-<p>Anime Crusaders X is the anime strategy game from 32x where you summon units with Gems. When we read Roblox's charts on December 3, 2026 at 12:42 PM ET, it was the 9th most-played game on Roblox with about 110,000 players online. The game's Roblox title showed Update 11. Codes drop often with updates and player milestones, so we check this list against five trackers each time.</p>
+<p class="lead">Here are the working <strong>Anime Crusaders X codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-08">December 8, 2026</time></strong>. We found <strong>26 codes</strong> that at least two independent trackers list as active, with the majority of trackers agreeing. That includes four new codes (<code>SUNANDMOON</code>, <code>HASHIRAS</code>, <code>FIRSTLIGHT</code> and <code>NIGHTFALL</code>) and seven older codes that most trackers now list as working again. Most give Trait Remnants and Gems, and some also add Curse Tokens, Stat Cubes and Perfect Stat Cubes.</p>
+<p>Anime Crusaders X is the anime strategy game from 32x where you summon units with Gems. When we read Roblox's charts on December 3, 2026 at 12:42 PM ET, it was the 9th most-played game on Roblox with about 110,000 players online. The game's Roblox title showed Update 11 then, and Update 11.5 on December 8. Codes drop often with updates and player milestones, so we check this list against several trackers each time.</p>
 
 <h2 id="active">All Active Anime Crusaders X Codes</h2>
 <div class="table-wrap"><table>
-<caption>Active codes confirmed by at least two sources, last checked December 3, 2026</caption>
+<caption>Active codes confirmed by at least two sources, last checked December 8, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Listed active by</th></tr></thead>
 <tbody>""" + _rows + """</tbody></table></div>
-<p class="small">How we check: a code goes in this table only when at least two independent, dated trackers list it as active and none of the five we read lists it as expired. Rewards are shown where at least two sources agree. Bloxodes lists the four newest Ghoul codes at a smaller reward (50 Trait Remnants and 1,000 Gems), while GamesRadar+ and Roblox Den agree on the larger bundles shown above. For <code>NEWUPDATETOKYO</code>, GamesRadar+ says 25 Stat Cubes and Roblox Den says 12, so that part is marked as disputed. Roblox Den writes <code>NEWACPEAKTHANKYOU</code> with an eagle emoji at the end. Try it without the emoji first.</p>
+<p class="small">How we check: a code goes in this table only when at least two independent, dated trackers list it as active and most of the trackers we read agree. On December 8, Roblox Den marked most older codes "Check" rather than Active or Expired, so we did not count it either way for those codes. <code>JUSTTHESTART</code> is the only working code that a tracker (GamesRadar+, December 1) lists as expired; six others list it as active, and some write it with an eagle emoji at the end. For the four newest codes, Beebom, Game Codes Today and Bloxodes give the smaller reward shown first, and Roblox Den gives a bigger bundle. Rewards are shown where at least two sources agree. Bloxodes lists the four newest Ghoul codes at a smaller reward (50 Trait Remnants and 1,000 Gems), while GamesRadar+ and Roblox Den agree on the larger bundles shown above. For <code>NEWUPDATETOKYO</code>, GamesRadar+ says 25 Stat Cubes and Roblox Den says 12, so that part is marked as disputed. </p>
 
 <h2 id="best">Which Codes to Redeem First</h2>
 <p>Every code works once per account, so redeem all of them. If you're short on time, start with the biggest rewards, since codes can expire without warning:</p>
 <ol class="steps">
 <li><strong><code>WECAREFORYOUGUYS</code></strong>: 200 Trait Remnants and 5,000 Gems, the biggest single Gem and Remnant bundle confirmed here.</li>
 <li><strong><code>TOURNAMENTOFPOWER</code></strong>: the only confirmed code with 5 Limit Breakers.</li>
-<li><strong><code>GHOULYEAR</code>, <code>LETSGOGHOULS</code>, <code>ETOSHINYSOON</code> and <code>NEWUPDATETOKYO</code></strong>: the newest batch, worth about 2,500 Gems and 100 Trait Remnants each.</li>
+<li><strong><code>GHOULYEAR</code>, <code>LETSGOGHOULS</code>, <code>ETOSHINYSOON</code> and <code>NEWUPDATETOKYO</code></strong>: the Ghoul update batch, worth about 2,500 Gems and 100 Trait Remnants each.</li>
 <li><strong><code>100KBABY</code></strong>: needs level 15, so claim it as soon as you hit that level.</li>
 </ol>
 <p>GamesRadar+ notes that Gems are what you spend on summons, so codes that grant Gems are the fastest way to roll for new units.</p>
@@ -83,19 +95,18 @@ body="""
 <caption>Codes the sources disagree on</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Listed reward</th><th scope="col">Why it's disputed</th></tr></thead>
 <tbody>
-<tr><td><code>JUSTTHESTART</code></td><td>50 Trait Remnants, 1,500 Gems</td><td>Destructoid and RBX Codes list it as active; GamesRadar+ lists it as expired.</td></tr>
-<tr><td><code>WELCOMETOACX</code></td><td>200 Trait Remnants, 5,000 Gems</td><td>Destructoid and RBX Codes list it as active; GamesRadar+ lists it as expired.</td></tr>
-<tr><td><code>ACBESTTD2026</code></td><td>50 Curse Tokens, 50 Relic Cubes, 50 Stat Cubes, 5,000 Gems</td><td>Destructoid and RBX Codes list it as active; GamesRadar+ lists it as expired.</td></tr>
-<tr><td><code>THANKYOUFOR30KMAJORFIXES</code></td><td>Gems and Trait Remnants (amounts differ)</td><td>Destructoid and RBX Codes list it as active; GamesRadar+ lists it as expired.</td></tr>
-<tr><td><code>67</code></td><td>67 Trait Remnants, 676 Gems, 6,760 Gold</td><td>Only Destructoid lists it as active; Roblox Den is re-testing it.</td></tr>
+<tr><td><code>THANKSFORTHESUPPORT</code></td><td>100 Trait Remnants</td><td>Roblox Den and GamesRadar+ list it as active; Beebom and Bloxodes list it as expired.</td></tr>
+<tr><td><code>ThanksForStickingWithACX</code></td><td>100 Trait Remnants, 5,000 Gems (two sources also list 100,000 Gold)</td><td>Pocket Tactics, CodesHub and RBX Codes list it as active; Game Codes Today and Bloxodes list it as expired; Roblox Den marks it "Check."</td></tr>
+<tr><td><code>NEWACPEAKTHANKYOU</code></td><td>75 Trait Remnants, 4,600 Gems</td><td>CodesHub and RBX Codes list it as active; Game Codes Today and Bloxodes list it as expired; Roblox Den marks it "Check." Roblox Den writes it with an eagle emoji at the end.</td></tr>
 </tbody></table></div>
 <p>Disputed codes cost nothing to try. Paste each one, and if it says invalid or expired, move on.</p>
 
 <h2 id="unverified">Unverified Codes (Only One Source)</h2>
-<p>These appeared as active on only one tracker in this check, so we don't count them as confirmed yet: <code>NEWACPEAK</code>, <code>NVG</code>, <code>VNG</code>, <code>EAGLE</code>, <code>AP-KCXFLUB</code> and <code>AP-2PAZE6W</code> (RBX Codes only). GamesRadar+ also lists a code it spells <code>DSIDCOMINGYO</code>; Destructoid and Roblox Den spell it <code>DSISCOMINGYO</code>, which is the version in our active table.</p>
+<p>These appeared as active on only one tracker in this check, so we don't count them as confirmed yet: <code>NEWACPEAK</code>, <code>NVG</code>, <code>VNG</code>, <code>EAGLE</code> and <code>1CNA6RRNK</code> (RBX Codes only), and <code>DSIDCOMINGYO</code> (GamesRadar+ only; it looks like a misspelling of the expired <code class="code-off">DSISCOMINGYO</code>). The two AP- codes RBX Codes listed last week are no longer on any tracker we read.</p>
+<p>Roblox Den and Bloxodes also list about 20 creator codes, such as <code>SubToSukimoto</code>, <code>SubToCarson</code>, <code>Flames</code> and <code>Follow32_A1</code>, with matching wording. No other tracker lists any of them, so we treat the pair as a single source and leave those codes out until an independent tracker confirms them.</p>
 
 <h2 id="expired">Expired Anime Crusaders X Codes</h2>
-<p>GamesRadar+ lists these as expired since the game's relaunch: <code>SORRYFORSHUTDOWNEA2026</code>, <code>ACCOMEBACK</code>, <code>ANNIVERSARY</code>, <code>TY7KAL</code>, <code>32xCOMEBACK</code> and <code>ANIMECRUSADERSX2026</code>. MobileMatters still showed several of them as new on December 1, so they're listed here as reported expired, not confirmed. If one fails, it's gone.</p>
+<p>These no longer work: <code>DSISCOMINGYO</code> (Bloxodes lists it as expired and no tracker lists it as active any more), <code>67</code> (Game Codes Today and Bloxodes list it as expired; only CodesHub still lists it), and <code>TY7KAL</code>, <code>32xCOMEBACK</code> and <code>ANIMECRUSADERSX2026</code>, which GamesRadar+ lists as expired since the game's relaunch. <code class="code-on">SORRYFORSHUTDOWNEA2026</code>, <code class="code-on">ACCOMEBACK</code> and <code class="code-on">ANNIVERSARY</code> were on this list last week, but on December 8 Beebom, Pocket Tactics, Game Codes Today, CodesHub and Bloxodes all listed them as active, so they moved back to the working table.</p>
 
 <h2 id="fix">Code Not Working? Quick Fixes</h2>
 <ul>
@@ -112,10 +123,10 @@ body="""
 <p>Play other anime games too? We check these lists the same way: <a href="anime-adventures-codes.html">Anime Adventures codes</a>, <a href="anime-vanguards-codes.html">Anime Vanguards codes</a> and <a href="anime-dice-codes.html">Anime Dice codes</a>. Want something different? <a href="snipe-for-animals-codes.html">Snipe For Animals codes</a> covers December's fastest-rising game.</p>
 """,
 faq=[
-("What are the newest Anime Crusaders X codes?","As of December 3, 2026, the newest confirmed codes are DSISCOMINGYO, ETOSHINYSOON, LETSGOGHOULS, GHOULYEAR and NEWUPDATETOKYO. The four Ghoul-batch codes give about 2,500 Gems and 100 Trait Remnants each."),
+("What are the newest Anime Crusaders X codes?","As of December 8, 2026, the newest confirmed codes are SUNANDMOON, HASHIRAS, FIRSTLIGHT and NIGHTFALL. Most trackers list 50 Trait Remnants and 1,000 Gems for each, while Roblox Den lists bigger bundles."),
 ("How do you redeem codes in Anime Crusaders X?","Join the 32x Roblox group, go to the green Codes circle in the lobby, scroll to the Type a code field, paste the code and press Redeem. GamesRadar+ also describes a Codes button in the Notifications menu."),
 ("Why are my Anime Crusaders X codes not working?","Usually because you haven't joined the 32x group, you're below a level requirement (100KBABY needs level 15), you typed the code wrong, or it has expired."),
-("How many Anime Crusaders X codes are there?","We confirmed 19 active codes on December 3, 2026, each listed as active by at least two trackers and as expired by none. Five more are disputed."),
+("How many Anime Crusaders X codes are there?","We confirmed 26 active codes on December 8, 2026, each listed as active by at least two trackers and by most of the trackers we read. Three more are disputed."),
 ("What do Trait Remnants do in Anime Crusaders X?","Trait Remnants are the most common code reward. The sources we checked list them as rewards but don't explain what they do, so we don't describe them here."),
 ("Who makes Anime Crusaders X?","The Roblox group 32x, according to the game's Roblox page."),
 ],

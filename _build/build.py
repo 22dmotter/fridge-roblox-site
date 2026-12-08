@@ -6,8 +6,8 @@ YT = "https://www.youtube.com/@Fridgetherealone"
 SUB = YT + "?sub_confirmation=1"
 TODAY = "2026-11-16"
 MOD_HUMAN = "November 16, 2026"
-CODES_CHECKED_HUMAN = "December 3, 2026"  # every codes page rechecked on this date; TODAY/MOD_HUMAN stay the site-wide baseline for pages not edited since
-CODES_CHECKED = "2026-12-03"
+CODES_CHECKED_HUMAN = "December 8, 2026"  # every codes page rechecked on this date; TODAY/MOD_HUMAN stay the site-wide baseline for pages not edited since
+CODES_CHECKED = "2026-12-08"
 CATS = {
  "Codes": ("tag-codes.html", "Roblox Codes", "Working Roblox codes for December 2026 for the top 20 games by players (Steal an Egg, Blox Fruits, RIVALS, Fisch, Steal a Brainrot, Anime Adventures and more) plus The Forge, Dress To Impress, King Legacy, Blade Ball, Bee Swarm Simulator, Arise Crossover, Anime Dice, Huzz Valley and more, all collected in the December 2026 codes hub. Each code is checked against at least two live sources, and games with no codes say so."),
  "Guides": ("guides.html", "Roblox Guides", "Step-by-step Roblox walkthroughs: uploading audio, voice chat, Trusted Friends, appearing offline, parental controls, gift cards, account status and accessories, free items, leveling, pets, reporting players, Communities, age checks and username changes, plus The Forge (races, pickaxes and money), Scrooms, Bloxstrap, account recovery and more."),
@@ -758,11 +758,11 @@ def page(path, title, desc, crumbs_items, body, active=None, og_type="website", 
     return head(title, desc, path, og_type, image, image_alt, ld, robots=robots or "index,follow,max-image-preview:large") + header(active or path) + body.replace("{CRUMBS}", bc_html(crumbs_items)) + footer()
 
 # working-code counts per codes page (from each page's verified table); None = game has no code system
-CODE_COUNTS = {"steal-an-egg-codes":None,"blox-fruits-codes":24,"rivals-codes":5,"99-nights-in-the-forest-codes":3,"jujutsu-shenanigans-codes":1,
+CODE_COUNTS = {"steal-an-egg-codes":None,"blox-fruits-codes":24,"rivals-codes":6,"99-nights-in-the-forest-codes":3,"jujutsu-shenanigans-codes":2,
  "murder-mystery-2-codes":0,"adopt-me-codes":0,"brookhaven-codes":None,"throw-food-for-animals-codes":None,"break-and-steal-an-egg-codes":None,
- "anime-adventures-codes":6,"forsaken-codes":None,"dandys-world-codes":2,"fisch-codes":2,"survive-your-ideas-codes":2,"fish-it-codes":2,
- "violence-district-codes":None,"dont-splash-codes":2,"steal-a-brainrot-codes":1,"catalog-avatar-creator-codes":0,"the-strongest-battlegrounds-codes":None,
- "anime-dice-codes":24,"huzz-valley-codes":10}
+ "anime-adventures-codes":8,"forsaken-codes":None,"dandys-world-codes":2,"fisch-codes":2,"survive-your-ideas-codes":4,"fish-it-codes":5,
+ "violence-district-codes":None,"dont-splash-codes":2,"steal-a-brainrot-codes":0,"catalog-avatar-creator-codes":0,"the-strongest-battlegrounds-codes":None,
+ "anime-dice-codes":27,"huzz-valley-codes":11}
 def codes_table():
     for x in guides:
         if "code_count" in x: CODE_COUNTS[x["slug"]] = x["code_count"]
@@ -1464,6 +1464,13 @@ Fridge has been an independent YouTube creator since August 2025. The Fridge cha
 - [Games]({BASE}games.html): Every game the site covers, including game wikis.
 - [Guides]({BASE}guides.html): Searchable walkthroughs, event pages, tips and Roblox help.
 - [Macros]({BASE}tag-macro.html): What macros are, with a Roblox Terms of Use and malware warning.
+
+## Newest codes pages
+
+- [Anime Pixel Legends codes]({BASE}anime-pixel-legends-codes.html): Working CCU milestone codes with level requirements.
+- [100 Miles Down the River codes]({BASE}100-miles-down-the-river-codes.html): Working codes for the Starlight Otter pet and Embers.
+- [Stand Out codes]({BASE}stand-out-codes.html): Working codes for free Arrows and Dalas, and how to redeem on the in-game phone.
+- [Criminal Simulator codes]({BASE}criminal-simulator-codes.html): Working codes for free Cash.
 
 ## Game wikis
 

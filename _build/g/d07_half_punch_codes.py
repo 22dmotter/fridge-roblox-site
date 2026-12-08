@@ -2,25 +2,27 @@ G = dict(
 slug="half-punch-codes",
 title="Half Punch Codes (December 2026): None Yet",
 h1="Half Punch Codes (December 2026): Are There Any?",
-desc="Half Punch has no confirmed codes and no redeem box as of December 4, 2026. See what we checked, where a code would appear and how to avoid fakes. Check back!",
-cat="Codes", game="Half Punch", date="2026-12-04", videos=[],
+desc="Half Punch has no confirmed codes and no redeem box as of December 8, 2026. See what we checked, where a code would appear and how to avoid fakes. Check back!",
+cat="Codes", game="Half Punch", date="2026-12-04", modified="2026-12-08", videos=[],
 kw_primary="half punch codes",
 kw_secondary=["half punch codes 2026","half punch roblox codes","half punch redeem codes","half punch codes december 2026","half punch free coins"],
 related=["half-punch-guide","throw-food-for-animals-codes","blox-fruits-codes"],
 sources=[
     ("Half Punch on Roblox (official game page, The Big G Studio)","https://www.roblox.com/games/73547227876007/Half-Punch"),
     ("Roblox Database: Half Punch codes (December 3, 2026)","https://robloxdatabase.com/game-codes/half-punch-codes/"),
-    ("BloxGG: Half Punch codes, guide, passes and stats (December 4, 2026)","https://bloxgg.org/games/half-punch/"),
+    ("BloxGG: Half Punch codes, guide, passes and stats (rechecked December 8, 2026)","https://bloxgg.org/games/half-punch/"),
+    ("RBX Radar: Half Punch codes (December 8, 2026)","https://rbxradar.com/codes/half-punch"),
+    ("Bloxstatus: Half Punch codes (December 8, 2026)","https://bloxstatus.com/games/half-punch/codes/"),
     ("halfpunchgame.wiki: Half Punch codes hub (November 20, 2026)","https://halfpunchgame.wiki/codes/"),
     ("halfpunch.wiki: Half Punch codes (November 19, 2026)","https://halfpunch.wiki/codes"),
     ("halfpunch.org: Half Punch codes status (checked December 4, 2026)","https://halfpunch.org/codes/"),
 ],
 body="""
-<p class="lead">Players keep searching for <strong>Half Punch codes</strong>, but the honest answer, <strong>last checked <time datetime="2026-12-04">December 4, 2026</time></strong>, is that there are <strong>no confirmed codes</strong> and no confirmed code box in the game. Roblox Database, BloxGG and three Half Punch fan wikis all report an empty list. We would rather show you an empty table than a made-up code that wastes your time.</p>
+<p class="lead">Players keep searching for <strong>Half Punch codes</strong>, but the honest answer, <strong>last checked <time datetime="2026-12-08">December 8, 2026</time></strong>, is that there are <strong>no confirmed codes</strong> and no confirmed code box in the game. Roblox Database, BloxGG, RBX Radar, Bloxstatus and three Half Punch fan wikis all report an empty list. We would rather show you an empty table than a made-up code that wastes your time.</p>
 
 <h2 id="active">Working Half Punch Codes</h2>
 <div class="table-wrap"><table>
-<caption>Active codes – last checked December 4, 2026</caption>
+<caption>Active codes – last checked December 8, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Status</th></tr></thead>
 <tbody><tr><td colspan="3"><em>No confirmed codes. We list a code only when two independent sources report the same code and reward.</em></td></tr></tbody></table></div>
 <h3 id="expired">Expired codes</h3>
@@ -32,7 +34,7 @@ body="""
 <h2 id="checked">What We Checked</h2>
 <ul>
 <li><strong>The official Roblox game page.</strong> The description says the game is inspired by Half Sword and that bots live in private servers. It mentions no code, no promo and no redeem box, and none of the five game passes is a code or gift.</li>
-<li><strong>Code trackers.</strong> Roblox Database (December 3, 2026) shows 0 working codes, and BloxGG (December 4, 2026) says there are no official Half Punch codes right now. Neither lists an expired code either.</li>
+<li><strong>Code trackers.</strong> On December 8, 2026, RBX Radar showed 0 active codes, Bloxstatus showed no working codes, and BloxGG still said there are no official Half Punch codes. Roblox Database (December 3) also shows 0 working codes. None of them lists an expired code either.</li>
 <li><strong>Half Punch fan wikis.</strong> halfpunchgame.wiki shows "No verified active codes", halfpunch.wiki reports 0 codes working and none expired, and halfpunch.org read both of those lists on December 4 and agrees. These fan sites copy one another, so we count them as one voice, but the trackers above stand on their own.</li>
 </ul>
 <p>Two "punch" games do have code lists, such as Punch Simulator and Punch a Friend. Roblox Database warns that those codes will not work in Half Punch, because codes come from each game's developer.</p>
@@ -65,7 +67,7 @@ body="""
 <p>Until a real code system exists, there is nothing to redeem. We will not fill this page with invented strings or a made-up redeem path.</p>
 """,
 faq=[
-("Are there any Half Punch codes?","No. As of December 4, 2026, no working Half Punch codes are confirmed, and trackers including Roblox Database and BloxGG list none."),
+("Are there any Half Punch codes?","No. As of December 8, 2026, no working Half Punch codes are confirmed, and trackers including RBX Radar, Bloxstatus, BloxGG and Roblox Database list none."),
 ("Does Half Punch have a code box?","Not that anyone has confirmed. halfpunch.wiki says no code-entry location is confirmed, and the official Roblox description does not mention one."),
 ("How do I redeem Half Punch codes?","There are no redeem steps yet, because there is no confirmed code box. When a source shows one, we will publish the real steps here."),
 ("Have any Half Punch codes expired?","No. No code has ever been listed for the game, so there is no expired list."),

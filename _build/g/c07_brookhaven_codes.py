@@ -3,23 +3,23 @@ slug="brookhaven-codes",
 title='Brookhaven Codes (December 2026) – Do Any Exist?',
 h1='Brookhaven Codes (December 2026): Promo Codes and Music Explained',
 desc='Brookhaven codes for December 2026: Brookhaven RP has no promo codes or code box. See how music works now, why old IDs fail and how to avoid scams. Read it!',
-cat="Codes", game="Brookhaven RP", date="2026-11-11", modified="2026-12-03", videos=[],
+cat="Codes", game="Brookhaven RP", date="2026-11-11", modified="2026-12-08", videos=[],
 kw_primary="brookhaven codes",
 kw_secondary=["brookhaven codes 2026","brookhaven music codes","brookhaven rp codes","brookhaven id codes","brookhaven music unlocked"],
 related=["adopt-me-codes","murder-mystery-2-codes","roblox-parental-controls-guide","how-to-appear-offline-roblox"],
 chapters=[("0:00","Does Brookhaven have codes?","active"),("0:20","Why music IDs stopped working","music"),("0:50","How to play music now","play"),("1:20","Fake code sites","scams"),("1:50","Free things to do instead","free")],
-sources=[("Brookhaven RP on Roblox (official game page)","https://www.roblox.com/games/4924922222/Brookhaven-RP"),("Bloxstatus: Brookhaven codes (Dec 3, 2026)","https://bloxstatus.com/games/brookhaven/codes/"),("Bloxodes: Brookhaven codes (Dec 3, 2026)","https://bloxodes.com/codes/brookhaven"),("kikomii: Brookhaven codes (Nov 7, 2026)","https://kikomii.com/brookhaven/brookhaven-codes/")],
+sources=[("Brookhaven RP on Roblox (official game page)","https://www.roblox.com/games/4924922222/Brookhaven-RP"),("Bloxstatus: Brookhaven codes (Dec 3, 2026)","https://bloxstatus.com/games/brookhaven/codes/"),("Bloxodes: Brookhaven codes (rechecked Dec 8, 2026)","https://bloxodes.com/codes/brookhaven"),("Pocket Tactics: Brookhaven music codes (rechecked Dec 8, 2026)","https://www.pockettactics.com/brookhaven/codes"),("kikomii: Brookhaven codes (Nov 7, 2026)","https://kikomii.com/brookhaven/brookhaven-codes/")],
 body="""
-<p class="lead">If you're searching for <strong>Brookhaven codes</strong>, here's the straight answer: as of <time datetime="2026-12-03">December 3, 2026</time>, <strong>Brookhaven RP has no promo codes and no code box</strong>. There's no currency to grind, so there's nothing for a code to give. Most people searching are actually looking for <strong>music codes</strong>, and those work differently now too.</p>
+<p class="lead">If you're searching for <strong>Brookhaven codes</strong>, here's the straight answer: as of <time datetime="2026-12-08">December 8, 2026</time>, <strong>Brookhaven RP has no promo codes and no code box</strong>. There's no currency to grind, so there's nothing for a code to give. Most people searching are actually looking for <strong>music codes</strong>, and those work differently now too.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
 <h2 id="active">Working Brookhaven Codes (December 2026)</h2>
 <div class="table-wrap"><table>
-<caption>Brookhaven promo codes – last checked December 3, 2026</caption>
+<caption>Brookhaven promo codes – last checked December 8, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Status</th></tr></thead>
 <tbody><tr><td colspan="3"><em>None. Brookhaven RP has no code system.</em></td></tr></tbody></table></div>
-<p>There's no Codes tab in Brookhaven's menu and no text box to type a code into. Code trackers such as Bloxstatus and Bloxodes (both checked December 3, 2026) and kikomii (November 2026) agree. Brookhaven has never had promo codes, and there are no expired codes either.</p>
+<p>There's no Codes tab in Brookhaven's menu and no text box to type a code into. Code trackers such as Bloxodes and Pocket Tactics (both rechecked December 8, 2026), Bloxstatus (December 3) and kikomii (November 2026) agree: what they list are music IDs, not promo codes. Brookhaven has never had promo codes, and there are no expired codes either.</p>
 
 <h2 id="music">Why Old Brookhaven Music Codes Don't Work</h2>
 <p>Older guides told you to buy the music pass, sit in a car and paste a Roblox audio ID (a long number). Those IDs were the "Brookhaven codes" everyone shared.</p>
@@ -56,7 +56,7 @@ body="""
 <h2 id="more">Roblox Games With Real Codes</h2>
 <p>Want codes that actually exist? Check our <a href="adopt-me-codes.html">Adopt Me codes</a> page and the honest status of <a href="murder-mystery-2-codes.html">Murder Mystery 2 codes</a>, or grab working <a href="blox-fruits-codes.html">Blox Fruits codes</a> and <a href="rivals-codes.html">RIVALS codes</a>. We recheck these Brookhaven codes every time we update the codes hub.</p>
 <h2 id="checked">What We Checked</h2>
-<p>On December 3, 2026 we compared Bloxstatus and Bloxodes with the earlier kikomii check; none lists any Brookhaven promo code. Our November 11 look at the official Brookhaven RP game page and in-game menus also found no codes or redeem button. Many sites still rank for "Brookhaven codes", but what they list are old <em>music IDs</em> (audio asset numbers), not promo codes. Brookhaven has replaced the ID box with its own searchable music catalog, so there's nowhere to paste them.</p>
+<p>On December 8, 2026 we rechecked Bloxodes and Pocket Tactics and compared them with the earlier Bloxstatus (December 3) and kikomii checks; none lists any Brookhaven promo code. Bloxodes says the music code system has been removed and music now comes from the Music Pass. Our November 11 look at the official Brookhaven RP game page and in-game menus also found no codes or redeem button. Many sites still rank for "Brookhaven codes", but what they list are old <em>music IDs</em> (audio asset numbers), not promo codes. Brookhaven has replaced the ID box with its own searchable music catalog, so there's nowhere to paste them.</p>
 <p>If the developer ever adds a real redeem system, we'll add the codes here once they're confirmed.</p>
 """,
 faq=[

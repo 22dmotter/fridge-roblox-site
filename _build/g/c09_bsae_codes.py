@@ -3,23 +3,23 @@ slug="break-and-steal-an-egg-codes",
 title='Break and Steal an Egg Codes (December 2026)',
 h1='Break and Steal an Egg Codes (December 2026): Free Rewards',
 desc='Break and Steal an Egg codes for December 2026: no codes exist yet. Get the free Sabertooth Egg and +10K Speed instead, and see how it differs. Learn how!',
-cat="Codes", game="Break and Steal an Egg", date="2026-11-11", modified="2026-12-03", videos=[],
+cat="Codes", game="Break and Steal an Egg", date="2026-11-11", modified="2026-12-08", videos=[],
 kw_primary="break and steal an egg codes",
 kw_secondary=["break and steal an egg codes 2026","break and steal an egg free sabertooth","break and steal an egg free speed","break and steal an egg roblox","break and steal an egg community rewards"],
 related=["steal-an-egg-codes","steal-an-egg-speed-guide","throw-food-for-animals-codes","blox-fruits-codes","steal-a-brainrot-codes"],
 chapters=[("0:00","Are there codes?","active"),("0:20","Free +10K Speed","speed"),("0:45","Free Sabertooth Egg","sabertooth"),("1:15","Not the same as Steal an Egg","different"),("1:40","Fake code warning","fake")],
-sources=[("Break and Steal an Egg on Roblox (official game page)","https://www.roblox.com/games/114326934417838/Break-and-Steal-an-Egg"),("RBX Radar: Break and Steal an Egg codes (Dec 3, 2026)","https://rbxradar.com/codes/break-and-steal-an-egg"),("Bloxstatus: Break and Steal an Egg codes (Dec 3, 2026)","https://bloxstatus.com/games/break-and-steal-an-egg/codes/"),("Bloxgamer: Break and Steal an Egg codes","https://bloxgamer.com/codes/break-and-steal-an-egg/"),("Break and Steal an Egg Wiki: Codes (Nov 3, 2026)","https://breakstealanegg.wiki/codes/")],
+sources=[("Break and Steal an Egg on Roblox (official game page)","https://www.roblox.com/games/114326934417838/Break-and-Steal-an-Egg"),("RBX Radar: Break and Steal an Egg codes (Dec 8, 2026)","https://rbxradar.com/codes/break-and-steal-an-egg"),("Bloxstatus: Break and Steal an Egg codes (Dec 8, 2026)","https://bloxstatus.com/games/break-and-steal-an-egg/codes/"),("Bloxgamer: Break and Steal an Egg codes","https://bloxgamer.com/codes/break-and-steal-an-egg/"),("Break and Steal an Egg Wiki: Codes (Nov 3, 2026)","https://breakstealanegg.wiki/codes/")],
 body="""
-<p class="lead">Looking for <strong>Break and Steal an Egg codes</strong>? As of <time datetime="2026-12-03">December 3, 2026</time>, there are <strong>no codes</strong> and no code box in the game. But there are two real freebies most players miss: a <strong>free +10,000 Speed</strong> reward and a <strong>free Sabertooth Egg</strong>. Here's how to claim both.</p>
+<p class="lead">Looking for <strong>Break and Steal an Egg codes</strong>? As of <time datetime="2026-12-08">December 8, 2026</time>, there are <strong>no codes</strong> and no code box in the game. But there are two real freebies most players miss: a <strong>free +10,000 Speed</strong> reward and a <strong>free Sabertooth Egg</strong>. Here's how to claim both.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
 <h2 id="active">Working Break and Steal an Egg Codes</h2>
 <div class="table-wrap"><table>
-<caption>Active codes – last checked December 3, 2026</caption>
+<caption>Active codes – last checked December 8, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Status</th></tr></thead>
 <tbody><tr><td colspan="3"><em>No codes. The game has no code system.</em></td></tr></tbody></table></div>
-<p>RBX Radar and Bloxstatus (both checked December 3), Bloxgamer and the Break and Steal an Egg Wiki (November 3) all report zero codes. There are no expired codes either. The only text box in the game is the <strong>Community Rewards</strong> username field, and it checks your Roblox username, not a code.</p>
+<p>RBX Radar and Bloxstatus (both checked December 8), Bloxgamer and the Break and Steal an Egg Wiki (November 3) all report zero codes. There are no expired codes either. The only text box in the game is the <strong>Community Rewards</strong> username field, and it checks your Roblox username, not a code.</p>
 
 <h2 id="speed">Free +10,000 Speed</h2>
 <ol class="steps">
@@ -61,11 +61,11 @@ body="""
 <div class="callout warn"><strong>Be careful:</strong> short videos claiming "all working codes" for this game have nothing real to point at. Never run scripts or enter your password on outside sites; exploits break Roblox's rules.</div>
 <p>More honest code pages: <a href="throw-food-for-animals-codes.html">Throw Food For Animals codes</a> and working <a href="blox-fruits-codes.html">Blox Fruits codes</a>. We'll add Break and Steal an Egg promo codes here if the developers ever release one.</p>
 <h2 id="checked">What We Checked</h2>
-<p>On December 3, 2026 we checked four trackers that cover the game: RBX Radar and Bloxstatus (December 3), Bloxgamer and the Break and Steal an Egg Wiki (November 3). None lists a code, active or expired, and there's no codes button in the game. The Community Rewards field is the only box you can type into, and it asks for your exact Roblox username to verify that you've joined the ILGames x Eggs community.</p>
+<p>On December 8, 2026 we checked four trackers that cover the game: RBX Radar and Bloxstatus (December 8), Bloxgamer and the Break and Steal an Egg Wiki (November 3). None lists a code, active or expired, and there's no codes button in the game. The Community Rewards field is the only box you can type into, and it asks for your exact Roblox username to verify that you've joined the ILGames x Eggs community.</p>
 <p>When codes do arrive, they'll most likely show up after an update. We'll add the first confirmed code here with its reward and date.</p>
 """,
 faq=[
-("Are there Break and Steal an Egg promo codes?","No. As of December 3, 2026, the game has no codes and no code redemption box."),
+("Are there Break and Steal an Egg promo codes?","No. As of December 8, 2026, the game has no codes and no code redemption box."),
 ("How do I get the free Sabertooth Egg?","Join the ILGames x Eggs community, then open the Shop, go to Community Rewards, type your exact username and press Verify."),
 ("How do I get free Speed in Break and Steal an Egg?","Like and favorite the game, then collect the +10,000 Speed reward from the Free Rewards spot beside the Trails Shop."),
 ("Is Break and Steal an Egg the same as Steal an Egg?","No. They're separate games by different creators, and progress doesn't transfer."),

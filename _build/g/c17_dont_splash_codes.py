@@ -3,24 +3,24 @@ slug="dont-splash-codes",
 title='DONT SPLASH Codes (December 2026): 2 Working',
 h1='DONT SPLASH Codes (December 2026): PIT and Bathhouse',
 desc='DONT SPLASH codes for December 2026: 2 working codes, PIT and Bathhouse, for 100 Coins each. See how to redeem them and why ILOVEWATER fails. Claim them now!',
-cat="Codes", game="DONT SPLASH", date="2026-11-11", modified="2026-12-03", videos=[],
+cat="Codes", game="DONT SPLASH", date="2026-11-11", modified="2026-12-08", videos=[],
 kw_primary="dont splash codes",
 kw_secondary=["dont splash roblox codes","dont splash codes 2026","bathhouse code dont splash","ilovewater code","how to redeem dont splash codes"],
 related=["survive-your-ideas-codes","forsaken-codes","throw-food-for-animals-codes","rivals-codes"],
 chapters=[("0:00","Are there DONT SPLASH codes?","active"),("0:20","How to redeem","redeem"),("0:45","Why ILOVEWATER fails","ilovewater"),("1:10","Free Coins without codes","free"),("1:35","When to check again","future")],
-sources=[("DONT SPLASH on Roblox (official game page)","https://www.roblox.com/games/119958473240233/DONT-SPLASH"),("Bloxron: DONT SPLASH codes (Dec 2, 2026)","https://bloxron.com/dont-splash/codes"),("dontsplash.com: codes check (Nov 23, 2026)","https://dontsplash.com/codes/"),("Roblox Den: DONT SPLASH codes (Dec 3, 2026)","https://robloxden.com/game-codes/dont-splash"),("Bloxodes: DONT SPLASH codes (Dec 3, 2026)","https://bloxodes.com/codes/dont-splash"),("BloxStatus: DONT SPLASH codes","https://bloxstatus.com/games/dont-splash/codes/")],
+sources=[("DONT SPLASH on Roblox (official game page)","https://www.roblox.com/games/119958473240233/DONT-SPLASH"),("Bloxron: DONT SPLASH codes (Dec 2, 2026)","https://bloxron.com/dont-splash/codes"),("dontsplash.com: codes check (rechecked Dec 8, 2026)","https://dontsplash.com/codes/"),("Roblox Den: DONT SPLASH codes (checked Dec 8, 2026)","https://robloxden.com/game-codes/dont-splash"),("Bloxodes: DONT SPLASH codes (checked Dec 8, 2026)","https://bloxodes.com/codes/dont-splash"),("BloxStatus: DONT SPLASH codes","https://bloxstatus.com/games/dont-splash/codes/")],
 body="""
-<p class="lead">Looking for <strong>DONT SPLASH codes</strong>? As of <strong>last checked <time datetime="2026-12-03">December 3, 2026</time></strong>, there are <strong>2 working codes</strong>: <code>PIT</code> from the November 14 Pit update and <code>Bathhouse</code> from the November 8 Bathhouse update, each worth 100 Coins. Bloxron, dontsplash.com and Roblox Den all list them as active. The popular <code>ILOVEWATER</code> code belongs to a different game. DONT SPLASH by Bacon Theory launched on October 17, 2026.</p>
+<p class="lead">Looking for <strong>DONT SPLASH codes</strong>? As of <strong>last checked <time datetime="2026-12-08">December 8, 2026</time></strong>, there are <strong>2 working codes</strong>: <code>PIT</code> from the November 14 Pit update and <code>Bathhouse</code> from the November 8 Bathhouse update, each worth 100 Coins. Roblox Den, Bloxodes and dontsplash.com all listed them as active on December 8, and Bloxron did on December 2. The popular <code>ILOVEWATER</code> code belongs to a different game. DONT SPLASH by Bacon Theory launched on October 17, 2026.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
 <h2 id="active">Working DONT SPLASH Codes (December 2026)</h2>
 <div class="table-wrap"><table>
-<caption>Working codes – last checked December 3, 2026</caption>
+<caption>Working codes – last checked December 8, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Status</th></tr></thead>
 <tbody>
-<tr><td><code>PIT</code></td><td>100 Coins (Bloxron lists it as 100 Cash)</td><td>Added November 14, 2026 with the Pit update. Bloxron (Dec 2), dontsplash.com (Nov 23), Roblox Den</td></tr>
-<tr><td><code>Bathhouse</code></td><td>100 Coins</td><td>Added November 8, 2026 with the Bathhouse update. Bloxron (Dec 2), dontsplash.com (Nov 23), Roblox Den</td></tr>
+<tr><td><code>PIT</code></td><td>100 Coins (Bloxron lists it as 100 Cash)</td><td>Added November 14, 2026 with the Pit update. Roblox Den, Bloxodes, dontsplash.com (Dec 8), Bloxron (Dec 2)</td></tr>
+<tr><td><code>Bathhouse</code></td><td>100 Coins</td><td>Added November 8, 2026 with the Bathhouse update. Roblox Den, Bloxodes, dontsplash.com (Dec 8), Bloxron (Dec 2)</td></tr>
 </tbody></table></div>
 
 <h2 id="redeem">How to Redeem DONT SPLASH Codes</h2>
@@ -59,7 +59,7 @@ body="""
 </ol>
 """,
 faq=[
-("Are there any DONT SPLASH codes?","Yes. As of December 3, 2026, PIT and Bathhouse are working, each for 100 Coins, according to Bloxron, dontsplash.com and Roblox Den."),
+("Are there any DONT SPLASH codes?","Yes. As of December 8, 2026, PIT and Bathhouse are working, each for 100 Coins, according to Roblox Den, Bloxodes, dontsplash.com and Bloxron."),
 ("Does ILOVEWATER work in DONT SPLASH?","No. ILOVEWATER belongs to Dont Spill the Water!, a different Roblox game."),
 ("Where do you redeem DONT SPLASH promo codes?","In the Codes panel inside the SHOP on the left side of the screen: paste the code into ENTER CODE and tap REDEEM."),
 ("How do I get free Coins in DONT SPLASH?","Claim the welcome reward by liking the game and joining the developer's group, then finish runs for more Coins."),
