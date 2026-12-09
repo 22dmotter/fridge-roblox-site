@@ -63,11 +63,13 @@ body.cxp main .sx{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px
 .sx-top{font-size:.84rem;font-weight:700;color:var(--mut);text-decoration:none;white-space:nowrap}
 .sx-top:hover{color:#fff}.sx-top span{color:var(--acc)}
 /* game cards */
-/* Cards stack in CSS columns, so each card is only as tall as its own content and the next card sits right under
-   it. (A grid row stretched to its tallest card, which left a hole under every short card.) */
-.cg-grid{display:block;column-gap:16px}
-.cg-grid>.cg{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;margin:0 0 14px}
-.cg{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px);background:var(--card);border:1px solid var(--hl);border-radius:14px;box-shadow:var(--sh);padding:14px 16px 12px;display:block;min-width:0}
+/* Game cards: a plain CSS grid. One column on phones; on desktop two columns filled left to right, top to bottom
+   (DOM order), so the A to Z list reads across each row: row 1 is games 1 and 2, row 2 is games 3 and 4, and so on.
+   Cards stretch to the height of their row, so the space under a short card is inside that card's own border instead
+   of a hole of page background. (CSS columns and column-packing masonry avoid holes too, but fill each column top to
+   bottom, so reading across a row is not alphabetical.) */
+.cg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
+.cg{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px);background:var(--card);border:1px solid var(--hl);border-radius:14px;box-shadow:var(--sh);padding:14px 16px 12px;display:flex;flex-direction:column;min-width:0}
 .cg:target{border-color:rgba(255,176,32,.55)}
 .cg-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .cg-h>div{min-width:0;flex:1}
@@ -104,7 +106,7 @@ body.cxp main .sx{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px
 /* featured platform promo box at the top of the codes hub */
 .cx-feat{padding:18px 0 4px;scroll-margin-top:calc(var(--hh,60px) + 12px)}
 /* alphabetical stand-in for a game that is already shown in Trending now */
-.cg.cg-ref{padding:12px 14px;border-style:dashed;box-shadow:none;background:transparent}
+.cg.cg-ref{padding:12px 14px;border-style:dashed;box-shadow:none}
 .cg-ref .cg-h{margin:0}
 .cg-ref .cg-m a{color:var(--acc);text-decoration:none;font-weight:700}.cg-ref .cg-m a:hover{text-decoration:underline}
 .cx-sub{color:var(--mut);font-weight:600}
@@ -174,7 +176,7 @@ body.cxp .hc, body.cxp [data-cx-sec]{scroll-margin-top:calc(var(--hh,60px) + var
 .cx-find{height:auto;flex:0 0 280px;overflow:visible}
 .cx-find .cx-count{display:none}
 .cx-chips{flex:1;min-width:0;padding:10px 0}
-.cg-grid{column-count:2;column-gap:16px}
+.cg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cx-none{grid-template-columns:repeat(2,1fr)}
 .cx-how{grid-template-columns:repeat(2,1fr)}
 }
@@ -209,14 +211,14 @@ body.cxh .cg-code .cx-code{justify-self:start}
 /* Trending now: one full-width card per game with the codes in two columns inside it. Cards only ever sit above and
    below each other, never side by side, so a short card can't leave a hole next to a tall one. */
 @media(min-width:760px){
-body.cxh .cg-grid.cg-trend{column-count:auto}
+body.cxh .cg-grid.cg-trend{grid-template-columns:minmax(0,1fr)}
 body.cxh .cg-trend .cg-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
 body.cxh .cg-trend .cg-code:nth-child(2){border-top:0}
 }
 body.cxh .cg-code .rw{font-size:.84rem;color:#a9bccb}
 body.cxh .cg details{margin-top:4px}
 body.cxh .cg summary{padding:5px 0;font-size:.82rem;color:#a9bccb}
-body.cxh .cg-f{padding-top:8px;margin-top:6px;border-top:1px solid var(--hl);font-size:.84rem}
+body.cxh .cg-f{padding-top:8px;margin-top:auto;border-top:1px solid var(--hl);font-size:.84rem}
 body.cxh .cg-f a{border-bottom:0;color:var(--acc)}
 body.cxh .cg-f a:hover{text-decoration:underline}
 body.cxh .cg.cg-ref{padding:10px 14px}
