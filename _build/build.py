@@ -1161,7 +1161,7 @@ if _hub.get("howto"):
     _hn, _hsteps = _hub["howto"]
     _hub_ld.append({"@context":"https://schema.org","@type":"HowTo","name":_hn,"description":_hub["desc"],"image":g_img(_hub, True),
       "step":[{"@type":"HowToStep","position":i+1,"name":n,"text":t,"url":_hub_url+"#"+a} for i,(n,t,a) in enumerate(_hsteps)]})
-write(_hub["slug"]+".html", (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page(_hub["slug"]+".html", _hub["title"], _hub["desc"],
+write(_hub["slug"]+".html", (lambda h: h.replace("<body>", '<body class="home cxp cxh">', 1))(page(_hub["slug"]+".html", _hub["title"], _hub["desc"],
     [("Home","index.html"),(CATS["Codes"][1],CATS["Codes"][0]),(_hub["h1"].split(":")[0], _hub["slug"]+".html")], _hub_body, active="tag-codes.html",
     og_type="article", image=g_img(_hub, True), image_alt=g_img_alt(_hub), ld=_hub_ld)))
 

@@ -15,7 +15,7 @@ def recheck_phrase():
 
 HUB_SLUG = "roblox-codes-november-2026"      # slug kept so the live URL does not change
 PROMO_SLUG = "roblox-promo-codes"             # Roblox's own promo codes: shown as the promo box, not as a "game"
-FEATURED_MAX_SHOWN = 6                        # codes shown per game before "Show all"
+FEATURED_MAX_SHOWN = 4                        # codes shown per game before "Show all" (a game with one more than this shows them all)
 EXPIRED_MAX_SHOWN = 10
 
 CSS = r"""
@@ -63,8 +63,11 @@ body.cxp main .sx{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px
 .sx-top{font-size:.84rem;font-weight:700;color:var(--mut);text-decoration:none;white-space:nowrap}
 .sx-top:hover{color:#fff}.sx-top span{color:var(--acc)}
 /* game cards */
-.cg-grid{display:grid;gap:14px;grid-template-columns:1fr;align-items:start}
-.cg{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px);background:var(--card);border:1px solid var(--hl);border-radius:14px;box-shadow:var(--sh);padding:16px 16px 14px;display:flex;flex-direction:column;min-width:0}
+/* Cards stack in CSS columns, so each card is only as tall as its own content and the next card sits right under
+   it. (A grid row stretched to its tallest card, which left a hole under every short card.) */
+.cg-grid{display:block;column-gap:16px}
+.cg-grid>.cg{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;margin:0 0 14px}
+.cg{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px);background:var(--card);border:1px solid var(--hl);border-radius:14px;box-shadow:var(--sh);padding:14px 16px 12px;display:block;min-width:0}
 .cg:target{border-color:rgba(255,176,32,.55)}
 .cg-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .cg-h>div{min-width:0;flex:1}
@@ -72,8 +75,8 @@ body.cxp main .sx{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px
 .cg h3 a{color:var(--txt);text-decoration:none}.cg h3 a:hover{color:#fff;text-decoration:underline}
 .cg-m{margin:2px 0 0;font-size:.8rem;color:var(--mut)}
 .cg-m .ok{color:var(--ok);font-weight:700}
-.cg-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.cg-code{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 10px;padding:8px 10px;background:var(--bg2);border:1px solid var(--hl);border-radius:10px}
+.cg-list{list-style:none;margin:0;padding:0;display:block}
+.cg-code{display:grid;grid-template-columns:minmax(8.6rem,max-content) minmax(0,1fr);align-items:center;gap:4px 14px;padding:8px 0;border-top:1px solid var(--hl)}
 .cg-code .rw{font-size:.86rem;color:#b3c4d2;line-height:1.35;min-width:0;overflow-wrap:anywhere}
 .cx-pill{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 8px;white-space:nowrap}
 .cx-pill.ok{color:var(--ok);background:rgba(74,222,128,.12)}
@@ -171,18 +174,70 @@ body.cxp .hc, body.cxp [data-cx-sec]{scroll-margin-top:calc(var(--hh,60px) + var
 .cx-find{height:auto;flex:0 0 280px;overflow:visible}
 .cx-find .cx-count{display:none}
 .cx-chips{flex:1;min-width:0;padding:10px 0}
-.cg-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+.cg-grid{column-count:2;column-gap:16px}
 .cx-none{grid-template-columns:repeat(2,1fr)}
 .cx-how{grid-template-columns:repeat(2,1fr)}
 }
 @media(min-width:1040px){.cx-none{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== Codes hub refresh: cleaner, tighter. Scoped to body.cxh (the hub only) because the stat boxes, section
+   headings and chips above are shared with the games, guides and macros hubs. ===== */
+body.cxh .hh{padding:28px 0 24px}
+body.cxh .hh h1{margin-bottom:10px}
+body.cxh .hh-lede{margin-bottom:18px;font-size:1.02rem}
+body.cxh .cx-stats{gap:8px;margin-bottom:14px}
+body.cxh .cx-stats li{background:rgba(10,15,20,.5);border-color:var(--hl);padding:8px 14px}
+body.cxh .cx-stats b{font-size:1.4rem;line-height:1.15}
+body.cxh .cx-stats b.cx-stat-ok{color:#4ade80}
+body.cxh .cx-note{margin-bottom:12px;font-size:.9rem}
+body.cxh .cx-toc{padding-top:14px}
+body.cxh .cx-toc-box{padding:12px 16px;gap:10px;background:transparent}
+body.cxh .cx-feat{padding-top:14px}
+body.cxh .cx-feat-box{padding:16px 20px;gap:12px;border-radius:14px;box-shadow:none}
+body.cxh .cx-feat h2{font-size:1.25rem}
+body.cxh main .sx{margin-top:36px}
+body.cxh main .sx:first-child{margin-top:20px}
+body.cxh main .sx-h{padding-bottom:8px;margin-bottom:10px}
+body.cxh main .sx-h h2{font-size:1.25rem}
+body.cxh .sx-intro{margin:0 0 14px;font-size:.9rem}
+body.cxh .cg{border-radius:12px;box-shadow:none}
+body.cxh .cg-h{gap:10px;margin-bottom:6px}
+body.cxh .cx-ic.m{width:40px;height:40px;border-radius:10px;box-shadow:none}
+body.cxh .cg h3{font-size:1rem}
+body.cxh .cg-code:first-child{border-top:0}
+body.cxh .cg-code .cx-code{justify-self:start}
+/* Trending now: one full-width card per game with the codes in two columns inside it. Cards only ever sit above and
+   below each other, never side by side, so a short card can't leave a hole next to a tall one. */
+@media(min-width:760px){
+body.cxh .cg-grid.cg-trend{column-count:auto}
+body.cxh .cg-trend .cg-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+body.cxh .cg-trend .cg-code:nth-child(2){border-top:0}
+}
+body.cxh .cg-code .rw{font-size:.84rem;color:#a9bccb}
+body.cxh .cg details{margin-top:4px}
+body.cxh .cg summary{padding:5px 0;font-size:.82rem;color:#a9bccb}
+body.cxh .cg-f{padding-top:8px;margin-top:6px;border-top:1px solid var(--hl);font-size:.84rem}
+body.cxh .cg-f a{border-bottom:0;color:var(--acc)}
+body.cxh .cg-f a:hover{text-decoration:underline}
+body.cxh .cg.cg-ref{padding:10px 14px}
+body.cxh .cx-none{gap:8px}
+body.cxh .cx-none li{padding:9px 12px;border-radius:10px}
+body.cxh .cx-how{gap:10px}
+body.cxh .cx-how li{box-shadow:none;border-radius:12px;padding:12px 14px 12px 52px}
+body.cxh .cx-how li:before{left:14px;top:12px}
+body.cxh .faq details{border-radius:10px}
+@media(max-width:759px){
+body.cxh .hh{padding:20px 0 18px}
+body.cxh .cx-stats b{font-size:1.2rem}
+body.cxh main .sx{margin-top:28px}
+}
 @media(max-width:759px){
 body.cxp{--hh:0px}
 body.cxp header.top{position:static}
 .cx-bar{--cxs:56px}.cx-find{padding-top:8px;padding-bottom:0}
-.cg-code{grid-template-columns:minmax(0,1fr) auto}.cg-code .rw{grid-column:1/-1;order:3}.cg-code .cx-pill{order:2;padding:2px 7px;font-size:.64rem}
+.cg-code{grid-template-columns:minmax(0,1fr);gap:4px}
 .cx-code code{font-size:.82rem}
-.cg{padding:14px 12px 12px}
+.cg{padding:12px 14px 10px}
 }
 """
 
@@ -238,7 +293,7 @@ if(top){var tick=false;window.addEventListener('scroll',function(){if(tick)retur
 
 def hero_html(kicker, h1, lede, stats, note, byline):
     """The codes-hub hero: blurred .hh background, kicker, H1, lede, stat boxes, current-note, byline."""
-    items = "".join(f"<li><b>{v}</b>{lbl}</li>" for v, lbl in stats)
+    items = "".join((f'<li><b class="{st[2]}">{st[0]}</b>{st[1]}</li>' if len(st) > 2 else f"<li><b>{st[0]}</b>{st[1]}</li>") for st in stats)
     return f"""<section class="hh" id="top"><div class="wrap">{{CRUMBS}}<div class="hh-in" style="max-width:720px">
 <p class="hh-kicker">{kicker}</p>
 <h1>{h1}</h1>
@@ -353,12 +408,12 @@ def build_hub(env, g):
         return (f'<span class="cx-code"><code class="code-on">{c}</code><button type="button" class="cx-copy" data-copy="{c}" aria-label="Copy code {c}" hidden>Copy</button></span>')
 
     def code_row(code, reward):
-        return (f'<li class="cg-code">{code_chip(code)}<span class="rw">{esc(reward) if reward else "Reward listed on the game page"}</span>'
-                f'<span class="cx-pill ok">Working</span></li>')
+        return (f'<li class="cg-code">{code_chip(code)}<span class="rw">{esc(reward) if reward else "Reward listed on the game page"}</span></li>')
 
     def card(r):
         n = len(r["working"])
-        shown, rest = r["working"][:FEATURED_MAX_SHOWN], r["working"][FEATURED_MAX_SHOWN:]
+        cap = FEATURED_MAX_SHOWN + 1 if n <= FEATURED_MAX_SHOWN + 1 else FEATURED_MAX_SHOWN   # never hide just one code behind "Show all"
+        shown, rest = r["working"][:cap], r["working"][cap:]
         lst = "".join(code_row(c, w) for c, w in shown)
         more = (f'<details><summary>Show all {n} working codes</summary><ul class="cg-list">{"".join(code_row(c, w) for c, w in rest)}</ul></details>'
                 if rest else "")
@@ -373,7 +428,7 @@ def build_hub(env, g):
         return (f'<article class="cg" id="g-{r["slug"]}" data-card data-search="{esc(search)}">'
                 f'<header class="cg-h">{ic(r, "m")}<div><h3><a href="{r["slug"]}.html">{esc(r["name"])} codes</a></h3>'
                 f'<p class="cg-m"><span class="ok">{n} working code{"s" if n != 1 else ""}</span> · Last checked <time datetime="{r["date"]}">{human(r["date"])}</time></p></div></header>'
-                f'<ul class="cg-list">{lst}</ul>{more}{exp}'
+                f'<ul class="cg-list" aria-label="Working {esc(r["name"])} codes">{lst}</ul>{more}{exp}'
                 f'<p class="cg-f"><a href="{r["slug"]}.html">Requirements, sources and expired list →</a></p></article>')
 
     def none_row(r):
@@ -417,7 +472,7 @@ def build_hub(env, g):
     hero = hero_html(
         "Codes hub · December 2026", esc(g["h1"]),
         f"Copy working codes for {len(with_codes)} Roblox games in one place. Codes are updated frequently, and every one is confirmed by at least two sources before it appears here. Roblox's own promo codes are listed separately below.",
-        [(total_codes, "working game codes"), (len(with_codes), "games with codes"), (len(games), "games tracked"),
+        [(total_codes, "working game codes", "cx-stat-ok"), (len(with_codes), "games with codes"), (len(games), "games tracked"),
          (f'<time datetime="{checked_iso}">{checked}</time>', "game codes last checked")],
         current_note(phrase, "#how"),
         byline_html(g_mod(g), human(g_mod(g)), published=(g["date"], human(g["date"]))))
@@ -433,7 +488,7 @@ def build_hub(env, g):
     if trending:
         sections += sec("trending", "Trending now",
             f"Games on Roblox's trending charts when we checked on {HL.TRENDING_CHECKED_HUMAN}, with codes that are working today. They also appear in the A to Z list below.",
-            f'<div class="cg-grid">{"".join(card(r) for r in trending)}</div>', filt=True)
+            f'<div class="cg-grid cg-trend">{"".join(card(r) for r in trending)}</div>', filt=True)
     sections += sec("games", "All games, A to Z",
         f"All {len(az_all)} games with working codes, in alphabetical order. "
         + (f"The {len(trending)} trending games ({', '.join(esc(r['name']) for r in trending)}) have their codes in Trending now above, so here they link up to their cards. " if trending else "")
