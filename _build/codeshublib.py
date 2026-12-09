@@ -63,11 +63,9 @@ body.cxp main .sx{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px
 .sx-top{font-size:.84rem;font-weight:700;color:var(--mut);text-decoration:none;white-space:nowrap}
 .sx-top:hover{color:#fff}.sx-top span{color:var(--acc)}
 /* game cards */
-/* Game cards: a plain CSS grid. One column on phones; on desktop two columns filled left to right, top to bottom
-   (DOM order), so the A to Z list reads across each row: row 1 is games 1 and 2, row 2 is games 3 and 4, and so on.
-   Cards stretch to the height of their row, so the space under a short card is inside that card's own border instead
-   of a hole of page background. (CSS columns and column-packing masonry avoid holes too, but fill each column top to
-   bottom, so reading across a row is not alphabetical.) */
+/* Game cards: full-width cards stacked one above the other, in DOM order (alphabetical in A to Z). Each card's codes
+   are laid out in two columns inside it on desktop (see .cg-list below), so a card is only as tall as its own content
+   and nothing sits beside it: no holes, and the order is top to bottom. */
 .cg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
 .cg{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px);background:var(--card);border:1px solid var(--hl);border-radius:14px;box-shadow:var(--sh);padding:14px 16px 12px;display:flex;flex-direction:column;min-width:0}
 .cg:target{border-color:rgba(255,176,32,.55)}
@@ -106,7 +104,9 @@ body.cxp main .sx{scroll-margin-top:calc(var(--hh,60px) + var(--bh,100px) + 12px
 /* featured platform promo box at the top of the codes hub */
 .cx-feat{padding:18px 0 4px;scroll-margin-top:calc(var(--hh,60px) + 12px)}
 /* alphabetical stand-in for a game that is already shown in Trending now */
-.cg.cg-ref{padding:12px 14px;border-style:dashed;box-shadow:none}
+.cg.cg-ref{padding:8px 16px;border-style:dashed;box-shadow:none;flex-direction:row;align-items:center;gap:12px}
+.cg-ref h3{font-size:1rem}
+.cg-ref .cg-m{margin:0 0 0 auto;white-space:nowrap}
 .cg-ref .cg-h{margin:0}
 .cg-ref .cg-m a{color:var(--acc);text-decoration:none;font-weight:700}.cg-ref .cg-m a:hover{text-decoration:underline}
 .cx-sub{color:var(--mut);font-weight:600}
@@ -176,7 +176,7 @@ body.cxp .hc, body.cxp [data-cx-sec]{scroll-margin-top:calc(var(--hh,60px) + var
 .cx-find{height:auto;flex:0 0 280px;overflow:visible}
 .cx-find .cx-count{display:none}
 .cx-chips{flex:1;min-width:0;padding:10px 0}
-.cg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cg-grid{grid-template-columns:minmax(0,1fr);gap:14px}
 .cx-none{grid-template-columns:repeat(2,1fr)}
 .cx-how{grid-template-columns:repeat(2,1fr)}
 }
@@ -212,8 +212,8 @@ body.cxh .cg-code .cx-code{justify-self:start}
    below each other, never side by side, so a short card can't leave a hole next to a tall one. */
 @media(min-width:760px){
 body.cxh .cg-grid.cg-trend{grid-template-columns:minmax(0,1fr)}
-body.cxh .cg-trend .cg-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
-body.cxh .cg-trend .cg-code:nth-child(2){border-top:0}
+body.cxh .cg-grid .cg-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+body.cxh .cg-grid .cg-code:nth-child(2){border-top:0}
 }
 body.cxh .cg-code .rw{font-size:.84rem;color:#a9bccb}
 body.cxh .cg details{margin-top:4px}
@@ -221,7 +221,8 @@ body.cxh .cg summary{padding:5px 0;font-size:.82rem;color:#a9bccb}
 body.cxh .cg-f{padding-top:8px;margin-top:auto;border-top:1px solid var(--hl);font-size:.84rem}
 body.cxh .cg-f a{border-bottom:0;color:var(--acc)}
 body.cxh .cg-f a:hover{text-decoration:underline}
-body.cxh .cg.cg-ref{padding:10px 14px}
+body.cxh .cg.cg-ref{padding:8px 16px}
+@media(max-width:759px){.cg.cg-ref{flex-wrap:wrap;row-gap:2px;padding:10px 14px}.cg-ref .cg-m{margin-left:46px;flex-basis:100%}}
 body.cxh .cx-none{gap:8px}
 body.cxh .cx-none li{padding:9px 12px;border-radius:10px}
 body.cxh .cx-how{gap:10px}
@@ -482,9 +483,10 @@ def build_hub(env, g):
 
     def ref_card(r):
         n = len(r["working"])
-        return (f'<article class="cg cg-ref" data-ref data-search="{esc(r["name"].lower())}"><header class="cg-h">{ic(r, "m")}<div>'
+        return (f'<article class="cg cg-ref" data-ref data-search="{esc(r["name"].lower())}">{ic(r, "r")}'
                 f'<h3><a href="#g-{r["slug"]}">{esc(r["name"])} codes</a></h3>'
-                f'<p class="cg-m"><span class="ok">{n} working code{"s" if n != 1 else ""}</span> · listed in <a href="#trending">Trending now</a> ↑</p></div></header></article>')
+                f'<p class="cg-m"><span class="ok">{n} working code{"s" if n != 1 else ""}</span> · <a href="#g-{r["slug"]}">listed in Trending now ↑</a></p>'
+                f'</article>')
 
     sections = ""
     if trending:
