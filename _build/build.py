@@ -156,6 +156,8 @@ header.top{position:sticky;top:0;z-index:5;background:rgba(10,15,20,.92);backdro
 nav.main{order:3;width:100%;overflow-x:auto}nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav.main a{display:block;padding:6px 12px;border-radius:999px;color:var(--mut);text-decoration:none;font-weight:600;white-space:nowrap}
 nav.main a:hover,nav.main a[aria-current=page]{color:var(--ink);background:var(--acc)}
+/* nine top tabs: tighten the phone layout so the wrapped menu stays at two rows */
+@media(max-width:480px){header.top nav.main ul{gap:2px}header.top nav.main a{padding-left:9px;padding-right:9px}header.top nav.main a.nav-dd-link{padding-left:9px;padding-right:5px}}
 form.hs{margin-left:auto;display:flex}form.hs input{width:140px;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 12px;font:inherit;font-size:.9rem}
 form.hs input:focus{outline:2px solid var(--acc);border-color:transparent}
 .crumbs{font-size:.85rem;color:var(--mut);margin:18px 0 8px}.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
@@ -355,12 +357,14 @@ import homelib as HL
 import codeshublib as CBL
 import guideslib as GL
 import gameslib as GML
+import itemslib as IL
 import macrohublib as MH
 CSS += TL.CSS_EXTRA
 CSS += HL.CSS
 CSS += CBL.CSS
 CSS += GL.CSS
 CSS += GML.CSS
+CSS += IL.CSS
 CSS += MH.CSS
 import hubkit as HK
 import gamesmenulib as GM
@@ -538,7 +542,7 @@ LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="
 
 
 def nav(active, prefix=""):
-    before = [("index.html","Home"),("guides.html","Guides"),("tag-codes.html","Codes")]
+    before = [("index.html","Home"),("guides.html","Guides"),("tag-codes.html","Codes"),("roblox-items.html","Items")]
     after = [("tag-events.html","Events"),("tag-tips.html","Tips"),("tag-macro.html","Macro"),("about.html","About")]
     def item(h,t):
         return f'<li><a href="{h}"{" aria-current=\"page\"" if h==active else ""}>{t}</a></li>'
@@ -1196,6 +1200,20 @@ write("games.html", (lambda h: h.replace("<body>", '<body class="home cxp">', 1)
     [("Home","index.html"),("Games","games.html")], _gm_body, active="games.html",
     image=BASE+"assets/thumbs/the-forge-races-guide.png", image_alt="Roblox game guides and codes on Roblox Guides", ld=_gm_ld)))
 
+# ---------- Roblox Items landing page (roblox-items.html; copy and sources live in itemslib.py) ----------
+assert 30 <= len(IL.TITLE) < 60 and 140 <= len(IL.DESC) <= 160, "roblox-items.html title/description length"
+_il_body = IL.body(CBL.byline_html(IL.UPDATED_ISO, IL.UPDATED_HUMAN))
+IL.WORDS = IL.word_count(_il_body)
+# Thin-content rule: under 250 words of original text means noindex,follow and no sitemap entry.
+IL.INDEXED = IL.WORDS >= 250
+_il_ld = [{"@context":"https://schema.org","@type":"WebPage","@id":BASE+IL.SLUG+"#webpage","name":IL.H1,"description":IL.DESC,"url":BASE+IL.SLUG,
+           "datePublished":IL.PUBLISHED_TZ,"dateModified":IL.MODIFIED_TZ,"inLanguage":"en","author":PERSON,"publisher":ORG,
+           "isPartOf":{"@type":"WebSite","name":"Roblox Guides","url":BASE}}]
+write(IL.SLUG, (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page(IL.SLUG, IL.TITLE, IL.DESC,
+    [("Home","index.html"),("Items",IL.SLUG)], _il_body, active=IL.SLUG, ld=_il_ld, image_alt=IL.IMAGE_ALT,
+    robots=None if IL.INDEXED else "noindex,follow")))
+print("roblox-items.html words:", IL.WORDS, "indexed:", IL.INDEXED)
+
 # ---------- codes index (tag-codes.html): the pages, as opposed to the hub that holds the codes ----------
 _ck = "Codes"; _cp, _cn, _cintro = CATS[_ck]
 _cgs = [g for g in guides if g["cat"]==_ck]
@@ -1421,7 +1439,7 @@ nf += header("", prefix=P) + f"""<div class="wrap">{bc_html([("Home",P+"index.ht
 write("404.html", nf)
 
 # ---------- sitemap / robots ----------
-urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("editorial-policy.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
+urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),(IL.SLUG,IL.UPDATED_ISO,"0.7","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("editorial-policy.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
        [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items() if v[0]!="guides.html"] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, fischwikilib.LASTMOD.get(p, _FISCH_CHECKED), "0.7", "weekly") for p in _FISCH_WIKI_PATHS] + \
@@ -1449,6 +1467,7 @@ _llms_wikis = "\n".join(
     f"- [{n} wiki]({BASE}{GAME_HUBS[n]}): Full written wiki for {n} on Roblox Guides."
     for n in GAME_HUB_NAMES if n in GAME_HUBS
 )
+_llms_items = (f"- [Roblox items]({BASE}{IL.SLUG}): How the Roblox Marketplace works, what avatar items cost in Robux and how to get them, including free items.\n" if IL.INDEXED else "")
 write("llms.txt", f"""# Roblox Guides
 
 > Independent Roblox codes, game wikis and written guides from Fridge, the written companion to the Fridge YouTube channel.
@@ -1462,7 +1481,7 @@ Fridge has been an independent YouTube creator since August 2025. The Fridge cha
 - [All Roblox codes]({BASE}{CBL.HUB_SLUG}.html): Working and expired codes, listed only when two sources agree.
 - [Roblox promo codes]({BASE}roblox-promo-codes.html): Platform promo codes from Roblox itself, redeemed at roblox.com/redeem, with working, disputed and expired lists.
 - [Games]({BASE}games.html): Every game the site covers, including game wikis.
-- [Guides]({BASE}guides.html): Searchable walkthroughs, event pages, tips and Roblox help.
+{_llms_items}- [Guides]({BASE}guides.html): Searchable walkthroughs, event pages, tips and Roblox help.
 - [Macros]({BASE}tag-macro.html): What macros are, with a Roblox Terms of Use and malware warning.
 
 ## Newest codes pages
