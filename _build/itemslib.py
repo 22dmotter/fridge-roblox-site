@@ -1,10 +1,11 @@
 """Roblox Items landing page (roblox-items.html).
 
-Scope: landing page only. No item detail pages and no tutorial pages exist yet, so nothing here links to one.
+Scope: landing page. The item card grid and the item pages themselves live in itempageslib.py.
 Every fact below was checked against at least two independent sources (listed in SOURCES and on the page).
 No specific item names, prices or stats are published; prices change, so the page tells readers where to
 check the current price instead."""
 import html as _h
+import itempageslib as IPL
 
 SLUG = "roblox-items.html"
 TITLE = "Roblox Items: Marketplace Prices and How to Get Them"
@@ -12,7 +13,7 @@ DESC = ("Learn how the Roblox Marketplace works, what avatar items cost in Robux
 H1 = "Roblox Items: Marketplace Prices and How to Get Them"
 UPDATED_ISO = "2026-12-09"
 UPDATED_HUMAN = "December 9, 2026"
-MODIFIED_TZ = "2026-12-09T20:36:00-05:00"      # dateModified with a timezone
+MODIFIED_TZ = "2026-12-09T21:30:00-05:00"      # dateModified with a timezone
 PUBLISHED_TZ = "2026-12-09T20:36:00-05:00"
 IMAGE_ALT = "Roblox Items landing page on Roblox Guides"
 
@@ -36,7 +37,7 @@ CATS = [
     ("Accessories", "Hats, hair and other pieces you wear on top of your avatar."),
     ("Heads and bodies", "Character bodies and heads that change what your avatar looks like underneath."),
     ("Animations and emotes", "Animation packs and emotes that change how your avatar moves."),
-    ("Limited items", "Collectible items that Roblox eventually stops selling. After that, players sell copies to each other."),
+    ("Limited items", "Collectible items. Once Roblox no longer sells one, the only copies left are the ones players already own, and those change hands between players."),
     ("Free items", "Items listed at 0 Robux, including some with a fixed number of copies."),
 ]
 
@@ -44,7 +45,7 @@ PRICE_ROWS = [
     ("Regular items", "A fixed Robux price set by the creator, within the range Roblox allows.", "Open the item's page and buy it while it is on sale."),
     ("Free items", "0 Robux.", "Set the Price filter to 0, open the item and press Get."),
     ("Free items with limited copies", "0 Robux, but only a set number of copies exist.", "Claim one while copies last. Check the item's page first."),
-    ("Limited and Limited U", "No fixed price once Roblox stops selling it. Players set the price, and it moves with demand.", "Buy from Roblox while it is on sale, or from another player after that."),
+    ("Limited and Limited U", "No fixed price once Roblox stops selling it. Players set the price, and it moves with demand.", "While Roblox still sells it, buy it there. Once it is off sale, the sellers are other players."),
 ]
 
 CSS = r"""
@@ -95,40 +96,38 @@ def body(byline_html):
 <p class="hh-kicker">Roblox items · Marketplace basics</p>
 <h1>{esc(H1)}</h1>
 <p class="hh-lede">The Roblox Marketplace is the store where players buy clothing, accessories and other items for their avatars. This page explains how it works, how prices in Robux work, and the ways to get an item, including free ones.</p>
-<p class="cx-note"><strong>Item guides coming soon.</strong> This is the starting page for our items section. Pages for specific items, with prices and how to get them, will be added later.</p>
+<p class="cx-note"><strong>New: item guides.</strong> Our first six item pages are below, each with its price checked {IPL.CHECKED_HUMAN} and steps to get it. More items are on the way.</p>
 <p class="hh-meta">{byline_html}</p>
 </div></div></section>"""
     how = sec("how", "How the Marketplace works",
-        '<p class="it-p">The Marketplace is Roblox\'s store for avatar items. It used to be called the Catalog, then the Avatar Shop, and the website address still says catalog. '
+        '<p class="it-p">The Marketplace is Roblox\'s store for avatar items. Roblox used the names Catalog and Avatar Shop for it in the past, and its web address still uses the word catalog. '
         'You can open it on the Roblox website or in the app, browse by category or search by keyword, then narrow the results with filters such as price and creator.</p>'
         '<p class="it-p">Roblox makes some items, and community creators make many others. Players often call the community-made ones UGC items. '
         'Selecting an item opens its own page, where you can see the price before you decide.</p>')
-    found = sec("found", "What you can find", f'<p class="sx-intro">The main kinds of items in the Marketplace. We are not listing specific items yet, because the store changes every day.</p><ul class="it-cats">{cats}</ul>')
+    found = sec("found", "What you can find", f'<p class="sx-intro">The main kinds of items in the Marketplace. For specific items, see our item guides above.</p><ul class="it-cats">{cats}</ul>')
     cost = sec("cost", "What items cost",
         '<p class="it-p">Items are bought with Robux, Roblox\'s virtual currency. You buy Robux with real money. '
         'The price depends on the kind of item:</p>'
         f'<div class="it-price"><div class="table-wrap"><table><thead><tr><th scope="col">Type</th><th scope="col">How the price works</th><th scope="col">How you get it</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
-        '<p class="it-p">Because prices and stock change, always read the price on the item\'s own page before you buy. We do not list item prices here.</p>')
+        '<p class="it-p">Because prices and stock change, always read the price on the item\'s own page before you buy. Our item guides show the date each price was checked.</p>')
     steps = sec("get", "How to get an item",
         '<ol class="it-steps">'
         '<li><b>Open the Marketplace.</b> Go to the Marketplace on the Roblox website or in the app.</li>'
         '<li><b>Find the item.</b> Pick a category or search by keyword, then use the filters to narrow the list by price or creator.</li>'
         '<li><b>Check the item page.</b> Make sure the item type and the price are what you expect, and look for a Free label if you want a free item.</li>'
         '<li><b>Buy it or press Get.</b> Paid items use Buy and need enough Robux. Free items use Get. Read the confirmation screen before you confirm.</li>'
-        '<li><b>Equip it.</b> Open the Avatar Editor and put the item on your avatar.</li></ol>')
+        '<li><b>Wear it.</b> Your new item is in your inventory, and you put it on your avatar in the Avatar Editor.</li></ol>')
     free = sec("free", "Getting items for free",
-        '<p class="it-p">Plenty of items cost nothing. Set the Marketplace price filter to 0 and you will only see free items, and you can set the creator filter to Roblox if you only want official items. '
+        '<p class="it-p">Plenty of items cost nothing. Choose 0 as the price in the Marketplace filters to hide everything that costs Robux. To see only items made by Roblox, pick Roblox in the creator filter. '
         'Free items from community creators sometimes come in a limited number of copies, so they can sell out.</p>'
         '<p class="it-p">Our existing guides cover the free methods in detail:</p>'
         '<div class="it-ctas"><a class="btn" href="how-to-get-free-items-in-roblox.html">How to get free items in Roblox</a>'
         '<a class="btn ghost" href="roblox-promo-codes.html">Roblox promo codes</a></div>')
-    soon = sec("soon", "Item guides coming soon",
-        '<div class="it-soon"><p><b>What is next:</b> pages for individual Marketplace items, with what each one costs in Robux and a step-by-step guide to getting it. '
-        'Until those pages exist, this page and the guides above are the best place to start.</p></div>')
+    items = IPL.grid_section(sec)
     srcs = sec("sources", "Sources",
         f'<p class="sx-intro">Each fact on this page was checked on {UPDATED_HUMAN} against at least two sources. Facts that only one source reported were left out.</p><ul class="it-src">{src}</ul>')
     also = '<p class="sx-also" style="margin-top:28px">More from Roblox Guides: <a href="roblox-codes-november-2026.html">all game codes</a> · <a href="guides.html">all guides</a> · <a href="games.html">every game</a></p>'
-    main = f'<div class="wrap it">{how}{found}{cost}{steps}{free}{soon}{srcs}{also}</div>'
+    main = f'<div class="wrap it">{items}{how}{found}{cost}{steps}{free}{srcs}{also}</div>'
     return hero + main
 
 

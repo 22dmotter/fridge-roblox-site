@@ -358,6 +358,7 @@ import codeshublib as CBL
 import guideslib as GL
 import gameslib as GML
 import itemslib as IL
+import itempageslib as IPL
 import macrohublib as MH
 CSS += TL.CSS_EXTRA
 CSS += HL.CSS
@@ -365,6 +366,7 @@ CSS += CBL.CSS
 CSS += GL.CSS
 CSS += GML.CSS
 CSS += IL.CSS
+CSS += IPL.CSS
 CSS += MH.CSS
 import hubkit as HK
 import gamesmenulib as GM
@@ -1214,6 +1216,21 @@ write(IL.SLUG, (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(pag
     robots=None if IL.INDEXED else "noindex,follow")))
 print("roblox-items.html words:", IL.WORDS, "indexed:", IL.INDEXED)
 
+# ---------- Roblox item pages (roblox-item-<slug>.html; data and copy live in itempageslib.py) ----------
+# Same thin-content rule: under 250 words of original text means noindex,follow and no sitemap entry.
+IPL.INDEXED_PATHS = []
+for _it in IPL.ITEMS:
+    assert len(_it["title"]) < 60 and 140 <= len(_it["desc"]) <= 160, _it["slug"] + " title/description length"
+    _it["words"] = IPL.word_count(_it)
+    _it["indexed"] = _it["words"] >= 250
+    _ib = IPL.body(_it, CBL.byline_html(IPL.CHECKED_ISO, IPL.CHECKED_HUMAN, extra=f"Price checked {IPL.CHECKED_HUMAN}"))
+    write(_it["slug"], (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page(_it["slug"], _it["title"], _it["desc"],
+        [("Home","index.html"),("Items",IL.SLUG),(_it["name"],_it["slug"])], _ib, active=IL.SLUG, og_type="article",
+        image=BASE+_it["img"], image_alt=_it["img_alt"], ld=IPL.ld(_it, BASE, PERSON, ORG),
+        robots=None if _it["indexed"] else "noindex,follow")))
+    if _it["indexed"]: IPL.INDEXED_PATHS.append(_it["slug"])
+    print(_it["slug"], "words:", _it["words"], "indexed:", _it["indexed"])
+
 # ---------- codes index (tag-codes.html): the pages, as opposed to the hub that holds the codes ----------
 _ck = "Codes"; _cp, _cn, _cintro = CATS[_ck]
 _cgs = [g for g in guides if g["cat"]==_ck]
@@ -1449,7 +1466,8 @@ urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.
        [(p, _HP_CHECKED, "0.7", "weekly") for p in _HP_PATHS] + \
        [(p, _N99_CHECKED, "0.7", "weekly") for p in _N99_PATHS] + \
        [(p, _RIV_CHECKED, "0.7", "weekly") for p in _RIV_PATHS] + \
-       [(p, _AM_CHECKED, "0.7", "weekly") for p in _AM_PATHS]
+       [(p, _AM_CHECKED, "0.7", "weekly") for p in _AM_PATHS] + \
+       [(p, IPL.CHECKED_ISO, "0.6", "weekly") for p in IPL.INDEXED_PATHS]
 urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u,d,p,c in urls) + "</urlset>\n"
@@ -1467,7 +1485,8 @@ _llms_wikis = "\n".join(
     f"- [{n} wiki]({BASE}{GAME_HUBS[n]}): Full written wiki for {n} on Roblox Guides."
     for n in GAME_HUB_NAMES if n in GAME_HUBS
 )
-_llms_items = (f"- [Roblox items]({BASE}{IL.SLUG}): How the Roblox Marketplace works, what avatar items cost in Robux and how to get them, including free items.\n" if IL.INDEXED else "")
+_llms_items = "".join(f"- [{i['name']} Roblox item guide]({BASE}{i['slug']}): Price checked {IPL.CHECKED_HUMAN} and how to get it.\n" for i in IPL.ITEMS if i.get("indexed"))
+_llms_items = (f"- [Roblox items]({BASE}{IL.SLUG}): How the Roblox Marketplace works, what avatar items cost in Robux and how to get them, including free items.\n" if IL.INDEXED else "") + _llms_items
 write("llms.txt", f"""# Roblox Guides
 
 > Independent Roblox codes, game wikis and written guides from Fridge, the written companion to the Fridge YouTube channel.
