@@ -371,6 +371,7 @@ body.home .hr-board-k{margin:0 0 6px;font-size:.72rem;font-weight:900;letter-spa
 body.home .hr-board-k:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(74,222,128,.18)}
 body.home .hr-total{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
 body.home .hr-total b{font-size:3rem;line-height:1;font-weight:900;color:var(--ok);letter-spacing:-.03em}
+body.home .hr-total b.hr-count{display:inline-block;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;text-align:left}
 body.home .hr-total span{font-weight:700;color:#dbe6ef}
 body.home .hr-board-s{margin:6px 0 0;font-size:.8rem;color:var(--mut)}
 body.home .hr-board-l{margin:12px 2px 6px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
@@ -699,3 +700,41 @@ def build_home(env):
 <div class="hr-about-r"><h2 id="faq-h">Frequently asked questions</h2><div class="hr-faq">{"".join(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in FAQ)}</div></div></section>"""
 
     return hero + '<div class="wrap hr-main">' + wiki_sec + lists + codes_sec + channel + about + '</div>'
+
+# Homepage codes board: count the big working-codes total up from 0 to the value already in the HTML.
+# The HTML keeps the real number (SEO, no-JS visitors); JS only reads it and animates the text.
+JS = r"""
+(function(){
+  var el=document.querySelector("body.home .hr-board .hr-total b");
+  if(!el) return;
+  var raw=el.textContent.trim();
+  var target=parseInt(raw.replace(/[^0-9]/g,""),10);
+  if(!isFinite(target)||target<=0) return;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce||!("IntersectionObserver" in window)||!window.requestAnimationFrame) return;
+  // Reserve the width of the final number so the label beside it does not shift while counting.
+  el.style.minWidth=raw.length+"ch";
+  el.classList.add("hr-count");
+  var DUR=1200, started=false;
+  function easeOut(t){return 1-(1-t)*(1-t)*(1-t);}
+  function run(){
+    if(started) return;
+    started=true;
+    var t0=null;
+    el.textContent="0";
+    function frame(ts){
+      if(t0===null) t0=ts;
+      var p=Math.min(1,(ts-t0)/DUR);
+      el.textContent=p<1?String(Math.round(target*easeOut(p))):raw;
+      if(p<1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var io=new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){
+      if(entries[i].isIntersecting){ io.disconnect(); run(); break; }
+    }
+  },{threshold:0.35});
+  io.observe(el.closest(".hr-board")||el);
+})();
+"""
