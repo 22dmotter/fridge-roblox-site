@@ -1133,7 +1133,7 @@ _wk = [it for n in GAME_HUB_NAMES for it in _all_games if it["name"] == n]
 _idx_img = BASE + "assets/og-default.png"
 idx_ld.append({"@context":"https://schema.org","@type":"CollectionPage","@id":BASE+"#webpage","name":"Roblox Guides, Codes & Game Wikis","url":BASE,
     "description":"Working Roblox codes, game wikis and step-by-step guides from the Fridge YouTube channel, every code checked against two sources.",
-    "inLanguage":"en","dateModified":HL.HOME_MOD,"author":PERSON,"publisher":ORG,"isPartOf":{"@type":"WebSite","name":"Roblox Guides","url":BASE},
+    "inLanguage":"en","dateModified":HL.HOME_MOD_TZ,"author":PERSON,"publisher":ORG,"isPartOf":{"@type":"WebSite","name":"Roblox Guides","url":BASE},
     "primaryImageOfPage":{"@type":"ImageObject","url":_idx_img,"width":1200,"height":630},"image":_idx_img,
     "about":[{"@type":"Thing","name":"Roblox"}]})
 idx_ld.append({"@context":"https://schema.org","@type":"ItemList","name":"Roblox game wikis on Roblox Guides","numberOfItems":len(_wk),

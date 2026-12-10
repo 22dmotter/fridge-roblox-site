@@ -1,10 +1,20 @@
-"""Homepage (index.html) layout: one hero, then six sections that share one heading, intro and card style. build.py calls build_home(env) after the guides, codes and games data exist.
+"""Homepage (index.html) layout (Dec 9, 2026 reboot): codes-first hero with a codes board, game wiki launcher, most read + just updated lists, codes by game, channel band, about + FAQ. build.py calls build_home(env) after the guides, codes and games data exist.
 Slug lists live here so the page can be re-curated without touching build.py."""
 
-import re, os, glob
+import re, os, glob, json
+import codeshublib as CBL
 HOME_FAQ = []   # (question, plain-text answer) pairs; build.py turns them into FAQPage JSON-LD
-HOME_MOD = "2026-12-07"              # last time the homepage layout/content was edited (ISO, shown as Last updated)
-HOME_MOD_HUMAN = "December 7, 2026"
+HOME_MOD = "2026-12-09"              # last time the homepage layout/content was edited (ISO, shown as Last updated)
+HOME_MOD_HUMAN = "December 9, 2026"
+HOME_MOD_TZ = "2026-12-09T21:30:00-05:00"   # same edit, with a timezone, for dateModified in JSON-LD
+ITEMS_SLUG = "roblox-items.html"
+BOARD_ROWS = 6   # games listed on the hero codes board (most working codes first)
+_YT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "youtube_upload_dates.json")
+try:
+    with open(_YT_PATH) as _f:
+        YT_DATES = json.load(_f)   # video id -> upload time, used to pick the channel band videos
+except OSError:
+    YT_DATES = {}
 TRENDING_CHECKED_HUMAN = "December 4, 2026"   # date the trending picks were checked against Roblox's charts
 
 TRENDING_CARDS = ["snipe-for-animals-guide", "snipe-for-animals-codes", "anime-crusaders-x-codes"]
@@ -18,18 +28,16 @@ GAMES_VISIBLE = 16
 # File-name prefix of each game wiki's pages, used to count how many pages a wiki holds on disk.
 WIKI_PREFIX = {"Adopt Me!": "adopt-me-", "Fisch": "fisch-", "The Forge": "the-forge-", "99 Nights in the Forest": "99-nights-in-the-forest-",
                "RIVALS": "rivals-", "Half Punch": "half-punch-", "Snipe For Animals": "snipe-for-animals-", "One Block Horrors But Gun": "one-block-horrors-but-gun-"}
-POPULAR_NOW_CHECKED = "December 7, 2026"   # date the 7-day page-view ranking below was read from the site's analytics
-# Ranked by page views over the 7 days to Dec 7, 2026 (site analytics), top content pages only (hubs and the homepage excluded).
-# (slug, short title, label, game for the icon or None, blurb). Blurbs describe what each page contains and avoid figures that go stale.
+POPULAR_NOW_CHECKED = "December 8, 2026"   # last day of the 7-day page-view window below (site analytics, read Dec 9, 2026)
+# Ranked by page views Dec 2-8, 2026 (GA4), content pages only: the homepage, hubs, tag pages, game wiki hubs and the codes hub are excluded.
+# (slug, short title, label, game for the icon or None)
 POPULAR_NOW = [
-    ("fisch-rods", "Fisch rods list", "Reference", "Fisch", "Every obtainable rod with Lure, Luck, Control and Resilience stats, passives and how to unlock it. Sort and filter."),
-    ("tag-codes", "Roblox codes by game", "Codes", None, "Browse every codes page by game. Each code is checked against two sources before it is listed as working."),
-    ("fisch-best-rods", "Best Fisch rods", "Guide", "Fisch", "The best rods in progression order, from the free Magma Rod up, with costs and two-source stats."),
-    ("steal-an-egg-codes", "Steal an Egg codes", "Codes", "Steal an Egg", "The latest code check for Steal an Egg, plus free ways to get Speed and pets while no code works."),
-    ("roblox-codes-november-2026", "All Roblox codes", "Codes hub", None, "Working codes for every game we track, with last-checked dates and expired lists, all on one page."),
-    ("fisch-mutations", "Fisch mutations", "Reference", "Fisch", "Every mutation with a two-source multiplier, plus how appraisal works and how to raise sell value."),
-    ("murder-mystery-2-codes", "Murder Mystery 2 codes", "Codes", "Murder Mystery 2", "Which MM2 codes work, which have expired, how to redeem new ones and what free event rewards exist."),
-    ("roblox-christmas-event-2026-leak", "Roblox Christmas event 2026", "Event", None, "Which Christmas events are confirmed by game and date, and which leaks are still unconfirmed."),
+    ("fisch-rods", "Fisch rods list", "Reference", "Fisch"),
+    ("fisch-best-rods", "Best Fisch rods", "Guide", "Fisch"),
+    ("roblox-christmas-event-2026-leak", "Roblox Christmas event 2026", "Event", None),
+    ("steal-an-egg-codes", "Steal an Egg codes", "Codes", "Steal an Egg"),
+    ("fisch-mutations", "Fisch mutations", "Reference", "Fisch"),
+    ("murder-mystery-2-codes", "Murder Mystery 2 codes", "Codes", "Murder Mystery 2"),
 ]
 EVENT_SLUG = "roblox-christmas-event-2026-leak"
 EVENT_CHECKED_HUMAN = "December 6, 2026"
@@ -53,6 +61,9 @@ _ICONS = {
  "Codes": '<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
  "Events": '<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
  "Macro": '<path d="m5 3 14 8-6 1.5L10 19z"/>',
+ "Items": '<path d="M7 7V6a5 5 0 0 1 10 0v1"/><path d="M4 7h16l-1 13H5z"/>',
+ "Guides2": '<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>',
+ "Games": '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
 }
 
 CSS = r"""
@@ -331,6 +342,137 @@ body.home .promo-feat .pf-t{display:flex;flex-direction:column;gap:2px;flex:1;mi
 body.home .promo-feat small{color:var(--mut);font-size:.84rem}
 body.home .promo-feat .pf-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--ok);background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);border-radius:8px;padding:6px 10px}
 body.home .promo-feat .pf-go{color:var(--acc);font-weight:700}
+/* ===== Homepage reboot, Dec 9 2026: every rule below is scoped to body.home ===== */
+body.home .hr-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(600px 320px at 88% 10%,rgba(74,222,128,.10),transparent 70%),radial-gradient(520px 300px at 8% 0,rgba(255,176,32,.10),transparent 70%),#0a0f14}
+body.home .hr-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+body.home .hr-hero-in{position:relative;display:grid;gap:22px;padding-top:26px;padding-bottom:30px}
+body.home .hr-kick{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:.88rem;color:var(--mut);font-weight:600}
+body.home .hr-kick img{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--acc)}
+body.home .hr-kick a{color:var(--txt);text-decoration:none;font-weight:800}body.home .hr-kick a:hover{color:var(--acc)}
+body.home .hr-hero h1{margin:0 0 12px;font-size:clamp(2.05rem,7.4vw,3.5rem);line-height:1.04;letter-spacing:-.035em;font-weight:900;max-width:14ch}
+body.home .hr-hero h1 em{font-style:normal;color:var(--ok);background:linear-gradient(transparent 72%,rgba(74,222,128,.22) 72%)}
+body.home .hr-lede{margin:0 0 18px;color:#c3d2de;font-size:1.04rem;line-height:1.55;max-width:50ch}
+body.home .hr-search{display:flex;gap:8px;max-width:520px;margin:0 0 16px}
+body.home .hr-search input{flex:1;min-width:0;height:50px;border-radius:12px;border:1px solid #2a3b4c;background:#0f1720;color:var(--txt);font:inherit;padding:0 16px}
+body.home .hr-search input::placeholder{color:#8fa4b6}
+body.home .hr-search input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+body.home .hr-search button{height:50px;border:0;border-radius:12px;background:var(--acc);color:var(--ink);font:inherit;font-weight:800;padding:0 20px;cursor:pointer}
+body.home .hr-search button:hover{background:var(--acc2)}
+body.home .hr-doors ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:560px}
+body.home .hr-doors a{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 9px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid #1f2e3d;color:#dbe6ef;text-decoration:none;font-size:.82rem;font-weight:700;line-height:1.2;text-align:center;transition:border-color .15s,background .15s}
+body.home .hr-doors a:hover,body.home .hr-doors a:focus-visible{border-color:var(--acc);background:rgba(255,176,32,.08);color:#fff}
+body.home .hr-doors svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.home .hr-doors i{position:absolute;top:-7px;right:-4px;font-style:normal;font-size:.62rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;background:var(--ok);color:#052e14;border-radius:999px;padding:1px 6px}
+body.home .hr-upd{margin:14px 0 0;font-size:.82rem;color:var(--mut)}body.home .hr-upd time{color:#c3d2de;font-weight:700}
+/* codes board */
+body.home .hr-board{align-self:start;background:#0f1821;border:1px solid #23364a;border-radius:18px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+body.home .hr-board-top{padding:2px 2px 14px;border-bottom:1px dashed #2a3d50}
+body.home .hr-board-k{margin:0 0 6px;font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px}
+body.home .hr-board-k:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(74,222,128,.18)}
+body.home .hr-total{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+body.home .hr-total b{font-size:3rem;line-height:1;font-weight:900;color:var(--ok);letter-spacing:-.03em}
+body.home .hr-total span{font-weight:700;color:#dbe6ef}
+body.home .hr-board-s{margin:6px 0 0;font-size:.8rem;color:var(--mut)}
+body.home .hr-board-l{margin:12px 2px 6px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+body.home .hr-rows{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+body.home .hr-rows a{display:flex;align-items:center;gap:10px;padding:6px;border-radius:10px;color:var(--txt);text-decoration:none}
+body.home .hr-rows a:hover,body.home .hr-rows a:focus-visible{background:rgba(255,255,255,.05)}
+body.home .hr-bn{flex:1;min-width:0;font-weight:700;font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.home .hr-ok{flex:none;font-weight:900;color:var(--ok);background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.28);border-radius:999px;padding:1px 10px;font-size:.88rem}
+body.home .hr-ok small{font-weight:600;font-size:.76rem}
+body.home .hr-promo{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:12px 0 0;padding:11px 14px;border-radius:12px;border:1.5px dashed rgba(255,176,32,.6);background:rgba(255,176,32,.07);color:var(--txt);text-decoration:none}
+body.home .hr-promo:hover,body.home .hr-promo:focus-visible{background:rgba(255,176,32,.13);border-style:solid}
+body.home .hr-promo-k{font-size:.7rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+body.home .hr-promo code{grid-row:2;justify-self:start;margin:4px 0;font:800 1.1rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ok);letter-spacing:.06em;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35);border-radius:8px;padding:3px 10px;user-select:all}
+body.home .hr-promo-s{grid-row:3;font-size:.78rem;color:var(--mut)}
+body.home .hr-promo .hr-go{grid-row:1/4;grid-column:2;align-self:center;color:var(--acc);font-weight:900}
+body.home .hr-board-all{display:block;margin:12px 0 0;padding:11px;border-radius:12px;background:var(--ok);color:#052e14;font-weight:800;text-align:center;text-decoration:none}
+body.home .hr-board-all:hover{background:#6ee7a0}
+/* shared icon */
+body.home .hr-ic{flex:none;width:40px;height:40px;border-radius:10px;overflow:hidden;background:#16222e;display:inline-flex;align-items:center;justify-content:center}
+body.home .hr-rows .hr-ic{width:36px;height:36px;border-radius:9px}
+body.home .hr-ic img,body.home .hr-app-ic img,body.home .hr-chip-ic img{width:100%;height:100%;object-fit:cover;display:block}
+body.home .hr-ph{background:var(--ph,#2a3a4a);color:#fff;font-weight:900;font-size:.8rem}
+body.home .hr-ic-svg svg{width:22px;height:22px;fill:none;stroke:#b7c7d4;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* sections */
+body.home .hr-main{padding-top:6px}
+body.home .hr-sec{margin:40px 0 0}
+body.home .hr-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 4px}
+body.home .hr-h h2{margin:0;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+body.home .hr-h a{flex:none;font-size:.88rem;font-weight:800;color:var(--acc);text-decoration:none}body.home .hr-h a:hover{color:var(--acc2);text-decoration:underline}
+body.home .hr-intro{margin:0 0 14px;color:var(--mut);font-size:.92rem;max-width:68ch}
+body.home .hr-about-l>p.hr-note,body.home .hr-note{margin:14px 0 0;font-size:.86rem;color:var(--mut)}body.home .hr-note a{color:#dbe6ef}
+/* game wiki launcher */
+body.home .hr-apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px}
+body.home .hr-app{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;color:var(--txt);text-decoration:none}
+body.home .hr-app-ic{width:100%;max-width:120px;aspect-ratio:1;border-radius:24%;overflow:hidden;background:#16222e;box-shadow:0 8px 22px rgba(0,0,0,.45);margin-bottom:4px;transition:transform .18s,box-shadow .18s;display:flex;align-items:center;justify-content:center}
+body.home .hr-app:hover .hr-app-ic,body.home .hr-app:focus-visible .hr-app-ic{transform:translateY(-3px) scale(1.03);box-shadow:0 0 0 2px var(--acc),0 12px 26px rgba(0,0,0,.5)}
+body.home .hr-app b{font-size:.84rem;line-height:1.2;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.home .hr-app small{font-size:.74rem;color:var(--mut);line-height:1.35}body.home .hr-app small span{display:block;color:var(--ok);font-weight:700}
+/* two lists */
+body.home .hr-two{display:grid;gap:34px}
+body.home .hr-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;background:#0f1720;overflow:hidden}
+body.home .hr-list li+li{border-top:1px solid var(--line)}
+body.home .hr-list a{display:flex;align-items:center;gap:12px;padding:11px 14px;color:var(--txt);text-decoration:none}
+body.home .hr-list a:hover,body.home .hr-list a:focus-visible{background:rgba(255,255,255,.04)}
+body.home .hr-list a:hover b{color:var(--acc)}
+body.home .hr-t{display:flex;flex-direction:column;min-width:0}
+body.home .hr-t b{font-size:.96rem;line-height:1.3;font-weight:800}
+body.home .hr-t small{font-size:.8rem;color:var(--mut)}
+body.home .hr-n{flex:none;width:22px;text-align:center;font-weight:900;font-size:1.15rem;color:var(--acc)}
+/* code chips */
+body.home .hr-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+body.home .hr-chips a{display:inline-flex;align-items:center;gap:7px;padding:4px 5px 4px 4px;border-radius:999px;border:1px solid var(--line);background:#0f1720;color:#dbe6ef;font-size:.86rem;font-weight:700;text-decoration:none;line-height:1.2}
+body.home .hr-chips a:hover,body.home .hr-chips a:focus-visible{border-color:rgba(74,222,128,.6);color:#fff}
+body.home .hr-chip-ic{flex:none;width:24px;height:24px;border-radius:50%;overflow:hidden;background:#16222e;display:inline-flex;align-items:center;justify-content:center;font-size:.6rem}
+body.home .hr-chips b{color:var(--ok);background:rgba(74,222,128,.12);border-radius:999px;padding:1px 8px;font-size:.78rem}
+/* channel band */
+body.home .hr-chan{display:grid;gap:20px;padding:20px;border-radius:20px;border:1px solid #3a2224;background:linear-gradient(135deg,rgba(255,78,69,.12),rgba(255,78,69,.02) 55%),#0f1720}
+body.home .hr-chan-me{display:flex;gap:16px;align-items:flex-start}
+body.home .hr-chan-av{flex:none;width:72px;height:72px;border-radius:50%;border:3px solid #ff4e45}
+body.home .hr-chan-k{margin:0;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#ff8a84}
+body.home .hr-chan h2{margin:2px 0 6px;font-size:1.45rem;font-weight:900;letter-spacing:-.02em}
+body.home .hr-chan-me p{margin:0 0 12px;color:#c3d2de;font-size:.94rem}
+body.home .hr-chan-cta{display:flex;flex-wrap:wrap;gap:10px}
+body.home .hr-sub,body.home .hr-ghost{display:inline-block;padding:9px 18px;border-radius:999px;font-weight:800;font-size:.92rem;text-decoration:none}
+body.home .hr-sub{background:#ff4e45;color:#fff}body.home .hr-sub:hover{background:#ff6a62}
+body.home .hr-ghost{border:1.5px solid #3b4d5e;color:#e6eef5}body.home .hr-ghost:hover{border-color:#fff}
+body.home .hr-vids{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+body.home .hr-vids a{display:grid;grid-template-columns:128px 1fr;grid-template-rows:auto 1fr;gap:2px 12px;color:var(--txt);text-decoration:none}
+body.home .hr-vt{grid-row:1/3;position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+body.home .hr-vt img{width:100%;height:100%;object-fit:cover;display:block}
+body.home .hr-vt i{position:absolute;left:50%;top:50%;width:34px;height:24px;margin:-12px 0 0 -17px;border-radius:7px;background:rgba(255,78,69,.92)}
+body.home .hr-vt i:after{content:"";position:absolute;left:13px;top:6px;border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+body.home .hr-vids b{font-size:.9rem;line-height:1.3;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.home .hr-vids small{font-size:.78rem;color:var(--mut)}
+body.home .hr-vids a:hover b{color:var(--acc)}
+/* about + faq */
+body.home .hr-about{display:grid;gap:28px;padding-top:30px;border-top:1px solid var(--line)}
+body.home .hr-about h2{margin:0 0 10px;font-size:1.3rem;font-weight:900;letter-spacing:-.015em}
+body.home .hr-about-l>p{color:#c3d2de;font-size:.95rem;margin:0 0 14px}body.home .hr-about-l a{color:#fff}
+body.home .hr-trust{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+body.home .hr-trust li{position:relative;padding-left:26px;font-size:.92rem;color:#b3c4d2}
+body.home .hr-trust li:before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:rgba(74,222,128,.15);color:var(--ok);font-size:.72rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:3px}
+body.home .hr-trust b{color:#e6eef5}
+body.home .hr-faq details{border-bottom:1px solid var(--line)}
+body.home .hr-faq summary{cursor:pointer;list-style:none;padding:12px 28px 12px 0;font-weight:800;font-size:.95rem;position:relative}
+body.home .hr-faq summary::-webkit-details-marker{display:none}
+body.home .hr-faq summary:after{content:"+";position:absolute;right:4px;top:8px;font-size:1.3rem;color:var(--acc);font-weight:700}
+body.home .hr-faq details[open] summary:after{content:"–"}
+body.home .hr-faq p{margin:0 0 14px;color:#b3c4d2;font-size:.92rem}body.home .hr-faq p a{color:#fff}
+@media(max-width:959px){body.home .hr-hero-l{display:contents}body.home .hr-kick{order:1}body.home .hr-hero h1{order:2;margin:0}body.home .hr-lede{order:3;margin:0}body.home .hr-search{order:4;margin:0}body.home .hr-board{order:5}body.home .hr-doors{order:6}body.home .hr-upd{order:7;margin:0}body.home .hr-hero-in{gap:14px}}
+@media(max-width:639px){body.home .hr-chan-me{flex-direction:column;gap:10px}body.home .hr-chan-av{width:64px;height:64px}body.home .hr-chan{padding:18px}body.home .hr-ok small{display:none}body.home .hr-ok{padding:1px 9px}
+ body.home .hr-chips{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:max-content;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 24px 10px 0;margin-right:-16px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ body.home .hr-swipe{display:block}}
+body.home .hr-swipe{display:none;margin:-6px 0 8px;font-size:.8rem;color:var(--mut)}
+@media(min-width:640px){body.home .hr-apps{grid-template-columns:repeat(8,1fr)}body.home .hr-doors ul{grid-template-columns:repeat(8,1fr);max-width:none}body.home .hr-doors a{font-size:.78rem}
+ body.home .hr-vids{grid-template-columns:repeat(3,1fr)}body.home .hr-vids a{grid-template-columns:1fr;grid-template-rows:auto}body.home .hr-vt{grid-row:auto;margin-bottom:6px}}
+@media(min-width:960px){body.home .hr-hero-in{grid-template-columns:minmax(0,1.25fr) minmax(340px,.9fr);gap:48px;align-items:center;padding-top:48px;padding-bottom:52px}
+ body.home .hr-doors ul{grid-template-columns:repeat(4,1fr);max-width:560px}body.home .hr-doors a{flex-direction:row;justify-content:flex-start;padding:10px 12px;font-size:.86rem}
+ body.home .hr-two{grid-template-columns:1fr 1fr;gap:28px}
+ body.home .hr-chan{grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);align-items:center;padding:26px 28px;gap:28px}
+ body.home .hr-about{grid-template-columns:1fr 1fr;gap:48px}}
+@media(prefers-reduced-motion:reduce){body.home .hr-app-ic{transition:none}body.home .hr-app:hover .hr-app-ic{transform:none}}
 """.replace("HERO_SHOT", HERO_SHOT)
 
 def make_cards(env):
@@ -376,208 +518,184 @@ def make_cards(env):
     return hc, grid
 
 
-_CUBE = '<svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M16 3 28 9.5 16 16 4 9.5z" fill="#ffd98a"/><path d="M16 16v13L4 22.5v-13z" fill="#e8890c"/><path d="M16 16 28 9.5v13L16 29z" fill="#ffb020"/></svg>'
-_CUBE_G = _CUBE.replace("#ffd98a", "#a6efc0").replace("#e8890c", "#2f9e5c").replace("#ffb020", "#5fd68a")
-_CUBE_B = _CUBE.replace("#ffd98a", "#b9d9ff").replace("#e8890c", "#2f6fc0").replace("#ffb020", "#5aa9ff")
-_STAR = '<svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M16 1.5 19.4 12.6 30.5 16 19.4 19.4 16 30.5 12.6 19.4 1.5 16 12.6 12.6z" fill="#ffc966"/></svg>'
-_STAR_W = _STAR.replace("#ffc966", "#e6eef5")
-_PLAY = '<svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" focusable="false"><rect x="2" y="6" width="28" height="20" rx="6" fill="#ff4e45"/><path d="M13 11.2 21 16l-8 4.8z" fill="#fff"/></svg>'
-_BLOCK = '<svg viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true" focusable="false"><rect x="4" y="4" width="24" height="24" rx="6" fill="none" stroke="#9fb3c4" stroke-width="3"/></svg>'
-
-def hero_art(yt):
-    """Floating channel avatar with an amber glow ring and orbiting Roblox-ish shapes. Pure CSS motion, hidden below 900px."""
-    def slot(angle, r, size, inner, cls=""):
-        return (f'<span class="ha-slot" style="--a:{angle}deg;--r:{r}px;--sz:{size}px"><span class="ha-un"><span class="ha-it {cls}">{inner}</span></span></span>')
-    o1 = "".join([slot(10, 148, 34, _CUBE), slot(130, 148, 26, _STAR), slot(250, 148, 0, '<b class="ha-chip">CODE</b>', "chip")])
-    o2 = "".join([slot(70, 176, 24, _CUBE_G), slot(190, 176, 34, _PLAY), slot(310, 176, 20, _BLOCK)])
-    drift = "".join([
-        f'<span class="ha-d d1" style="width:22px;height:22px">{_STAR_W}</span>',
-        f'<span class="ha-d d2" style="width:30px;height:30px">{_CUBE_B}</span>',
-        f'<span class="ha-d d3" style="width:16px;height:16px">{_STAR}</span>',
-        f'<span class="ha-d d4" style="width:18px;height:18px">{_BLOCK}</span>',
-    ])
-    return (f'<div class="hh-art"><div class="ha-fx" aria-hidden="true"><span class="ha-glow"></span><span class="ha-ring"></span><span class="ha-ring r2"></span>'
-            f'<span class="ha-orbit">{o1}</span><span class="ha-orbit rev">{o2}</span>{drift}</div>'
-            f'<a class="ha-av" href="{yt}" rel="noopener" target="_blank" title="Fridge on YouTube">'
-            f'<img src="assets/fridge-avatar.webp" alt="Fridge YouTube channel icon" width="200" height="200" loading="lazy" decoding="async"></a></div>')
-
-
 def build_home(env):
-    esc, human, game_icon = env["esc"], env["human"], env["game_icon"]
+    """Homepage, Dec 9, 2026 reboot: a codes-first hero with a live codes board, an app-style game wiki launcher,
+    a two-column 'most read / just updated' band, a codes-by-game index, a channel band and a compact about + FAQ."""
+    esc, human = env["esc"], env["human"]
     BY, guides, all_games, counts = env["BY"], env["guides"], env["all_games"], env["code_counts"]
     SUB, YT, email_link, codes_checked = env["SUB"], env["YT"], env["email_link"], env["codes_checked"]
-    g_img, g_img_alt, game_of, card_mod = env["g_img"], env["g_img_alt"], env["game_of"], env["card_mod"]
+    game_of, card_mod = env["game_of"], env["card_mod"]
     icons = {i["name"]: i for i in all_games}
     OUT = env.get("OUT")
 
-    def link(slug):
-        if slug.endswith(".html"):
-            return slug, {"games.html": "Browse by game", "about.html": "About Fridge"}.get(slug, slug)
-        g = BY[slug]
-        return slug + ".html", g["h1"].split(":")[0].split(" (")[0]
-
-    def links(slugs, sep=" · "):
-        out = []
-        for s in slugs:
-            if s == "the-forge-ores":
-                out.append('<a href="the-forge-ores.html">The Forge ores list (114 ores)</a>')
-            elif s.endswith(".html") or s in BY:
-                u, t = link(s)
-                out.append(f'<a href="{u}">{esc(t)}</a>')
-        return sep.join(out)
-
-    hc, grid = make_cards(env)
-
-    def sec(sid, title, intro, body, more_href=None, after=""):
-        right = f'<a class="sx-all" href="{more_href[0]}">{more_href[1]} <span aria-hidden="true">→</span></a>' if more_href else ""
-        return (f'<section class="sx" aria-labelledby="{sid}"><div class="sx-h"><h2 id="{sid}">{title}</h2>{right}</div>'
-                + (f'<p class="sx-intro">{intro}</p>' if intro else "") + body + after + '</section>')
-
     live = [g for g in guides if not g.get("robots")]
-    n_pages = len(live)
-    n_games = len({game_of(g) for g in live if game_of(g) != "Roblox"})
     hub_names = list(env.get("hub_names") or [])
-    by_name = {i["name"]: i for i in all_games}
-    wikis = [by_name[n] for n in hub_names if n in by_name]
+    wikis = [icons[n] for n in hub_names if n in icons]
 
     def n_working(g):
         c = counts.get(g["slug"], g.get("code_count"))
         return c if isinstance(c, int) else None
-    code_pages = [g for g in live if g["cat"] == "Codes" and g["slug"] != CODES_HUB]
-    total_working = sum(n_working(g) or 0 for g in code_pages)
+    code_pages = [g for g in live if g["cat"] == "Codes" and g["slug"] not in (CODES_HUB, CBL.PROMO_SLUG)]
+    with_codes = [g for g in code_pages if (n_working(g) or 0) > 0]
+    total_working = sum(n_working(g) for g in with_codes)
 
-    hero = f"""<section class="hh"><div class="wrap">{hero_art(YT)}<div class="hh-in">
-<p class="hh-kicker">By the Fridge YouTube channel</p>
-<h1>Roblox <b>Guides, Codes &amp; Game Wikis</b></h1>
-<p class="hh-lede">Copy working Roblox codes, look up stats and follow step-by-step guides without scrubbing through a video. Every code, stat and date is checked against at least two sources.</p>
-<form class="hh-search" action="guides.html" method="get" role="search"><label class="skip" for="home-q">Search all guides</label><input id="home-q" name="q" type="search" placeholder="Search guides, e.g. Fisch rods or Blox Fruits codes" autocomplete="off"><button type="submit">Search</button></form>
-<p class="hh-links"><span>Jump to</span><a href="{CODES_HUB}.html">All codes</a><a class="is-feat" href="roblox-promo-codes.html">Roblox promo codes</a><a href="#wikis">Game wikis</a><a href="fisch-rods.html">Fisch rods</a><a href="steal-an-egg-codes.html">Steal an Egg codes</a><a href="{EVENT_SLUG}.html">Christmas event</a></p>
-<ul class="cx-stats"><li><b>{total_working}</b>working codes</li><li><b>{len(wikis)}</b>game wikis</li><li><b>{n_pages}</b>guides and codes pages</li><li><b>{n_games}</b>games covered</li></ul>
-<div class="hh-cred"><img src="assets/fridge-avatar.webp" alt="Fridge YouTube channel icon" width="48" height="48" decoding="async"><p>By <strong><a href="about.html" rel="author">Fridge</a></strong>, an independent Roblox creator with <strong>30,000+ subscribers</strong> on <a href="{YT}" rel="noopener" target="_blank">YouTube</a>.</p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe</a></div>
-<p class="hh-meta"><strong>Last updated: <time datetime="{HOME_MOD}">{HOME_MOD_HUMAN}</time></strong> · codes rechecked {codes_checked}</p>
-</div></div></section>"""
+    def ic(name, size=40, cls="hr-ic"):
+        it = icons.get(name)
+        if it and it.get("img"):
+            return f'<span class="{cls}"><img src="{esc(it["img"])}" alt="" width="{size}" height="{size}" loading="lazy" decoding="async"></span>'
+        ini = esc(it["initials"]) if it else "RG"
+        col = it["color"] if it else "#2a3a4a"
+        return f'<span class="{cls} hr-ph" style="--ph:{col}" aria-hidden="true">{ini}</span>'
 
-    # --- Game wikis: one tile per name in GAME_HUB_NAMES, official icon from the catalog ---
+    def svg(key):
+        return f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{_ICONS[key]}</svg>'
+
+    def short(h1):
+        return re.sub(r"<[^>]+>", "", h1).split(":")[0].split(" (")[0].strip()
+
+    # ---------- hero: headline + search + topic doors on the left, live codes board on the right ----------
+    promo_pg = BY.get(CBL.PROMO_SLUG)
+    promo = CBL._promo_working(promo_pg["body"]) if promo_pg else []
+    promo_html = ""
+    if len(promo) == 1:
+        pm = card_mod(promo_pg)
+        promo_html = (f'<a class="hr-promo" href="{CBL.PROMO_SLUG}.html"><span class="hr-promo-k">Roblox promo code</span>'
+                      f'<code>{esc(promo[0][0])}</code><span class="hr-promo-s">Working as of <time datetime="{pm}">{human(pm)}</time>. Redeem at roblox.com/redeem</span>'
+                      f'<span class="hr-go" aria-hidden="true">→</span></a>')
+    top = sorted(with_codes, key=lambda g: (-n_working(g), game_of(g).lower()))[:BOARD_ROWS]
+    rows = "".join(
+        f'<li><a href="{g["slug"]}.html">{ic(game_of(g), 36)}<span class="hr-bn">{esc(game_of(g))} codes</span>'
+        f'<span class="hr-ok">{n_working(g)}<small> working</small></span></a></li>' for g in top)
+    board = f"""<aside class="hr-board" aria-labelledby="board-h">
+<div class="hr-board-top"><p class="hr-board-k" id="board-h">Codes board</p><p class="hr-total"><b>{total_working}</b><span>working codes across {len(with_codes)} games</span></p>
+<p class="hr-board-s">Every code confirmed by two sources · checked {codes_checked}</p></div>
+<p class="hr-board-l">Most working codes right now</p><ol class="hr-rows">{rows}</ol>
+{promo_html}
+<a class="hr-board-all" href="{CODES_HUB}.html">Open all {len(with_codes)} games in the codes hub <span aria-hidden="true">→</span></a></aside>"""
+
+    doors = [
+        (CODES_HUB + ".html", "Codes", "Codes", ""),
+        ("#wikis", "Game wikis", "Guides", ""),
+        (ITEMS_SLUG, "Items", "Items", "New"),
+        ("guides.html", "Guides", "Guides2", ""),
+        ("tag-events.html", "Events", "Events", ""),
+        ("tag-tips.html", "Tips", "Tips", ""),
+        ("tag-macro.html", "Macros", "Macro", ""),
+        ("games.html", "All games", "Games", ""),
+    ]
+    door_html = "".join(f'<li><a href="{h}">{svg(k)}<span>{t}</span>{f"<i>{b}</i>" if b else ""}</a></li>' for h, t, k, b in doors)
+    hero = f"""<section class="hr-hero"><div class="wrap hr-hero-in"><div class="hr-hero-l">
+<p class="hr-kick"><img src="assets/fridge-avatar.webp" alt="" width="28" height="28" decoding="async">By <a href="about.html" rel="author">Fridge</a> · Roblox YouTuber</p>
+<h1>Roblox <em>codes</em>, guides &amp; game wikis</h1>
+<p class="hr-lede">Working codes for {len(with_codes)} games, full game wikis and step-by-step guides from the Fridge YouTube channel, laid out so you can copy, skim and get back to playing.</p>
+<form class="hr-search" action="guides.html" method="get" role="search"><label class="skip" for="home-q">Search all guides</label><input id="home-q" name="q" type="search" placeholder="Try “Fisch rods” or “Blox Fruits codes”" autocomplete="off"><button type="submit">Search</button></form>
+<nav class="hr-doors" aria-label="Browse the site"><ul>{door_html}</ul></nav>
+<p class="hr-upd">Last updated <time datetime="{HOME_MOD}">{HOME_MOD_HUMAN}</time></p>
+</div>{board}</div></section>"""
+
+    # ---------- game wikis: app-launcher grid ----------
     def wiki_meta(it):
         pages = [g for g in live if game_of(g) == it["name"]]
-        ng = sum(1 for g in pages if g["cat"] != "Codes")
-        cps = [g for g in pages if g["cat"] == "Codes"]
-        w = sum(n_working(g) or 0 for g in cps)
         pre = WIKI_PREFIX.get(it["name"])
         disk = len(glob.glob(os.path.join(OUT, pre + "*.html"))) if pre and OUT else 0
-        bits = []
-        if disk > ng + len(cps):
-            bits.append(f"{disk} pages")
-        elif ng:
-            bits.append(f'{ng} guide{"s" if ng != 1 else ""}')
-        if w:
-            bits.append(f'{w} working code{"s" if w != 1 else ""}')
-        elif cps and disk <= ng + len(cps):
-            bits.append("Codes page")
-        return " · ".join(bits)
+        n = max(disk, len(pages))
+        w = sum(n_working(g) or 0 for g in pages if g["cat"] == "Codes")
+        return f'{n} page{"s" if n != 1 else ""}', (f'{w} code{"s" if w != 1 else ""}' if w else "")
 
     def wiki_tile(it):
-        name = esc(it["name"])
-        if it.get("img"):
-            art = f'<span class="wk-ic"><img src="{esc(it["img"])}" alt="" width="64" height="64" loading="lazy"></span>'
-        else:
-            art = f'<span class="wk-ic wk-ph" style="--ph:{it["color"]}" aria-hidden="true">{esc(it["initials"])}</span>'
-        m = wiki_meta(it)
-        small = f'<small>{esc(m)}</small>' if m else ""
-        return (f'<li><a class="wk" href="{it["hub"]}">{art}<span class="wk-t"><b>{name}</b>{small}</span>'
-                f'<span class="wk-go" aria-hidden="true">→</span></a></li>')
-
+        pg, cd = wiki_meta(it)
+        return (f'<li><a class="hr-app" href="{it["hub"]}">{ic(it["name"], 96, "hr-app-ic")}<b>{esc(it["name"])}</b>'
+                f'<small>{pg}{f"<span>{cd}</span>" if cd else ""}</small></a></li>')
     wiki_sec = ""
     if wikis:
-        wiki_sec = sec("wikis", "Game wikis",
-            "Full wikis that collect every page for one game: guides, reference lists and codes.",
-            f'<ul class="wk-grid">{"".join(wiki_tile(it) for it in wikis)}</ul>', ("games.html", f"View all {len(all_games)} games"))
+        wiki_sec = (f'<section class="hr-sec" id="wikis" aria-labelledby="wikis-h"><div class="hr-h"><h2 id="wikis-h">Game wikis</h2>'
+                    f'<a href="games.html">All {len(all_games)} games <span aria-hidden="true">→</span></a></div>'
+                    f'<p class="hr-intro">One hub per game with every guide, reference list and codes page we have for it.</p>'
+                    f'<ul class="hr-apps">{"".join(wiki_tile(it) for it in wikis)}</ul></section>')
 
-    # --- Latest codes: the most recently updated codes pages that have working codes, not repeated under Popular ---
-    pop_set = set(POPULAR_CARDS)
-    cand = [g for g in code_pages if (n_working(g) or 0) > 0 and g["slug"] not in pop_set]
-    cand.sort(key=lambda g: (card_mod(g), n_working(g), g["slug"]), reverse=True)
-    latest_slugs = [g["slug"] for g in cand[:6]]
-    promo_feat = ('<a class="promo-feat" href="roblox-promo-codes.html"><span class="pf-t"><span class="pf-k">Featured · Roblox promo codes</span>'
-                  '<b>Roblox promo codes for Roblox itself</b><small>SPIDERCOLA is the only working platform promo code as of December 8, 2026. Redeem it at roblox.com/redeem.</small></span>'
-                  '<span class="pf-code">SPIDERCOLA</span><span class="pf-go" aria-hidden="true">→</span></a>')
-    latest_codes = sec("codes-h", "Latest codes",
-        f"Codes pages with working codes, newest first, each with the date it was last checked. A code is listed as working only when two sources agree.",
-        promo_feat + '<div class="hgrid">' + "".join(hc(x, label="Last checked") for x in latest_slugs) + '</div>', (CODES_HUB + ".html", "View the codes hub"))
-
-    # --- Popular right now: ranked by the site's own 7-day page views (order fixed in POPULAR_NOW) ---
-    def pn_item(slug, title, label, game, blurb):
-        it = icons.get(game) if game else None
-        if it and it.get("img"):
-            art = f'<span class="pn-ic"><img src="{esc(it["img"])}" alt="" width="52" height="52" loading="lazy"></span>'
-        else:
-            svg = _ICONS["Events"] if label == "Event" else _ICONS["Codes"]
-            art = f'<span class="pn-ic"><svg viewBox="0 0 24 24" aria-hidden="true">{svg}</svg></span>'
-        return (f'<li><a href="{slug}.html"><span class="pn-n" aria-hidden="true"></span>{art}'
-                f'<span class="pn-b"><small>{esc(label)}</small><b>{esc(title)}</b><p>{esc(blurb)}</p></span></a></li>')
-    popular = sec("pop-h", "Popular right now",
-        f"The pages readers opened most over the last 7 days, ranked from this site's own analytics (checked {POPULAR_NOW_CHECKED}).",
-        '<ol class="pn">' + "".join(pn_item(*x) for x in POPULAR_NOW) + '</ol>', ("guides.html", "View all guides"))
-
-    # --- Event spotlight ---
-    ev_art = '<a class="ev-m" href="%s.html" tabindex="-1" aria-hidden="true"><span class="ev-flake">&#10052;</span>' % EVENT_SLUG
-    for n in ("Adopt Me!", "Grow a Garden", "RIVALS", "Fisch"):
-        it = icons.get(n)
-        if it and it.get("img"):
-            ev_art += f'<img src="{esc(it["img"])}" alt="" width="96" height="96" loading="lazy" decoding="async">'
-    ev_art += '</a>'
-    event = f"""<section class="sx" aria-labelledby="event-h"><article class="ev">
-{ev_art}
-<div class="ev-b"><p class="ev-k">Event spotlight</p>
-<h2 id="event-h"><a href="{EVENT_SLUG}.html">Roblox Christmas event 2026: what is confirmed</a></h2>
-<p>As of {EVENT_CHECKED_HUMAN}, Roblox has not announced a platform-wide Christmas event. Several games have their own holiday updates, and our event page separates the confirmed dates from the Slippers leak.</p>
-<ul><li><i>Live</i> · Adopt Me Xmas Update</li><li><i>Live</i> · Grow a Garden Christmas</li><li>RIVALS Festive Event · Dec 11, 9 PM ET</li><li>Fischmas · Dec 12, 12 PM ET</li></ul>
-<a class="btn" href="{EVENT_SLUG}.html">See every date and the leak</a>
-<span class="ev-s">Last checked {EVENT_CHECKED_HUMAN}. Scheduled times can change.</span></div></article></section>"""
-
-    # --- Recently updated guides: newest non-codes page per game, so one game's batch of pages does not fill the row ---
-    skip = {EVENT_SLUG, CODES_HUB} | {s for s, *_ in POPULAR_NOW}
+    # ---------- most read (site analytics) + just updated (build data) ----------
+    def pop_row(i, slug, title, label, game):
+        art = ic(game, 40) if game in icons else f'<span class="hr-ic hr-ic-svg">{svg("Events" if label == "Event" else "Codes")}</span>'
+        return (f'<li><a href="{slug}.html"><span class="hr-n">{i}</span>{art}<span class="hr-t"><b>{esc(title)}</b>'
+                f'<small>{esc(label)}</small></span></a></li>')
+    skip = {CODES_HUB} | {s for s, *_ in POPULAR_NOW}
     seen, rec = set(), []
     for g in sorted((g for g in live if g["cat"] != "Codes" and g["slug"] not in skip), key=lambda g: (card_mod(g), g["slug"]), reverse=True):
         gm = game_of(g)
         if gm in seen:
             continue
         seen.add(gm)
-        rec.append(g["slug"])
-        if len(rec) == 6:
+        rec.append(g)
+        if len(rec) == len(POPULAR_NOW):
             break
-    recent = sec("new-h", "Recently updated guides",
-        "The newest guide or event page for each game, each showing the date it was last edited.",
-        grid(rec), ("guides.html", "View all guides"))
 
-    tiles = ""
-    for href, name, blurb in TOPICS:
-        cat = TOPIC_CAT.get(name)
-        if href == "games.html":
-            cnt = f"{len(all_games)} games"
-        else:
-            cnt = f"{sum(1 for g in live if g['cat'] == cat) if cat else n_pages} pages"
-        tiles += f'<a class="tile" href="{href}"><h3>{name}<small>{cnt}</small></h3><p>{blurb}</p></a>'
-    topics = sec("topic-h", "Browse by topic", None, f'<div class="tiles">{tiles}</div>')
+    def rec_row(g):
+        m = card_mod(g)
+        gm = game_of(g)
+        art = ic(gm, 40) if gm in icons else f'<span class="hr-ic hr-ic-svg">{svg(g["cat"] if g["cat"] in _ICONS else "Guides")}</span>'
+        return (f'<li><a href="{g["slug"]}.html">{art}<span class="hr-t"><b>{esc(short(g["h1"]))}</b>'
+                f'<small>{esc(g["cat"])} · updated <time datetime="{m}">{human(m)}</time></small></span></a></li>')
+    lists = f"""<section class="hr-sec hr-two" aria-label="Most read and recently updated pages">
+<div class="hr-col"><div class="hr-h"><h2 id="pop-h">Most read this week</h2></div>
+<p class="hr-intro">Ranked by page views over the 7 days to {POPULAR_NOW_CHECKED}, from this site's own analytics.</p>
+<ol class="hr-list hr-rank">{"".join(pop_row(i + 1, *x) for i, x in enumerate(POPULAR_NOW))}</ol></div>
+<div class="hr-col"><div class="hr-h"><h2 id="new-h">Recently updated</h2><a href="guides.html">All guides <span aria-hidden="true">→</span></a></div>
+<p class="hr-intro">The newest guide for each game, with the date it was last edited.</p>
+<ul class="hr-list">{"".join(rec_row(g) for g in rec)}</ul></div></section>"""
 
-    about = f"""<section class="sx" aria-labelledby="about-h"><div class="about-wide"><div class="ab-grid">
-<div><div class="ab-h"><img src="assets/logo.svg" alt="Roblox Guides logo" width="48" height="48" loading="lazy"><h2 id="about-h">Roblox guides, codes and game wikis in one place</h2></div>
-<p>Roblox Guides is the written companion to the <a href="{YT}" rel="noopener" target="_blank">Fridge YouTube channel</a>, run by Fridge. Fridge has been an independent Roblox creator since August 2025, and the channel passed 30,000 subscribers in October 2026. Videos are great for watching a boss fight or a trade, but they are slow when all you need is a code, a stat table or the order of a few steps. Each page here pulls the useful part out of the video and puts it where you can skim, search and copy it.</p>
-<p>The site is organized around three things. Codes pages list every code we could verify for a game, with the date it was last checked and a separate list of expired codes, so you do not waste time on dead ones. Game wikis go deeper on a single game and collect walkthroughs, reference tables and codes under one roof, which keeps Fisch rods, Adopt Me! pets or RIVALS details a click away. Guides and event pages cover the rest: leveling routes, performance fixes, macro setups and what is really confirmed about upcoming updates.</p>
-<p>Accuracy matters more than being first. A code, stat or date is published as fact only when two independent sources agree, and rumors are labeled as rumors. Every page shows a last-updated date and its sources, and when a game changes the page is rechecked and the date moves with it. If you spot something out of date, send a correction and it will be looked at.</p>
-<div class="ab-cta"><a class="btn yt-sub" href="{YT}/videos" rel="noopener" target="_blank">Watch Fridge's videos</a><a class="btn ghost" href="about.html">How we research guides</a></div></div>
-<div class="ab-side"><h3>How we keep pages trustworthy</h3><ul><li>A code, stat or date is published as fact only when two independent sources agree.</li><li>Every guide shows a last-updated date and lists its sources.</li><li>Found something out of date? <a href="contact.html">Send a correction</a> or email {email_link()}.</li><li>Fridge is not affiliated with Roblox Corporation. Read the <a href="disclaimer.html">disclaimer</a>.</li></ul></div>
-</div></div></section>"""
+    # ---------- codes for every game: compact A to Z index ----------
+    chips = "".join(f'<li><a href="{g["slug"]}.html">{ic(game_of(g), 24, "hr-chip-ic")}{esc(game_of(g))}<b>{n_working(g)}</b></a></li>'
+                    for g in sorted(with_codes, key=lambda g: game_of(g).lower()))
+    codes_sec = (f'<section class="hr-sec" aria-labelledby="codes-h"><div class="hr-h"><h2 id="codes-h">Codes for every game</h2>'
+                 f'<a href="{CODES_HUB}.html">Codes hub <span aria-hidden="true">→</span></a></div>'
+                 f'<p class="hr-intro">All {len(with_codes)} games with working codes, A to Z. The green number is how many codes work today.</p>'
+                 f'<p class="hr-swipe" aria-hidden="true">Swipe the list sideways to see every game →</p><ul class="hr-chips">{chips}</ul>'
+                 f'<p class="hr-note">Games with no working codes right now are listed in the <a href="tag-codes.html">codes index</a>.</p></section>')
 
+    # ---------- channel band: Fridge + videos that have a written guide ----------
+    vids = []
+    for g in live:
+        if g["cat"] == "Events":   # event videos go out of date fast; keep the band evergreen
+            continue
+        for v in g.get("videos") or []:
+            d = YT_DATES.get(v[0])
+            if d:
+                vids.append((d, v[0], v[1], g))
+    vids.sort(key=lambda x: x[0], reverse=True)
+    pick, used = [], set()
+    for d, vid, title, g in vids:   # one video per game, so the three cards are three different videos
+        if vid in used or game_of(g) in used:
+            continue
+        used.update((vid, game_of(g)))
+        pick.append((vid, title, g))
+        if len(pick) == 3:
+            break
+    vcards = "".join(
+        f'<li><a href="{g["slug"]}.html"><span class="hr-vt"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><i aria-hidden="true"></i></span>'
+        f'<b>{esc(title)}</b><small>Video + written guide</small></a></li>' for vid, title, g in pick)
+    channel = f"""<section class="hr-sec hr-chan" aria-labelledby="chan-h"><div class="hr-chan-me">
+<img class="hr-chan-av" src="assets/fridge-avatar.webp" alt="Fridge YouTube channel icon" width="88" height="88" loading="lazy" decoding="async">
+<div><p class="hr-chan-k">The channel</p><h2 id="chan-h">Fridge on YouTube</h2>
+<p>An independent Roblox creator since August 2025, with 30,000+ subscribers. Each video gets a written page here with the codes, stats and steps pulled out.</p>
+<div class="hr-chan-cta"><a class="hr-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe</a><a class="hr-ghost" href="{YT}/videos" rel="noopener" target="_blank">Watch videos</a></div></div></div>
+<ul class="hr-vids">{vcards}</ul></section>"""
+
+    # ---------- about + FAQ ----------
     FAQ = [
-        ('Are the Roblox codes on this site working?', f'Every codes page shows the date it was last checked. A code is listed as working only when two sources agree, expired codes are kept in a separate list, and some games have no active codes at the moment. When that is the case, the page says so instead of listing guesses.'),
-        ('What is a game wiki on Roblox Guides?', f'A game wiki collects everything we have published for one game, including guides, reference lists and codes, on one page that links to each of them. Start from the game wikis section above to open the wiki for Fisch, Adopt Me!, RIVALS, The Forge and more.'),
-        ('Who writes Roblox Guides?', f'Fridge, the YouTube creator behind this site. The guides follow the channel\'s videos and are rechecked when a game updates. Read how pages are researched on the <a href="about.html">about page</a> and in the <a href="editorial-policy.html">editorial policy</a>.'),
+        ('Are the Roblox codes on this site working?', 'Every codes page shows the date it was last checked. A code is listed as working only when two sources agree, expired codes are kept in a separate list, and some games have no active codes at the moment. When that is the case, the page says so instead of listing guesses.'),
+        ('What is a game wiki on Roblox Guides?', 'A game wiki collects everything we have published for one game, including guides, reference lists and codes, on one page that links to each of them. Open one from the game wikis section above, for example Fisch, Adopt Me!, RIVALS or The Forge.'),
+        ('Who writes Roblox Guides?', 'Fridge, the YouTube creator behind this site. The guides follow the channel\'s videos and are rechecked when a game updates. Read how pages are researched on the <a href="about.html">about page</a> and in the <a href="editorial-policy.html">editorial policy</a>.'),
         ('How do I report a wrong code or an outdated guide?', f'Use the <a href="contact.html">contact page</a> or email {email_link()}. Include the page and the code or detail you think is wrong, and the page gets rechecked.'),
-        ('Is Roblox Guides affiliated with Roblox?', f'No. This is an independent fan site and is not affiliated with Roblox Corporation or any game developer. Game names and icons belong to their owners. See the <a href="disclaimer.html">disclaimer</a>.'),
+        ('Is Roblox Guides affiliated with Roblox?', 'No. This is an independent fan site and is not affiliated with Roblox Corporation or any game developer. Game names and icons belong to their owners. See the <a href="disclaimer.html">disclaimer</a>.'),
     ]
-    faq = ('<section class="sx" aria-labelledby="faq-h"><div class="sx-h"><h2 id="faq-h">Frequently asked questions</h2></div><div class="faq">'
-           + "".join(f'<details><summary>{esc(q)}</summary><p>{a}</p></details>' for q, a in FAQ) + '</div></section>')
     HOME_FAQ[:] = [(q, re.sub(r"<[^>]+>", "", a)) for q, a in FAQ]
+    about = f"""<section class="hr-sec hr-about" aria-labelledby="about-h"><div class="hr-about-l">
+<h2 id="about-h">About Roblox Guides</h2>
+<p>Roblox Guides is the written side of the <a href="{YT}" rel="noopener" target="_blank">Fridge YouTube channel</a>. A video is the best way to see a boss fight or a trade, but it is slow when you only need a code, a stat or the next step. Each page here keeps the useful part where you can skim it, search it and copy it.</p>
+<ul class="hr-trust"><li><b>Two sources.</b> A code, stat or date goes up as fact only when two independent sources agree. Rumors are labeled as rumors.</li>
+<li><b>Dated pages.</b> Every page shows when it was last checked and lists its sources.</li>
+<li><b>Corrections welcome.</b> Spot something wrong? <a href="contact.html">Tell us</a> and the page gets rechecked.</li></ul>
+<p class="hr-note">Fan-made and not affiliated with Roblox Corporation. Read the <a href="disclaimer.html">disclaimer</a> and <a href="editorial-policy.html">editorial policy</a>.</p></div>
+<div class="hr-about-r"><h2 id="faq-h">Frequently asked questions</h2><div class="hr-faq">{"".join(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in FAQ)}</div></div></section>"""
 
-    return hero + '<div class="wrap">' + wiki_sec + popular + latest_codes + event + recent + topics + about + faq + '</div>'
+    return hero + '<div class="wrap hr-main">' + wiki_sec + lists + codes_sec + channel + about + '</div>'
