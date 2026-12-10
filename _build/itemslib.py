@@ -12,7 +12,7 @@ DESC = ("Learn how the Roblox Marketplace works, what avatar items cost in Robux
 H1 = "Roblox Items: Marketplace Prices and How to Get Them"
 UPDATED_ISO = "2026-12-09"
 UPDATED_HUMAN = "December 9, 2026"
-MODIFIED_TZ = "2026-12-09T20:36:00-05:00"      # dateModified with a timezone
+MODIFIED_TZ = "2026-12-09T21:08:00-05:00"      # dateModified with a timezone
 PUBLISHED_TZ = "2026-12-09T20:36:00-05:00"
 IMAGE_ALT = "Roblox Items landing page on Roblox Guides"
 
@@ -36,7 +36,7 @@ CATS = [
     ("Accessories", "Hats, hair and other pieces you wear on top of your avatar."),
     ("Heads and bodies", "Character bodies and heads that change what your avatar looks like underneath."),
     ("Animations and emotes", "Animation packs and emotes that change how your avatar moves."),
-    ("Limited items", "Collectible items that Roblox eventually stops selling. After that, players sell copies to each other."),
+    ("Limited items", "Collectible items. Once Roblox no longer sells one, the only copies left are the ones players already own, and those change hands between players."),
     ("Free items", "Items listed at 0 Robux, including some with a fixed number of copies."),
 ]
 
@@ -44,7 +44,7 @@ PRICE_ROWS = [
     ("Regular items", "A fixed Robux price set by the creator, within the range Roblox allows.", "Open the item's page and buy it while it is on sale."),
     ("Free items", "0 Robux.", "Set the Price filter to 0, open the item and press Get."),
     ("Free items with limited copies", "0 Robux, but only a set number of copies exist.", "Claim one while copies last. Check the item's page first."),
-    ("Limited and Limited U", "No fixed price once Roblox stops selling it. Players set the price, and it moves with demand.", "Buy from Roblox while it is on sale, or from another player after that."),
+    ("Limited and Limited U", "No fixed price once Roblox stops selling it. Players set the price, and it moves with demand.", "While Roblox still sells it, buy it there. Once it is off sale, the sellers are other players."),
 ]
 
 CSS = r"""
@@ -99,7 +99,7 @@ def body(byline_html):
 <p class="hh-meta">{byline_html}</p>
 </div></div></section>"""
     how = sec("how", "How the Marketplace works",
-        '<p class="it-p">The Marketplace is Roblox\'s store for avatar items. It used to be called the Catalog, then the Avatar Shop, and the website address still says catalog. '
+        '<p class="it-p">The Marketplace is Roblox\'s store for avatar items. Roblox used the names Catalog and Avatar Shop for it in the past, and its web address still uses the word catalog. '
         'You can open it on the Roblox website or in the app, browse by category or search by keyword, then narrow the results with filters such as price and creator.</p>'
         '<p class="it-p">Roblox makes some items, and community creators make many others. Players often call the community-made ones UGC items. '
         'Selecting an item opens its own page, where you can see the price before you decide.</p>')
@@ -115,16 +115,16 @@ def body(byline_html):
         '<li><b>Find the item.</b> Pick a category or search by keyword, then use the filters to narrow the list by price or creator.</li>'
         '<li><b>Check the item page.</b> Make sure the item type and the price are what you expect, and look for a Free label if you want a free item.</li>'
         '<li><b>Buy it or press Get.</b> Paid items use Buy and need enough Robux. Free items use Get. Read the confirmation screen before you confirm.</li>'
-        '<li><b>Equip it.</b> Open the Avatar Editor and put the item on your avatar.</li></ol>')
+        '<li><b>Wear it.</b> Your new item is in your inventory, and you put it on your avatar in the Avatar Editor.</li></ol>')
     free = sec("free", "Getting items for free",
-        '<p class="it-p">Plenty of items cost nothing. Set the Marketplace price filter to 0 and you will only see free items, and you can set the creator filter to Roblox if you only want official items. '
+        '<p class="it-p">Plenty of items cost nothing. Choose 0 as the price in the Marketplace filters to hide everything that costs Robux. To see only items made by Roblox, pick Roblox in the creator filter. '
         'Free items from community creators sometimes come in a limited number of copies, so they can sell out.</p>'
         '<p class="it-p">Our existing guides cover the free methods in detail:</p>'
         '<div class="it-ctas"><a class="btn" href="how-to-get-free-items-in-roblox.html">How to get free items in Roblox</a>'
         '<a class="btn ghost" href="roblox-promo-codes.html">Roblox promo codes</a></div>')
     soon = sec("soon", "Item guides coming soon",
         '<div class="it-soon"><p><b>What is next:</b> pages for individual Marketplace items, with what each one costs in Robux and a step-by-step guide to getting it. '
-        'Until those pages exist, this page and the guides above are the best place to start.</p></div>')
+        'Until those pages exist, start with this page and the guides linked above.</p></div>')
     srcs = sec("sources", "Sources",
         f'<p class="sx-intro">Each fact on this page was checked on {UPDATED_HUMAN} against at least two sources. Facts that only one source reported were left out.</p><ul class="it-src">{src}</ul>')
     also = '<p class="sx-also" style="margin-top:28px">More from Roblox Guides: <a href="roblox-codes-november-2026.html">all game codes</a> · <a href="guides.html">all guides</a> · <a href="games.html">every game</a></p>'
