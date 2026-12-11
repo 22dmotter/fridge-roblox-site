@@ -11,9 +11,10 @@ SLUG = "roblox-items.html"
 TITLE = "Roblox Items: Marketplace Prices and How to Get Them"
 DESC = ("Learn how the Roblox Marketplace works, what avatar items cost in Robux, and how to get them, including free items and Limiteds. Read the guide now!")
 H1 = "Roblox Items: Marketplace Prices and How to Get Them"
-UPDATED_ISO = "2026-12-10"
-UPDATED_HUMAN = "December 10, 2026"
-MODIFIED_TZ = "2026-12-10T23:30:00-05:00"      # dateModified with a timezone
+SOURCES_CHECKED_HUMAN = "December 10, 2026"
+UPDATED_ISO = IPL.LATEST_ISO
+UPDATED_HUMAN = IPL.LATEST_HUMAN
+MODIFIED_TZ = IPL.LATEST_MOD_TZ      # dateModified with a timezone
 PUBLISHED_TZ = "2026-12-09T20:36:00-05:00"
 IMAGE_ALT = "Roblox Items landing page on Roblox Guides"
 
@@ -96,7 +97,7 @@ def body(byline_html):
 <p class="hh-kicker">Roblox items · Marketplace basics</p>
 <h1>{esc(H1)}</h1>
 <p class="hh-lede">The Roblox Marketplace is the store where players buy clothing, accessories and other items for their avatars. This page explains how it works, how prices in Robux work, and the ways to get an item, including free ones.</p>
-<p class="cx-note"><strong>New: item guides.</strong> {len(IPL.ITEMS)} item pages are below, split into free, paid and off-sale items, each with its price checked {IPL.CHECKED_HUMAN} and steps to get it. More items are on the way.</p>
+<p class="cx-note"><strong>New: item guides.</strong> {len(IPL.ITEMS)} item pages are below, split into free, paid and off-sale items, each with the date its price was checked and steps to get it. More items are on the way.</p>
 <p class="hh-meta">{byline_html}</p>
 </div></div></section>"""
     how = sec("how", "How the Marketplace works",
@@ -125,7 +126,7 @@ def body(byline_html):
         '<a class="btn ghost" href="roblox-promo-codes.html">Roblox promo codes</a></div>')
     items = IPL.grid_section(sec)
     srcs = sec("sources", "Sources",
-        f'<p class="sx-intro">Each fact on this page was checked on {UPDATED_HUMAN} against at least two sources. Facts that only one source reported were left out.</p><ul class="it-src">{src}</ul>')
+        f'<p class="sx-intro">Each fact in the Marketplace guide above was checked on {SOURCES_CHECKED_HUMAN} against at least two sources. Item prices are checked per item, and each item page shows its own date. Facts that only one source reported were left out.</p><ul class="it-src">{src}</ul>')
     also = '<p class="sx-also" style="margin-top:28px">More from Roblox Guides: <a href="roblox-codes-november-2026.html">all game codes</a> · <a href="guides.html">all guides</a> · <a href="games.html">every game</a></p>'
     main = f'<div class="wrap it">{items}{how}{found}{cost}{steps}{free}{srcs}{also}</div>'
     return hero + main

@@ -165,7 +165,7 @@ ITEMS = [
  dict(
   key="valkyrie-helm", name="Valkyrie Helm", kind="limited", rid=1365767, itype="Asset", type_label="Hat (Limited)",
   roblox_url="https://www.roblox.com/catalog/1365767/Valkyrie-Helm", creator="Roblox",
-  rap=292402, value=290000,
+  rap=292402, value=290000, value_disputed=True, value_label="Value (Rolimons)",
   price_label="Limited: RAP 292,402", badge="RAP 292,402", status="Off sale: resale only",
   title="Valkyrie Helm Roblox: RAP, Value and How to Get It",
   desc="Valkyrie Helm is a classic Roblox Limited with a RAP of 292,402 Robux. See its value, cheapest resale price and how players get one. Read the guide now!",
@@ -244,8 +244,16 @@ import itemsfree2 as _F2
 for _it in ITEMS:
     _it["pub"] = PUBLISHED_TZ
 ITEMS += [dict(x, pub=PUBLISHED_TZ_2) for x in _F2.FREE2]
+import itemspopular as _P
+ITEMS += [dict(x, pub=_P.PUB_TZ, checked_iso=_P.CK_ISO, checked_human=_P.CK, mod_tz=_P.MOD_TZ) for x in _P.POPULAR]
+for _it in ITEMS:
+    # Each page carries its own "checked" date: older items were read on Dec 10, the newest batch on Dec 11.
+    _it.setdefault("checked_iso", CHECKED_ISO); _it.setdefault("checked_human", CHECKED_HUMAN); _it.setdefault("mod_tz", MODIFIED_TZ)
+LATEST_ISO = max(i["checked_iso"] for i in ITEMS)
+LATEST_HUMAN = [i["checked_human"] for i in ITEMS if i["checked_iso"] == LATEST_ISO][0]
+LATEST_MOD_TZ = max(i["mod_tz"] for i in ITEMS)
 # Page order inside the grids: free first, then paid, then off-sale.
-_ORDER = {"free": 0, "paid": 1, "limited": 2}
+_ORDER = {"free": 0, "paid": 1, "limited": 2, "offsale": 2}
 ITEMS.sort(key=lambda i: _ORDER[i["kind"]])
 for _it in ITEMS:
     _it["slug"] = f"roblox-item-{_it['key']}.html"
@@ -253,6 +261,7 @@ for _it in ITEMS:
     _it["img_alt"] = f"{_it['name']} Roblox item thumbnail"
 
 BY_KEY = {i["key"]: i for i in ITEMS}
+BY_KEY_PATH = {i["slug"]: i for i in ITEMS}
 
 CSS = r"""
 /* ===== Roblox item pages + item cards (ip-) ===== */
@@ -293,6 +302,7 @@ CSS = r"""
 .ip-stats div{background:var(--card);border:1px solid var(--hl);border-radius:12px;padding:12px 14px}
 .ip-stats span{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .ip-stats b{display:block;font-size:1.15rem;color:#fff;margin-top:2px}
+.ip-stats .ip-dis{border-color:rgba(251,191,36,.45)}.ip-stats .ip-dis b{color:#fbbf24}.ip-stats .ip-dis em{display:block;font-style:normal;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fbbf24;margin-top:2px}
 .ip-tips{margin:0;padding-left:20px;color:#cbd8e3;line-height:1.7;max-width:70ch}
 .ip-tips li{margin:0 0 8px}
 .ip-free{border-color:#4ade80;color:#4ade80;background:rgba(74,222,128,.14)}
@@ -313,7 +323,7 @@ CSS = r"""
 
 
 def badge_html(it):
-    cls = {"free": "ip-free", "paid": "ip-paid", "limited": "ip-ltd"}[it["kind"]]
+    cls = {"free": "ip-free", "paid": "ip-paid", "limited": "ip-ltd", "offsale": "ip-ltd"}[it["kind"]]
     return f'<span class="ip-badge {cls}">{esc(it["badge"])}</span>'
 
 
@@ -329,22 +339,23 @@ SECTIONS = [
     ("paid", "paid-items", "Paid items", "ip-sec-paid", "ip-paid",
      "Popular items you buy with Robux while Roblox still sells them. The price on each card is what Roblox charged when we checked."),
     ("limited", "offsale-items", "Off-sale and resale-only items", "ip-sec-ltd", "ip-ltd",
-     "Limiteds that Roblox no longer sells, so players resell them to each other. The badge shows RAP, the recent average price, which is the average Robux paid in recent sales and a guide, not a fixed price."),
+     "Items Roblox is not selling right now. Limiteds are resold between players and show RAP, the recent average price: the average Robux paid in recent sales, which is a guide and not a fixed price. Seasonal items such as Headless Horseman show Off sale until Roblox brings them back."),
 ]
 
 
 def grid_section(sec):
     """Item guides for roblox-items.html: a pill row, then one section per kind. sec(id, heading, inner) is the landing page's helper."""
-    counts = {k: sum(1 for i in ITEMS if i["kind"] == k) for k in ("free", "paid", "limited")}
+    _grp = {"free": ("free",), "paid": ("paid",), "limited": ("limited", "offsale")}
+    counts = {k: sum(1 for i in ITEMS if i["kind"] in _grp[k]) for k in _grp}
     pcls = {"free": "p-free", "paid": "p-paid", "limited": "p-ltd"}
     pills = ('<ul class="ip-pills" aria-label="Jump to a section"><li><a href="#items">All <span>%d</span></a></li>' % len(ITEMS)
              + "".join(f'<li><a class="{pcls[k]}" href="#{sid}">{lbl.split(" and ")[0] if k=="limited" else lbl.replace(" items","")} <span>{counts[k]}</span></a></li>' for k, sid, lbl, *_ in SECTIONS).replace(">Off-sale <", ">Off sale <")
              + '</ul>')
     first = (f'<p class="sx-intro">Every item below has its own page with the item ID, the price, and steps to get it. '
-             f'Prices checked {CHECKED_HUMAN}. Free and paid prices are Roblox\'s own, and Limited items show RAP. Item images: Roblox.</p>{pills}')
+             f'Each page shows the date its price was checked, most recently {LATEST_HUMAN}. Free and paid prices are Roblox\'s own, and Limited items show RAP. Item images: Roblox.</p>{pills}')
     out = sec("items", "Item guides", first)
     for k, sid, h, scls, bcls, intro in SECTIONS:
-        its = [i for i in ITEMS if i["kind"] == k]
+        its = [i for i in ITEMS if i["kind"] in _grp[k]]
         cards = "".join(card(i) for i in its)
         out += (f'<section class="sx ip-sec {scls}" id="{sid}" aria-labelledby="{sid}-h"><div class="sx-h"><h2 id="{sid}-h">{h}</h2>'
                 f'<a class="sx-top" href="#items">Back to items <span aria-hidden="true">\u2191</span></a></div>'
@@ -366,7 +377,7 @@ LIMITED_EXPLAIN = [
 
 def prose_parts(it):
     """Original text only (no infobox, no sources), used for the word count."""
-    parts = [it["lede"]] + it["about"] + (LIMITED_EXPLAIN if it["kind"] == "limited" else []) + [f"{a} {b}" for a, b in it["steps"]] + it["tips"] + [f"{q} {a}" for q, a in it["faq"]]
+    parts = [it["lede"]] + it["about"] + (LIMITED_EXPLAIN if it["kind"] == "limited" else it.get("explain", [])) + [f"{a} {b}" for a, b in it["steps"]] + it["tips"] + [f"{q} {a}" for q, a in it["faq"]]
     if it.get("value_note"):
         parts.append(it["value_note"])
     return parts
@@ -382,28 +393,36 @@ def body(it, byline_html):
     if it["kind"] == "limited":
         rows.append(("RAP", f"{rbx(it['rap'])} Robux"))
     else:
-        rows.append(("Price", it["price_label"]))
+        rows.append(("Price" if it["kind"] != "offsale" else "Price", it["price_label"]))
     rows.append(("Status", it["status"]))
     rows += it["extra_rows"]
     dl = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in rows)
     box = (f'<aside class="ip-box" aria-label="{esc(it["name"])} details"><figure><img src="{it["img"]}" width="420" height="420" alt="{esc(it["img_alt"])}" fetchpriority="high" decoding="async">'
            f'<figcaption>Image: Roblox</figcaption></figure><dl>{dl}</dl>'
            f'<a class="btn ip-buy" href="{esc(it["roblox_url"])}" target="_blank" rel="noopener">View on the Roblox Marketplace</a>'
-           f'<p class="ip-chk">Price checked {CHECKED_HUMAN}</p></aside>')
+           f'<p class="ip-chk">Price checked {it["checked_human"]}</p></aside>')
     about = _sec("about", f"What is {esc(it['name'])}?", "".join(f'<p class="it-p">{esc(p)}</p>' for p in it["about"]))
     price_inner = ""
+    CH = it["checked_human"]
     if it["kind"] == "limited":
-        stats = [("RAP", f"{rbx(it['rap'])}"), ("Value (Rolimons)", f"{rbx(it['value'])}")]
+        vlabel = it.get("value_label", "Value (Rolimons)")
+        vtext = it.get("value_text") or rbx(it["value"])
+        stats = [("RAP", f"{rbx(it['rap'])}", False), (vlabel, vtext, bool(it.get("value_disputed")))]
         if it.get("best"):
-            stats.append(("Cheapest resale", rbx(it["best"])))
-        price_inner = ('<div class="ip-stats">' + "".join(f"<div><span>{esc(a)}</span><b>{esc(b)}</b></div>" for a, b in stats) + '</div>'
-                       f'<p class="ip-note"><b>Price checked {CHECKED_HUMAN}.</b> {esc(it["value_note"])}</p>')
+            stats.append(("Cheapest resale", rbx(it["best"]), False))
+        price_inner = ('<div class="ip-stats">' + "".join(f'<div{" class=\"ip-dis\"" if d else ""}><span>{esc(a)}</span><b>{esc(b)}</b>{"<em>Disputed</em>" if d else ""}</div>' for a, b, d in stats) + '</div>'
+                       f'<p class="ip-note"><b>Price checked {CH}.</b> {esc(it["value_note"])}</p>')
         price = _sec("price", f"{esc(it['name'])} RAP and value", price_inner)
+    elif it["kind"] == "offsale":
+        price = _sec("price", f"{esc(it['name'])} price",
+                     f'<p class="it-p"><b>Price checked {CH}:</b> off sale. Roblox\'s last listed price was {esc(it["last_price"])} and the Buy button was gone, so there is no price to pay right now. Check the official item page for the current status before you plan around it.</p>')
     else:
         what = "free (0 Robux)" if it["kind"] == "free" else it["price_label"]
         price = _sec("price", f"{esc(it['name'])} price",
-                     f'<p class="it-p"><b>Price checked {CHECKED_HUMAN}:</b> {esc(what)}, sold by Roblox and on sale. Prices can change, so check the number on the official item page before you confirm anything.</p>')
+                     f'<p class="it-p"><b>Price checked {CH}:</b> {esc(what)}, sold by Roblox and on sale. Prices can change, so check the number on the official item page before you confirm anything.</p>')
     explain = (_sec("rap", "Resale and RAP in plain words", "".join(f'<p class="it-p">{esc(p)}</p>' for p in LIMITED_EXPLAIN)) if it["kind"] == "limited" else "")
+    if it["kind"] == "offsale":
+        explain = _sec("offsale", "Off sale in plain words", "".join(f'<p class="it-p">{esc(p)}</p>' for p in it["explain"]))
     steps = _sec("get", f"How to get {esc(it['name'])}",
                  '<ol class="it-steps">' + "".join(f"<li><b>{esc(a)}</b> {esc(b)}</li>" for a, b in it["steps"]) + "</ol>")
     tips = _sec("tips", "Tips and who it suits", '<ul class="ip-tips">' + "".join(f"<li>{esc(t)}</li>" for t in it["tips"]) + "</ul>")
@@ -411,18 +430,19 @@ def body(it, byline_html):
            f'<a class="sx-top" href="#top">Back to top <span aria-hidden="true">\u2191</span></a></div>'
            + "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in it["faq"]) + "</section>")
     src = "".join(f'<li><a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(t)}</a><span>Used for: {esc(w)}</span></li>' for t, u, w in it["sources"])
-    srcs = _sec("sources", "Sources", f'<p class="sx-intro">Checked on {CHECKED_HUMAN}. Each fact on this page was confirmed by at least two sources.</p><ul class="it-src">{src}</ul>')
-    same = [i for i in ITEMS if i["kind"] == it["kind"]]
+    srcs = _sec("sources", "Sources", f'<p class="sx-intro">Checked on {CH}. Each fact on this page was confirmed by at least two sources.</p><ul class="it-src">{src}</ul>')
+    _g = ("limited", "offsale") if it["kind"] in ("limited", "offsale") else (it["kind"],)
+    same = [i for i in ITEMS if i["kind"] in _g]
     _k = same.index(it)
     others = [same[(_k + n) % len(same)] for n in range(1, min(len(same), 6))]
     others = others[:5] if len(same) > 5 else others
     if len(others) < 4:
-        others += [i for i in ITEMS if i["kind"] != it["kind"]][: 4 - len(others)]
+        others += [i for i in ITEMS if i["kind"] not in _g][: 4 - len(others)]
     more = _sec("more", "More Roblox item guides", f'<ul class="ip-grid">{"".join(card(i) for i in others)}</ul>'
                 '<p class="sx-also" style="margin-top:18px">Back to <a href="roblox-items.html">all Roblox items</a> · <a href="how-to-get-free-items-roblox.html">how to get free items on Roblox</a> · <a href="roblox-promo-codes.html">Roblox promo codes</a></p>')
-    kicker = {"free": "Free Roblox item", "paid": "Roblox Marketplace item", "limited": "Roblox Limited"}[it["kind"]]
+    kicker = {"free": "Free Roblox item", "paid": "Roblox Marketplace item", "limited": "Roblox Limited", "offsale": "Off-sale Roblox item"}[it["kind"]]
     hero = (f'<section class="hh" id="top"><div class="wrap">{{CRUMBS}}<div class="hh-in" style="max-width:760px">'
-            f'<p class="hh-kicker">{esc(kicker)} · {esc(it["price_label"] if it["kind"] != "limited" else "RAP " + rbx(it["rap"]))}</p><h1>{esc(it["h1"])}</h1>'
+            f'<p class="hh-kicker">{esc(kicker)} · {esc("RAP " + rbx(it["rap"]) if it["kind"] == "limited" else ("Last price " + it["last_price"] if it["kind"] == "offsale" else it["price_label"]))}</p><h1>{esc(it["h1"])}</h1>'
             f'<p class="hh-lede">{esc(it["lede"])}</p><p class="hh-meta">{byline_html}</p></div></div></section>')
     main = f'<div class="wrap it"><div class="ip-wrap">{box}<div class="ip-main">{about}{price}{explain}{steps}{tips}{faq}{srcs}</div></div>{more}</div>'
     return hero + main
@@ -432,7 +452,7 @@ def ld(it, base, person, org):
     url = base + it["slug"]
     return [
         {"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "name": it["h1"], "headline": it["title"],
-         "description": it["desc"], "url": url, "datePublished": it["pub"], "dateModified": MODIFIED_TZ, "inLanguage": "en",
+         "description": it["desc"], "url": url, "datePublished": it["pub"], "dateModified": it["mod_tz"], "inLanguage": "en",
          "author": person, "publisher": org, "isPartOf": {"@type": "WebSite", "name": "Roblox Guides", "url": base},
          "primaryImageOfPage": {"@type": "ImageObject", "url": base + it["img"], "width": 420, "height": 420, "creditText": "Roblox"},
          "about": {"@type": "Thing", "name": it["name"], "url": it["roblox_url"]}},

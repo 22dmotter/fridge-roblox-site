@@ -3,9 +3,9 @@ slug="how-to-get-free-items-roblox",
 title="How to Get Free Items on Roblox (December 2026)",
 h1="How to Get Free Items on Roblox: Every Real Way (December 2026)",
 desc="How to get free items on Roblox: use the Marketplace Free filter, claim free Roblox-made items, find free UGC limiteds and skip scams. Start free today!",
-cat="Guides", game="Roblox", date="2026-12-10", modified="2026-12-10", videos=[],
+cat="Guides", game="Roblox", date="2026-12-10", modified="2026-12-11", videos=[],
 ld_type="Article",
-published_tz="2026-12-10T23:30:00-05:00", modified_tz="2026-12-10T23:30:00-05:00",
+published_tz="2026-12-10T23:30:00-05:00", modified_tz="2026-12-11T08:20:00-05:00",
 kw_primary="how to get free items on roblox",
 kw_secondary=["free roblox items","free items roblox","roblox free avatar items","free ugc limiteds roblox","roblox marketplace free filter"],
 related=["roblox-promo-codes","how-to-get-free-items-in-roblox","roblox-gift-card-guide","catalog-avatar-creator-codes"],
@@ -47,12 +47,12 @@ body="""
 <p>Afterwards, put the item on from the Avatar Editor. On the website that is the Avatar page. In the phone app, some regions now show a <strong>Me</strong> tab instead of Avatar, and the Customize button inside it opens the editor. Sorting by most favorited is a handy way to find the free items other players already like.</p>
 
 <h2 id="roblox-made">Free items made by Roblox</h2>
-<p>Roblox sells a large set of avatar items at 0 Robux. They are not limited editions, so there is no stock counter and no rush, although Roblox can change a price whenever it wants. We checked each of the following in Roblox's catalog on December 10, 2026 and matched them with at least one other source. Every link below opens a short guide with the item ID and steps.</p>
+<p>Roblox sells a large set of avatar items at 0 Robux. They are not limited editions, so there is no stock counter and no rush, although Roblox can change a price whenever it wants. We checked each of the following in Roblox's catalog on December 10 or 11, 2026 and matched them with at least one other source. Every link below opens a short guide with the item ID and steps.</p>
 <ul>
 <li><strong>Full bodies and outfits:</strong> <a href="roblox-item-woman.html">Woman</a>, <a href="roblox-item-man.html">Man</a>, <a href="roblox-item-roblox-boy.html">ROBLOX Boy</a>, <a href="roblox-item-john.html">John</a>, <a href="roblox-item-oakley.html">Oakley</a>, <a href="roblox-item-junkbot.html">Junkbot</a> and the <a href="roblox-item-knights-of-redcliff-paladin.html">Knights of Redcliff: Paladin</a> armor.</li>
-<li><strong>Hair:</strong> <a href="roblox-item-pal-hair.html">Pal Hair</a>, the famous &ldquo;bacon hair,&rdquo; and <a href="roblox-item-belle-of-belfast-long-red-hair.html">Belle Of Belfast Long Red Hair</a>.</li>
+<li><strong>Hair:</strong> <a href="roblox-item-pal-hair.html">Pal Hair</a> (the famous &ldquo;bacon hair&rdquo;), <a href="roblox-item-belle-of-belfast-long-red-hair.html">Belle Of Belfast Long Red Hair</a>, <a href="roblox-item-true-blue-hair.html">True Blue Hair</a> and <a href="roblox-item-orange-beanie-with-black-hair.html">Orange Beanie with Black Hair</a>.</li>
 <li><strong>Clothing:</strong> the <a href="roblox-item-roblox-jacket.html">ROBLOX Jacket</a>.</li>
-<li><strong>Movement:</strong> the <a href="roblox-item-rthro-animation-package.html">Rthro Animation Package</a> and the <a href="roblox-item-stadium.html">Stadium emote</a>.</li>
+<li><strong>Movement:</strong> the <a href="roblox-item-rthro-animation-package.html">Rthro Animation Package</a>, the <a href="roblox-item-stadium.html">Stadium emote</a> and the <a href="roblox-item-salute.html">Salute emote</a>.</li>
 </ul>
 <p>You can browse the whole set, along with paid and resale-only items, on our <a href="roblox-items.html">Roblox items page</a>. Mixing a free body, a free hairstyle and a free jacket gives you a complete avatar that cost nothing.</p>
 
