@@ -165,20 +165,20 @@ ITEMS = [
  dict(
   key="valkyrie-helm", name="Valkyrie Helm", kind="limited", rid=1365767, itype="Asset", type_label="Hat (Limited)",
   roblox_url="https://www.roblox.com/catalog/1365767/Valkyrie-Helm", creator="Roblox",
-  rap=292402, value=290000, value_disputed=True, value_label="Value (Rolimons)",
-  price_label="Limited: RAP 292,402", badge="RAP 292,402", status="Off sale: resale only",
+  rap=286262, value=290000, value_disputed=True, value_label="Value (Rolimons)",
+  price_label="Limited: RAP 286,262", badge="RAP 286,262", status="Off sale: resale only",
   title="Valkyrie Helm Roblox: RAP, Value and How to Get It",
-  desc="Valkyrie Helm is a classic Roblox Limited with a RAP of 292,402 Robux. See its value, cheapest resale price and how players get one. Read the guide now!",
+  desc="Valkyrie Helm is a classic Roblox Limited with a RAP of 286,262 Robux. See its value, cheapest resale price and how players get one. Read the guide now!",
   h1="Valkyrie Helm: RAP, Value and How to Get It on Roblox",
   lede="The Valkyrie Helm is a winged Norse helmet from 2008 and one of the best-known Limiteds on Roblox. You can only get one from another player now.",
-  extra_rows=[("Item ID", "1365767"), ("Released", "January 26, 2008"), ("Value", "290,000 (Rolimons; see note)")],
-  value_note="Value is an estimate from trading sites, not a Roblox price. On December 10, 2026 Rolimons listed 290,000 and RoUtility listed 300,000, so we show Rolimons' number and mark it disputed. RAP is worked out from Roblox's own sales and matched on Roblox's item page, Rolimons and RoUtility. Roblox's older resale API still returns 276,828, but its sales chart stops in January 2025, so we used the majority figure. The cheapest listing moves all day (about 286,000 on RoUtility, 290,450 on Roblox's page when last read), so check the item page for the live number.",
+  extra_rows=[("Item ID", "1365767"), ("Released", "January 26, 2008"), ("Value", "290,000 (Rolimons and BloxOP; see note)")],
+  value_note="Value is an estimate from trading sites, not a Roblox price. On December 11, 2026 Rolimons and BloxOP both listed 290,000, RoUtility listed 300,000 and RoTrades listed 270,000, so we show the majority figure, 290,000, and keep it marked disputed. RAP is worked out from Roblox\'s own sales and was 286,262 on Roblox\'s resale data, Rolimons, RoUtility and BloxOP, down from 292,402 on December 10. RoTrades and RBXInvest still showed 292,402, most likely because they update at other times. The cheapest listing moves all day (about 289,442 on Roblox\'s catalog data when read), so check the item page for the live number.",
   about=[
    "The Valkyrie Helm is a blue helmet with a pair of white wings, inspired by the valkyries of Norse myth. Roblox released it in January 2008, and it has long since gone off sale. Today it is a Limited, which means every copy changes hands between players.",
    "It is popular with traders because it is easy to sell. Thousands of copies exist and dozens of sellers list it at once, so the price stays close to its RAP. Both Rolimons and RoUtility rated its demand very high on our latest check. That makes it a common \u201cstep up\u201d item for traders moving into bigger Limiteds.",
   ],
   steps=[
-   ("Know the going rate.", "Look at the RAP and the cheapest listing on the item page. A fair buy is usually near the RAP, which was 292,402 Robux when we checked."),
+   ("Know the going rate.", "Look at the RAP and the cheapest listing on the item page. A fair buy is usually near the RAP, which was 286,262 Robux when we checked."),
    ("Open the official item page.", "Use the Roblox Marketplace link on this page. Confirm the creator is Roblox and the item shows the Limited tag."),
    ("Buy from the resellers list.", "Scroll below the price chart and pick the cheapest seller you are happy with. Read the confirmation screen before you confirm."),
    ("Or trade for it.", "If you own other Limiteds, you can offer them in a trade through Roblox's official Trade feature. Roblox has its own trading rules, so read its Trading on Roblox page first."),
@@ -188,14 +188,16 @@ ITEMS = [
    "Values move. Check the RAP and sales history on the day you buy, not a number you saw weeks ago.",
   ],
   faq=[
-   ("How much is the Valkyrie Helm worth?", f"On {CHECKED_HUMAN} its RAP was 292,402 Robux, and Rolimons valued it at 290,000 (RoUtility said 300,000). The cheapest listing is usually close to the RAP but changes all day."),
+   ("How much is the Valkyrie Helm worth?", f"On December 11, 2026 its RAP was 286,262 Robux, and Rolimons and BloxOP valued it at 290,000 (RoUtility said 300,000 and RoTrades said 270,000). The cheapest listing is usually close to the RAP but changes all day."),
    ("Can I buy the Valkyrie Helm from Roblox?", "No. Roblox no longer sells it. You buy it from another player's resale listing or trade for it."),
    ("What does RAP mean?", "RAP is Roblox's recent average price, worked out from what players actually paid for the item in recent sales."),
   ],
   sources=[
-   ("Valkyrie Helm (Roblox Marketplace and Roblox economy API)", "https://www.roblox.com/catalog/1365767/Valkyrie-Helm", "ID, creator, Limited, off sale, release date, average price 292,402"),
-   ("Valkyrie Helm (Rolimons)", "https://www.rolimons.com/item/1365767", "RAP 292,402, value 290,000, demand"),
-   ("Valkyrie Helm (RoUtility)", "https://routility.io/catalog/1365767", "RAP 292,402, value 300,000, cheapest listing, demand very high"),
+   ("Valkyrie Helm (Roblox Marketplace and Roblox economy API)", "https://www.roblox.com/catalog/1365767/Valkyrie-Helm", "ID, creator, Limited, off sale, release date, average price 286,262"),
+   ("Valkyrie Helm (Rolimons)", "https://www.rolimons.com/item/1365767", "RAP 286,262, value 290,000, demand"),
+   ("Valkyrie Helm (RoUtility)", "https://routility.io/catalog/1365767", "RAP 286,262, value 300,000, cheapest listing, demand very high"),
+   ("Valkyrie Helm value, RAP and price history (BloxOP)", "https://bloxop.com/items/valkyrie-helm-1365767", "RAP 286,262, value 290,000"),
+   ("Valkyrie Helm (RoTrades)", "https://rotrades.com/items/1365767", "value 270,000, RAP not yet updated"),
    ("Trading on Roblox (Roblox Support)", "https://en.help.roblox.com/hc/en-us/articles/203313310-Trading-on-Roblox", "how to buy or trade for a Limited"),
    ("What RAP means (RoVitals)", "https://rovitals.com/marketplace/bundle/589", "what RAP stands for and how it differs from a site's own value"),
   ],
@@ -247,6 +249,8 @@ ITEMS += [dict(x, pub=PUBLISHED_TZ_2) for x in _F2.FREE2]
 import itemspopular as _P
 ITEMS += [dict(x, pub=_P.PUB_TZ, checked_iso=_P.CK_ISO, checked_human=_P.CK, mod_tz=_P.MOD_TZ) for x in _P.POPULAR]
 for _it in ITEMS:
+    if _it["key"] == "valkyrie-helm":
+        _it.update(checked_iso="2026-12-11", checked_human="December 11, 2026", mod_tz="2026-12-11T14:50:00-05:00")
     # Each page carries its own "checked" date: older items were read on Dec 10, the newest batch on Dec 11.
     _it.setdefault("checked_iso", CHECKED_ISO); _it.setdefault("checked_human", CHECKED_HUMAN); _it.setdefault("mod_tz", MODIFIED_TZ)
 LATEST_ISO = max(i["checked_iso"] for i in ITEMS)
