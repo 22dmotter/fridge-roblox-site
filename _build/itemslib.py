@@ -11,9 +11,9 @@ SLUG = "roblox-items.html"
 TITLE = "Roblox Items: Marketplace Prices and How to Get Them"
 DESC = ("Learn how the Roblox Marketplace works, what avatar items cost in Robux, and how to get them, including free items and Limiteds. Read the guide now!")
 H1 = "Roblox Items: Marketplace Prices and How to Get Them"
-UPDATED_ISO = "2026-12-09"
-UPDATED_HUMAN = "December 9, 2026"
-MODIFIED_TZ = "2026-12-09T21:30:00-05:00"      # dateModified with a timezone
+UPDATED_ISO = "2026-12-10"
+UPDATED_HUMAN = "December 10, 2026"
+MODIFIED_TZ = "2026-12-10T23:30:00-05:00"      # dateModified with a timezone
 PUBLISHED_TZ = "2026-12-09T20:36:00-05:00"
 IMAGE_ALT = "Roblox Items landing page on Roblox Guides"
 
@@ -96,7 +96,7 @@ def body(byline_html):
 <p class="hh-kicker">Roblox items · Marketplace basics</p>
 <h1>{esc(H1)}</h1>
 <p class="hh-lede">The Roblox Marketplace is the store where players buy clothing, accessories and other items for their avatars. This page explains how it works, how prices in Robux work, and the ways to get an item, including free ones.</p>
-<p class="cx-note"><strong>New: item guides.</strong> Our first six item pages are below, each with its price checked {IPL.CHECKED_HUMAN} and steps to get it. More items are on the way.</p>
+<p class="cx-note"><strong>New: item guides.</strong> {len(IPL.ITEMS)} item pages are below, split into free, paid and off-sale items, each with its price checked {IPL.CHECKED_HUMAN} and steps to get it. More items are on the way.</p>
 <p class="hh-meta">{byline_html}</p>
 </div></div></section>"""
     how = sec("how", "How the Marketplace works",
@@ -121,7 +121,7 @@ def body(byline_html):
         '<p class="it-p">Plenty of items cost nothing. Choose 0 as the price in the Marketplace filters to hide everything that costs Robux. To see only items made by Roblox, pick Roblox in the creator filter. '
         'Free items from community creators sometimes come in a limited number of copies, so they can sell out.</p>'
         '<p class="it-p">Our existing guides cover the free methods in detail:</p>'
-        '<div class="it-ctas"><a class="btn" href="how-to-get-free-items-in-roblox.html">How to get free items in Roblox</a>'
+        '<div class="it-ctas"><a class="btn" href="how-to-get-free-items-roblox.html">How to get free items on Roblox</a><a class="btn ghost" href="how-to-get-free-items-in-roblox.html">Our November free items guide</a>'
         '<a class="btn ghost" href="roblox-promo-codes.html">Roblox promo codes</a></div>')
     items = IPL.grid_section(sec)
     srcs = sec("sources", "Sources",

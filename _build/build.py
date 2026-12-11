@@ -837,6 +837,8 @@ for g in guides:
       "articleSection":g["cat"],"keywords":", ".join([g["kw_primary"]]+g["kw_secondary"]),"about":{"@type":"VideoGame","name":g["game"],"gamePlatform":"Roblox"},
       **({} if not vids_ld else {"video":vids_ld})}
     ld_faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in g["faq"]]}
+    if g.get("published_tz"): ld_post["datePublished"] = g["published_tz"]
+    if g.get("modified_tz"): ld_post["dateModified"] = g["modified_tz"]
     lds_extra = [ld_post, ld_faq]
     if g.get("howto"):
         hn, steps = g["howto"]
@@ -1488,6 +1490,7 @@ _llms_wikis = "\n".join(
 )
 _llms_items = "".join(f"- [{i['name']} Roblox item guide]({BASE}{i['slug']}): Price checked {IPL.CHECKED_HUMAN} and how to get it.\n" for i in IPL.ITEMS if i.get("indexed"))
 _llms_items = (f"- [Roblox items]({BASE}{IL.SLUG}): How the Roblox Marketplace works, what avatar items cost in Robux and how to get them, including free items.\n" if IL.INDEXED else "") + _llms_items
+_llms_items += f"- [How to get free items on Roblox]({BASE}how-to-get-free-items-roblox.html): Marketplace Free filter steps, free Roblox-made items, free UGC limiteds, promo codes and scams to avoid.\n"
 write("llms.txt", f"""# Roblox Guides
 
 > Independent Roblox codes, game wikis and written guides from Fridge, the written companion to the Fridge YouTube channel.

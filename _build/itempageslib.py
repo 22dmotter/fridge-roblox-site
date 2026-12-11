@@ -1,16 +1,17 @@
 """Roblox item pages (roblox-item-<slug>.html) and the item card grid on roblox-items.html.
 
-Every price, ID, creator and on-sale status was read from Roblox's own catalog/economy data on December 9, 2026
+Every price, ID, creator and on-sale status was read from Roblox's own catalog/economy data on December 10, 2026
 and confirmed by at least one independent source (listed per item in "sources" and on each page).
 Limited RAP/value numbers come from Rolimons and are cross-checked with Roblox and another tracker.
-Prices change: each page says "Price checked December 9, 2026"."""
+Prices change: each page says "Price checked December 10, 2026"."""
 import html as _h
 import re
 
-CHECKED_ISO = "2026-12-09"
-CHECKED_HUMAN = "December 9, 2026"
-MODIFIED_TZ = "2026-12-09T21:30:00-05:00"
-PUBLISHED_TZ = "2026-12-09T21:30:00-05:00"
+CHECKED_ISO = "2026-12-10"
+CHECKED_HUMAN = "December 10, 2026"
+MODIFIED_TZ = "2026-12-10T23:30:00-05:00"
+PUBLISHED_TZ = "2026-12-09T21:30:00-05:00"      # first batch (six pages)
+PUBLISHED_TZ_2 = "2026-12-10T23:30:00-05:00"    # second batch (free items)
 
 
 def esc(s):
@@ -88,7 +89,7 @@ ITEMS = [
   sources=[
    ("Junkbot (Roblox Marketplace and Roblox catalog API)", "https://www.roblox.com/bundles/589/Junkbot", "name, ID, creator, price 0, on sale, contents"),
    ("Catalog:Junkbot (bundle) (Roblox Wiki on Fandom)", "https://roblox.fandom.com/wiki/Catalog:Junkbot_(bundle)", "free, Rthro bundle, contents"),
-   ("Junkbot price history (RoVitals)", "https://rovitals.com/marketplace/bundle/589", "price R$ 0 checked December 9, 2026"),
+   ("Junkbot price history (RoVitals)", "https://rovitals.com/marketplace/bundle/589", "price R$ 0"),
   ],
  ),
  dict(
@@ -102,7 +103,7 @@ ITEMS = [
   extra_rows=[("Bundle ID", "192"), ("Includes", "Torso, both arms, both legs, hood"), ("Limited?", "No (cannot be resold)")],
   about=[
    "Korblox Deathspeaker is a full skeleton-knight body from Roblox's Korblox series, first released in December 2013. Most people buy it for one piece: the right leg, which is so thin it makes your avatar look like it is standing on a bone. That one-leg look has become a status symbol, because everyone knows it costs a lot of Robux.",
-   "It is not a Limited. Roblox sells as many copies as people want, so there is no resale market and no way to trade for it. The only way to own it is to buy it from Roblox. Its partner in the \u201crich avatar\u201d look, the Headless Horseman bundle, is different: it was off sale on our check date (last price 31,000 Robux) and usually only returns around Halloween.",
+   "It is not a Limited. Roblox sells as many copies as people want, so there is no resale market and no way to trade for it. The only way to own it is to buy it from Roblox. Its partner in the \u201crich avatar\u201d look, the Headless Horseman bundle, is different: it was off sale when we checked (last price 31,000 Robux) and usually only returns around Halloween.",
   ],
   steps=[
    ("Save up 17,000 Robux.", "Check your balance at the top of the Roblox site or app. Robux bought from Roblox or earned through official programs are the only safe kind."),
@@ -164,20 +165,20 @@ ITEMS = [
  dict(
   key="valkyrie-helm", name="Valkyrie Helm", kind="limited", rid=1365767, itype="Asset", type_label="Hat (Limited)",
   roblox_url="https://www.roblox.com/catalog/1365767/Valkyrie-Helm", creator="Roblox",
-  rap=292402, value=290000, best=290450,
-  price_label="Limited: RAP 292,402", badge="RAP 292,402", status="Off sale from Roblox (resale only)",
+  rap=292402, value=290000,
+  price_label="Limited: RAP 292,402", badge="RAP 292,402", status="Off sale: resale only",
   title="Valkyrie Helm Roblox: RAP, Value and How to Get It",
   desc="Valkyrie Helm is a classic Roblox Limited with a RAP of 292,402 Robux. See its value, cheapest resale price and how players get one. Read the guide now!",
   h1="Valkyrie Helm: RAP, Value and How to Get It on Roblox",
   lede="The Valkyrie Helm is a winged Norse helmet from 2008 and one of the best-known Limiteds on Roblox. You can only get one from another player now.",
-  extra_rows=[("Item ID", "1365767"), ("Released", "January 26, 2008"), ("Value", "290,000 (Rolimons; see note)"), ("Cheapest resale", "290,450 Robux")],
-  value_note="Value is an estimate from trading sites, not a Roblox price. Rolimons listed 290,000 and RoUtility listed 300,000 on December 9, 2026, so we show Rolimons' number and flag it as disputed. RAP comes from Roblox's own sales and matched on Roblox, Rolimons and RoUtility. Roblox's older resale API still shows 276,828, but its sales chart stops in January 2025, so we went with the majority.",
+  extra_rows=[("Item ID", "1365767"), ("Released", "January 26, 2008"), ("Value", "290,000 (Rolimons; see note)")],
+  value_note="Value is an estimate from trading sites, not a Roblox price. On December 10, 2026 Rolimons listed 290,000 and RoUtility listed 300,000, so we show Rolimons' number and mark it disputed. RAP is worked out from Roblox's own sales and matched on Roblox's item page, Rolimons and RoUtility. Roblox's older resale API still returns 276,828, but its sales chart stops in January 2025, so we used the majority figure. The cheapest listing moves all day (about 286,000 on RoUtility, 290,450 on Roblox's page when last read), so check the item page for the live number.",
   about=[
    "The Valkyrie Helm is a blue helmet with a pair of white wings, inspired by the valkyries of Norse myth. Roblox released it in January 2008, and it has long since gone off sale. Today it is a Limited, which means every copy changes hands between players.",
-   "It is popular with traders because it is easy to sell. Thousands of copies exist and dozens of sellers list it at once, so the price stays close to its RAP. Both Rolimons and RoUtility rated its demand very high on our check date. That makes it a common \u201cstep up\u201d item for traders moving into bigger Limiteds.",
+   "It is popular with traders because it is easy to sell. Thousands of copies exist and dozens of sellers list it at once, so the price stays close to its RAP. Both Rolimons and RoUtility rated its demand very high on our latest check. That makes it a common \u201cstep up\u201d item for traders moving into bigger Limiteds.",
   ],
   steps=[
-   ("Know the going rate.", "Look at the RAP and the cheapest listing on the item page. A fair buy is usually near the RAP, which was 292,402 Robux on our check date."),
+   ("Know the going rate.", "Look at the RAP and the cheapest listing on the item page. A fair buy is usually near the RAP, which was 292,402 Robux when we checked."),
    ("Open the official item page.", "Use the Roblox Marketplace link on this page. Confirm the creator is Roblox and the item shows the Limited tag."),
    ("Buy from the resellers list.", "Scroll below the price chart and pick the cheapest seller you are happy with. Read the confirmation screen before you confirm."),
    ("Or trade for it.", "If you own other Limiteds, you can offer them in a trade through Roblox's official Trade feature. Roblox has its own trading rules, so read its Trading on Roblox page first."),
@@ -187,36 +188,37 @@ ITEMS = [
    "Values move. Check the RAP and sales history on the day you buy, not a number you saw weeks ago.",
   ],
   faq=[
-   ("How much is the Valkyrie Helm worth?", f"On {CHECKED_HUMAN} its RAP was 292,402 Robux, the cheapest copy was 290,450 Robux, and Rolimons valued it at 290,000 (RoUtility said 300,000)."),
+   ("How much is the Valkyrie Helm worth?", f"On {CHECKED_HUMAN} its RAP was 292,402 Robux, and Rolimons valued it at 290,000 (RoUtility said 300,000). The cheapest listing is usually close to the RAP but changes all day."),
    ("Can I buy the Valkyrie Helm from Roblox?", "No. Roblox no longer sells it. You buy it from another player's resale listing or trade for it."),
    ("What does RAP mean?", "RAP is Roblox's recent average price, worked out from what players actually paid for the item in recent sales."),
   ],
   sources=[
-   ("Valkyrie Helm (Roblox Marketplace and Roblox economy API)", "https://www.roblox.com/catalog/1365767/Valkyrie-Helm", "ID, creator, Limited, off sale, release date, average price 292,402, best price 290,450"),
-   ("Valkyrie Helm (Rolimons)", "https://www.rolimons.com/item/1365767", "RAP 292,402, value 290,000, best price 290,450, demand"),
-   ("Valkyrie Helm (RoUtility)", "https://routility.io/catalog/1365767", "RAP 292,402, value 300,000, demand very high"),
+   ("Valkyrie Helm (Roblox Marketplace and Roblox economy API)", "https://www.roblox.com/catalog/1365767/Valkyrie-Helm", "ID, creator, Limited, off sale, release date, average price 292,402"),
+   ("Valkyrie Helm (Rolimons)", "https://www.rolimons.com/item/1365767", "RAP 292,402, value 290,000, demand"),
+   ("Valkyrie Helm (RoUtility)", "https://routility.io/catalog/1365767", "RAP 292,402, value 300,000, cheapest listing, demand very high"),
    ("Trading on Roblox (Roblox Support)", "https://en.help.roblox.com/hc/en-us/articles/203313310-Trading-on-Roblox", "how to buy or trade for a Limited"),
+   ("What RAP means (RoVitals)", "https://rovitals.com/marketplace/bundle/589", "what RAP stands for and how it differs from a site's own value"),
   ],
  ),
  dict(
   key="dominus-empyreus", name="Dominus Empyreus", kind="limited", rid=21070012, itype="Asset", type_label="Hat (Limited U)",
   roblox_url="https://www.roblox.com/catalog/21070012/Dominus-Empyreus", creator="Roblox",
   rap=13577229, value=110000000,
-  price_label="Limited U: RAP 13,577,229", badge="RAP 13.6M", status="Off sale from Roblox (resale only)",
+  price_label="Limited U: RAP 13,577,229", badge="RAP 13.6M", status="Off sale: resale only",
   title="Dominus Empyreus Roblox: RAP, Value and How to Get It",
   desc="Dominus Empyreus is one of the rarest Roblox Limiteds, valued at 110 million Robux. See its RAP, history and why almost no one can buy it. Read more now!",
   h1="Dominus Empyreus: RAP, Value and How to Get It on Roblox",
-  lede="Dominus Empyreus is one of the earliest Dominus hats, a white hood from 2010 that is one of the rarest and most valuable items on Roblox.",
+  lede="Dominus Empyreus is the original hat in the Dominus series, a white hood from 2010 that is one of the rarest and most valuable items on Roblox.",
   extra_rows=[("Item ID", "21070012"), ("Released", "January 23, 2010"), ("Original price", "13,337 Robux"), ("Value", "110,000,000 (Rolimons)")],
-  value_note="The RAP of 13,577,229 matched on Roblox, Rolimons, RoTrades and RBXPortfolio. The 110,000,000 value is an estimate from Rolimons, also shown on RoTrades. It is far above RAP because the item almost never sells, so its last few sales are years apart.",
+  value_note="The RAP of 13,577,229 matched on Roblox, Rolimons, RoTrades and RBXPortfolio on December 10, 2026. The 110,000,000 value is an estimate from Rolimons, also shown on RoTrades. It is far above RAP because the item almost never sells, so its last few sales are years apart.",
   about=[
-   "Dominus Empyreus is one of the earliest hats in the Dominus line, the hooded hats with a dark, hidden face. Roblox sold it in January 2010 for 13,337 Robux as a Limited U, so only a small, fixed number of copies were ever made. It went off sale long ago, and every copy now sits in a player's inventory.",
+   "Dominus Empyreus is the hat that started the Dominus series, which is how Roblox itself describes it. It is a white hood with a dark, hidden face. Roblox sold it in January 2010 for 13,337 Robux as a Limited U, so only a small, fixed number of copies were ever made. It went off sale long ago, and every copy now sits in a player's inventory.",
    "Because so few exist, the numbers look strange. The RAP is about 13.6 million Robux, but Rolimons values it at 110 million, since owners will not sell anywhere near the RAP. Both Rolimons and RoTrades rated its demand as terrible, which here means almost nobody can afford it, not that nobody wants it.",
   ],
   steps=[
    ("Accept that it is out of reach for most players.", "There is no cheap way to get it. Anyone selling a \u201cDominus\u201d for a few Robux or real money is either selling a fake or running a scam."),
    ("Check the official item page.", "Use the Roblox Marketplace link on this page. The creator is Roblox and the item has the Limited U tag."),
-   ("Look at the resellers list.", "On our check date only a couple of copies were listed, and the cheapest asked about 618 million Robux, far above the RAP."),
+   ("Look at the resellers list.", "When we checked, only a couple of copies were listed, and the cheapest asked about 618 million Robux, far above the RAP."),
    ("Trade with Limiteds of similar value.", "Big Dominus deals happen through Roblox's official Trade feature between collectors. Read Roblox's Trading on Roblox page and never trade outside it."),
   ],
   tips=[
@@ -233,10 +235,18 @@ ITEMS = [
    ("Dominus Empyreus (Rolimons)", "https://www.rolimons.com/item/21070012", "RAP, value 110,000,000, best price, demand, original price"),
    ("Dominus Empyreus (RoTrades)", "https://rotrades.com/items/21070012", "RAP, value, best price, demand"),
    ("Dominus Empyreus value (RBXPortfolio)", "https://rbxportfolio.com/items/dominus-empyreus", "RAP 13,577,229, value 110,000,000"),
+   ("What RAP means (RoVitals)", "https://rovitals.com/marketplace/bundle/589", "what RAP stands for and how it differs from a site's own value"),
   ],
  ),
 ]
 
+import itemsfree2 as _F2
+for _it in ITEMS:
+    _it["pub"] = PUBLISHED_TZ
+ITEMS += [dict(x, pub=PUBLISHED_TZ_2) for x in _F2.FREE2]
+# Page order inside the grids: free first, then paid, then off-sale.
+_ORDER = {"free": 0, "paid": 1, "limited": 2}
+ITEMS.sort(key=lambda i: _ORDER[i["kind"]])
 for _it in ITEMS:
     _it["slug"] = f"roblox-item-{_it['key']}.html"
     _it["img"] = f"assets/items/roblox-item-{_it['key']}.webp"
@@ -285,6 +295,18 @@ CSS = r"""
 .ip-stats b{display:block;font-size:1.15rem;color:#fff;margin-top:2px}
 .ip-tips{margin:0;padding-left:20px;color:#cbd8e3;line-height:1.7;max-width:70ch}
 .ip-tips li{margin:0 0 8px}
+.ip-free{border-color:#4ade80;color:#4ade80;background:rgba(74,222,128,.14)}
+.ip-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
+.ip-pills a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--hl2);background:var(--card);color:#e6eef5;font-weight:700;font-size:.88rem;text-decoration:none}
+.ip-pills a:hover{border-color:var(--acc);color:#fff}
+.ip-pills a span{font-size:.75rem;color:var(--mut);font-weight:700}
+.ip-pills a.p-free{border-color:rgba(74,222,128,.55)}.ip-pills a.p-paid{border-color:rgba(255,176,32,.55)}.ip-pills a.p-ltd{border-color:rgba(167,139,250,.6)}
+.ip-sec{scroll-margin-top:84px}
+.ip-sec-intro{max-width:70ch;color:#cbd8e3;line-height:1.65;margin:0 0 14px}
+.ip-sec-free .sx-h h2{color:#4ade80}.ip-sec-paid .sx-h h2{color:var(--acc2)}.ip-sec-ltd .sx-h h2{color:#c4b5fd}
+.ip-sec-free .ip-card{border-color:rgba(74,222,128,.28)}.ip-sec-ltd .ip-card{border-color:rgba(167,139,250,.3)}
+.ip-explain{background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.35);border-radius:12px;padding:12px 14px;color:#cbd8e3;font-size:.92rem;line-height:1.55;margin:0 0 14px;max-width:70ch}
+.ip-explain b{color:#e1d9ff}
 @media(min-width:640px){.ip-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:960px){.ip-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.ip-wrap{grid-template-columns:minmax(0,1fr) 320px}.ip-box{position:sticky;top:84px;order:2}.ip-main{order:1}}
 """
@@ -301,13 +323,33 @@ def card(it, prefix=""):
             f'{badge_html(it)}<span class="ip-go">How to get it \u2192</span></div></li>')
 
 
+SECTIONS = [
+    ("free", "free-items", "Free items", "ip-sec-free", "ip-free",
+     "Roblox-made items that cost 0 Robux and are on sale right now. Press Get on the item page and they are yours to keep. Nothing here has a copy limit."),
+    ("paid", "paid-items", "Paid items", "ip-sec-paid", "ip-paid",
+     "Popular items you buy with Robux while Roblox still sells them. The price on each card is what Roblox charged when we checked."),
+    ("limited", "offsale-items", "Off-sale and resale-only items", "ip-sec-ltd", "ip-ltd",
+     "Limiteds that Roblox no longer sells, so players resell them to each other. The badge shows RAP, the recent average price, which is the average Robux paid in recent sales and a guide, not a fixed price."),
+]
+
+
 def grid_section(sec):
-    """The card grid for roblox-items.html. sec(id, heading, inner) is the landing page's section helper."""
-    cards = "".join(card(i) for i in ITEMS)
-    inner = (f'<p class="sx-intro">Our first item guides: two free items, two popular paid items and two famous Limiteds. Each page has the price, the item ID and the steps to get it.</p>'
-             f'<ul class="ip-grid">{cards}</ul>'
-             f'<p class="ip-checked">Prices checked {CHECKED_HUMAN}. Free and paid prices are Roblox\'s own; Limited prices are RAP (recent average price), and values come from Rolimons. Item images: Roblox.</p>')
-    return sec("items", "Item guides", inner)
+    """Item guides for roblox-items.html: a pill row, then one section per kind. sec(id, heading, inner) is the landing page's helper."""
+    counts = {k: sum(1 for i in ITEMS if i["kind"] == k) for k in ("free", "paid", "limited")}
+    pcls = {"free": "p-free", "paid": "p-paid", "limited": "p-ltd"}
+    pills = ('<ul class="ip-pills" aria-label="Jump to a section"><li><a href="#items">All <span>%d</span></a></li>' % len(ITEMS)
+             + "".join(f'<li><a class="{pcls[k]}" href="#{sid}">{lbl.split(" and ")[0] if k=="limited" else lbl.replace(" items","")} <span>{counts[k]}</span></a></li>' for k, sid, lbl, *_ in SECTIONS).replace(">Off-sale <", ">Off sale <")
+             + '</ul>')
+    first = (f'<p class="sx-intro">Every item below has its own page with the item ID, the price, and steps to get it. '
+             f'Prices checked {CHECKED_HUMAN}. Free and paid prices are Roblox\'s own, and Limited items show RAP. Item images: Roblox.</p>{pills}')
+    out = sec("items", "Item guides", first)
+    for k, sid, h, scls, bcls, intro in SECTIONS:
+        its = [i for i in ITEMS if i["kind"] == k]
+        cards = "".join(card(i) for i in its)
+        out += (f'<section class="sx ip-sec {scls}" id="{sid}" aria-labelledby="{sid}-h"><div class="sx-h"><h2 id="{sid}-h">{h}</h2>'
+                f'<a class="sx-top" href="#items">Back to items <span aria-hidden="true">\u2191</span></a></div>'
+                f'<p class="ip-sec-intro">{esc(intro)}</p><ul class="ip-grid">{cards}</ul></section>')
+    return out
 
 
 def _sec(i, h, inner):
@@ -315,9 +357,16 @@ def _sec(i, h, inner):
             f'<a class="sx-top" href="#top">Back to top <span aria-hidden="true">\u2191</span></a></div>{inner}</section>')
 
 
+LIMITED_EXPLAIN = [
+    "Roblox no longer sells this item, so there is no store price. Every copy belongs to a player, and owners list their copies for resale, which is why this page says resale only.",
+    "RAP is short for recent average price. Roblox works it out from what buyers actually paid in recent sales. Treat it as a guide, not a price tag: the cheapest listing can sit above or below it, and a rare item that sells only now and then can have a RAP that lags behind the market.",
+    "Value is a different number. Trading sites such as Rolimons estimate it from trades and offers, so two sites can disagree. Neither one is a price you will be charged.",
+]
+
+
 def prose_parts(it):
     """Original text only (no infobox, no sources), used for the word count."""
-    parts = [it["lede"]] + it["about"] + [f"{a} {b}" for a, b in it["steps"]] + it["tips"] + [f"{q} {a}" for q, a in it["faq"]]
+    parts = [it["lede"]] + it["about"] + (LIMITED_EXPLAIN if it["kind"] == "limited" else []) + [f"{a} {b}" for a, b in it["steps"]] + it["tips"] + [f"{q} {a}" for q, a in it["faq"]]
     if it.get("value_note"):
         parts.append(it["value_note"])
     return parts
@@ -354,6 +403,7 @@ def body(it, byline_html):
         what = "free (0 Robux)" if it["kind"] == "free" else it["price_label"]
         price = _sec("price", f"{esc(it['name'])} price",
                      f'<p class="it-p"><b>Price checked {CHECKED_HUMAN}:</b> {esc(what)}, sold by Roblox and on sale. Prices can change, so check the number on the official item page before you confirm anything.</p>')
+    explain = (_sec("rap", "Resale and RAP in plain words", "".join(f'<p class="it-p">{esc(p)}</p>' for p in LIMITED_EXPLAIN)) if it["kind"] == "limited" else "")
     steps = _sec("get", f"How to get {esc(it['name'])}",
                  '<ol class="it-steps">' + "".join(f"<li><b>{esc(a)}</b> {esc(b)}</li>" for a, b in it["steps"]) + "</ol>")
     tips = _sec("tips", "Tips and who it suits", '<ul class="ip-tips">' + "".join(f"<li>{esc(t)}</li>" for t in it["tips"]) + "</ul>")
@@ -362,14 +412,19 @@ def body(it, byline_html):
            + "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in it["faq"]) + "</section>")
     src = "".join(f'<li><a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(t)}</a><span>Used for: {esc(w)}</span></li>' for t, u, w in it["sources"])
     srcs = _sec("sources", "Sources", f'<p class="sx-intro">Checked on {CHECKED_HUMAN}. Each fact on this page was confirmed by at least two sources.</p><ul class="it-src">{src}</ul>')
-    others = [i for i in ITEMS if i["key"] != it["key"]]
+    same = [i for i in ITEMS if i["kind"] == it["kind"]]
+    _k = same.index(it)
+    others = [same[(_k + n) % len(same)] for n in range(1, min(len(same), 6))]
+    others = others[:5] if len(same) > 5 else others
+    if len(others) < 4:
+        others += [i for i in ITEMS if i["kind"] != it["kind"]][: 4 - len(others)]
     more = _sec("more", "More Roblox item guides", f'<ul class="ip-grid">{"".join(card(i) for i in others)}</ul>'
-                '<p class="sx-also" style="margin-top:18px">Back to <a href="roblox-items.html">all Roblox items</a> · <a href="how-to-get-free-items-in-roblox.html">how to get free items</a> · <a href="roblox-promo-codes.html">Roblox promo codes</a></p>')
+                '<p class="sx-also" style="margin-top:18px">Back to <a href="roblox-items.html">all Roblox items</a> · <a href="how-to-get-free-items-roblox.html">how to get free items on Roblox</a> · <a href="roblox-promo-codes.html">Roblox promo codes</a></p>')
     kicker = {"free": "Free Roblox item", "paid": "Roblox Marketplace item", "limited": "Roblox Limited"}[it["kind"]]
     hero = (f'<section class="hh" id="top"><div class="wrap">{{CRUMBS}}<div class="hh-in" style="max-width:760px">'
             f'<p class="hh-kicker">{esc(kicker)} · {esc(it["price_label"] if it["kind"] != "limited" else "RAP " + rbx(it["rap"]))}</p><h1>{esc(it["h1"])}</h1>'
             f'<p class="hh-lede">{esc(it["lede"])}</p><p class="hh-meta">{byline_html}</p></div></div></section>')
-    main = f'<div class="wrap it"><div class="ip-wrap">{box}<div class="ip-main">{about}{price}{steps}{tips}{faq}{srcs}</div></div>{more}</div>'
+    main = f'<div class="wrap it"><div class="ip-wrap">{box}<div class="ip-main">{about}{price}{explain}{steps}{tips}{faq}{srcs}</div></div>{more}</div>'
     return hero + main
 
 
@@ -377,7 +432,7 @@ def ld(it, base, person, org):
     url = base + it["slug"]
     return [
         {"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "name": it["h1"], "headline": it["title"],
-         "description": it["desc"], "url": url, "datePublished": PUBLISHED_TZ, "dateModified": MODIFIED_TZ, "inLanguage": "en",
+         "description": it["desc"], "url": url, "datePublished": it["pub"], "dateModified": MODIFIED_TZ, "inLanguage": "en",
          "author": person, "publisher": org, "isPartOf": {"@type": "WebSite", "name": "Roblox Guides", "url": base},
          "primaryImageOfPage": {"@type": "ImageObject", "url": base + it["img"], "width": 420, "height": 420, "creditText": "Roblox"},
          "about": {"@type": "Thing", "name": it["name"], "url": it["roblox_url"]}},
