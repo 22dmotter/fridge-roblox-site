@@ -1462,7 +1462,7 @@ write("roblox-fisch.html", (lambda h: h.replace("<body>", '<body class="home hub
     image=BASE+"assets/fisch/hub-hero.webp",
     image_alt="Official Fisch artwork from Roblox",
     ld=[
-        {"@context":"https://schema.org","@type":"WebPage","name":"Roblox Fisch","url":BASE+"roblox-fisch.html","dateModified":("2026-12-12T18:30:00-05:00" if _FISCH_HUB_MOD == "2026-12-12" else _FISCH_HUB_MOD),"publisher":ORG,
+        {"@context":"https://schema.org","@type":"WebPage","name":"Roblox Fisch","url":BASE+"roblox-fisch.html","dateModified":("2026-12-12T17:30:00-05:00" if _FISCH_HUB_MOD == "2026-12-12" else _FISCH_HUB_MOD),"publisher":ORG,
          "about":{"@type":"VideoGame","name":"Fisch","gamePlatform":"Roblox","url":"https://www.roblox.com/games/16732694052/Fisch","author":{"@type":"Organization","name":"Fisching"}}},
         {"@context":"https://schema.org","@type":"VideoGame","name":"Fisch","gamePlatform":"Roblox","url":"https://www.roblox.com/games/16732694052/Fisch","author":{"@type":"Organization","name":"Fisching"},"image":_fisch_icon},
     ],
