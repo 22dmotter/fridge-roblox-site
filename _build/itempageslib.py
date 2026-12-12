@@ -37,6 +37,17 @@ CSS = r"""
 .ip-k-free{--kc:#4ade80;--kg:rgba(74,222,128,.2)}.ip-k-paid{--kc:#ffc966;--kg:rgba(255,201,102,.2)}.ip-k-limited,.ip-k-offsale{--kc:#c4b5fd;--kg:rgba(167,139,250,.24)}
 .ip-card:hover,.ip-card:focus-within{border-color:var(--kc);transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.42),0 0 0 1px var(--kc)}
 .ip-card:active{transform:translateY(-1px)}
+.ip-grid .ip-card{box-shadow:var(--sh),0 0 26px -14px var(--kc)}
+.ip-card .ip-img{overflow:hidden}
+.ip-card .ip-img:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.2) 50%,transparent 62%);transform:translateX(-130%);pointer-events:none}
+.ip-k-limited .ip-img:before,.ip-k-offsale .ip-img:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(196,181,253,.07) 0 2px,transparent 2px 14px);pointer-events:none}
+.ip-ltd{position:relative;overflow:hidden}
+.ip-ltd:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-130%)}
+@media(hover:hover) and (pointer:fine){
+.ip-grid .ip-card:nth-child(odd):hover{transform:perspective(900px) translateY(-5px) rotateX(2deg) rotateY(-3deg)}
+.ip-grid .ip-card:nth-child(even):hover{transform:perspective(900px) translateY(-5px) rotateX(2deg) rotateY(3deg)}
+.ip-card:hover .ip-img:after,.ip-card:hover .ip-ltd:after{transform:translateX(130%);transition:transform .75s ease}}
+@media(prefers-reduced-motion:reduce){.ip-grid .ip-card:hover{transform:none!important}.ip-card .ip-img:after,.ip-ltd:after{display:none}}
 .ip-card .ip-img{position:relative;display:block;aspect-ratio:1;background:radial-gradient(circle at 50% 36%,var(--kg) 0,rgba(16,24,33,0) 62%),radial-gradient(circle at 50% 40%,#22344a 0,#101821 78%)}
 .ip-card .ip-img img{display:block;width:100%;height:100%;object-fit:contain;padding:11%;transition:transform .25s ease}
 .ip-card:hover .ip-img img{transform:scale(1.07)}

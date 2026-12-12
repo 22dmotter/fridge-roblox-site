@@ -140,11 +140,103 @@ body.cxp .it .sx:first-child{margin-top:34px}
 @media(min-width:960px){.ix-help{grid-template-columns:1fr 1fr}.ix-strip{flex-wrap:wrap;overflow:visible}.ix-strip li{flex:0 1 calc(12.5% - 9px)}}
 @media(min-width:1100px){.it .ip-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.ix-stats a,.ix-mini,.ix-acc summary:after{transition:none!important}}
+
+/* ===== v2: Fridge identity (studs, angled edge, showcase, spotlight, rarity glows) ===== */
+.ix-hero{position:relative;padding:24px 0 44px;border-bottom:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),0 100%)}
+.ix-hero:after{background:radial-gradient(circle,rgba(255,255,255,.075) 0 2px,transparent 3px) 0 0/28px 28px,radial-gradient(560px 300px at 86% 8%,rgba(167,139,250,.2),rgba(167,139,250,0) 70%),radial-gradient(520px 260px at 96% 90%,rgba(255,176,32,.16),rgba(255,176,32,0) 70%),linear-gradient(90deg,rgba(10,15,20,.97) 0,rgba(10,15,20,.86) 50%,rgba(10,15,20,.62) 100%),linear-gradient(0deg,#0a0f14 0,rgba(10,15,20,0) 30%)}
+.ix-hero .wrap{position:relative}
+.ix-kick:before{display:none}
+.ix-kick{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:var(--acc);font-weight:800;letter-spacing:.14em}
+.ix-kick i{display:inline-block;width:11px;height:15px;background:var(--acc);transform:skewX(-14deg);box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+.ix-hero h1{text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.ix-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 4px}
+.ix-stats a{padding:10px 9px 9px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s,border-color .16s}
+.ix-stats a:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.5)}
+.ix-stats a:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
+.ix-stats b{font-size:1.75rem;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.ix-stats span{font-size:.64rem;letter-spacing:.07em;margin-top:4px}
+.ix-show{list-style:none;margin:10px 0 0;padding:0 0 0 14px;display:flex;justify-content:center;height:104px;pointer-events:none}
+.ix-sc{--g:rgba(255,176,32,.45);position:relative;flex:none;width:78px;margin-left:-14px;transform:rotate(var(--r));border-radius:14px;background:linear-gradient(180deg,#1b2938 0,#101821 100%);border:1px solid var(--kc);box-shadow:0 10px 22px rgba(0,0,0,.5),0 0 24px -4px var(--g)}
+.ix-sc.ip-k-free{--g:rgba(74,222,128,.5)}.ix-sc.ip-k-limited,.ix-sc.ip-k-offsale{--g:rgba(167,139,250,.6)}
+.ix-sci{display:block;aspect-ratio:1;border-radius:13px 13px 0 0;overflow:hidden;background:radial-gradient(circle at 50% 38%,var(--kg) 0,rgba(16,24,33,0) 65%),radial-gradient(circle at 50% 40%,#22344a 0,#101821 80%)}
+.ix-sci img{display:block;width:100%;height:100%;object-fit:contain;padding:8%}
+.ix-scl{display:none;padding:6px 8px 7px;font-size:.74rem;font-weight:800;color:var(--kc);text-align:center;white-space:nowrap;border-top:1px solid var(--hl)}
+.it .sx-h h2:before{content:"";display:inline-block;width:9px;height:1.05em;margin-right:10px;vertical-align:-.14em;background:var(--acc);transform:skewX(-14deg);box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+#ix-spot .sx-h h2:before{background:#c4b5fd}#ix-new .sx-h h2:before{background:#4ade80}
+.ix-spot-list{display:flex;gap:12px;list-style:none;margin:0;padding:2px 2px 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ix-spot-list::-webkit-scrollbar{display:none}
+.ix-spot-list li{flex:0 0 268px;scroll-snap-align:start}
+.ix-sp{position:relative;display:flex;gap:13px;align-items:center;height:100%;padding:13px 14px 13px 13px;border-radius:16px;background:linear-gradient(135deg,rgba(167,139,250,.22) 0,#101821 62%);border:1px solid rgba(167,139,250,.5);color:#fff;text-decoration:none;overflow:hidden;box-shadow:0 0 28px -10px rgba(167,139,250,.7);transition:transform .16s,border-color .16s}
+.ix-sp:hover{transform:translateY(-3px);border-color:#c4b5fd}
+.ix-sp:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.13) 50%,transparent 64%);transform:translateX(-130%);animation:ix-sheen 6s ease-in-out infinite}
+.ix-spot-list li:nth-child(2) .ix-sp:after{animation-delay:1.2s}.ix-spot-list li:nth-child(3) .ix-sp:after{animation-delay:2.4s}.ix-spot-list li:nth-child(4) .ix-sp:after{animation-delay:3.6s}
+.ix-rk{position:absolute;top:4px;right:12px;font-size:1.6rem;font-weight:900;letter-spacing:-.04em;color:rgba(255,255,255,.12)}
+.ix-spi{flex:none;width:78px;height:78px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#4a3f8a 0,#101821 80%)}
+.ix-spi img{display:block;width:100%;height:100%;object-fit:contain;padding:7%}
+.ix-spb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.ix-spt{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.ix-spn{font-size:.98rem;line-height:1.2;font-weight:800}
+.ix-rap{font-size:1.5rem;line-height:1.1;font-weight:900;letter-spacing:-.04em;color:#c4b5fd;font-variant-numeric:tabular-nums;text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.ix-rap small{margin-right:6px;font-size:.62rem;font-weight:800;letter-spacing:.1em;color:var(--mut);text-shadow:none}
+#ix-spot .sx-h,#ix-new .sx-h{flex-direction:column;align-items:flex-start;gap:4px}#ix-spot .sx-h h2,#ix-new .sx-h h2{font-size:1.2rem}
+.ix-spot-note{margin:4px 0 0;max-width:72ch;color:var(--mut);font-size:.86rem;line-height:1.6}
+@keyframes ix-sheen{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@keyframes ix-float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-11px) rotate(calc(var(--r) * .6))}}
+.ix-hc{clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);border-right:0}
+@media(min-width:640px){#ix-spot .sx-h,#ix-new .sx-h{flex-direction:row;align-items:baseline}#ix-spot .sx-h h2,#ix-new .sx-h h2{font-size:1.35rem}.ix-stats b{font-size:2.35rem}.ix-stats span{font-size:.72rem}.ix-stats a{padding:13px 14px 12px}.ix-spot-list li{flex-basis:290px}}
+@media(min-width:960px){
+.ix-hero{padding:46px 0 70px}
+.ix-hero-in{max-width:560px;min-height:420px}
+.ix-show{position:absolute;right:0;top:4px;width:min(490px,44%);height:480px;margin:0;padding:0;display:block}
+.ix-show:before{content:"";position:absolute;inset:4% 0;background:radial-gradient(closest-side at 36% 38%,rgba(167,139,250,.34),transparent 72%),radial-gradient(closest-side at 72% 70%,rgba(74,222,128,.2),transparent 72%),radial-gradient(closest-side at 64% 22%,rgba(255,176,32,.22),transparent 72%);filter:blur(8px)}
+.ix-sc{position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0;animation:ix-float 7s ease-in-out var(--d) infinite}
+.ix-sc:first-child{z-index:3}
+.ix-scl{display:block}
+.ix-spot-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.ix-spot-list li{flex:none}
+}
+@media(prefers-reduced-motion:reduce){.ix-sc,.ix-sp:after{animation:none!important}.ix-sp:after{display:none}.ix-stats a,.ix-sp{transition:none!important}}
 """
 
 
 def esc(s):
     return _h.escape(str(s), quote=True)
+
+
+def _ranked():
+    """Limiteds we cover, highest RAP first. RAP is Roblox's own figure and comes from the data file."""
+    return sorted([i for i in IPL.ITEMS if i.get("rap")], key=lambda i: -i["rap"])
+
+
+def _newest_free(n):
+    return sorted([i for i in IPL.ITEMS if i["kind"] == "free"], key=lambda i: IH._ts(i["pub"]), reverse=True)[:n]
+
+
+def _showcase():
+    """Decorative collage for the hero: the three highest-RAP Limiteds and the two newest free items, all from the data file."""
+    ltd = _ranked()[:3]
+    free = _newest_free(2)
+    pos = [(ltd[0], "33%", "0%", "178px", "-5deg", "0s"), (ltd[1], "0%", "25%", "146px", "6deg", "-2s"), (ltd[2], "66%", "23%", "140px", "7deg", "-4s"),
+           (free[0], "12%", "66%", "114px", "-6deg", "-1s"), (free[1], "50%", "64%", "114px", "5deg", "-3s")]
+    cards = "".join(
+        f'<li class="ix-sc ip-k-{i["kind"]}" style="--x:{x};--y:{y};--w:{w};--r:{r};--d:{d}"><span class="ix-sci"><img src="{i["img"]}" width="196" height="196" alt="" loading="lazy" decoding="async"></span>'
+        f'<span class="ix-scl">{esc(i["badge"])}</span></li>' for i, x, y, w, r, d in pos)
+    return f'<ul class="ix-show" aria-hidden="true">{cards}</ul>'
+
+
+def _spotlight():
+    top = _ranked()[:4]
+    cards = "".join(
+        f'<li><a class="ix-sp" href="{i["slug"]}"><span class="ix-rk">#{n}</span><span class="ix-spi"><img src="{i["img"]}" width="120" height="120" alt="{esc(i["img_alt"])}" loading="lazy" decoding="async"></span>'
+        f'<span class="ix-spb"><span class="ix-spt">{esc(i["type_label"])}</span><b class="ix-spn">{esc(i["name"])}</b>'
+        f'<span class="ix-rap"><small>RAP</small>{i["rap"]:,}</span>'
+        + ('<span class="ip-dis">Value disputed</span>' if i.get("value_disputed") else "") + '</span></a></li>' for n, i in enumerate(top, 1))
+    checked = max(i["checked_iso"] for i in top)
+    return sec_plain("ix-spot", "Spotlight: highest RAP in our guides",
+        f'<ul class="ix-spot-list">{cards}</ul>'
+        f'<p class="ix-spot-note">RAP is Roblox\'s own recent average price, worked out from what buyers paid lately. Treat it as a guide rather than a price tag. '
+        f'The amber tag marks items where trading sites disagree on value. RAP checked {IH.D.human(checked)}.</p>',
+        f'<a class="sx-top" href="{SLUG}?status=offsale#items">All off-sale and Limited items <span aria-hidden="true">\u2192</span></a>')
 
 
 def body(byline_html):
@@ -159,12 +251,12 @@ def body(byline_html):
     # Every number in the hero comes from the item data, so it moves when an item is added.
     grp = {g: sum(1 for i in IPL.ITEMS if IH.GROUP_OF[i["kind"]] == g) for g in ("free", "paid", "offsale")}
     stats = (f'<ul class="ix-stats" aria-label="Item counts">'
-             f'<li><a class="st-all" href="{SLUG}#items"><b>{len(IPL.ITEMS)}</b><span>Item guides</span></a></li>'
-             f'<li><a class="st-free" href="{SLUG}?status=free#items"><b>{grp["free"]}</b><span>Free</span></a></li>'
-             f'<li><a class="st-paid" href="{SLUG}?status=paid#items"><b>{grp["paid"]}</b><span>Paid</span></a></li>'
-             f'<li><a class="st-off" href="{SLUG}?status=offsale#items"><b>{grp["offsale"]}</b><span>Off sale and Limited</span></a></li></ul>')
+             f'<li><a class="st-all" href="{SLUG}#items" aria-label="{len(IPL.ITEMS)} item guides"><b>{len(IPL.ITEMS)}</b><span>Guides</span></a></li>'
+             f'<li><a class="st-free" href="{SLUG}?status=free#items" aria-label="{grp["free"]} free items"><b>{grp["free"]}</b><span>Free</span></a></li>'
+             f'<li><a class="st-paid" href="{SLUG}?status=paid#items" aria-label="{grp["paid"]} paid items"><b>{grp["paid"]}</b><span>Paid</span></a></li>'
+             f'<li><a class="st-off" href="{SLUG}?status=offsale#items" aria-label="{grp["offsale"]} off-sale and Limited items"><b>{grp["offsale"]}</b><span>Off sale</span></a></li></ul>')
     hero = f"""<section class="hh ix-hero" id="top"><div class="wrap">{{CRUMBS}}<div class="ix-hero-in">
-<p class="hh-kicker">Roblox items</p>
+<p class="hh-kicker ix-kick"><i aria-hidden="true"></i>Fridge's Roblox items hub</p>
 <h1>{esc(H1)}</h1>
 <p class="hh-lede">Every Roblox item we have a guide for, in one searchable list. Open an item to see its ID, its price or RAP and the steps to get it.</p>
 <form class="ix-search" role="search" action="#items" onsubmit="return false" data-scroll data-js hidden><label class="skip" for="ih-q">Search items</label>
@@ -174,12 +266,13 @@ def body(byline_html):
 <p class="ix-help-line">New to the Marketplace? <a href="#how">Read how prices and Robux work</a>.</p>
 {stats}
 <p class="hh-meta">{byline_html}</p>
-</div></div></section>"""
+</div>{_showcase()}</div></section>"""
     newest = sorted([i for i in IPL.ITEMS if i["kind"] == "free"], key=lambda i: IH._ts(i["pub"]), reverse=True)[:8]
     mini = "".join(f'<li><a class="ix-mini" href="{i["slug"]}"><span class="ix-mi"><img src="{i["img"]}" width="96" height="96" alt="{esc(i["img_alt"])}" loading="lazy" decoding="async"></span>'
                    f'<b>{esc(i["name"])}</b><span class="ip-badge ip-free">Free</span></a></li>' for i in newest)
-    strip = sec_plain("ix-new", "Newest free items",
+    strip = sec_plain("ix-new", "Fresh from Fridge: newest free items",
         f'<ul class="ix-strip">{mini}</ul>', f'<a class="sx-top" href="{SLUG}?status=free#items">See all {grp["free"]} free items <span aria-hidden="true">\u2192</span></a>')
+    spot = _spotlight()
     items = IH.hub_browse(1)
     helpcards = ('<div class="ix-help">'
         '<article class="ix-hc ix-hc-free" id="free"><h2>Getting items for free</h2>'
@@ -215,7 +308,7 @@ def body(byline_html):
               '<p class="sx-intro">New here? These short sections explain how the store works, what things cost and how to get an item. Tap a heading to open it.</p>'
               f'{how}{cost}{steps}{found}{srcs}</section>')
     also = '<p class="sx-also" style="margin-top:28px">More from Roblox Guides: <a href="roblox-codes-november-2026.html">all game codes</a> · <a href="guides.html">all guides</a> · <a href="games.html">every game</a></p>'
-    main = f'<div class="wrap it">{strip}{items}{helpcards}{basics}{also}</div>'
+    main = f'<div class="wrap it">{spot}{strip}{items}{helpcards}{basics}{also}</div>'
     return hero + main
 
 

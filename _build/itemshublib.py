@@ -19,7 +19,7 @@ HUB_SLUG = "roblox-items.html"
 INDEX_PATH = "assets/items-index.json"
 JS_PATH = "assets/items-hub.js"
 # The hub layout itself changed on this date; the hub's "Last updated" is the later of this and the newest item check.
-HUB_MOD_TZ = "2026-12-12T12:58:00-05:00"
+HUB_MOD_TZ = "2026-12-12T13:30:00-05:00"
 HUB_MOD_ISO = HUB_MOD_TZ[:10]
 
 ITEMS = IPL.ITEMS
@@ -207,6 +207,14 @@ CSS = r"""
 
 
 # ----------------------------------------------------------------------------- HTML blocks
+_SVG = '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">%s</svg>'
+# Categories whose thumbnails are weak (grey figures, dark clothing) get a drawn icon instead.
+_CAT_ICONS = {
+    "clothing": _SVG % '<path d="M8.5 3 3 6.2l2 4 2-1V21h10V9.2l2 1 2-4L15.5 3a3.6 3.6 0 0 1-7 0z"/>',
+    "animation": _SVG % '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+    "emote": _SVG % '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.5 2.2 2.2 3.5 2.2s2.5-.7 3.5-2.2M9 9.5h.01M15 9.5h.01"/>',
+    "bundle": _SVG % '<path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
+}
 _ALL_ICON = ('<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/>'
              '<rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>')
 
@@ -221,8 +229,9 @@ def _cat_chips(active="all", counts=None):
         its = items_in(c["id"])
         n = len(its)
         thumb = default_order(its)[0]["img"]
+        inner = _CAT_ICONS.get(c["id"]) or f'<img src="{thumb}" width="64" height="64" alt="" loading="lazy" decoding="async">'
         on = ' class="is-on" aria-current="page"' if active == c["id"] else ""
-        out.append(f'<li><a href="{c["slug"]}" data-cat="{c["id"]}"{on}><span class="ix-th"><img src="{thumb}" width="64" height="64" alt="" loading="lazy" decoding="async"></span>'
+        out.append(f'<li><a href="{c["slug"]}" data-cat="{c["id"]}"{on}><span class="ix-th">{inner}</span>'
                    f'{esc(c["label"])}<span class="ih-n">{n}</span></a></li>')
     return '<nav class="ih-cats-wrap" aria-label="Item categories"><ul class="ih-cats">' + "".join(out) + "</ul></nav>"
 
