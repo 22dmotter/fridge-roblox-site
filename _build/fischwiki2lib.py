@@ -731,6 +731,7 @@ def events_body():
 # ---------------- rods (upgraded list page) ----------------
 GSHORT = {"shop": "Shop", "crafted": "Crafted", "bestiary": "Bestiary", "quest": "Quest", "other": "Other"}
 GCOL = {"shop": "#4aa3ff", "crafted": "#c76bff", "bestiary": "#2fc7a1", "quest": "#ffb02e", "other": "#b8c4cf"}
+EVENT_COL = "#ff4d6d"
 
 
 def rods_faq(rods):
@@ -738,7 +739,7 @@ def rods_faq(rods):
     by = {x["name"]: x for x in rods}
     return [
         ("What is the best rod in Fisch?", "The Official Fisch Wiki's progression guide ends with the Olympian Godbreaker and the Stellarwave Melody as the two best all-round rods, and Fisch Calculator agrees. Both are endgame goals, so see the best rods page for what to buy on the way."),
-        ("How many rods are in Fisch?", f"This list has {len(rods)} currently obtainable rods whose stats two or more sources agree on: {sum(1 for x in rods if x['group'] == 'shop')} shop rods, {nc} crafted, {nb} from Bestiaries, {nq} from quests and {sum(1 for x in rods if x['group'] == 'other')} from levels, codes and other sources. Limited and event-only rods are left out."),
+        ("How many rods are in Fisch?", f"This list has {len(rods)} currently obtainable rods whose stats two or more sources agree on: {sum(1 for x in rods if x['group'] == 'shop')} shop rods, {nc} crafted, {nb} from Bestiaries, {nq} from quests and {sum(1 for x in rods if x['group'] == 'other')} from levels, codes and other sources. It also lists the {len(EVENT_RODS)} limited Fischmas 3 rods, which stay available until January 9, 2027; rods from past events are not included."),
         ("What is the best early rod in Fisch?", "Most guides go from the Flimsy Rod to the free Magma Rod, which the Orc at Roslit Bay hands over for one Pufferfish, then the Midas Rod from the Travelling Merchant for 55,000 C$."),
         ("How do I get quest rods in Fisch?", f"Use the Quest chip or the special rod unlocks section. {nq} rods come from NPCs, and each row names who hands it out and where. Some quest rods also have a level or C$ requirement."),
         ("What are Bestiary rods?", f"{nb} rods unlock after you complete a share of a location's Bestiary, such as 40% or 50% of a bestiary, and then buy the rod at the listed location, usually with a level or C$ gate."),
@@ -764,6 +765,48 @@ def _clink(x):
     return (f'<br><a class="fq-link" href="{esc(x["slug"])}.html#craft" title="{esc(a)}" aria-label="{esc(a)}">Crafting guide →</a>')
 
 
+RODS_MOD, RODS_MOD_HUMAN, RODS_MOD_TZ = "2026-12-12", "December 12, 2026", "2026-12-12T17:55:00-05:00"
+EVENT_GUIDE = "fisch-fischmas-3-rods.html"
+NP = "Not published yet"
+# Fischmas 3 limited rods (event runs Dec 12, 2026 to Jan 9, 2027). Only facts two or more sources agree on; everything else says "Not published yet".
+EVENT_RODS = [
+    dict(name="Gift Rod", anchor="gift-rod", img="assets/fisch/rods/gift-rod.webp", how="Free Advent Calendar gift on December 25", loc="Moosewood",
+         lure="125%", luck="125%", control="0.15", resil="25%", kg="100,000 kg", n=dict(lure=125, luck=125, control=0.15, resil=25, kg=100000),
+         passive="15% chance for Gifted (2.5x), 30% in Winter"),
+    dict(name="Nutcracker Caster", anchor="nutcracker-caster", img="assets/fisch/rods/nutcracker-caster.webp", how="Free Advent Calendar gift on December 5", loc="Moosewood",
+         lure="60%", luck="100%", control="0.1", resil="15%", kg="75,000 kg", n=dict(lure=60, luck=100, control=0.1, resil=15, kg=75000),
+         passive="Bite every 8 s: +15% progress; 25% Nutty (5x)"),
+    dict(name="Santa's Wishkeeper", anchor="santas-wishkeeper", img=None, how="Reward for finishing Santa's questline", loc="North Pole",
+         lure=NP, luck=NP, control=NP, resil=NP, kg=NP, n={}, passive=NP),
+    dict(name="Snowman Rod", anchor="snowman-rod", img=None, how="Sold for Peppermints at the event shop", loc="North Pole",
+         lure=NP, luck=NP, control=NP, resil=NP, kg=NP, n={}, passive=NP, cost=NP),
+]
+EVENT_TAG = '<br><span class="small">Limited event rod · Fischmas 3 · until Jan 9, 2027</span>'
+
+
+def _event_rows():
+    out = []
+    for e in EVENT_RODS:
+        link = f'{EVENT_GUIDE}#{e["anchor"]}'
+        if e["img"]:
+            icon = f'<span class="sfa-th sfa-th-real rodth" style="--rar:{EVENT_COL}"><img src="{FW._ver(e["img"])}" alt="{esc(e["name"])} rod icon" width="48" height="48" loading="lazy" decoding="async"></span>'
+        else:
+            icon = f'<span class="sfa-th sfa-th-ph" style="--rar:{EVENT_COL}" role="img" aria-label="{esc(e["name"])} placeholder tile">?</span>'
+        cost = e.get("cost") or ("Free on its Advent day" if e["loc"] == "Moosewood" else "Quest reward")
+        cells = "".join(f'<td data-sort="{e["n"].get(k, "")}">{esc(e[k])}</td>' for k in ("lure", "luck", "control", "resil")) + f'<td data-sort="{e["n"].get("kg", "")}">{esc(e["kg"])}</td>'
+        n = e["n"]
+        out.append(f'<tr data-grp="Event" data-loc="{esc(e["loc"])}" data-name="{esc(e["name"].lower())}" data-price="0" data-luck="{n.get("luck", "")}" data-lure="{n.get("lure", "")}" data-control="{n.get("control", "")}" data-resil="{n.get("resil", "")}" data-kg="{n.get("kg", "")}">'
+                   f'<th scope="row"><span class="sfa-nm">{icon}<span><a href="{link}">{esc(e["name"])}</a>{EVENT_TAG}</span></span></th>'
+                   f'<td><span class="sfa-rar" style="--rar:{EVENT_COL}"><i></i>Event</span></td>'
+                   f'<td data-sort="0">{esc(cost)}</td><td>{esc(e["how"])}<br><a class="fq-link" href="{link}">Fischmas 3 rod guide →</a></td><td>{esc(e["loc"])}</td>'
+                   f'{cells}<td>{esc(e["passive"])}</td></tr>')
+    return "".join(out)
+
+
+def hero_dated(h):
+    return h.replace(f'<time datetime="{CHECKED}">{CH}</time>', f'<time datetime="{RODS_MOD_TZ}">{RODS_MOD_HUMAN}</time>', 1)
+
+
 def rods_body(rods):
     d = D(); c = counts()
     rows = []
@@ -778,10 +821,11 @@ def rods_body(rods):
                     f'<td data-sort="{nv("lure")}">{esc(FW.fmt_pct(s.get("lure")))}</td><td data-sort="{nv("luck")}">{esc(FW.fmt_pct(s.get("luck")))}</td>'
                     f'<td data-sort="{nv("control")}">{esc(FW.fmt_ctrl(s.get("control")))}</td><td data-sort="{nv("resilience")}">{esc(FW.fmt_pct(s.get("resilience")))}</td>'
                     f'<td data-sort="{nv("max_weight")}">{esc(FW.fmt_kg(s.get("max_weight")))}</td><td>{esc(FW._short_passive(x))}</td></tr>')
+    rows.append(_event_rows())
     heads = ["Rod", "Type", "Cost", "How to get", "Location", "Lure", "Luck", "Control", "Resil.", "Max kg", "Passive (confirmed)"]
     th = "".join(f'<th scope="col"><button type="button">{h}</button></th>' for h in heads)
     locs = sorted({x.get("location") for x in rods if x.get("location")})
-    bar = filter_bar("rods-table", [(GSHORT[g], GCOL[g]) for g in ("shop", "crafted", "bestiary", "quest", "other")], [("loc", "All locations", locs)], "Search a rod, e.g. Midas", "rods",
+    bar = filter_bar("rods-table", [(GSHORT[g], GCOL[g]) for g in ("shop", "crafted", "bestiary", "quest", "other")] + [("Event", EVENT_COL)], [("loc", "All locations", locs)], "Search a rod, e.g. Midas", "rods",
                      sorts=[("price", "Price, highest first"), ("luck", "Luck, highest first"), ("lure", "Lure speed, highest first"), ("control", "Control, highest first"), ("resil", "Resilience, highest first"), ("kg", "Max weight, highest first"), ("name", "Name A to Z")], chip_key="grp")
     by = {x["name"]: x for x in rods}
     stages = [("Early game", FW.PATH[0:4], "Leave Moosewood and start earning: the free Magma Rod, the Midas Rod's sell-value boost and the Wisdom Rod for XP."),
@@ -810,7 +854,7 @@ def rods_body(rods):
     gal = '<div class="wiki-icons wiki-icons-lg">' + "".join(tiles) + "</div>"
     full = [x for x in rods if FW.is_full(x)]
     popular = " · ".join(f'<a href="{esc(x["slug"])}.html">{esc(x["name"])}</a>' for x in sorted(full, key=FW._sort_key))
-    lead = (f"Every obtainable rod in Roblox Fisch in one searchable table: {len(rods)} rods with cost, location, Lure Speed, Luck, Control, Resilience, max weight and confirmed passive. "
+    lead = (f"Every rod in Roblox Fisch in one searchable table: {len(rods)} year-round rods plus the {len(EVENT_RODS)} limited Fischmas 3 rods, with cost, location, Lure Speed, Luck, Control, Resilience, max weight and confirmed passive. "
             "Filter by how you get a rod, search by name, sort by any stat, and jump to the guide for each rod. Every stat was checked on "
             f"{FW.CHECKED_HUMAN} against the Official Fisch Wiki and at least one other source.")
     inner = f"""<p class="lead">{lead}</p>
@@ -819,9 +863,10 @@ def rods_body(rods):
 <p>The short version of the progression path. Each rod links to its own guide, and the best rods page explains why the order works.</p>
 {st_t}
 <h2 id="table-h">All Fisch Rods: Stats, Cost and Passives</h2>
-<p>The chips show how a rod is obtained: Shop rods are bought outright, Crafted rods are made from materials, Bestiary rods unlock after finishing part of a Bestiary, Quest rods come from NPCs and Other covers levels, codes and one-off sources. Tap any column heading, or use the sort menu, to rank rods by stat.</p>
+<p>The chips show how a rod is obtained: Shop rods are bought outright, Crafted rods are made from materials, Bestiary rods unlock after finishing part of a Bestiary, Quest rods come from NPCs and Other covers levels, codes and one-off sources. The Event chip shows the four limited Fischmas 3 rods: the Gift Rod, the Nutcracker Caster, Santa's Wishkeeper and the Snowman Rod. They are only around while Fischmas 3 runs, until January 9, 2027, and each name opens its section of the <a href="{EVENT_GUIDE}">new Fisch rods guide</a>.</p>
+<p>Tap any column heading, or use the sort menu, to rank rods by stat.</p>
 {bar}
-<div class="table-wrap"><table class="wiki-sort sfa-table" id="rods-table"><caption>Fisch rods with stats and how to get each (checked {FW.CHECKED_HUMAN})</caption><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<div class="table-wrap"><table class="wiki-sort sfa-table" id="rods-table"><caption>Fisch rods with stats and how to get each (year-round rods checked {FW.CHECKED_HUMAN}; Fischmas 3 rods added {RODS_MOD_HUMAN})</caption><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <p><strong>Popular rod guides:</strong> {popular}</p>
 <h2 id="special-h">How to Unlock Special, Quest and Bestiary Rods</h2>
 <p>Some of the best rods are not in a shop. They come from a quest, a finished Bestiary or a crafting station. Below, every such rod has the step that unlocks it and where to go.</p>
@@ -841,7 +886,7 @@ def rods_body(rods):
 <p class="small wiki-credit" id="icon-credit">{FW.ICON_CREDIT}. Photo coverage: {len(rods)} of {len(rods)} rods have an icon. Fridge is not affiliated with Fisching or the wiki.</p>
 <h2 id="choose">How Do You Choose a Rod in Fisch?</h2>
 <p>Lure Speed decides how fast fish bite, Luck shifts catches toward rarer fish, Control widens the reeling bar, Resilience calms the fish while you reel, and max weight caps how heavy a fish you can land. Early on, a rod's passive matters more than raw stats: the Midas Rod's guaranteed mutation raises every sale. Later, pair a rod with the right <a href="{BAIT}">bait</a>, an <a href="{ENCH}">enchantment</a> and a <a href="{MUTS}">mutation</a> plan, and fish where your rod's stats shine, which the <a href="{FISH}">fish list</a> and <a href="{LOCS}">locations</a> pages show.</p>
-{left_out(["Limited, event-only and unobtainable rods.", "Any stat or passive where fewer than two sources agree. These show a dash or are left off the rod page.", "Pocket Tactics numbers that disagree with every other source, which often come from before a rebalance."])}
+{left_out(["Past event rods and unobtainable rods. The current Fischmas 3 rods are listed above, but older limited rods from earlier events are not.", "Santa's Wishkeeper and Snowman Rod stats, and the Snowman Rod's price, which only one source has published so far. These cells read \"Not published yet\" until a second source agrees.", "Any stat or passive where fewer than two sources agree. These show a dash or are left off the rod page.", "Pocket Tactics numbers that disagree with every other source, which often come from before a rebalance."])}
 <h2 id="src-h">Sources</h2>
 <ul class="small">
 <li><a href="https://fischipedia.org/wiki/Fishing_Rods" rel="noopener" target="_blank">Official Fisch Wiki: Fishing Rods</a> and each rod's page (read {FW.CHECKED_HUMAN})</li>
@@ -855,7 +900,8 @@ def rods_body(rods):
 <section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Fisch Rods FAQ</h2>{faq_html(rods_faq(rods))}</section>"""
     mod = dict(rods=len(rods))
     stats = [(len(rods), "rods"), (len(q), "quest rods"), (len(b), "Bestiary rods"), (len(cr), "crafted rods"), (sum(1 for x in rods if x["group"] == "shop"), "shop rods")]
-    hero_h = hero("Fisch <b>Rods</b>", f"All {len(rods)} obtainable rods with two-source stats, filters, sorting, a stage-by-stage summary and how to unlock the quest, Bestiary and crafted ones.", [(BEST, "Best rods"), (BAIT, "Bait"), (FISH, "Fish"), (ENCH, "Enchantments")])
+    hero_h = hero("Fisch <b>Rods</b>", f"All {len(rods)} year-round rods plus {len(EVENT_RODS)} limited Fischmas 3 rods, with two-source stats, filters, sorting, a stage-by-stage summary and how to unlock the quest, Bestiary and crafted ones.", [(BEST, "Best rods"), (BAIT, "Bait"), (FISH, "Fish"), (ENCH, "Enchantments")])
+    hero_h = hero_dated(hero_h)
     return f'{hero_h}\n<div class="wrap hub-page sfa-page">\n{subnav(RODS)}\n{HK.stats(stats)}\n<article>\n{inner}\n</article>\n</div>'
 
 
@@ -994,17 +1040,20 @@ def write_pages(page, write, BASE, ORG, PERSON):
         print("fisch2", path, "T", len(t), "D", len(desc), "prose words", wc)
     # upgraded rods page
     t = "Fisch Rods List (2026): Stats, Passives & How to Get"
-    desc = f"All {len(rods)} obtainable Fisch rods with Lure, Luck, Control, Resilience, max weight, passives and how to unlock each one, filterable and sortable. Compare now!"
+    desc = f"Fisch rods list: {len(rods)} year-round rods plus {len(EVENT_RODS)} limited Fischmas 3 rods, with stats, passives and how to get each one, filterable and sortable. Compare them now!"
     _check(t, desc, RODS)
     body = rods_body(rods)
     wc = _words(body)
     ogr = "assets/fisch/rods-og.webp"
     items = [x["name"] for x in sorted(rods, key=FW._sort_key)]
-    ldr = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": t, "description": desc, "url": BASE + RODS, "datePublished": "2026-12-03", "dateModified": CHECKED,
+    ldr = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": t, "description": desc, "url": BASE + RODS, "datePublished": "2026-12-03", "dateModified": RODS_MOD_TZ,
             "author": PERSON, "publisher": ORG, "about": {"@type": "VideoGame", "name": "Fisch", "gamePlatform": "Roblox"}, "primaryImageOfPage": BASE + _ver(ogr)},
            {"@context": "https://schema.org", "@type": "ItemList", "name": "Fisch fishing rods", "numberOfItems": len(rods),
-            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["name"], "url": BASE + x["slug"] + ".html"} for i, x in enumerate(sorted(rods, key=FW._sort_key))]},
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["name"], "url": BASE + x["slug"] + ".html"} for i, x in enumerate(sorted(rods, key=FW._sort_key))]
+                               + [{"@type": "ListItem", "position": len(rods) + j + 1, "name": e["name"], "url": BASE + EVENT_GUIDE + "#" + e["anchor"]} for j, e in enumerate(EVENT_RODS)]},
            faq_ld(rods_faq(rods))]
+    ldr[1]["numberOfItems"] = len(rods) + len(EVENT_RODS)
+    FW.LASTMOD[RODS] = RODS_MOD
     h = page(RODS, t, desc, crumbs + [("Rods", RODS)], body, active=HUB, og_type="website", image=BASE + _ver(ogr), image_alt="Fisch rods list: rod icons from the Official Fisch Wiki", ld=ldr)
     h = h.replace("<body>", '<body class="home hubp sfa">', 1).replace("</body>", js_tag + "</body>", 1)
     write(RODS, h)
