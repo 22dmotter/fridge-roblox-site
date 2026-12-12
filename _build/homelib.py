@@ -27,7 +27,7 @@ POPULAR_MORE = ["roblox-shaders", "fisch-macro", "the-forge-ores"]
 GAMES_VISIBLE = 16
 # File-name prefix of each game wiki's pages, used to count how many pages a wiki holds on disk.
 WIKI_PREFIX = {"Adopt Me!": "adopt-me-", "Fisch": "fisch-", "The Forge": "the-forge-", "99 Nights in the Forest": "99-nights-in-the-forest-",
-               "RIVALS": "rivals-", "Half Punch": "half-punch-", "Snipe For Animals": "snipe-for-animals-", "One Block Horrors But Gun": "one-block-horrors-but-gun-"}
+               "RIVALS": "rivals-", "Road to Area 51": "road-to-area-51-", "Half Punch": "half-punch-", "Snipe For Animals": "snipe-for-animals-", "One Block Horrors But Gun": "one-block-horrors-but-gun-"}
 POPULAR_NOW_CHECKED = "December 8, 2026"   # last day of the 7-day page-view window below (site analytics, read Dec 9, 2026)
 # Ranked by page views Dec 2-8, 2026 (GA4), content pages only: the homepage, hubs, tag pages, game wiki hubs and the codes hub are excluded.
 # (slug, short title, label, game for the icon or None)

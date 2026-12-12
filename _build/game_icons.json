@@ -974,6 +974,24 @@
       "iconSource": "https://tr.rbxcdn.com/180DAY-6a9ccb36412d57444253b73f54b56ec7/512/512/Image/Png/noFilter",
       "source": "Roblox thumbnails API icon, checked 2026-12-08",
       "note": null
+    },
+    {
+      "name": "Road to Area 51",
+      "slug": "road-to-area-51",
+      "placeId": 115862955981341,
+      "universeId": 10776816185,
+      "robloxName": "Road to Area 51",
+      "rootPlaceId": 115862955981341,
+      "playing": 115946,
+      "visits": 36924199,
+      "creatorName": "Road to Area 51",
+      "creatorType": "Group",
+      "creatorId": 51718762,
+      "gameUrl": "https://www.roblox.com/games/115862955981341/Road-to-Area-51",
+      "icon": "assets/game-icons/road-to-area-51.webp",
+      "iconSource": "https://tr.rbxcdn.com/180DAY-f91172249bcae5e8628f8e1f59e2f9b9/512/512/Image/Png/noFilter",
+      "source": "Roblox games API + thumbnails API, checked 2026-12-12",
+      "note": null
     }
   ]
 }
