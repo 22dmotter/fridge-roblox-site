@@ -3,32 +3,32 @@ slug="forsaken-codes",
 title='Forsaken Codes (December 2026): Does It Have Codes?',
 h1='Forsaken Codes (December 2026): No Code System Yet',
 desc='Forsaken codes for December 2026: the game has no codes or redeem box yet. See what we checked, the planned code system and fake codes to avoid. Read on!',
-cat="Codes", game="Forsaken", date="2026-11-11", modified="2026-12-08", videos=[],
+cat="Codes", game="Forsaken", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="forsaken codes",
 kw_secondary=["forsaken roblox codes","forsaken codes 2026","how to redeem forsaken codes","forsaken code system","forsaken free skins"],
 related=["violence-district-codes","dandys-world-codes","murder-mystery-2-codes","99-nights-in-the-forest-codes"],
 chapters=[("0:00","Does Forsaken have codes?","active"),("0:20","What we checked","checked"),("0:45","The planned code system","planned"),("1:10","Fake code warning","fake"),("1:30","How to earn rewards instead","free")],
-sources=[("Forsaken on Roblox (official game page)","https://www.roblox.com/games/18687417158/Forsaken"),("RBX Radar: Forsaken codes (Dec 8, 2026)","https://rbxradar.com/codes/forsaken"),("BloxStatus: Forsaken codes (Dec 8, 2026)","https://bloxstatus.com/games/forsaken/codes/"),("Bloxodes: Forsaken codes (Dec 8, 2026)","https://bloxodes.com/codes/forsaken"),("Beebom: Forsaken codes (checked Nov 11, 2026)","https://beebom.com/roblox-forsaken-codes/"),("Timesaver: Forsaken codes (Nov 5, 2026)","https://timesaver.gg/blog/forsaken-codes"),("UrGameTips: Forsaken codes","https://urgametips.com/forsaken-codes/")],
+sources=[("Forsaken on Roblox (official game page)","https://www.roblox.com/games/18687417158/Forsaken"),("RBX Radar: Forsaken codes (December 12, 2026)","https://rbxradar.com/codes/forsaken"),("BloxStatus: Forsaken codes (December 4, 2026)","https://bloxstatus.com/games/forsaken/codes/"),("Bloxodes: Forsaken codes (checked December 12, 2026)","https://bloxodes.com/codes/forsaken"),("Beebom: Forsaken codes (updated December 6, 2026)","https://beebom.com/roblox-forsaken-codes/"),("Timesaver: Forsaken codes (checked December 12, 2026)","https://timesaver.gg/blog/forsaken-codes"),("UrGameTips: Forsaken codes","https://urgametips.com/forsaken-codes/")],
 body="""
-<p class="lead">Looking for <strong>Forsaken codes</strong>? As of <strong>last checked <time datetime="2026-12-08">December 8, 2026</time></strong>, there are <strong>none</strong>. Forsaken has <strong>no code redemption system</strong>: there's no Codes button and nowhere in the game to type one. That makes it different from most big Roblox games, and it means any "working code" you see online is fake or from another game. Forsaken by Forsaken Dev Team was the <strong>#11 most-played game on Roblox</strong> on the morning of November 11, with about 75,000 players online.</p>
+<p class="lead">Looking for <strong>Forsaken codes</strong>? As of <strong>last checked <time datetime="2026-12-12">December 12, 2026</time></strong>, there are <strong>none</strong>. Forsaken has <strong>no code redemption system</strong>: there's no Codes button and nowhere in the game to type one. That makes it different from most big Roblox games, and it means any "working code" you see online is fake or from another game. Forsaken by Forsaken Dev Team was the <strong>#11 most-played game on Roblox</strong> on the morning of November 11, with about 75,000 players online.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
 <h2 id="active">Working Forsaken Codes (December 2026)</h2>
 <div class="table-wrap"><table>
-<caption>Forsaken codes – last checked December 8, 2026</caption>
+<caption>Forsaken codes – last checked December 12, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Status</th></tr></thead>
 <tbody><tr><td>None</td><td>–</td><td>No code system in the game</td></tr></tbody></table></div>
 
 <h3 id="expired">Expired codes</h3>
-<p>There are no expired codes either. A code can't expire if there was never a way to redeem it. Beebom confirms there are "no expired codes yet in the game as there are no redemption system."</p>
+<p>Nothing has expired either, because the game never offered a way to redeem a code in the first place. Beebom says the same: with no redemption system, there are no expired codes yet.</p>
 
 <h2 id="checked">What We Checked</h2>
 <p>Every source agrees, which is rare for a codes page:</p>
 <ul>
-<li><strong>RBX Radar</strong> (December 8): 0 active codes; the official game page and the developer group mention none.</li>
-<li><strong>BloxStatus</strong> (December 8): no working codes.</li>
-<li><strong>Bloxodes</strong> (December 8): 0 active codes.</li>
+<li><strong>RBX Radar</strong> (December 12): 0 active codes; the official game page and the developer group mention none.</li>
+<li><strong>BloxStatus</strong> (December 10): no working codes.</li>
+<li><strong>Bloxodes</strong> (December 12): 0 active codes.</li>
 <li><strong>Beebom</strong> (checked November 11, 2026): it found no active codes and no working redemption system so far.</li>
 <li><strong>Timesaver</strong> (November 5): 0 active and 0 expired codes, and no code box.</li>
 <li><strong>UrGameTips</strong>: it says the game offers no public way to redeem codes.</li>
@@ -61,9 +61,9 @@ body="""
 </ol>
 """,
 faq=[
-("Are there any Forsaken codes?","No. When we checked on December 8, 2026, Forsaken had no code box and no released codes."),
+("Are there any Forsaken codes?","No. When we checked on December 12, 2026, Forsaken had no code box and no released codes."),
 ("How do you redeem codes in Forsaken?","Not yet. Forsaken currently has no Codes button and no redeem field."),
-("Will Forsaken get codes?","The fan wiki lists a code system as an upcoming feature, but there's no release date and it hasn't been officially confirmed."),
+("Will Forsaken get codes?","A fan wiki lists codes as a planned feature, but the developers haven't confirmed it and no date has been given."),
 ("Are Forsaken codes on YouTube real?","No. With no redeem box in the game, any code shown is fake or belongs to a different game."),
 ("How do I get currency in Forsaken without codes?","Win rounds and complete objectives. That's currently the only free way to earn."),
 ('Is Forsaken Tower Defense the same game?',"No. Forsaken Tower Defense is a separate experience, so its codes don't work in Forsaken by Forsaken Dev Team."),

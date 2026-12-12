@@ -3,27 +3,27 @@ slug="99-nights-in-the-forest-codes",
 title='99 Nights in the Forest Codes (December 2026)',
 h1='99 Nights in the Forest Codes (December 2026): Free Diamonds',
 desc='99 Nights in the Forest codes for December 2026: 3 working codes for free Diamonds and Flames, expired codes and how to redeem them in the lobby. Claim now!',
-cat="Codes", game="99 Nights in the Forest", date="2026-11-11", modified="2026-12-08", videos=[],
+cat="Codes", game="99 Nights in the Forest", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="99 nights in the forest codes",
 kw_secondary=["99 nights in the forest codes 2026","99 nights codes diamonds","yay fishing code","how to redeem 99 nights in the forest codes","99 nights in the forest codes for gems"],
 related=["99-nights-in-the-forest-guide","blox-fruits-codes","rivals-codes","murder-mystery-2-codes","dandys-world-codes"],
 chapters=[("0:00","Intro: free Diamonds","active"),("0:15","All working codes","active"),("0:50","How to redeem in the lobby","redeem"),("1:20","The yay fishing chat code","fishing"),("2:00","What to spend Diamonds on","spend"),("2:30","Expired codes","expired")],
-sources=[("99 Nights in the Forest on Roblox (official game page)","https://www.roblox.com/games/79546208627805/99-Nights-in-the-Forest"),("99 Nights in the Forest Wiki: Codes (Nov 25, 2026)","https://99nightsinforest.wiki/wiki/codes/"),("GamesRadar+: 99 Nights in the Forest codes (Dec 1, 2026)","https://www.gamesradar.com/games/survival/99-nights-in-the-forest-codes/"),("Roblox Den: 99 Nights in the Forest codes (checked December 8, 2026)","https://robloxden.com/game-codes/99-nights-in-the-forest"),("Pocket Tactics: 99 Nights in the Forest codes (November 30, 2026)","https://www.pockettactics.com/99-nights-in-the-forest-codes"),("Game Codes Today: 99 Nights in the Forest codes (December 8, 2026)","https://gamecodestoday.com/99-nights-in-the-forest-codes"),("CodesHub: 99 Nights in the Forest codes (December 8, 2026)","https://getrobloxcodes.com/99-nights-in-the-forest-codes"),("Bloxodes: 99 Nights in the Forest codes (December 8, 2026)","https://bloxodes.com/codes/99-nights-in-the-forest"),("RBX Radar: 99 Nights in the Forest codes","https://rbxradar.com/codes/99-nights-in-the-forest")],
+sources=[("99 Nights in the Forest on Roblox (official game page)","https://www.roblox.com/games/79546208627805/99-Nights-in-the-Forest"),("99 Nights in the Forest Wiki: Codes (Nov 25, 2026)","https://99nightsinforest.wiki/wiki/codes/"),("GamesRadar+: 99 Nights in the Forest codes (Dec 1, 2026)","https://www.gamesradar.com/games/survival/99-nights-in-the-forest-codes/"),("Roblox Den: 99 Nights in the Forest codes (updated December 11, 2026)","https://robloxden.com/game-codes/99-nights-in-the-forest"),("Pocket Tactics: 99 Nights in the Forest codes (December 10, 2026)","https://www.pockettactics.com/99-nights-in-the-forest-codes"),("Game Codes Today: 99 Nights in the Forest codes (December 12, 2026)","https://gamecodestoday.com/99-nights-in-the-forest-codes"),("CodesHub: 99 Nights in the Forest codes (December 12, 2026)","https://getrobloxcodes.com/99-nights-in-the-forest-codes"),("Bloxodes: 99 Nights in the Forest codes (December 12, 2026)","https://bloxodes.com/codes/99-nights-in-the-forest"),("RBX Radar: 99 Nights in the Forest codes","https://rbxradar.com/codes/99-nights-in-the-forest")],
 body="""
-<p class="lead">Here are all the working <strong>99 Nights in the Forest codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-08">December 8, 2026</time></strong>. There are <strong>3 working codes</strong> worth <strong>45 free Diamonds</strong> plus random Flames, and there's a hidden chat code worth 2 more Diamonds. Every code is one use per account, and they're not case-sensitive.</p>
+<p class="lead">Here are all the working <strong>99 Nights in the Forest codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-12">December 12, 2026</time></strong>. There are <strong>3 working codes</strong> worth <strong>45 free Diamonds</strong> plus random Flames, and there's a hidden chat code worth 2 more Diamonds. Every code is one use per account, and they're not case-sensitive.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
 <h2 id="active">All Working 99 Nights in the Forest Codes</h2>
 <div class="table-wrap"><table>
-<caption>Working codes – last checked December 8, 2026</caption>
+<caption>Working codes – last checked December 12, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Added</th></tr></thead>
 <tbody>
 <tr><td><code>awardwinner_yay</code></td><td>15 Diamonds + 3 random Flames</td><td>September 2026 (Roblox Innovation Awards win)</td></tr>
 <tr><td><code>forestwakesup26</code></td><td>15 Diamonds + 3 random Flames</td><td>June 2026 ("The Forest Wakes Up" update)</td></tr>
 <tr><td><code>afterparty</code></td><td>15 Diamonds</td><td>The game's first code</td></tr>
 </tbody></table></div>
-<p class="small">Verification: on December 8, 2026, all three were listed as active by Roblox Den, Pocket Tactics, Game Codes Today and CodesHub, and the first two also by Bloxodes. Bloxodes now lists <code>afterparty</code> as expired, but four of five trackers still list it as working, so it stays in the table. Earlier, the 99 Nights in the Forest Wiki (November 25) and GamesRadar+ (December 1) listed all three as well.</p>
+<p class="small">Verification: on December 12, 2026, all three were listed as active by Roblox Den, Pocket Tactics, Game Codes Today and CodesHub, and the first two also by Bloxodes. Bloxodes now lists <code>afterparty</code> as expired, but four of five trackers still list it as working, so it stays in the table. Earlier, the 99 Nights in the Forest Wiki (November 25) and GamesRadar+ (December 1) listed all three as well.</p>
 
 <h2 id="redeem">How to Redeem 99 Nights Codes</h2>
 <ol class="steps">
@@ -68,7 +68,7 @@ body="""
 <p>Codes pay Diamonds, and our <a href="99-nights-in-the-forest-diamonds.html">Diamonds guide</a> covers every other free source and what to spend them on. The <a href="roblox-99-nights-in-the-forest.html">99 Nights in the Forest game wiki</a> has every <a href="99-nights-in-the-forest-classes.html">class</a>, <a href="99-nights-in-the-forest-badges.html">badge</a> and <a href="99-nights-in-the-forest-updates.html">update</a>.</p>
 """,
 faq=[
-("What are the working 99 Nights codes?","As of December 8, 2026: awardwinner_yay (15 Diamonds + 3 Flames), forestwakesup26 (15 Diamonds + 3 Flames) and afterparty (15 Diamonds)."),
+("What are the working 99 Nights codes?","As of December 12, 2026: awardwinner_yay (15 Diamonds + 3 Flames), forestwakesup26 (15 Diamonds + 3 Flames) and afterparty (15 Diamonds)."),
 ("Where do you redeem codes in 99 Nights in the Forest?","In the lobby, tap the Diamond icon, press Codes, enter the code and press Submit."),
 ("Are 99 Nights codes case-sensitive?","No, according to GamesRadar+. Each code can only be redeemed once per account."),
 ("Does the yay fishing code still work?","Sources disagree. The wiki and GamesRadar+ list it as working, while Destructoid has listed it as expired. It only takes a moment to try while fishing."),

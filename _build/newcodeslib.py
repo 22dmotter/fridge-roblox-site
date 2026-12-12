@@ -20,7 +20,7 @@ def _table(caption, head, rows, plain=False):
 def make(*, slug, game, short, dev, icon_slug, title, h1, desc, kw, kw2, related, sources, howto, active, lead, intro,
          expired, redeem_note, fix, tips, faq, redeem_steps_html, disputed=(), disputed_note="", unverified="", best="",
          more="", checked="2026-12-04", checked_human="December 4, 2026", month="December 2026", cols=("Code", "Reward", "Listed active by"),
-         empty_row=None, active_note="", extra_after_active="", expired_note="", expired_intro=""):
+         empty_row=None, active_note="", extra_after_active="", expired_note="", expired_intro="", published=""):
     n = len(active)
     if n:
         rows = [(f'<code class="code-on">{c}</code>', r, s) for c, r, s in active]
@@ -73,5 +73,5 @@ def make(*, slug, game, short, dev, icon_slug, title, h1, desc, kw, kw2, related
 <p>{more} Every game we track is listed in our <a href="roblox-codes-november-2026.html">full Roblox codes list for {month}</a>.</p>
 """
     return dict(slug=slug, ld_type=["Article", "BlogPosting"], title=title, h1=h1, desc=desc, cat="Codes", game=game,
-                date=checked, videos=[], code_count=n, kw_primary=kw, kw_secondary=kw2, related=related, sources=sources,
+                date=published or checked, modified=checked, videos=[], code_count=n, kw_primary=kw, kw_secondary=kw2, related=related, sources=sources,
                 howto=howto, body=body, faq=faq)

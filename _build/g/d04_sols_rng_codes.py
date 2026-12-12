@@ -3,8 +3,8 @@ slug="sols-rng-codes",
 ld_type=["Article","BlogPosting"],
 title="Sol's RNG Codes (December 2026): Ado Collab Codes",
 h1="Sol's RNG Codes (December 2026): Working Ado Collab Codes",
-desc="Sol's RNG codes for December 2026, checked December 8: AdominAbuse for 3 Miracle Roses, AdosTAKEOVER, expired codes and the Settings redeem steps. Redeem now!",
-cat="Codes", game="Sol's RNG", date="2026-12-03", modified="2026-12-08", videos=[],
+desc="Sol's RNG codes for December 2026, checked December 12: AdominAbuse for 3 Miracle Roses, AdosTAKEOVER, expired codes and the Settings redeem steps. Redeem now!",
+cat="Codes", game="Sol's RNG", date="2026-12-03", modified="2026-12-12", videos=[],
 code_count=2,
 kw_primary="sol's rng codes",
 kw_secondary=["sols rng codes","sol's rng codes december 2026","sol's rng ado codes","adominabuse","adostakeover","how to redeem sol's rng codes"],
@@ -14,12 +14,12 @@ sources=[
     ("Sol's RNG Wiki (Fandom): Codes","https://sol-rng.fandom.com/wiki/Codes"),
     ("Sol's RNG Wiki (Fandom): Miracle Rose","https://sol-rng.fandom.com/wiki/Miracle_Rose"),
     ("solsrng.org: Sol's RNG x Ado codes and Ado's TAKEOVER (checked December 3, 2026)","https://solsrng.org/codes/ado-takeover/"),
-    ("Game Codes Today: Sol's RNG codes (updated December 8, 2026)","https://gamecodestoday.com/sols-rng-codes"),
-    ("Roblox Den: Sol's RNG codes (checked December 8, 2026)","https://robloxden.com/game-codes/sols-rng"),
-    ("CodesHub: Sol's RNG codes (December 8, 2026)","https://getrobloxcodes.com/sols-rng-codes"),
-    ("Beebom: Sol's RNG codes (December 1, 2026)","https://beebom.com/sols-rng-codes/"),
+    ("Game Codes Today: Sol's RNG codes (updated December 12, 2026)","https://gamecodestoday.com/sols-rng-codes"),
+    ("Roblox Den: Sol's RNG codes (updated December 8, 2026)","https://robloxden.com/game-codes/sols-rng"),
+    ("CodesHub: Sol's RNG codes (December 12, 2026)","https://getrobloxcodes.com/sols-rng-codes"),
+    ("Beebom: Sol's RNG codes (December 12, 2026)","https://beebom.com/sols-rng-codes/"),
 
-    ("RBX Radar: Sol's RNG x Ado codes (updated December 2, 2026)","https://rbxradar.com/codes/sols-rng"),
+    ("RBX Radar: Sol's RNG x Ado codes (updated December 12, 2026)","https://rbxradar.com/codes/sols-rng"),
     ("Destructoid: Sol's RNG codes (updated December 3, 2026)","https://www.destructoid.com/sols-rng-codes/"),
     ("Tactics Codes: Sol's RNG codes (checked December 1, 2026)","https://tacticscodes.com/sols-rng-codes/"),
 ],
@@ -31,16 +31,16 @@ howto=("How to redeem Sol's RNG codes", [
     ("Redeem", "Click Redeem to claim the reward.", "redeem"),
 ]),
 body="""
-<p class="lead">Here are the working <strong>Sol's RNG codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-08">December 8, 2026</time></strong>. There are <strong>2 working codes</strong>, and both came with the Ado collaboration: <code>AdominAbuse</code> and <code>AdosTAKEOVER</code>. Every tracker we read agrees on both. Several pages still show October Halloween codes as working, and the official wiki says those have expired.</p>
+<p class="lead">Here are the working <strong>Sol's RNG codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-12">December 12, 2026</time></strong>. There are <strong>2 working codes</strong>, and both came with the Ado collaboration: <code>AdominAbuse</code> and <code>AdosTAKEOVER</code>. Every tracker we read agrees on both. Several pages still show October Halloween codes as working, and the official wiki says those have expired.</p>
 <p>Sol's RNG is the aura-rolling game from Sol's Studio. On Roblox it is listed as <strong>Sol's RNG x Ado</strong> for the Ado's TAKEOVER event, which started on November 28, 2026. When we read Roblox's charts on December 3, 2026 at 12:42 PM ET, it had about 56,700 players online and more than 2.3 billion visits. For the event itself (the five Ado auras, Miracle Roses, Concert Tickets and Fan Points), read our <a href="sols-rng-ado-event-guide.html">Sol's RNG Ado event guide</a>.</p>
 
 <h2 id="active">Working Sol's RNG Codes</h2>
 <div class="table-wrap"><table>
-<caption>Active codes, last checked December 8, 2026</caption>
+<caption>Active codes, last checked December 12, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Confirmed by</th></tr></thead>
 <tbody>
-<tr><td><code>AdominAbuse</code></td><td>3 Miracle Roses</td><td>Roblox Den, Beebom, Game Codes Today, CodesHub (Dec 8); Sol's RNG Wiki, solsrng.org, RBX Radar, Destructoid, Tactics Codes (Dec 1–3)</td></tr>
-<tr><td><code>AdosTAKEOVER</code></td><td>1 Ado's TAKEOVER Package I voucher</td><td>Roblox Den, Beebom, Game Codes Today, CodesHub (Dec 8); Sol's RNG Wiki, solsrng.org, RBX Radar, Destructoid, Tactics Codes (Dec 1–3)</td></tr>
+<tr><td><code>AdominAbuse</code></td><td>3 Miracle Roses</td><td>Roblox Den, Beebom, Game Codes Today, CodesHub (Dec 12); Sol's RNG Wiki, solsrng.org, RBX Radar, Destructoid, Tactics Codes (Dec 1–3)</td></tr>
+<tr><td><code>AdosTAKEOVER</code></td><td>1 Ado's TAKEOVER Package I voucher</td><td>Roblox Den, Beebom, Game Codes Today, CodesHub (Dec 12); Sol's RNG Wiki, solsrng.org, RBX Radar, Destructoid, Tactics Codes (Dec 1–3)</td></tr>
 </tbody></table></div>
 <p class="small">How we check: a code is listed as working only when at least two independent, dated sources list it as active and the official community wiki doesn't list it as expired. Neither code has an expiry date on the wiki. Both mix capital and lowercase letters, so copy them exactly.</p>
 
@@ -66,10 +66,10 @@ body="""
 <caption>Codes some trackers still show</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Listed reward</th><th scope="col">Status</th></tr></thead>
 <tbody>
-<tr><td><code>RolledBack</code></td><td>"We are sorry" buff for 24 hours</td><td>The wiki and Roblox Den list it as expired. Beebom still listed it as working on December 8.</td></tr>
-<tr><td><code>Part2Halloween</code></td><td>20 Potion Chests, 5 Rare Potion Chests</td><td>The wiki and Roblox Den list it as expired. Beebom still listed it as working on December 8.</td></tr>
-<tr><td><code>SolsRNGUPD</code></td><td>Pump King's Blood and pumpkin potion boxes</td><td>Beebom and CodesHub listed it as active on December 8. Roblox Den and Game Codes Today list it as expired.</td></tr>
-<tr><td><code>UPD20261031</code></td><td>20 Potion Chests, 5 Rare Potion Chests</td><td>Beebom and CodesHub listed it as active on December 8. The wiki, Roblox Den and Game Codes Today list it as expired.</td></tr>
+<tr><td><code>RolledBack</code></td><td>"We are sorry" buff for 24 hours</td><td>The wiki and Roblox Den list it as expired. Beebom still lists it as working on December 12.</td></tr>
+<tr><td><code>Part2Halloween</code></td><td>20 Potion Chests, 5 Rare Potion Chests</td><td>The wiki and Roblox Den list it as expired. Beebom still lists it as working on December 12.</td></tr>
+<tr><td><code>SolsRNGUPD</code></td><td>Pump King's Blood and pumpkin potion boxes</td><td>Beebom and CodesHub list it as active as of December 12. Roblox Den and Game Codes Today list it as expired.</td></tr>
+<tr><td><code>UPD20261031</code></td><td>20 Potion Chests, 5 Rare Potion Chests</td><td>Beebom and CodesHub list it as active as of December 12. The wiki, Roblox Den and Game Codes Today list it as expired.</td></tr>
 </tbody></table></div>
 <p>These cost nothing to try, but expect "expired".</p>
 
@@ -109,11 +109,11 @@ body="""
 <p>More code lists checked the same way: <a href="anime-crusaders-x-codes.html">Anime Crusaders X codes</a>, <a href="fisch-codes.html">Fisch codes</a>, and every game in our <a href="roblox-codes-november-2026.html">Roblox codes hub</a>.</p>
 """,
 faq=[
-("What are the working Sol's RNG codes?","As of December 8, 2026, two codes work: AdominAbuse (3 Miracle Roses) and AdosTAKEOVER (1 Ado's TAKEOVER Package I voucher). Both came with the Ado collaboration."),
+("What are the working Sol's RNG codes?","As of December 12, 2026, two codes work: AdominAbuse (3 Miracle Roses) and AdosTAKEOVER (1 Ado's TAKEOVER Package I voucher). Both came with the Ado collaboration."),
 ("How do you redeem codes in Sol's RNG?","From Menu go to Settings, switch to the Miscellaneous tab, press Open beside Redeem code, then paste your code and confirm with Redeem."),
 ("What does a Miracle Rose do in Sol's RNG?","It gives +200,000 Luck for your next roll only. During that roll, the Ado auras have fixed odds: 1 in 100 for Usseewa, 1 in 75 for Show, and 1 in 50 for Odo, Vivarium and Monstruo."),
 ("Are Sol's RNG codes case-sensitive?","Yes. AdominAbuse and AdosTAKEOVER mix capital and lowercase letters, so copy them exactly."),
-("Does UPD20261031 still work in Sol's RNG?","Probably not. The Sol's RNG Wiki, Roblox Den and Game Codes Today list it as expired. Beebom and CodesHub still showed it as active on December 8, 2026, so we keep it in the disputed list."),
+("Does UPD20261031 still work in Sol's RNG?","Probably not. The Sol's RNG Wiki, Roblox Den and Game Codes Today list it as expired. Beebom and CodesHub still show it as active as of December 12, 2026, so we keep it in the disputed list."),
 ("When do new Sol's RNG codes come out?","Usually with big updates (named after the update date, like UPD20261031), events and collaborations, and after delays or rollbacks. Some are hidden in videos on the official Sol's Studio YouTube channel."),
 ],
 )
