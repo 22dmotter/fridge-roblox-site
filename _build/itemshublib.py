@@ -305,7 +305,7 @@ def cat_body(c, byline_html, n=1):
         return hero + f'<div class="wrap it">{grid}<p class="sx-also" style="margin-top:28px">Back to <a href="{base}">{esc(c["label"])} page 1</a> \u00b7 <a href="{HUB_SLUG}">all Roblox items</a></p></div>'
     about = _sec("about", f'About Roblox {esc(c["label"].lower())}', "".join(f'<p class="it-p">{esc(p)}</p>' for p in c["intro"][1:]))
     others = _sec("more", "More item categories", category_grid() +
-                  f'<p class="sx-also" style="margin-top:18px">Back to <a href="{HUB_SLUG}">all Roblox items</a> \u00b7 <a href="how-to-get-free-items-roblox.html">how to get free items on Roblox</a> \u00b7 <a href="roblox-promo-codes.html">Roblox promo codes</a></p>')
+                  f'<p class="sx-also" style="margin-top:18px">Back to <a href="{HUB_SLUG}">all Roblox items</a> \u00b7 <a href="how-to-get-free-items-roblox.html">how to get free items on Roblox</a> \u00b7 <a href="roblox-promo-codes.html">Roblox promo codes</a> \u00b7 <a href="how-to-get-off-sale-roblox-items.html">how to get off-sale items</a></p>')
     src = "".join(f'<li><a href="{esc(s["url"])}" rel="nofollow noopener" target="_blank">{esc(s["title"])}</a><span>Used for: {esc(s["used_for"])}</span></li>' for s in c["sources"])
     srcs = _sec("sources", "Sources", '<p class="sx-intro">The facts in the introduction come from the item guides linked above. Each of those was checked against at least two sources, listed here.</p>'
                 f'<ul class="it-src">{src}</ul>')

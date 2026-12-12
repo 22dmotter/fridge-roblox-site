@@ -363,6 +363,7 @@ import itempageslib as IPL
 import itemshublib as IH
 import macrohublib as MH
 CSS += TL.CSS_EXTRA
+CSS += ".os-dis{color:#fbbf24;font-weight:700}"
 CSS += HL.CSS
 CSS += CBL.CSS
 CSS += GL.CSS
@@ -1549,6 +1550,7 @@ _llms_items = "".join(f"- [{i['name']} Roblox item guide]({BASE}{i['slug']}): Pr
 _llms_items = (f"- [Roblox items]({BASE}{IL.SLUG}): How the Roblox Marketplace works, what avatar items cost in Robux and how to get them, including free items.\n" if IL.INDEXED else "") + _llms_items
 _llms_items += "".join(f"- [{c['label']} on Roblox Guides]({BASE}{c['slug']}): Every Roblox {c['label'].lower()} item guide, with prices and how to get each.\n" for c in IH.cats_in_use() if c.get("indexed"))
 _llms_items += f"- [How to get free items on Roblox]({BASE}how-to-get-free-items-roblox.html): Marketplace Free filter steps, free Roblox-made items, free UGC limiteds, promo codes and scams to avoid.\n"
+_llms_items += f"- [How to get off-sale Roblox items]({BASE}how-to-get-off-sale-roblox-items.html): Limited vs plain off-sale items, buying from resellers, RAP, trading rules, event items and scams to avoid.\n"
 write("llms.txt", f"""# Roblox Guides
 
 > Independent Roblox codes, game wikis and written guides from Fridge, the written companion to the Fridge YouTube channel.

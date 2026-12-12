@@ -127,12 +127,15 @@ def body(byline_html):
         '<p class="it-p">Our existing guides cover the free methods in detail:</p>'
         '<div class="it-ctas"><a class="btn" href="how-to-get-free-items-roblox.html">How to get free items on Roblox</a><a class="btn ghost" href="how-to-get-free-items-in-roblox.html">Our November free items guide</a>'
         '<a class="btn ghost" href="roblox-promo-codes.html">Roblox promo codes</a></div>')
+    offsale = sec("offsale", "Getting items that are off sale",
+        '<p class="it-p">Some items you want are no longer sold by Roblox. A Limited or Limited U can still be bought from another player or won in a trade, while a plain off-sale item only returns if Roblox brings it back. Our guide explains resellers, RAP, trading rules, event items and the scams to avoid.</p>'
+        '<div class="it-ctas"><a class="btn" href="how-to-get-off-sale-roblox-items.html">How to get off-sale Roblox items</a></div>')
     items = IH.hub_browse(1) + sec("categories", "Browse by category",
         '<p class="sx-intro">Each category has its own page with a short guide to that kind of item and every item we cover in it.</p>' + IH.category_grid())
     srcs = sec("sources", "Sources",
         f'<p class="sx-intro">Each fact in the Marketplace guide above was checked on {SOURCES_CHECKED_HUMAN} against at least two sources. Item prices are checked per item, and each item page shows its own date. Facts that only one source reported were left out.</p><ul class="it-src">{src}</ul>')
     also = '<p class="sx-also" style="margin-top:28px">More from Roblox Guides: <a href="roblox-codes-november-2026.html">all game codes</a> · <a href="guides.html">all guides</a> · <a href="games.html">every game</a></p>'
-    main = f'<div class="wrap it">{items}{how}{found}{cost}{steps}{free}{srcs}{also}</div>'
+    main = f'<div class="wrap it">{items}{how}{found}{cost}{steps}{free}{offsale}{srcs}{also}</div>'
     return hero + main
 
 
