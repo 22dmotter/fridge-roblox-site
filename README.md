@@ -24,6 +24,7 @@ A fast, dark-themed (amber / yellow-orange accent: `#FFB020`, hover `#E8890C`), 
 | `index.html` | Homepage: hero, latest guides, categories, channel intro, popular guides |
 | `guides.html` | Every guide, with client-side search + category filter (supports `guides.html?q=scrooms`) |
 | `tag-codes.html`, `tag-events.html`, `tag-tips.html`, `tag-macro.html` | Category pages (Codes, Events, Tips, Macro). The Guides category is `guides.html`, the full library (built by `_build/guideslib.py`). `tag-guides.html` was merged into it and 301s there in `nginx.conf` |
+| `roblox-items.html`, `roblox-items-<category>.html`, `roblox-item-<slug>.html` | Roblox items hub (search, filters, sort, Load more), category pages and one page per item, all generated from `data/items.json`. How to add items: [`_build/ITEMS.md`](_build/ITEMS.md) |
 | `about.html` | About Fridge + YouTube links |
 | `404.html` | Custom not-found page (GitHub Pages serves it automatically) |
 | `*.html` (12 guides) | One article per guide/video (see list below) |

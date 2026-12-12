@@ -6,15 +6,18 @@ No specific item names, prices or stats are published; prices change, so the pag
 check the current price instead."""
 import html as _h
 import itempageslib as IPL
+import itemshublib as IH
+import datetime as _dt
 
 SLUG = "roblox-items.html"
 TITLE = "Roblox Items: Marketplace Prices and How to Get Them"
 DESC = ("Learn how the Roblox Marketplace works, what avatar items cost in Robux, and how to get them, including free items and Limiteds. Read the guide now!")
 H1 = "Roblox Items: Marketplace Prices and How to Get Them"
 SOURCES_CHECKED_HUMAN = "December 10, 2026"
-UPDATED_ISO = IPL.LATEST_ISO
-UPDATED_HUMAN = IPL.LATEST_HUMAN
-MODIFIED_TZ = IPL.LATEST_MOD_TZ      # dateModified with a timezone
+# The hub changes when an item is re-checked or added, and when the hub layout itself changes (IH.HUB_MOD_TZ).
+MODIFIED_TZ = max(IPL.LATEST_MOD_TZ, IH.HUB_MOD_TZ, key=lambda s: _dt.datetime.fromisoformat(s))   # dateModified with a timezone
+UPDATED_ISO = max(IPL.LATEST_ISO, IH.HUB_MOD_ISO)
+UPDATED_HUMAN = IH.D.human(UPDATED_ISO)
 PUBLISHED_TZ = "2026-12-09T20:36:00-05:00"
 IMAGE_ALT = "Roblox Items landing page on Roblox Guides"
 
@@ -97,7 +100,7 @@ def body(byline_html):
 <p class="hh-kicker">Roblox items · Marketplace basics</p>
 <h1>{esc(H1)}</h1>
 <p class="hh-lede">The Roblox Marketplace is the store where players buy clothing, accessories and other items for their avatars. This page explains how it works, how prices in Robux work, and the ways to get an item, including free ones.</p>
-<p class="cx-note"><strong>New: item guides.</strong> {len(IPL.ITEMS)} item pages are below, split into free, paid and off-sale items, each with the date its price was checked and steps to get it. More items are on the way.</p>
+<p class="cx-note"><strong>{len(IPL.ITEMS)} item guides, one place.</strong> Search the list below, filter it by free, paid or off sale, sort it, or open a category such as hats, hair or emotes. Every item page shows the date its price was checked.</p>
 <p class="hh-meta">{byline_html}</p>
 </div></div></section>"""
     how = sec("how", "How the Marketplace works",
@@ -124,7 +127,8 @@ def body(byline_html):
         '<p class="it-p">Our existing guides cover the free methods in detail:</p>'
         '<div class="it-ctas"><a class="btn" href="how-to-get-free-items-roblox.html">How to get free items on Roblox</a><a class="btn ghost" href="how-to-get-free-items-in-roblox.html">Our November free items guide</a>'
         '<a class="btn ghost" href="roblox-promo-codes.html">Roblox promo codes</a></div>')
-    items = IPL.grid_section(sec)
+    items = IH.hub_browse(1) + sec("categories", "Browse by category",
+        '<p class="sx-intro">Each category has its own page with a short guide to that kind of item and every item we cover in it.</p>' + IH.category_grid())
     srcs = sec("sources", "Sources",
         f'<p class="sx-intro">Each fact in the Marketplace guide above was checked on {SOURCES_CHECKED_HUMAN} against at least two sources. Item prices are checked per item, and each item page shows its own date. Facts that only one source reported were left out.</p><ul class="it-src">{src}</ul>')
     also = '<p class="sx-also" style="margin-top:28px">More from Roblox Guides: <a href="roblox-codes-november-2026.html">all game codes</a> · <a href="guides.html">all guides</a> · <a href="games.html">every game</a></p>'

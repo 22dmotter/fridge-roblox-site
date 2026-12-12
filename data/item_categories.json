@@ -1,0 +1,796 @@
+{
+ "schema_version": 1,
+ "categories": [
+  {
+   "id": "hat",
+   "slug": "roblox-items-hats.html",
+   "label": "Hats",
+   "singular": "hat",
+   "kicker": "Roblox items · Hats",
+   "title": "Roblox Hats: Free, Paid and Limited Hat Prices",
+   "description": "Browse Roblox hats in one place, from a UGC Santa hat to classic Limiteds like the Valkyrie Helm, with each price, status and how to get it. Browse now!",
+   "h1": "Roblox Hats: Prices, Limiteds and How to Get Them",
+   "intro": [
+    "Hats are often the first accessory people notice on an avatar, so it makes sense to give them a page of their own. Every hat we have written a full guide for is listed below, together with the price we saw on Roblox, whether the hat is still on sale, and a link to the steps for getting it. The list is short today and grows each time we publish a new item guide, which is why the search box, filters and sort options are built for a much larger catalog.",
+    "Roblox hats fall into two very different groups. Some are ordinary items you can buy right now, such as the Christmas Hat Red Santa, a UGC hat made by a community group instead of by Roblox. With UGC items the creator sets the price and can change it. Others are old Roblox hats that are no longer sold, like the Valkyrie Helm from 2008 or The Classic ROBLOX Fedora from 2007. Those are Limiteds, so every copy already belongs to a player, and the only ways to get one are buying from another player's resale listing or trading for it.",
+    "For Limited hats we show RAP instead of a store price. RAP is the recent average price, worked out from what buyers really paid in recent sales, and it is a guide rather than a price tag. Value estimates from trading sites are a separate number, and those sites do not always agree, so each item page explains where its figures came from and the date we checked them. Before you spend Robux on any hat, open the official Marketplace page, confirm the creator and read the confirmation screen."
+   ],
+   "sources": [
+    {
+     "title": "The Marketplace (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/203313300-The-Marketplace",
+     "used_for": "categories, search, filters and buying items"
+    },
+    {
+     "title": "Trading on Roblox (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/203313310-Trading-on-Roblox",
+     "used_for": "what Limited items are and how they change hands"
+    },
+    {
+     "title": "Understanding an item's details page (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/206142306-Understanding-an-item-s-details-page",
+     "used_for": "Limited and Limited U tags on item pages"
+    },
+    {
+     "title": "Christmas Hat Red Santa Holiday New Year Natal (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/72173440970233/Christmas-Hat-Red-Santa-Holiday-New-Year-Natal",
+     "used_for": "ID, creator Chibi Couture, price 95, on sale, created October 22, 2025, favorites about 27,000"
+    },
+    {
+     "title": "Christmas Hat Red Santa Holiday New Year Natal (RoRadar)",
+     "url": "https://roradar.info/ugc/72173440970233",
+     "used_for": "price 95, favorites 27K, released October 22, 2025, creator, head accessory"
+    },
+    {
+     "title": "Valkyrie Helm (Roblox Marketplace and Roblox economy API)",
+     "url": "https://www.roblox.com/catalog/1365767/Valkyrie-Helm",
+     "used_for": "ID, creator, Limited, off sale, release date, average price 286,262"
+    },
+    {
+     "title": "Valkyrie Helm (Rolimons)",
+     "url": "https://www.rolimons.com/item/1365767",
+     "used_for": "RAP 286,262, value 290,000, demand"
+    },
+    {
+     "title": "Valkyrie Helm (RoUtility)",
+     "url": "https://routility.io/catalog/1365767",
+     "used_for": "RAP 286,262, value 300,000, cheapest listing, demand very high"
+    },
+    {
+     "title": "Valkyrie Helm value, RAP and price history (BloxOP)",
+     "url": "https://bloxop.com/items/valkyrie-helm-1365767",
+     "used_for": "RAP 286,262, value 290,000"
+    },
+    {
+     "title": "Valkyrie Helm (RoTrades)",
+     "url": "https://rotrades.com/items/1365767",
+     "used_for": "value 270,000, RAP not yet updated"
+    },
+    {
+     "title": "What RAP means (RoVitals)",
+     "url": "https://rovitals.com/marketplace/bundle/589",
+     "used_for": "what RAP stands for and how it differs from a site's own value"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora (Roblox Marketplace and Roblox catalog and resale data)",
+     "url": "https://www.roblox.com/catalog/1029025/The-Classic-ROBLOX-Fedora",
+     "used_for": "ID, creator, Limited, off sale, original price 900, RAP 471,797, lowest listing"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora (Rolimons)",
+     "url": "https://www.rolimons.com/item/1029025",
+     "used_for": "RAP 471,797, value 460,000, demand Amazing"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora (RoTrades)",
+     "url": "https://rotrades.com/items/1029025",
+     "used_for": "RAP 468,701, value 430,000, demand Normal"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora value, RAP and price history (BloxOP)",
+     "url": "https://bloxop.com/items/the-classic-roblox-fedora-1029025",
+     "used_for": "RAP 471,797, value 460,000, demand Amazing, best price"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora value, RAP and price history (Rotility)",
+     "url": "https://rotility.com/item/1029025",
+     "used_for": "released May 31, 2007, value 475,000, demand Amazing"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora: RAP price and history (CyberVu)",
+     "url": "https://cybervu.net/roblox/limiteds/1029025",
+     "used_for": "RAP 471,797, lowest price, 26 sales in 30 days"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora price and value (RBXInvest)",
+     "url": "https://rbxinvest.com/item/1029025",
+     "used_for": "RAP 471,797, original price 900, created May 31, 2007, 24 sales in 30 days"
+    },
+    {
+     "title": "Catalog:The Classic ROBLOX Fedora (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/the-classic-roblox-fedora/",
+     "used_for": "published May 31, 2007, 900 Robux original price, Limited"
+    }
+   ],
+   "published": "2026-12-12T12:00:00-05:00"
+  },
+  {
+   "id": "hair",
+   "slug": "roblox-items-hair.html",
+   "label": "Hair",
+   "singular": "hair item",
+   "kicker": "Roblox items · Hair",
+   "title": "Roblox Hair: Free Hairstyles and How to Get Them",
+   "description": "Find free Roblox hair like Pal Hair, True Blue Hair and Belle Of Belfast in one list, with each status, price and simple steps to wear it. Find your hair now!",
+   "h1": "Roblox Hair: Free Hairstyles and How to Get Them",
+   "intro": [
+    "Changing your hair is one of the cheapest ways to give an avatar a new look, and several of the most popular hairstyles on Roblox cost nothing at all. This page gathers every hair item we cover, with its price, its on-sale status and a link to a full guide. Search or sort the list above, and new hair guides show up here on their own as we add them.",
+    "Most Roblox hair is a single accessory that sits on the head and takes the place of the hairstyle you had before, so swapping takes seconds. The best-known one is Pal Hair, the free style made by Roblox that players nicknamed bacon hair because it came on new avatars for years. Other free Roblox hairs are about color, such as the long red Belle Of Belfast style or the navy True Blue Hair. A few mix two looks into one item: Orange Beanie with Black Hair puts a knit cap and the hair together, so you wear it as one hair item and do not need a separate hat.",
+    "Watch out for copycats. Other creators upload hairs with names close to a famous free style and then charge Robux for them, so check two things on the item page before you press anything: the creator should be Roblox and the price should read Free. Once a hair is in your inventory, open the Avatar Editor, go to the hair section and select it, taking off your old hair first so the two do not overlap. Saving the result as an outfit lets you switch back with one tap."
+   ],
+   "sources": [
+    {
+     "title": "The Marketplace (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/203313300-The-Marketplace",
+     "used_for": "categories, search, filters and buying items"
+    },
+    {
+     "title": "Pal Hair (Roblox Marketplace and Roblox economy API)",
+     "url": "https://www.roblox.com/catalog/63690008/Pal-Hair",
+     "used_for": "name, ID, creator, price 0, on sale, release date"
+    },
+    {
+     "title": "Catalog:Pal Hair (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Pal_Hair",
+     "used_for": "bacon hair nickname, default hair for new avatars, free"
+    },
+    {
+     "title": "Roblox Bacon Hair (games.gg)",
+     "url": "https://games.gg/roblox/guides/roblox-bacon-hair-meaning-how-to-get/",
+     "used_for": "free, ID 63690008, made by Roblox, release date"
+    },
+    {
+     "title": "Belle Of Belfast Long Red Hair (Roblox Marketplace and Roblox economy API)",
+     "url": "https://www.roblox.com/catalog/2956239660/Belle-Of-Belfast-Long-Red-Hair",
+     "used_for": "name, ID, creator, price 0, on sale, release date, description"
+    },
+    {
+     "title": "Catalog:Belle Of Belfast Long Red Hair (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/belle-of-belfast-long-red-hair/",
+     "used_for": "free, hair accessory, March 2019"
+    },
+    {
+     "title": "Belle Of Belfast Long Red Hair (RoRadar)",
+     "url": "https://roradar.info/ugc/2956239660",
+     "used_for": "free, released March 13, 2019"
+    },
+    {
+     "title": "Free Roblox hair IDs (rblxdb)",
+     "url": "https://rblxdb.com/catalog/hair/free",
+     "used_for": "listed as free hair with this ID"
+    },
+    {
+     "title": "True Blue Hair (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/451221329/True-Blue-Hair",
+     "used_for": "name, ID, creator, price 0, on sale, not Limited, favorites"
+    },
+    {
+     "title": "Catalog:True Blue Hair (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/true-blue-hair/",
+     "used_for": "free, hair accessory, 2016, favorites, description"
+    },
+    {
+     "title": "True Blue Hair: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/hairstyles/true-blue-hair",
+     "used_for": "free, asset ID, how to claim, 2016"
+    },
+    {
+     "title": "True Blue Hair price and history (RoVitals)",
+     "url": "https://rovitals.com/marketplace/asset/451221329",
+     "used_for": "price R$ 0, favorites 2.47 million"
+    },
+    {
+     "title": "Orange Beanie with Black Hair (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/1103003368/Orange-Beanie-with-Black-Hair",
+     "used_for": "name, ID, creator, price 0, on sale, description, favorites"
+    },
+    {
+     "title": "Catalog:Orange Beanie with Black Hair (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/orange-beanie-with-black-hair/",
+     "used_for": "free, hair accessory, October 2017, favorites"
+    },
+    {
+     "title": "Orange Beanie with Black Hair: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/hairstyles/orange-beanie-with-black-hair",
+     "used_for": "asset ID, October 2017, how to claim"
+    },
+    {
+     "title": "Orange Beanie with Black Hair price and history (RoVitals)",
+     "url": "https://rovitals.com/marketplace/asset/1103003368",
+     "used_for": "price R$ 0, description, favorites 2.37 million"
+    }
+   ],
+   "published": "2026-12-12T12:00:00-05:00"
+  },
+  {
+   "id": "face",
+   "slug": "roblox-items-faces.html",
+   "label": "Faces",
+   "singular": "face",
+   "kicker": "Roblox items · Faces and heads",
+   "title": "Roblox Faces: Free Dynamic Heads and Limited Faces",
+   "description": "See Roblox faces from free dynamic heads like Silly Fun and Man Face to Limited faces, with each item ID, status and how to get it. Pick a new face today!",
+   "h1": "Roblox Faces: Free Dynamic Heads and Limited Faces",
+   "intro": [
+    "A face gives an avatar most of its personality, and some of the most recognizable faces on Roblox are free. This page collects the faces and heads we have written guides for, from free Roblox classics to collectible Limiteds. Each card shows the status and price we saw and links to a page with the item ID and the steps to get it. Each guide also notes the day we last checked it.",
+    "Roblox now sells many classic faces as dynamic heads. A dynamic head is a bundle instead of a flat picture, so the face can move and change expression in games that support facial animation. That is why a face such as Silly Fun has two numbers attached to it: the old classic face ID that many guides still quote, and the bundle ID you actually receive today. Man Face works the same way. Its bundle holds the head, a mood setting and a set of brows, so there is no need to hunt for a matching eyebrow item.",
+    "Not every face can still be bought from Roblox. Super Super Happy Face was sold by Roblox in 2016 and is now a Limited U, which means the only copies left are the ones players already own, so its page shows RAP, the recent average sale price, rather than a store price. When you get a new face, open the Avatar Editor, go to the heads section and pick it. Remove your current face first so the two do not stack, then try it in a game that supports facial animation to see it move."
+   ],
+   "sources": [
+    {
+     "title": "The Marketplace (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/203313300-The-Marketplace",
+     "used_for": "categories, search, filters and buying items"
+    },
+    {
+     "title": "Understanding an item's details page (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/206142306-Understanding-an-item-s-details-page",
+     "used_for": "Limited and Limited U tags on item pages"
+    },
+    {
+     "title": "Silly Fun (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/299652/Silly-Fun",
+     "used_for": "name, bundle ID, creator, price 0, on sale, description"
+    },
+    {
+     "title": "Catalog:Silly Fun (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/silly-fun/",
+     "used_for": "February 6, 2009 release, free, classic face ID 7699174, dynamic head"
+    },
+    {
+     "title": "Silly Fun: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/faces/silly-fun",
+     "used_for": "released February 2009, asset ID 7699174, how to claim"
+    },
+    {
+     "title": "Man Face (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/949/Man-Face",
+     "used_for": "name, bundle ID, creator, price 0, on sale, bundle contents, favorites"
+    },
+    {
+     "title": "Catalog:Man Face (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/man-face/",
+     "used_for": "2012 release, free, classic face ID 86487700, favorites over 186,700"
+    },
+    {
+     "title": "Man Face: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/faces/man-face",
+     "used_for": "2012 release, asset ID 86487700, how to claim"
+    },
+    {
+     "title": "Man Face Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/man-face-949/",
+     "used_for": "item code 949, price free, creator Roblox"
+    },
+    {
+     "title": "Super Super Happy Face (Roblox Marketplace and Roblox catalog and resale data)",
+     "url": "https://www.roblox.com/bundles/158380697314856/Super-Super-Happy-Face",
+     "used_for": "IDs, creator, Limited U, off sale, original price 100, RAP 85,430"
+    },
+    {
+     "title": "Super Super Happy Face (Rolimons)",
+     "url": "https://www.rolimons.com/bundle/158380697314856",
+     "used_for": "RAP 85,430, value 90,000, dynamic head"
+    },
+    {
+     "title": "Super Super Happy Face (RoUtility)",
+     "url": "https://routility.io/catalog/494291269",
+     "used_for": "RAP 85,430, value 90,000"
+    },
+    {
+     "title": "Super Super Happy Face (RoTrades)",
+     "url": "https://rotrades.com/items/494291269",
+     "used_for": "RAP 86,154, value 55,000"
+    },
+    {
+     "title": "Catalog:Super Super Happy Face (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/super-super-happy-face/",
+     "used_for": "limited unique, 2016, original price 100, both IDs"
+    },
+    {
+     "title": "Super Super Happy Face (Bloxed.gg)",
+     "url": "https://bloxed.gg/items/super-super-happy-face-494291269",
+     "used_for": "value 100,000, RAP"
+    }
+   ],
+   "published": "2026-12-12T12:00:00-05:00"
+  },
+  {
+   "id": "clothing",
+   "slug": "roblox-items-clothing.html",
+   "label": "Clothing",
+   "singular": "clothing item",
+   "kicker": "Roblox items · Clothing",
+   "title": "Free Roblox Clothing: Shirts, Hoodies and Sweaters",
+   "description": "Browse free Roblox clothing, from the classic ROBLOX Jacket to layered hoodies and sweaters, with each status, price and the steps to wear it. Dress up now!",
+   "h1": "Roblox Clothing: Free Shirts, Hoodies and Sweaters",
+   "intro": [
+    "Clothing is where most avatars start, and Roblox gives away several solid basics for free. This page lists the shirts, jackets and sweaters we have written guides for, with the price and status we saw on Roblox and a link to the steps for each one. New clothing guides are added to this list automatically as we publish them. Prices on Roblox can change, so each guide also shows the date we last checked it.",
+    "Two kinds of Roblox clothing appear here. Classic clothing, like the ROBLOX Jacket, is a flat image that wraps around the torso and arms, a little like a printed sticker on the body. Layered clothing, like the Zip Hoodie - Black and the Knit Sweater - Black, is a real 3D piece that wraps around the avatar and sits over other layers, so a hoodie can go on top of a shirt without bits poking through. Free layered pieces from Roblox are popular for exactly that reason, and because they fit many body shapes.",
+    "Free basics make a strong starting point for an outfit. A plain black hoodie or sweater goes with almost any hair, pants or accessory, and if you pair one with a free hairstyle and one of the free body bundles on this site, you have a complete look without spending a single Robux. To claim a free piece, open its Marketplace page, check that the creator is Roblox and that the price reads Free, then press Get. The item lands in your inventory, and you put it on in the Avatar Editor."
+   ],
+   "sources": [
+    {
+     "title": "The Marketplace (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/203313300-The-Marketplace",
+     "used_for": "categories, search, filters and buying items"
+    },
+    {
+     "title": "ROBLOX Jacket (Roblox Marketplace and Roblox economy API)",
+     "url": "https://www.roblox.com/catalog/607785314/ROBLOX-Jacket",
+     "used_for": "name, ID, creator, price 0, on sale, release date, description"
+    },
+    {
+     "title": "Catalog:ROBLOX Jacket (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/roblox-jacket/",
+     "used_for": "free classic shirt, 2017"
+    },
+    {
+     "title": "ROBLOX Jacket (RobloxID)",
+     "url": "https://robloxid.com/classic-shirt/roblox-jacket-607785314/",
+     "used_for": "ID, free, creator Roblox"
+    },
+    {
+     "title": "ROBLOX Jacket (Bloxed)",
+     "url": "https://bloxed.gg/items/roblox-jacket-607785314",
+     "used_for": "price 0 R$, for sale"
+    },
+    {
+     "title": "Zip Hoodie - Black (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/7192553841/Zip-Hoodie-Black",
+     "used_for": "name, ID, creator, price 0, on sale, description, favorites"
+    },
+    {
+     "title": "Catalog:Zip Hoodie - Black (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/zip-hoodie-black/",
+     "used_for": "free, jacket, layered clothing, description"
+    },
+    {
+     "title": "Zip Hoodie - Black: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/clothing/zip-hoodie-black",
+     "used_for": "asset ID 7192553841, description, how to claim"
+    },
+    {
+     "title": "Zip Hoodie - Black Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/zip-hoodie-black-7192553841/",
+     "used_for": "price free, creator Roblox, favorites about 495,000"
+    },
+    {
+     "title": "Knit Sweater - Black (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/9240757332/Knit-Sweater-Black",
+     "used_for": "name, ID, creator, price 0, on sale, description, favorites"
+    },
+    {
+     "title": "Catalog:Knit Sweater - Black (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/knit-sweater-black/",
+     "used_for": "free, sweater, layered clothing, description"
+    },
+    {
+     "title": "Knit Sweater - Black: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/clothing/knit-sweater-black",
+     "used_for": "asset ID 9240757332, description, how to claim"
+    },
+    {
+     "title": "Knit Sweater - Black Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/knit-sweater-black-9240757332/",
+     "used_for": "price free, creator Roblox, favorites about 306,000"
+    }
+   ],
+   "published": "2026-12-12T12:00:00-05:00"
+  },
+  {
+   "id": "bundle",
+   "slug": "roblox-items-bundles.html",
+   "label": "Bundles",
+   "singular": "bundle",
+   "kicker": "Roblox items · Bundles and bodies",
+   "title": "Roblox Bundles: Free Bodies, Outfits and Korblox",
+   "description": "Compare Roblox bundles, from free bodies like Junkbot and Woman to Korblox Deathspeaker and Headless Horseman, with prices and how to get each. Compare now!",
+   "h1": "Roblox Bundles: Free Bodies, Outfits and Status Items",
+   "intro": [
+    "A bundle is a group of items sold together, and on Roblox it is how most full bodies, outfits and character packages are sold. This page lists every bundle we have a guide for, from free starter bodies to expensive status items, with the price and status we saw and a link to the full guide for each. Each guide also notes the day we last checked it, since prices and on-sale status can change.",
+    "Bundles come in a few types. Body bundles such as Man, Woman and ROBLOX Boy change the shape of your avatar, while outfit bundles such as John and Oakley also bring clothing, hair or accessories, so one press of Get gives you a finished look. Some bundles use Rthro proportions, which are taller and chunkier than the classic blocky body. Junkbot and the Knights of Redcliff Paladin are both Rthro bundles, and each one comes with a set of movement animations as well.",
+    "The paid end of the list is where the famous status items live. Korblox Deathspeaker is the bundle behind the very thin Korblox leg. Roblox sells it all year, and because it is not a Limited it cannot be resold or traded. Headless Horseman is seasonal: Roblox puts it on sale for a short window, usually around Halloween, and then takes it off sale again. Every part of a bundle shows up separately in the Avatar Editor, so you can wear just the pieces you like and keep the rest of your avatar. Always check the creator on the item page before you buy, because look-alike items from other creators are common."
+   ],
+   "sources": [
+    {
+     "title": "The Marketplace (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/203313300-The-Marketplace",
+     "used_for": "categories, search, filters and buying items"
+    },
+    {
+     "title": "Man (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/238/Man",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:Man (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/man/",
+     "used_for": "free, contents, body bundle"
+    },
+    {
+     "title": "Man, item code 238 (RobloxID)",
+     "url": "https://robloxid.com/character/man-238/",
+     "used_for": "ID 238, free, creator Roblox"
+    },
+    {
+     "title": "Man: how to get (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/bodies/man",
+     "used_for": "claim steps with the Get button"
+    },
+    {
+     "title": "Woman (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/239/Woman",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:Woman (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/woman/",
+     "used_for": "free, contents, most favorited item"
+    },
+    {
+     "title": "Woman, bundle 239 (rblxdb)",
+     "url": "https://rblxdb.com/bundles/woman-239",
+     "used_for": "0 Robux, bundle contents"
+    },
+    {
+     "title": "Free Roblox items finder (Domhaul)",
+     "url": "https://www.domhaul.com/roblox-free-items-finder",
+     "used_for": "Woman leads the most favorited free items"
+    },
+    {
+     "title": "ROBLOX Boy (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/109/ROBLOX-Boy",
+     "used_for": "name, ID, creator, price 0, on sale, contents, description"
+    },
+    {
+     "title": "Catalog:ROBLOX Boy (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/roblox-boy/",
+     "used_for": "free, five parts, new male users"
+    },
+    {
+     "title": "ROBLOX Boy (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:ROBLOX_Boy",
+     "used_for": "free, awarded to new users"
+    },
+    {
+     "title": "Free ROBLOX Boy (ElRobloxiano)",
+     "url": "https://exodials.com/en/gratis/roblox-boy-paquete-gratis-cinco-partes",
+     "used_for": "0 Robux, Robloxian 2.0 is a separate paid bundle"
+    },
+    {
+     "title": "John (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/126/John",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:John (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/john/",
+     "used_for": "free, contents, description"
+    },
+    {
+     "title": "John: free Roblox bundle (ElRobloxiano)",
+     "url": "https://exodials.com/en/gratis/john-paquete-gratis-ropa-cabello-bufanda-roblox",
+     "used_for": "free, no code needed, how to claim"
+    },
+    {
+     "title": "John (RoVitals)",
+     "url": "https://rovitals.com/marketplace/bundle/126",
+     "used_for": "price R$ 0"
+    },
+    {
+     "title": "Oakley (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/125/Oakley",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:Oakley (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/oakley/",
+     "used_for": "free, contents, free on all platforms since November 2021"
+    },
+    {
+     "title": "Oakley (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Oakley",
+     "used_for": "free, contents, Xbox One origin"
+    },
+    {
+     "title": "Oakley: free outfit, hair and glasses (ElRobloxiano)",
+     "url": "https://exodials.com/en/gratis/oakley-paquete-gratis-cabello-gafas-roblox",
+     "used_for": "free, no code needed"
+    },
+    {
+     "title": "Junkbot (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/589/Junkbot",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:Junkbot (bundle) (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Junkbot_(bundle)",
+     "used_for": "free, Rthro bundle, contents"
+    },
+    {
+     "title": "Junkbot price history (RoVitals)",
+     "url": "https://rovitals.com/marketplace/bundle/589",
+     "used_for": "price R$ 0"
+    },
+    {
+     "title": "Knights of Redcliff: Paladin (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/338/Knights-of-Redcliff-Paladin",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:Knights of Redcliff: Paladin (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/knights-of-redcliff-paladin/",
+     "used_for": "free, Rthro bundle, Redcliff series, October 2018"
+    },
+    {
+     "title": "Knights of Redcliff: Paladin (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Knights_of_Redcliff:_Paladin_(2018)",
+     "used_for": "free, Rthro, released October 2018"
+    },
+    {
+     "title": "Knights of Redcliff: Paladin (RoVitals)",
+     "url": "https://rovitals.com/marketplace/bundle/338",
+     "used_for": "price R$ 0, checked December 10, 2026"
+    },
+    {
+     "title": "Korblox Deathspeaker (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/192/Korblox-Deathspeaker",
+     "used_for": "ID, creator, price 17,000, on sale, contents"
+    },
+    {
+     "title": "Korblox Deathspeaker: price, contents and how to get it (onlyfarms.gg)",
+     "url": "https://onlyfarms.gg/wiki/rblx/korblox-deathspeaker-meaning",
+     "used_for": "17,000 Robux, not Limited, no resale"
+    },
+    {
+     "title": "Headless and Korblox price today (RoRadar)",
+     "url": "https://roradar.info/guides/roblox-headless-korblox",
+     "used_for": "17,000 on sale; Headless off sale, last 31,000"
+    },
+    {
+     "title": "Catalog:Korblox Deathspeaker (bundle) (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/korblox-deathspeaker-bundle/",
+     "used_for": "price, contents, December 2013 release"
+    },
+    {
+     "title": "Headless Horseman (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/201/Headless-Horseman",
+     "used_for": "ID, creator, price 31,000, off sale, not Limited, contents"
+    },
+    {
+     "title": "Headless Horseman on Roblox in 2026: price, dates and IDs (Endgame Tools)",
+     "url": "https://endgametools.com/en/roblox/news/roblox-headless-horseman",
+     "used_for": "2026 dates, yearly pattern, Plus discount, not tradable"
+    },
+    {
+     "title": "Headless Horseman Roblox 2026: Price and Off-Sale Date (ClaimCodes)",
+     "url": "https://claimcodes.gg/blog/headless-horseman-roblox/",
+     "used_for": "31,000 price, off sale November 3, Plus discount, not tradable"
+    },
+    {
+     "title": "Roblox Headless Horseman bundle: Price and how to get it (The Spike)",
+     "url": "https://www.thespike.gg/roblox/beginner-guides/headless-horseman",
+     "used_for": "price, October 1 return, Plus discount, bundle ID 201"
+    },
+    {
+     "title": "Headless Horseman (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Headless_Horseman",
+     "used_for": "original price 31,000, ID 201"
+    }
+   ],
+   "published": "2026-12-12T12:00:00-05:00"
+  },
+  {
+   "id": "animation",
+   "slug": "roblox-items-animations.html",
+   "label": "Animations",
+   "singular": "animation pack",
+   "kicker": "Roblox items · Animation packs",
+   "title": "Roblox Animation Packs: Prices and How to Get Them",
+   "description": "Check Roblox animation packs like Oldschool, Stylish, adidas and the free Rthro pack, with each price, status and how to equip them in a few steps. See them!",
+   "h1": "Roblox Animation Packs: Prices and How to Get Them",
+   "intro": [
+    "Animation packs change how your avatar moves all the time: standing still, walking, running, jumping, falling, climbing and swimming. This page lists every animation pack we have written a guide for, with the price and status we saw on Roblox and a link to the steps for buying or claiming it.",
+    "Each pack on this list replaces all seven of those everyday movements at once. The Rthro Animation Package is the free option and was designed with Rthro bodies in mind. The others cost Robux. The Oldschool Animation Pack copies the stiff, straight-armed style of early Roblox, the Stylish Animation Pack is one of the most-liked packs on the whole platform, and the adidas Community Animation Pack was built from ideas that players sent in and then voted on. The Oldschool and Stylish packs both cost far less a few years ago, so a price you read on an older site may be out of date. Each card here shows the price we saw and the date we checked it.",
+    "You do not have to use a whole pack. In the animation section of the Avatar Editor you can set each movement on its own, so you could walk with one pack and stand idle with another. Some packs only work on R15 avatars, the body type with more joints, and many games use their own movement and ignore what you equip, so packs show up best in hangout and roleplay games. Owning a pack is permanent, so a pack you bought before a price change is still yours."
+   ],
+   "sources": [
+    {
+     "title": "The Marketplace (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/203313300-The-Marketplace",
+     "used_for": "categories, search, filters and buying items"
+    },
+    {
+     "title": "Rthro Animation Package (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/356/Rthro-Animation-Package",
+     "used_for": "name, ID, creator, price 0, on sale, seven animations, created October 23, 2018"
+    },
+    {
+     "title": "Catalog:Rthro Animation Package (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/rthro-animation-package/",
+     "used_for": "free, released October 23, 2018"
+    },
+    {
+     "title": "Rthro Animation Package (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Rthro_Animation_Package",
+     "used_for": "free animation package"
+    },
+    {
+     "title": "Rthro Animation Package (RobloxID)",
+     "url": "https://robloxid.com/animation/rthro-animation-package-356/",
+     "used_for": "ID 356, free, creator Roblox"
+    },
+    {
+     "title": "Oldschool Animation Pack (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/667/Oldschool-Animation-Pack",
+     "used_for": "ID, creator, price 300, on sale, the seven animations"
+    },
+    {
+     "title": "Catalog:Oldschool Animation Pack (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/oldschool-animation-pack/",
+     "used_for": "price 300, original price 80"
+    },
+    {
+     "title": "Oldschool Animation Pack market data (IntelBricks)",
+     "url": "https://www.intelbricks.com/marketplace/item/667",
+     "used_for": "price R$ 300, for sale"
+    },
+    {
+     "title": "Oldschool Animation Pack went from 80 to 300 Robux (r/roblox)",
+     "url": "https://www.reddit.com/r/roblox/comments/1us7cmk/oldschool_animation_pack_went_from_80_robux_to/",
+     "used_for": "price rise, July 2026"
+    },
+    {
+     "title": "Stylish Animation Pack (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/83/Stylish-Animation-Pack",
+     "used_for": "ID, creator, price 300, on sale, seven animations, R15 note, favorites"
+    },
+    {
+     "title": "Catalog:Stylish Animation Pack (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/stylish-animation-pack/",
+     "used_for": "price 300, original price 80, R15 animation pack"
+    },
+    {
+     "title": "Stylish Animation Pack Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/stylish-animation-pack-83/",
+     "used_for": "bundle ID 83, older price 80, favorites 3.2 million"
+    },
+    {
+     "title": "Roblox Animation Pack and Bundle IDs (Bloxodes)",
+     "url": "https://bloxodes.com/catalog/roblox-items-and-bundles/roblox-animations",
+     "used_for": "price 300, favorites 3.6 million"
+    },
+    {
+     "title": "adidas Community Animation Pack (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/2623795/adidas-Community-Animation-Pack",
+     "used_for": "ID, creator adidas, price 300, on sale, winners, created June 6, 2025, favorites about 3 million"
+    },
+    {
+     "title": "Catalog:Adidas Community Animation Pack (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/adidas-community-animation-pack/",
+     "used_for": "300 Robux, June 6, 2025, community-voted, favorites 2.97 million"
+    },
+    {
+     "title": "Created with the community, for the community (adidas on LinkedIn)",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7338237190570733569",
+     "used_for": "first community-inspired animation pack, voting in Catalog Avatar Creator, over 2 million voters"
+    }
+   ],
+   "published": "2026-12-12T12:00:00-05:00"
+  },
+  {
+   "id": "emote",
+   "slug": "roblox-items-emotes.html",
+   "label": "Emotes",
+   "singular": "emote",
+   "kicker": "Roblox items · Emotes",
+   "title": "Free Roblox Emotes: Stadium, Salute and Shrug",
+   "description": "Get free Roblox emotes like Stadium, Salute and Shrug, with each chat command, status and the steps to add them to your emote wheel. Grab them for free now!",
+   "h1": "Free Roblox Emotes: Stadium, Salute, Shrug and More",
+   "intro": [
+    "Emotes are short animations you play on purpose, such as a cheer, a salute or a shrug. They are not the same as animation packs, which change how you walk and run all the time. This page lists every emote we have written a guide for, with its price and status and a link to the steps for getting it. Each guide also shows the date its price was last checked, because Roblox can change prices at any time.",
+    "Roblox launched its first group of emotes in 2019, and that first wave included Salute, Stadium, Shrug, Tilt, Hello and Point. Most of that group was free, and the three on our list still are. Stadium is a fan-style cheer that suits wins and goals, Salute works for roleplay and greetings, and Shrug covers every “I don’t know” moment. Since free emotes cost nothing, they are an easy way to fill your emote slots before you think about spending Robux on paid ones.",
+    "After you claim an emote from its Marketplace page, equip it in the emotes section of the Avatar Editor. Roblox lets you keep up to eight emotes equipped at a time. In most games you can then play one from the emote menu, or type its chat command, which is /e followed by the emote name, such as /e salute. Some games switch emotes off or replace them with their own, so if one does not play, try it in a different experience. As with any free item, make sure the creator is Roblox and the price says Free before you press Get."
+   ],
+   "sources": [
+    {
+     "title": "The Marketplace (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/203313300-The-Marketplace",
+     "used_for": "categories, search, filters and buying items"
+    },
+    {
+     "title": "Stadium (Roblox Marketplace and Roblox economy API)",
+     "url": "https://www.roblox.com/catalog/3360686498/Stadium",
+     "used_for": "name, ID, creator, price 0, on sale, release date, description"
+    },
+    {
+     "title": "Catalog:Stadium (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/stadium/",
+     "used_for": "free emote, /e stadium"
+    },
+    {
+     "title": "Stadium: Roblox emote (RoUtility)",
+     "url": "https://routility.io/all-items/3360686498",
+     "used_for": "free, on sale, released June 24, 2019"
+    },
+    {
+     "title": "How to equip emotes (Roblox Den)",
+     "url": "https://robloxden.com/guides/how-to-equip-emotes-in-roblox",
+     "used_for": "Avatar, Animations, Emotes, R15"
+    },
+    {
+     "title": "Stadium: free emote on Roblox (Minana Tech)",
+     "url": "https://minanatech.com/en/stadium-emote/",
+     "used_for": "cheering emote, free"
+    },
+    {
+     "title": "How to emote in Roblox (RobloxDatabase)",
+     "url": "https://robloxdatabase.com/guides/how-to-emote-in-roblox/",
+     "used_for": "R15 needed for the emote wheel"
+    },
+    {
+     "title": "Expanding Emotes (Roblox newsroom)",
+     "url": "https://about.roblox.com/newsroom/2019/08/expanding-emotes-more-animations-more-fun",
+     "used_for": "eight emote slots, /e chat command"
+    },
+    {
+     "title": "Salute (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/3360689775/Salute",
+     "used_for": "name, ID, creator, price 0, on sale, release date, favorites"
+    },
+    {
+     "title": "Salute: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/emotes/salute",
+     "used_for": "release date, asset ID, how to claim"
+    },
+    {
+     "title": "Salute Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/salute-3360689775/",
+     "used_for": "price free, creator Roblox, favorites 1.78 million"
+    },
+    {
+     "title": "Salute Emote (Bloxed.gg)",
+     "url": "https://bloxed.gg/emotes/salute",
+     "used_for": "/e salute command, claim first, free"
+    },
+    {
+     "title": "Shrug (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/3576968026/Shrug",
+     "used_for": "name, ID, creator, price 0, on sale, description, favorites over 9 million"
+    },
+    {
+     "title": "Catalog:Shrug (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/shrug/",
+     "used_for": "free, August 2019, description, favorites"
+    },
+    {
+     "title": "Shrug: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/emotes/shrug",
+     "used_for": "August 2019, asset ID, how to claim"
+    },
+    {
+     "title": "Shrug Emote (Bloxed.gg)",
+     "url": "https://bloxed.gg/emotes/shrug",
+     "used_for": "/e shrug on PC, emote menu on mobile and console, claim first"
+    },
+    {
+     "title": "Shrug Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/shrug-3576968026/",
+     "used_for": "price free, creator Roblox, favorites about 9.1 million"
+    }
+   ],
+   "published": "2026-12-12T12:00:00-05:00"
+  }
+ ]
+}

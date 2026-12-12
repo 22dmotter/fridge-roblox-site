@@ -33,12 +33,15 @@ def load_categories(path=CATS_PATH):
     cats = data["categories"]
     seen = set()
     for c in cats:
-        for k in ("id", "slug", "label", "singular", "title", "description", "h1", "kicker", "intro", "sources"):
+        for k in ("id", "slug", "label", "singular", "title", "description", "h1", "kicker", "intro", "sources", "published"):
             assert k in c, f"item_categories.json: {c.get('id')} is missing {k}"
         assert c["id"] not in seen, f"duplicate category {c['id']}"
         seen.add(c["id"])
         assert len(c["title"]) < 60, f"category {c['id']} title is {len(c['title'])} chars"
         assert 140 <= len(c["description"]) <= 160, f"category {c['id']} description is {len(c['description'])} chars"
+        assert _TZ.match(c["published"]), f"category {c['id']} published needs a timezone offset"
+        assert _re.fullmatch(r"roblox-items-[a-z0-9-]+\.html", c["slug"]), f"category {c['id']} slug must be roblox-items-<name>.html"
+        assert len(c["sources"]) >= 2, f"category {c['id']} needs at least 2 sources"
     return cats
 
 

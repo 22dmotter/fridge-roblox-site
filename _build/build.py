@@ -360,6 +360,7 @@ import guideslib as GL
 import gameslib as GML
 import itemslib as IL
 import itempageslib as IPL
+import itemshublib as IH
 import macrohublib as MH
 CSS += TL.CSS_EXTRA
 CSS += HL.CSS
@@ -368,6 +369,7 @@ CSS += GL.CSS
 CSS += GML.CSS
 CSS += IL.CSS
 CSS += IPL.CSS
+CSS += IH.CSS
 CSS += MH.CSS
 import hubkit as HK
 import gamesmenulib as GM
@@ -1218,11 +1220,58 @@ IL.WORDS = IL.word_count(_il_body)
 IL.INDEXED = IL.WORDS >= 250
 _il_ld = [{"@context":"https://schema.org","@type":"WebPage","@id":BASE+IL.SLUG+"#webpage","name":IL.H1,"description":IL.DESC,"url":BASE+IL.SLUG,
            "datePublished":IL.PUBLISHED_TZ,"dateModified":IL.MODIFIED_TZ,"inLanguage":"en","author":PERSON,"publisher":ORG,
-           "isPartOf":{"@type":"WebSite","name":"Roblox Guides","url":BASE}}]
+           "isPartOf":{"@type":"WebSite","name":"Roblox Guides","url":BASE}}, IH.hub_itemlist_ld(BASE)]
 write(IL.SLUG, (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page(IL.SLUG, IL.TITLE, IL.DESC,
     [("Home","index.html"),("Items",IL.SLUG)], _il_body, active=IL.SLUG, ld=_il_ld, image_alt=IL.IMAGE_ALT,
     robots=None if IL.INDEXED else "noindex,follow")))
 print("roblox-items.html words:", IL.WORDS, "indexed:", IL.INDEXED)
+
+# ---------- Items hub: static pages 2+ and category pages (data/item_categories.json; renderer in itemshublib.py) ----------
+# Pages 2+ exist so crawlers and no-JS readers can reach every card; they are thin, so always noindex,follow (not in the sitemap).
+IH.INDEXED = []          # (path, lastmod) for the sitemap
+IH.ALL_PAGES = []        # every items-hub page written, for the checks
+def _ih_write(path, title, desc, crumbs_items, body, ld, robots):
+    assert len(title) < 60 and 140 <= len(desc) <= 160, path + " title/description length"
+    write(path, (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page(path, title, desc, crumbs_items, body,
+        active=IL.SLUG, ld=ld, image_alt=IL.IMAGE_ALT, robots=robots)))
+    IH.ALL_PAGES.append(path)
+_ih_hub_pages = IH.hub_pages()
+for _n in range(2, _ih_hub_pages + 1):
+    _p = IH.page_slug(IL.SLUG, _n)
+    _t, _d = IH.page_meta("hub", _n, _ih_hub_pages)
+    _hb = (f'<section class="hh" id="top"><div class="wrap">{{CRUMBS}}<div class="hh-in" style="max-width:760px"><p class="hh-kicker">Roblox items</p>'
+           f'<h1>Roblox items: page {_n} of {_ih_hub_pages}</h1><p class="hh-lede">More item guides, newest first. The <a href="{IL.SLUG}">main items page</a> has search, filters and a guide to how the Marketplace works.</p>'
+           f'<p class="hh-meta">{CBL.byline_html(IL.UPDATED_ISO, IL.UPDATED_HUMAN)}</p></div></div></section>'
+           f'<div class="wrap it">{IH.hub_browse(_n)}</div>')
+    _ih_write(_p, _t, _d, [("Home","index.html"),("Items",IL.SLUG),(f"Page {_n}",_p)], _hb,
+              [{"@context":"https://schema.org","@type":"CollectionPage","@id":BASE+_p+"#webpage","name":_t,"description":_d,"url":BASE+_p,
+                "dateModified":IL.MODIFIED_TZ,"inLanguage":"en","author":PERSON,"publisher":ORG}], "noindex,follow")
+for _c in IH.cats_in_use():
+    _scope = IH.items_in(_c["id"])
+    _pages = IH.paginate(IH.default_order(_scope))
+    _last, _last_h, _mod = IH.cat_dates(_c)
+    _c["words"] = IH.cat_word_count(_c)
+    # Thin-content rule: an intro under 250 own words means noindex,follow and no sitemap entry.
+    _c["indexed"] = _c["words"] >= 250
+    for _n in range(1, len(_pages) + 1):
+        _p = IH.page_slug(_c["slug"], _n)
+        if _n == 1:
+            _t, _d = _c["title"], _c["description"]
+        else:
+            _t, _d = IH.page_meta("cat", _n, len(_pages), _c["label"])
+        _cb = IH.cat_body(_c, CBL.byline_html(_last, _last_h), _n)
+        _crumbs = [("Home","index.html"),("Items",IL.SLUG),(_c["label"],_c["slug"])] + ([(f"Page {_n}",_p)] if _n > 1 else [])
+        _idx = _c["indexed"] and _n == 1
+        _ih_write(_p, _t, _d, _crumbs, _cb, IH.cat_ld(_c, BASE, PERSON, ORG, _pages[_n-1]) if _n == 1 else
+                  [{"@context":"https://schema.org","@type":"CollectionPage","@id":BASE+_p+"#webpage","name":_t,"description":_d,"url":BASE+_p,
+                    "dateModified":_mod,"inLanguage":"en","author":PERSON,"publisher":ORG}],
+                  None if _idx else "noindex,follow")
+        if _idx: IH.INDEXED.append((_p, _last))
+    print(_c["slug"], "words:", _c["words"], "indexed:", _c["indexed"], "pages:", len(_pages))
+# Remove static list pages left over from a bigger list (e.g. after items move category) so they do not linger as orphans.
+for _old in glob.glob(os.path.join(OUT, "roblox-items*-page-*.html")):
+    if os.path.basename(_old) not in IH.ALL_PAGES:
+        os.remove(_old); print("removed stale items list page", os.path.basename(_old))
 
 # ---------- Roblox item pages (roblox-item-<slug>.html; data and copy live in itempageslib.py) ----------
 # Same thin-content rule: under 250 words of original text means noindex,follow and no sitemap entry.
@@ -1477,7 +1526,8 @@ urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.
        [(p, _RIV_CHECKED, "0.7", "weekly") for p in _RIV_PATHS] + \
        [(p, _AM_CHECKED, "0.7", "weekly") for p in _AM_PATHS] + \
        [(p, _A51_CHECKED, "0.7", "weekly") for p in _A51_PATHS] + \
-       [(p, IPL.BY_KEY_PATH[p]["checked_iso"], "0.6", "weekly") for p in IPL.INDEXED_PATHS]
+       [(p, IPL.BY_KEY_PATH[p]["checked_iso"], "0.6", "weekly") for p in IPL.INDEXED_PATHS] + \
+       [(p, d, "0.6", "weekly") for p, d in IH.INDEXED]
 urls = [u for u in urls if (u[0] or "index.html") not in NOINDEX]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u,d,p,c in urls) + "</urlset>\n"
@@ -1497,6 +1547,7 @@ _llms_wikis = "\n".join(
 )
 _llms_items = "".join(f"- [{i['name']} Roblox item guide]({BASE}{i['slug']}): Price checked {i['checked_human']} and how to get it.\n" for i in IPL.ITEMS if i.get("indexed"))
 _llms_items = (f"- [Roblox items]({BASE}{IL.SLUG}): How the Roblox Marketplace works, what avatar items cost in Robux and how to get them, including free items.\n" if IL.INDEXED else "") + _llms_items
+_llms_items += "".join(f"- [{c['label']} on Roblox Guides]({BASE}{c['slug']}): Every Roblox {c['label'].lower()} item guide, with prices and how to get each.\n" for c in IH.cats_in_use() if c.get("indexed"))
 _llms_items += f"- [How to get free items on Roblox]({BASE}how-to-get-free-items-roblox.html): Marketplace Free filter steps, free Roblox-made items, free UGC limiteds, promo codes and scams to avoid.\n"
 write("llms.txt", f"""# Roblox Guides
 
@@ -1546,6 +1597,8 @@ write("assets/style.min.css", minify_css(CSS))
 write("assets/site.js", JS)
 write("assets/codes-hub.js", CBL.JS)
 write("assets/guides-hub.js", GL.JS)
+write(IH.JS_PATH, IH.JS)
+write(IH.INDEX_PATH, IH.index_json())
 write("assets/logo.svg", LOGO_SVG)
 write("assets/favicon.svg", FAVICON_SVG)
 write("site.webmanifest", '{"name":"Roblox Guides","short_name":"Roblox Guides","icons":[{"src":"/assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#ffb020","background_color":"#0a0f14","display":"browser","start_url":"/"}')
