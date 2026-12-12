@@ -248,6 +248,8 @@ for _it in ITEMS:
 ITEMS += [dict(x, pub=PUBLISHED_TZ_2) for x in _F2.FREE2]
 import itemspopular as _P
 ITEMS += [dict(x, pub=_P.PUB_TZ, checked_iso=_P.CK_ISO, checked_human=_P.CK, mod_tz=_P.MOD_TZ) for x in _P.POPULAR]
+import itemspopular2 as _P2
+ITEMS += [dict(x, pub=_P2.PUB_TZ, checked_iso=_P2.CK_ISO, checked_human=_P2.CK, mod_tz=_P2.MOD_TZ) for x in _P2.POPULAR2]
 for _it in ITEMS:
     if _it["key"] == "valkyrie-helm":
         _it.update(checked_iso="2026-12-11", checked_human="December 11, 2026", mod_tz="2026-12-11T14:50:00-05:00")
