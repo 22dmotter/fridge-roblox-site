@@ -88,7 +88,6 @@ body.cxp .it .sx:first-child{margin-top:34px}
 .ix-hero:before{opacity:.38}
 .ix-hero:after{background:radial-gradient(520px 260px at 88% 0,rgba(255,176,32,.16),rgba(255,176,32,0) 70%),linear-gradient(90deg,rgba(10,15,20,.97) 0,rgba(10,15,20,.88) 55%,rgba(10,15,20,.7) 100%),linear-gradient(0deg,#0a0f14 0,rgba(10,15,20,0) 38%)}
 .ix-hero-in{max-width:880px}
-.ix-hero .hh-kicker{margin-bottom:10px}
 .ix-hero h1{font-size:clamp(1.65rem,5.4vw,2.5rem);line-height:1.12;margin:0 0 10px;max-width:28ch}
 .ix-hero .hh-lede{font-size:1rem;margin:0 0 18px;max-width:52ch}
 .ix-search{position:relative;display:flex;gap:8px;max-width:620px;margin:0 0 10px}
@@ -145,9 +144,6 @@ body.cxp .it .sx:first-child{margin-top:34px}
 .ix-hero{position:relative;padding:24px 0 44px;border-bottom:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),0 100%)}
 .ix-hero:after{background:radial-gradient(560px 300px at 86% 8%,rgba(167,139,250,.2),rgba(167,139,250,0) 70%),radial-gradient(520px 260px at 96% 90%,rgba(255,176,32,.16),rgba(255,176,32,0) 70%),linear-gradient(90deg,rgba(10,15,20,.97) 0,rgba(10,15,20,.86) 50%,rgba(10,15,20,.62) 100%),linear-gradient(0deg,#0a0f14 0,rgba(10,15,20,0) 30%)}
 .ix-hero .wrap{position:relative;z-index:1}
-.ix-kick:before{display:none}
-.ix-kick{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:var(--acc);font-weight:800;letter-spacing:.14em}
-.ix-kick i{display:inline-block;width:11px;height:15px;background:var(--acc);transform:skewX(-14deg);box-shadow:3px 3px 0 rgba(0,0,0,.55)}
 .ix-hero h1{text-shadow:0 2px 0 rgba(0,0,0,.4)}
 .ix-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 4px}
 .ix-stats a{padding:10px 9px 9px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s,border-color .16s}
@@ -271,7 +267,6 @@ def body(byline_html):
              f'<li><a class="st-paid" href="{SLUG}?status=paid#items" aria-label="{grp["paid"]} paid items"><b>{grp["paid"]}</b><span>Paid</span></a></li>'
              f'<li><a class="st-off" href="{SLUG}?status=offsale#items" aria-label="{grp["offsale"]} off-sale and Limited items"><b>{grp["offsale"]}</b><span>Off sale</span></a></li></ul>')
     hero = f"""<section class="hh ix-hero" id="top"><span class="ix-pat" aria-hidden="true"></span><div class="wrap">{{CRUMBS}}<div class="ix-hero-in">
-<p class="hh-kicker ix-kick"><i aria-hidden="true"></i>Fridge's Roblox items hub</p>
 <h1>{esc(H1)}</h1>
 <p class="hh-lede">Every Roblox item we have a guide for, in one searchable list. Open an item to see its ID, its price or RAP and the steps to get it.</p>
 <form class="ix-search" role="search" action="#items" onsubmit="return false" data-scroll data-js hidden><label class="skip" for="ih-q">Search items</label>
