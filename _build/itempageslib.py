@@ -33,17 +33,23 @@ BY_KEY_PATH = {i["slug"]: i for i in ITEMS}
 CSS = r"""
 /* ===== Roblox item pages + item cards (ip-) ===== */
 .ip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
-.ip-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--hl);border-radius:14px;overflow:hidden;box-shadow:var(--sh);transition:border-color .15s,transform .15s}
-.ip-card:hover{border-color:var(--acc);transform:translateY(-2px)}
-.ip-card .ip-img{display:block;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#1c2a38 0%,#101821 75%);border-bottom:1px solid var(--hl)}
-.ip-card .ip-img img{display:block;width:100%;height:100%;object-fit:contain;padding:8%}
-.ip-card .ip-b{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;flex:1}
-.ip-card .ip-t{margin:0;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.ip-card h3{margin:0;font-size:1rem;line-height:1.3;font-weight:800}
+.ip-card{--kc:var(--acc);--kg:rgba(255,176,32,.2);position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#16212d 0,#101821 100%);border:1px solid var(--hl2);border-radius:16px;overflow:hidden;box-shadow:var(--sh);transition:border-color .18s,transform .18s,box-shadow .18s}
+.ip-k-free{--kc:#4ade80;--kg:rgba(74,222,128,.2)}.ip-k-paid{--kc:#ffc966;--kg:rgba(255,201,102,.2)}.ip-k-limited,.ip-k-offsale{--kc:#c4b5fd;--kg:rgba(167,139,250,.24)}
+.ip-card:hover,.ip-card:focus-within{border-color:var(--kc);transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.42),0 0 0 1px var(--kc)}
+.ip-card:active{transform:translateY(-1px)}
+.ip-card .ip-img{position:relative;display:block;aspect-ratio:1;background:radial-gradient(circle at 50% 36%,var(--kg) 0,rgba(16,24,33,0) 62%),radial-gradient(circle at 50% 40%,#22344a 0,#101821 78%)}
+.ip-card .ip-img img{display:block;width:100%;height:100%;object-fit:contain;padding:11%;transition:transform .25s ease}
+.ip-card:hover .ip-img img{transform:scale(1.07)}
+.ip-chip{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(10,15,20,.78);border:1px solid var(--kc);color:var(--kc)}
+.ip-card .ip-b{display:flex;flex-direction:column;gap:7px;padding:12px 14px 14px;flex:1;border-top:1px solid var(--hl)}
+.ip-card .ip-t{margin:0;font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.ip-card h3{margin:0;font-size:1.02rem;line-height:1.25;font-weight:800;letter-spacing:-.005em}
 .ip-card h3 a{color:#fff;text-decoration:none}
 .ip-card h3 a:after{content:"";position:absolute;inset:0}
-.ip-card .ip-go{margin-top:auto;font-size:.85rem;font-weight:700;color:var(--acc)}
-.ip-badge{align-self:flex-start;display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.ip-pr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ip-dis{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fbbf24;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.5)}
+.ip-card .ip-go{margin-top:auto;padding-top:2px;font-size:.84rem;font-weight:700;color:var(--kc)}
+.ip-badge{align-self:flex-start;display:inline-block;padding:4px 11px;border-radius:999px;font-size:.92rem;font-weight:800;white-space:nowrap;letter-spacing:-.005em}
 .ip-free{background:rgba(74,222,128,.14);color:var(--ok);border:1px solid rgba(74,222,128,.4)}
 .ip-paid{background:rgba(255,176,32,.12);color:var(--acc2);border:1px solid rgba(255,176,32,.4)}
 .ip-ltd{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.45)}
@@ -85,7 +91,7 @@ CSS = r"""
 .ip-explain{background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.35);border-radius:12px;padding:12px 14px;color:#cbd8e3;font-size:.92rem;line-height:1.55;margin:0 0 14px;max-width:70ch}
 .ip-explain b{color:#e1d9ff}
 @media(min-width:640px){.ip-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:960px){.ip-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.ip-wrap{grid-template-columns:minmax(0,1fr) 320px}.ip-box{position:sticky;top:84px;order:2}.ip-main{order:1}}
+@media(min-width:960px){.ip-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.ip-wrap{grid-template-columns:minmax(0,1fr) 320px}.ip-box{position:sticky;top:84px;order:2}.ip-main{order:1}}
 """
 
 
@@ -94,10 +100,15 @@ def badge_html(it):
     return f'<span class="ip-badge {cls}">{esc(it["badge"])}</span>'
 
 
+_KIND_LABEL = {"free": "Free", "paid": "On sale", "limited": "Limited", "offsale": "Off sale"}
+
+
 def card(it, prefix=""):
-    return (f'<li class="ip-card"><span class="ip-img"><img src="{prefix}{it["img"]}" width="420" height="420" alt="{esc(it["img_alt"])}" loading="lazy" decoding="async"></span>'
+    dis = '<span class="ip-dis">Value disputed</span>' if it.get("value_disputed") else ""
+    return (f'<li class="ip-card ip-k-{it["kind"]}"><span class="ip-img"><img src="{prefix}{it["img"]}" width="420" height="420" alt="{esc(it["img_alt"])}" loading="lazy" decoding="async">'
+            f'<span class="ip-chip">{_KIND_LABEL[it["kind"]]}</span></span>'
             f'<div class="ip-b"><p class="ip-t">{esc(it["type_label"])}</p><h3><a href="{prefix}{it["slug"]}">{esc(it["name"])}</a></h3>'
-            f'{badge_html(it)}<span class="ip-go">How to get it \u2192</span></div></li>')
+            f'<div class="ip-pr">{badge_html(it)}{dis}</div><span class="ip-go">How to get it \u2192</span></div></li>')
 
 
 SECTIONS = [
