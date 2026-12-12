@@ -6,8 +6,9 @@ YT = "https://www.youtube.com/@Fridgetherealone"
 SUB = YT + "?sub_confirmation=1"
 TODAY = "2026-11-16"
 MOD_HUMAN = "November 16, 2026"
-CODES_CHECKED_HUMAN = "December 8, 2026"  # every codes page rechecked on this date; TODAY/MOD_HUMAN stay the site-wide baseline for pages not edited since
-CODES_CHECKED = "2026-12-08"
+CODES_CHECKED_HUMAN = "December 12, 2026"  # every codes page rechecked on this date; TODAY/MOD_HUMAN stay the site-wide baseline for pages not edited since
+CODES_CHECKED = "2026-12-12"
+CODES_CHECKED_TIME = "T09:15:00-05:00"
 CATS = {
  "Codes": ("tag-codes.html", "Roblox Codes", "Working Roblox codes for December 2026 for the top 20 games by players (Steal an Egg, Blox Fruits, RIVALS, Fisch, Steal a Brainrot, Anime Adventures and more) plus The Forge, Dress To Impress, King Legacy, Blade Ball, Bee Swarm Simulator, Arise Crossover, Anime Dice, Huzz Valley and more, all collected in the December 2026 codes hub. Each code is checked against at least two live sources, and games with no codes say so."),
  "Guides": ("guides.html", "Roblox Guides", "Step-by-step Roblox walkthroughs: uploading audio, voice chat, Trusted Friends, appearing offline, parental controls, gift cards, account status and accessories, free items, leveling, pets, reporting players, Communities, age checks and username changes, plus The Forge (races, pickaxes and money), Scrooms, Bloxstrap, account recovery and more."),
@@ -767,8 +768,8 @@ def page(path, title, desc, crumbs_items, body, active=None, og_type="website", 
 # working-code counts per codes page (from each page's verified table); None = game has no code system
 CODE_COUNTS = {"steal-an-egg-codes":None,"blox-fruits-codes":24,"rivals-codes":6,"99-nights-in-the-forest-codes":3,"jujutsu-shenanigans-codes":2,
  "murder-mystery-2-codes":0,"adopt-me-codes":0,"brookhaven-codes":None,"throw-food-for-animals-codes":None,"break-and-steal-an-egg-codes":None,
- "anime-adventures-codes":8,"forsaken-codes":None,"dandys-world-codes":2,"fisch-codes":2,"survive-your-ideas-codes":4,"fish-it-codes":5,
- "violence-district-codes":None,"dont-splash-codes":2,"steal-a-brainrot-codes":0,"catalog-avatar-creator-codes":0,"the-strongest-battlegrounds-codes":None,
+ "anime-adventures-codes":9,"forsaken-codes":None,"dandys-world-codes":2,"fisch-codes":2,"survive-your-ideas-codes":5,"fish-it-codes":5,
+ "violence-district-codes":None,"dont-splash-codes":2,"steal-a-brainrot-codes":1,"catalog-avatar-creator-codes":0,"the-strongest-battlegrounds-codes":None,
  "anime-dice-codes":27,"huzz-valley-codes":11}
 def codes_table():
     for x in guides:
@@ -839,6 +840,7 @@ for g in guides:
     ld_faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in g["faq"]]}
     if g.get("published_tz"): ld_post["datePublished"] = g["published_tz"]
     if g.get("modified_tz"): ld_post["dateModified"] = g["modified_tz"]
+    elif g.get("cat") == "Codes" and g.get("modified") == CODES_CHECKED: ld_post["dateModified"] = CODES_CHECKED + CODES_CHECKED_TIME  # codes pages rechecked today: date plus Eastern offset
     lds_extra = [ld_post, ld_faq]
     if g.get("howto"):
         hn, steps = g["howto"]

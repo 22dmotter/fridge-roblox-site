@@ -1,8 +1,8 @@
 # Dedicated Roblox platform promo codes page (codes redeemed at roblox.com/redeem).
-# Code statuses checked December 8, 2026 against Pro Game Guides (Dec 3), CodesHub (Dec 8),
-# Gaming Route (Nov 4), AppsAPK (Dec 3) and AndroidHire (Dec 1).
-CHECKED = "December 8, 2026"
-CHECKED_ISO = "2026-12-08"
+# Code statuses checked December 12, 2026 against CodesHub (Dec 12), AndroidHire (Dec 9),
+# Pro Game Guides (Dec 3), AppsAPK (Dec 3) and Gaming Route (Nov 4).
+CHECKED = "December 12, 2026"
+CHECKED_ISO = "2026-12-12"
 
 def _code(code, status):
     old = {"off": " is-old", "maybe": " is-maybe"}.get(status, "")
@@ -39,7 +39,7 @@ slug="roblox-promo-codes",
 title="Roblox Promo Codes (December 2026): 1 Working Code",
 h1="Roblox Promo Codes (December 2026): Working, Expired and Disputed",
 desc="Roblox promo codes for December 2026: SPIDERCOLA is the only working code from Roblox itself, for the Spider Cola shoulder pet. See expired codes. Copy it!",
-cat="Codes", game="Roblox", date="2026-12-08", modified="2026-12-08", videos=[],
+cat="Codes", game="Roblox", date="2026-12-08", modified="2026-12-12", videos=[],
 ld_type="Article",
 kw_primary="roblox promo codes",
 kw_secondary=["roblox promo codes december 2026","roblox promo code","spidercola","roblox redeem code","roblox promotional codes"],
@@ -47,13 +47,13 @@ related=["roblox-codes-november-2026","how-to-get-free-items-in-roblox","redeem-
 sources=[
     ("Roblox Support: How Do I Redeem a Promo Code?", "https://en.help.roblox.com/hc/en-us/articles/360029650831-How-Do-I-Redeem-a-Promo-Code"),
     ("Pro Game Guides: Roblox Promo Codes (updated December 3, 2026)", "https://progameguides.com/roblox/roblox-promo-codes/"),
-    ("CodesHub: Roblox Promo Codes (checked December 8, 2026)", "https://getrobloxcodes.com/roblox-promo-codes"),
-    ("Gaming Route: Roblox Promo Codes (checked November 4, 2026)", "https://gamingroute.com/roblox-promo-codes/"),
-    ("AppsAPK: Roblox Promo Codes (December 3, 2026)", "https://www.appsapk.com/roblox-promo-codes/"),
-    ("AndroidHire: Roblox Promo Codes (updated December 1, 2026)", "https://www.androidhire.com/roblox-promo-codes"),
+    ("CodesHub: Roblox Promo Codes (updated December 12, 2026)","https://getrobloxcodes.com/roblox-promo-codes"),
+    ("Gaming Route: Roblox Promo Codes (checked November 4, 2026)","https://gamingroute.com/roblox-promo-codes/"),
+    ("AppsAPK: Roblox Promo Codes (December 3, 2026)","https://www.appsapk.com/roblox-promo-codes/"),
+    ("AndroidHire: Roblox Promo Codes (updated December 9, 2026)","https://www.androidhire.com/roblox-promo-codes"),
 ],
 faq=[
- ("What Roblox promo codes work right now?", "As of December 8, 2026, SPIDERCOLA is the only platform promo code that the trackers we checked agree on. It gives the Spider Cola shoulder pet and is redeemed at roblox.com/redeem."),
+ ("What Roblox promo codes work right now?", "As of December 12, 2026, SPIDERCOLA is the only platform promo code that the trackers we checked agree on. It gives the Spider Cola shoulder pet and is redeemed at roblox.com/redeem."),
  ("Can you get free Robux from a Roblox promo code?", "No. According to Roblox, nobody can hand out Robux through a code, so free Robux codes don't exist. Promo codes only unlock avatar items like accessories, pets or bundles, and offers of Robux from a generator or survey are scams."),
  ("Where do I redeem a Roblox promo code?", "In a web browser, sign in at roblox.com/redeem, paste the code and press Redeem. The older roblox.com/promocodes address forwards to the same page. The item then appears in your avatar inventory."),
  ("Why does my promo code say invalid?", "Most often the code has expired, you already redeemed it on this account, you typed it with different capital letters, or it belongs to a specific game or experience and not to the website redeem page."),
@@ -61,15 +61,15 @@ faq=[
  ("When will Roblox release new promo codes?", "Nobody knows. Roblox releases platform promo codes rarely and without a schedule, usually around partnerships or events. The last new ones were the two Nguyễn bundle codes in December 2024."),
 ],
 body="""
-<p class="lead">Looking for <strong>Roblox promo codes</strong> that work in December 2026? As of <time datetime="2026-12-08">December 8, 2026</time>, only one platform promo code is confirmed: <code>SPIDERCOLA</code>, which unlocks the Spider Cola shoulder pet. You redeem it on Roblox's own website, not inside a game. Below are the working code, the codes trackers disagree about, a list of notable expired codes, and the steps to redeem.</p>
+<p class="lead">Looking for <strong>Roblox promo codes</strong> that work in December 2026? As of <time datetime="2026-12-12">December 12, 2026</time>, only one platform promo code is confirmed: <code>SPIDERCOLA</code>, which unlocks the Spider Cola shoulder pet. You redeem it on Roblox's own website, not inside a game. Below are the working code, the codes trackers disagree about, a list of notable expired codes, and the steps to redeem.</p>
 
 <h2 id="active">Working Roblox Promo Codes (December 2026)</h2>
-""" + _table("Working Roblox platform promo codes, checked December 8, 2026", WORKING, "on", "Working") + """
-<p>Pro Game Guides (updated December 3), CodesHub (checked December 8), AppsAPK (December 3) and AndroidHire (December 1) all list SPIDERCOLA as the only site-wide promo code that still works. None of them found a newer platform code, and Roblox has not released one since the Nguyễn bundle codes in December 2024. Copy the code with the button, then paste it on the redeem page.</p>
+""" + _table("Working Roblox platform promo codes, checked December 12, 2026", WORKING, "on", "Working") + """
+<p>CodesHub (checked December 12), AndroidHire (updated December 9), Pro Game Guides (updated December 3), AppsAPK (December 3) and Gaming Route (November 4) all list SPIDERCOLA as the only site-wide promo code that still works. None of them found a newer platform code, and Roblox has not released one since the Nguyễn bundle codes in December 2024. Copy the code with the button, then paste it on the redeem page.</p>
 
 <h2 id="disputed">Disputed Roblox Promo Codes</h2>
 <p>These three codes appear as working on some lists and as expired on others, so we don't count them as working. Trying one is harmless, but don't expect a reward.</p>
-""" + _table("Disputed Roblox promo codes, checked December 8, 2026", DISPUTED, "maybe", "Disputed") + """
+""" + _table("Disputed Roblox promo codes, checked December 12, 2026", DISPUTED, "maybe", "Disputed") + """
 
 <h2 id="expired">Expired Roblox Promo Codes</h2>
 <p>Most platform promo codes came from retail partners and events between 2019 and 2022, and all of those have ended. These are some of the best known. They are listed so you can see at a glance that an old list is out of date.</p>
@@ -109,6 +109,6 @@ body="""
 </ul>
 
 <h2 id="how-we-check">How We Check These Codes</h2>
-<p>We compare several dated promo code lists and only call a code working when at least two independent sources agree. When sources conflict, the code goes in the disputed table. Codes that only one site lists are left out. We last checked on <time datetime="2026-12-08">December 8, 2026</time>. Found a change? <a href="contact.html">Send us a correction</a>.</p>
+<p>We compare several dated promo code lists and only call a code working when at least two independent sources agree. When sources conflict, the code goes in the disputed table. Codes that only one site lists are left out. We last checked on <time datetime="2026-12-12">December 12, 2026</time>. Found a change? <a href="contact.html">Send us a correction</a>.</p>
 <script src="assets/codes-hub.js" defer></script>
 """)

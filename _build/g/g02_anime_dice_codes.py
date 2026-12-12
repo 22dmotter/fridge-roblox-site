@@ -30,20 +30,20 @@ G = dict(
 slug="anime-dice-codes",
 title='Anime Dice Codes (December 2026) – 27 Working',
 h1='Anime Dice Codes (December 2026): All Working Codes for Free Rerolls',
-desc='All 27 working Anime Dice codes for December 2026, re-checked Dec 8: BIOMES, UPDATE12 and LEAFTOWER for free Rerolls, Gems and Spins, plus tips. Redeem now!',
-cat="Codes", game="Anime Dice", date="2026-10-21", modified="2026-12-08",
+desc='All 27 working Anime Dice codes for December 2026, re-checked Dec 12: BIOMES, UPDATE12 and LEAFTOWER for free Rerolls, Gems and Spins, plus tips. Redeem now!',
+cat="Codes", game="Anime Dice", date="2026-10-21", modified="2026-12-12",
 videos=[("nKPYNRuDQP4","ALL WORKING Codes in Anime Dice! (2026) FREE Rerolls")],
 kw_primary="anime dice codes",
 kw_secondary=["anime dice codes 2026","anime dice codes december 2026","anime dice free rerolls","how to redeem codes in anime dice","new anime dice codes"],
 related=["huzz-valley-codes","steal-an-egg-codes","roblox-hollow-event-guide","scrooms-beginners-guide","anime-adventures-codes"],
-sources=[("Roblox Den: Anime Dice codes (Dec 8, 2026)","https://robloxden.com/game-codes/anime-dice"),("Bloxodes: Anime Dice codes (Dec 8, 2026)","https://bloxodes.com/codes/anime-dice"),("Beebom: Anime Dice codes (December 1, 2026)","https://beebom.com/anime-dice-codes/"),("CodesHub: Anime Dice codes (December 8, 2026)","https://getrobloxcodes.com/anime-dice-codes"),("Pocket Tactics: Anime Dice codes (November 16, 2026)","https://www.pockettactics.com/anime-dice-codes"),("GamesRadar: Anime Dice codes (Dec 1, 2026)","https://www.gamesradar.com/games/simulation/anime-dice-codes/"),("RBX Radar: Anime Dice codes (Dec 3, 2026)","https://rbxradar.com/codes/anime-dice")],
+sources=[("Roblox Den: Anime Dice codes (checked December 12, 2026)","https://robloxden.com/game-codes/anime-dice"),("Bloxodes: Anime Dice codes (December 12, 2026)","https://bloxodes.com/codes/anime-dice"),("Beebom: Anime Dice codes (December 1, 2026)","https://beebom.com/anime-dice-codes/"),("CodesHub: Anime Dice codes (December 12, 2026)","https://getrobloxcodes.com/anime-dice-codes"),("Pocket Tactics: Anime Dice codes (checked December 12, 2026)","https://www.pockettactics.com/anime-dice-codes"),("GamesRadar: Anime Dice codes (Dec 1, 2026)","https://www.gamesradar.com/games/simulation/anime-dice-codes/"),("RBX Radar: Anime Dice codes (December 12, 2026)","https://rbxradar.com/codes/anime-dice")],
 body="""
-<p class="lead">These are all the working <strong>Anime Dice codes</strong> for December 2026. Redeem them for free Trait Rerolls, Gems, Lucky Spins and event currency, then use our tips below to get the most out of every reroll. There are <strong>27 working codes</strong> right now. <strong>Last checked <time datetime="2026-12-08">December 8, 2026</time></strong> against Roblox Den, Beebom, Pocket Tactics, CodesHub and Bloxodes; a code only makes the main table when at least two independent sources list it as active. We refresh this page regularly and with every Fridge codes video.</p>
+<p class="lead">These are all the working <strong>Anime Dice codes</strong> for December 2026. Redeem them for free Trait Rerolls, Gems, Lucky Spins and event currency, then use our tips below to get the most out of every reroll. There are <strong>27 working codes</strong> right now. <strong>Last checked <time datetime="2026-12-12">December 12, 2026</time></strong> against Roblox Den, Beebom, Pocket Tactics, CodesHub and Bloxodes; a code only makes the main table when at least two independent sources list it as active. We refresh this page regularly and with every Fridge codes video.</p>
 
 <h2 id="active">All Working Anime Dice Codes (December 2026)</h2>
-<p>The two newest codes, <code>BIOMES</code> and <code>UPDATE12</code>, arrived with the latest update and give Harvest Jackpots and a big batch of Gems, Trait Rerolls and Lucky Spins. Three older codes are back on the list: Beebom and Bloxodes both list <code>LEAFTOWER</code>, <code>sorry4delay</code> and <code>JpCoooooode</code> as active on December 8, and Roblox Den lists all three as "check". <code>AUTUMN</code> is still unconfirmed (see below). Redeem the new ones first, since event codes tend to expire fastest.</p>
+<p>The two newest codes, <code>BIOMES</code> and <code>UPDATE12</code>, arrived with the latest update and give Harvest Jackpots and a big batch of Gems, Trait Rerolls and Lucky Spins. Three older codes are back on the list: Beebom and Bloxodes both list <code>LEAFTOWER</code>, <code>sorry4delay</code> and <code>JpCoooooode</code> as active as of December 12, and Roblox Den lists all three as "check". <code>AUTUMN</code> is still unconfirmed (see below). Redeem the new ones first, since event codes tend to expire fastest.</p>
 <div class="table-wrap"><table>
-<caption>Active Anime Dice codes – last checked December 8, 2026</caption>
+<caption>Active Anime Dice codes – last checked December 12, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Added · listed as active by</th></tr></thead>
 <tbody>"""+_rows+"""</tbody>
 </table></div>
@@ -104,9 +104,9 @@ body="""
 <p>Collecting codes for other games too? Grab the latest <a href="huzz-valley-codes.html">Huzz Valley codes for free spins</a>, see why there are no <a href="steal-an-egg-codes.html">Steal an Egg codes</a> yet, or catch up on the <a href="roblox-hollow-event-guide.html">Roblox Hollow event guide</a>.</p>
 """,
 faq=[
-("How many Anime Dice codes are working?","27 codes are working as of December 8, 2026, each listed as active by at least two of Roblox Den, Beebom, Pocket Tactics, CodesHub and Bloxodes."),
+("How many Anime Dice codes are working?","27 codes are working as of December 12, 2026, each listed as active by at least two of Roblox Den, Beebom, Pocket Tactics, CodesHub and Bloxodes."),
 ("What are the newest Anime Dice codes?","The newest Anime Dice codes are BIOMES (2 Harvest Jackpots) and UPDATE12 (60 Gems, 60 Trait Rerolls and 3 Lucky Spins)."),
-("How do you redeem codes in Anime Dice?","Open the Shop button on the left side of the screen, scroll to the Codes section, paste a code into the Enter Code box and press Redeem."),
+("How do you redeem codes in Anime Dice?","Tap Shop along the left edge, find the Codes area further down, enter your code in the Enter Code field and hit Redeem."),
 ("Why is my Anime Dice code not working?","The code has probably expired, or it was typed incorrectly. Copy it exactly from the list. Each code can only be redeemed once per account."),
 ("How often do new Anime Dice codes come out?","New codes usually arrive with each numbered update and when the game hits like or player-count milestones."),
 ],

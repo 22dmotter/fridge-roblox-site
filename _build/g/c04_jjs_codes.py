@@ -3,7 +3,7 @@ slug="jujutsu-shenanigans-codes",
 title='Jujutsu Shenanigans Codes (December 2026) – 2 Working',
 h1='Jujutsu Shenanigans Codes (December 2026): Free Emotes',
 desc='Jujutsu Shenanigans codes for December 2026: 2 working codes for $100, the RIA2026 emote and the Woven Insight emote, plus redeem steps. Claim them now!',
-cat="Codes", game="Jujutsu Shenanigans", date="2026-11-11", modified="2026-12-08", videos=[],
+cat="Codes", game="Jujutsu Shenanigans", date="2026-11-11", modified="2026-12-12", videos=[],
 code_count=2,
 kw_primary="jujutsu shenanigans codes",
 kw_secondary=["jjs codes","jujutsu shenanigans codes 2026","jujutsu shenanigans emote codes","how to redeem jujutsu shenanigans codes","ria2026 code"],
@@ -18,30 +18,30 @@ howto=("How to redeem Jujutsu Shenanigans codes", [
 sources=[
     ("Jujutsu Shenanigans on Roblox (official game page)","https://www.roblox.com/games/9391468976/Jujutsu-Shenanigans"),
     ("TheTechBasket: Jujutsu Shenanigans codes (updated Nov 27, 2026)","https://www.thetechbasket.com/roblox-jujutsu-shenanigans-codes/"),
-    ("Roblox Den: Jujutsu Shenanigans codes (checked Dec 8, 2026)","https://robloxden.com/game-codes/jujutsu-shenanigans"),
+    ("Roblox Den: Jujutsu Shenanigans codes (updated December 5, 2026)","https://robloxden.com/game-codes/jujutsu-shenanigans"),
     ("Beebom: Jujutsu Shenanigans codes (December 1, 2026)","https://beebom.com/jujutsu-shenanigans-codes/"),
-    ("Game Codes Today: Jujutsu Shenanigans codes (December 8, 2026)","https://gamecodestoday.com/jujutsu-shenanigans-codes"),
-    ("CodesHub: Jujutsu Shenanigans codes (December 8, 2026)","https://getrobloxcodes.com/jujutsu-shenanigans-codes"),
-    ("Bloxodes: Jujutsu Shenanigans codes (December 8, 2026)","https://bloxodes.com/codes/jujutsu-shenanigans"),
+    ("Game Codes Today: Jujutsu Shenanigans codes (December 12, 2026)","https://gamecodestoday.com/jujutsu-shenanigans-codes"),
+    ("CodesHub: Jujutsu Shenanigans codes (December 12, 2026)","https://getrobloxcodes.com/jujutsu-shenanigans-codes"),
+    ("Bloxodes: Jujutsu Shenanigans codes (December 12, 2026)","https://bloxodes.com/codes/jujutsu-shenanigans"),
 
     ("CodesRush: Jujutsu Shenanigans codes (checked Dec 3, 2026)","https://codesrush.com/jujutsu-shenanigans-codes/"),
-    ("Pocket Tactics: Jujutsu Shenanigans codes (rechecked Dec 8, 2026)","https://www.pockettactics.com/jujutsu-shenanigans/codes"),
+    ("Pocket Tactics: Jujutsu Shenanigans codes (updated December 11, 2026)","https://www.pockettactics.com/jujutsu-shenanigans/codes"),
     ("RBX Radar: Jujutsu Shenanigans codes","https://rbxradar.com/codes/jujutsu-shenanigans"),
 ],
 body="""
-<p class="lead">These are the working <strong>Jujutsu Shenanigans codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-08">December 8, 2026</time></strong>. There are <strong>2 working codes</strong> right now, each confirmed by at least two independent, recently updated sources. One gives the Nep Achievement and the Woven Insight emote, and <code>RIA2026</code> gives $100 and the RIA2026 emote. Most trackers now list <code>RIA2026</code> as active, so it moved out of the disputed list.</p>
+<p class="lead">These are the working <strong>Jujutsu Shenanigans codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-12">December 12, 2026</time></strong>. There are <strong>2 working codes</strong> right now, each confirmed by at least two independent, recently updated sources. One gives the Nep Achievement and the Woven Insight emote, and <code>RIA2026</code> gives $100 and the RIA2026 emote. Most trackers now list <code>RIA2026</code> as active, so it moved out of the disputed list.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
 <h2 id="active">All Working Jujutsu Shenanigans Codes</h2>
 <div class="table-wrap"><table>
-<caption>Working codes – last checked December 8, 2026</caption>
+<caption>Working codes – last checked December 12, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Status</th></tr></thead>
 <tbody>
 <tr><td><code>A7D2L26RNEPG74A3Q</code></td><td>Nep Achievement and the Woven Insight emote</td><td>Confirmed working</td></tr>
 <tr><td><code>RIA2026</code></td><td>$100 and the RIA2026 emote</td><td>Working (majority of sources; Roblox Den disagrees)</td></tr>
 </tbody></table></div>
-<p>On December 8, 2026, <code>A7D2L26RNEPG74A3Q</code> was listed as active by Roblox Den, Beebom, Pocket Tactics, Game Codes Today and Bloxodes, with the same reward. <code>RIA2026</code> was listed as active by Beebom, Pocket Tactics, Game Codes Today, CodesHub and Bloxodes. Roblox Den lists it as expired, and earlier CodesRush (December 3) said it ran out on October 31, so try it soon. We only mark a Jujutsu Shenanigans code as working when at least two independent current sources agree. Copy the 17-character string exactly; one wrong letter will make it fail.</p>
+<p>On December 12, 2026, <code>A7D2L26RNEPG74A3Q</code> was listed as active by Roblox Den, Beebom, Pocket Tactics, Game Codes Today and Bloxodes, with the same reward. <code>RIA2026</code> was listed as active by Beebom, Pocket Tactics, Game Codes Today, CodesHub and Bloxodes. Roblox Den lists it as expired, and earlier CodesRush (December 3) said it ran out on October 31, so try it soon. We only mark a Jujutsu Shenanigans code as working when at least two independent current sources agree. Copy the 17-character string exactly; one wrong letter will make it fail.</p>
 <p class="small">Destructoid's November 9, 2026 update listed <code>A7D2L26RNEPG74A3Q</code> as expired, and we could not reach its page on December 3. Five more recently updated sources list it as working, so it stays in the confirmed table, with that disagreement noted. If it fails in your game, it has probably expired since this check.</p>
 
 <h2 id="disputed">Unverified and Disputed Codes</h2>
@@ -72,7 +72,7 @@ body="""
 <p>Current codes do not unlock characters or movesets. A moveset or Skill Builder import string is not a Shop redeem code, and it will not work in the Codes or Rewards box.</p>
 
 <h2 id="expired">Expired Jujutsu Shenanigans Codes</h2>
-<p>These no longer work, according to at least two of the sources we compared on December 3 and December 8, 2026 (TheTechBasket's expired archive, CodesRush, Game Codes Today, Bloxodes and Roblox Den's Expired list): <code>5KLIKES</code>, <code>VDAY</code>, <code>SLATECONCRETE</code>, <code>X6X31F47UN8JM1NEP</code>, <code>RIPBOWE</code>, <code>WHYEMOTEDISSAPEAR</code>, <code>JJS1YEAR</code>, <code>370MVISITS</code>, <code>120MVISITS</code>, <code>20MVISITS</code>, <code>WHYISTHISCODEHIDDEN</code> and <code>67</code>.</p>
+<p>These no longer work, according to at least two of the sources we compared on December 3 and December 12, 2026 (TheTechBasket's expired archive, CodesRush, Game Codes Today, Bloxodes and Roblox Den's Expired list): <code>5KLIKES</code>, <code>VDAY</code>, <code>SLATECONCRETE</code>, <code>X6X31F47UN8JM1NEP</code>, <code>RIPBOWE</code>, <code>WHYEMOTEDISSAPEAR</code>, <code>JJS1YEAR</code>, <code>370MVISITS</code>, <code>120MVISITS</code>, <code>20MVISITS</code>, <code>WHYISTHISCODEHIDDEN</code> and <code>67</code>.</p>
 <p>Roblox Den still marks <code>67</code> as "Check" rather than Expired, but TheTechBasket, Pocket Tactics, CodesRush and Beebom all list it as expired, so we keep it out of the working list and with the expired codes.</p>
 <p>These additional codes appear as expired on both TheTechBasket's archive and Roblox Den's Expired list: <code>2KLIKES</code>, <code>2XCTWEEKEND</code>, <code>3KLIKES</code>, <code>6KLIKES</code>, <code>7KLIKES</code>, <code>11KLIKESWEDIDIT</code>, <code>13KLIKESWTHEN</code>, <code>15KLIKESNICE</code>, <code>17KLIKESCODE</code>, <code>20KLIKES</code>, <code>25KLIKES</code>, <code>60KMEMBERS</code>, <code>500KVISITS</code>, <code>ALTAR</code>, <code>BOPINAROUND</code>, <code>CE_REROLL</code>, <code>EARLYSUPPORTERx2</code>, <code>GHOSTPING</code>, <code>LATEUPD</code>, <code>LETSTRYFORSUKUNA</code>, <code>NEWREQS</code>, <code>RESETCTNOW</code>, <code>SHUTDOWN</code>, <code>SHUTDOWNAGAIN</code>, <code>STATRE</code> and <code>WOMBHUNT</code>. We do not invent rewards for those older codes when the trackers only give a generic label.</p>
 
@@ -81,7 +81,7 @@ body="""
 <p>Bookmark this page, and also browse our <a href="games.html">Games</a> list or the <a href="roblox-codes-november-2026.html">Roblox codes hub for December 2026</a> for other titles. For more free cosmetics, see our <a href="rivals-codes.html">RIVALS codes</a> and <a href="blox-fruits-codes.html">Blox Fruits codes</a>. We will move a code into the working table only when two current sources agree.</p>
 
 <h2 id="checked">How We Checked These Codes</h2>
-<p>On December 8, 2026 we compared dated public trackers against each other and looked at the official Jujutsu Shenanigans game page. A code goes in the working table only when at least two independent sources that were updated in the last two weeks list it as active and describe the same reward. When they disagree, the code goes in the unverified table with the conflicting claims quoted, not guessed. Expired codes are listed only when at least two of those trackers mark them expired, with the <code>67</code> disagreement called out above.</p>
+<p>On December 12, 2026 we compared dated public trackers against each other and looked at the official Jujutsu Shenanigans game page. A code goes in the working table only when at least two independent sources that were updated in the last two weeks list it as active and describe the same reward. When they disagree, the code goes in the unverified table with the conflicting claims quoted, not guessed. Expired codes are listed only when at least two of those trackers mark them expired, with the <code>67</code> disagreement called out above.</p>
 
 <h2 id="checklist">Quick Checklist Before You Redeem</h2>
 <ol class="steps">
@@ -92,12 +92,12 @@ body="""
 </ol>
 """,
 faq=[
-("What are the working Jujutsu Shenanigans codes?","As of December 8, 2026, two codes are working: A7D2L26RNEPG74A3Q, for the Nep Achievement and the Woven Insight emote, and RIA2026, for $100 and the RIA2026 emote."),
+("What are the working Jujutsu Shenanigans codes?","As of December 12, 2026, two codes are working: A7D2L26RNEPG74A3Q, for the Nep Achievement and the Woven Insight emote, and RIA2026, for $100 and the RIA2026 emote."),
 ("How do I redeem codes in Jujutsu Shenanigans?","Open the Shop from the top-left button, go to the Codes or Rewards tab (trackers use both names), paste the code into the Code box, and press Redeem or Enter."),
 ("Why doesn't my Jujutsu Shenanigans code work?","It is probably expired, already used on your account, or mistyped. The long Nep code is 17 characters, so copy and paste it. JJS can show the same error for an invalid code and an expired one."),
 ("Is RIA2026 still working?","It is unverified. Pocket Tactics (November 26) and Bloxodes still list it as working, but TheTechBasket and CodesRush treat it as expired or possibly expired, and Roblox Den marks it Check. We do not list it as confirmed."),
 ("Where do new Jujutsu Shenanigans codes come from?","From the developer's official YouTube channel (@tze) and Discord (The Z's), and sometimes from in-game update notes. We add a code only when two current sources agree."),
-("How many Jujutsu Shenanigans codes are there right now?","Two working codes as of December 8, 2026, plus expired codes listed separately."),
+("How many Jujutsu Shenanigans codes are there right now?","Two working codes as of December 12, 2026, plus expired codes listed separately."),
 ("Do Jujutsu Shenanigans codes give free characters?","No. The confirmed working code gives an emote and an achievement. Older codes often gave Cash for cosmetics, not characters."),
 ],
 )

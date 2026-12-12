@@ -1,24 +1,25 @@
 G = dict(
 slug="anime-adventures-codes",
-title='Anime Adventures Codes (December 2026) – 8 Working',
-h1='Anime Adventures Codes (December 2026): 8 Working Codes',
-desc='Anime Adventures codes for December 2026: 8 working codes including the new SORRY4SHUTDOWN and NIGHTMAREARENA, with level needs and redeem steps. Claim now!',
-cat="Codes", game="Anime Adventures", date="2026-11-11", modified="2026-12-08", videos=[],
+title='Anime Adventures Codes (December 2026) – 9 Working',
+h1='Anime Adventures Codes (December 2026): 9 Working Codes',
+desc='Anime Adventures codes for December 2026: 9 working codes including the new MATCHMAKINGFIX1226, SORRY4SHUTDOWN and NIGHTMAREARENA, with level needs. Claim now!',
+cat="Codes", game="Anime Adventures", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="anime adventures codes",
 kw_secondary=["anime adventures codes 2026","anime adventures update 21 codes","2millionfaves code","how to redeem anime adventures codes","anime adventures gems"],
 related=["anime-dice-codes","jujutsu-shenanigans-codes","the-strongest-battlegrounds-codes","blox-fruits-codes"],
-chapters=[("0:00","Intro: free Gems and Star Remnants","active"),("0:15","All 5 working codes","active"),("0:50","Level requirements","levels"),("1:15","How to redeem in the lobby","redeem"),("1:45","What to spend rewards on","spend"),("2:10","Disputed and expired codes","expired")],
-sources=[("Anime Adventures on Roblox (official game page)","https://www.roblox.com/games/8304191830/Anime-Adventures"),("Gaming Route: Anime Adventures codes (Dec 2, 2026)","https://gamingroute.com/anime-adventures-codes/"),("Roblox Den: Anime Adventures codes (checked Dec 8, 2026)","https://robloxden.com/game-codes/anime-adventures"),("Beebom: Anime Adventures codes (December 4, 2026)","https://beebom.com/anime-adventures-codes/"),("Game Codes Today: Anime Adventures codes (December 8, 2026)","https://gamecodestoday.com/anime-adventures-codes"),("CodesHub: Anime Adventures codes (December 8, 2026)","https://getrobloxcodes.com/anime-adventures-codes"),("Bloxodes: Anime Adventures codes (December 8, 2026)","https://bloxodes.com/codes/anime-adventures"),("GamesRadar+: Anime Adventures codes (Dec 1, 2026)","https://www.gamesradar.com/games/strategy/anime-adventures-codes/"),("Radio Times: Anime Adventures codes (December 2026)","https://www.radiotimes.com/technology/gaming/anime-adventures-codes/"),("RBX Radar: Anime Adventures codes (Dec 3, 2026)","https://rbxradar.com/codes/anime-adventures")],
+chapters=[("0:00","Intro: free Gems and Star Remnants","active"),("0:15","All 9 working codes","active"),("0:50","Level requirements","levels"),("1:15","How to redeem in the lobby","redeem"),("1:45","What to spend rewards on","spend"),("2:10","Disputed and expired codes","expired")],
+sources=[("Anime Adventures on Roblox (official game page)","https://www.roblox.com/games/8304191830/Anime-Adventures"),("Gaming Route: Anime Adventures codes (Dec 2, 2026)","https://gamingroute.com/anime-adventures-codes/"),("Roblox Den: Anime Adventures codes (updated December 11, 2026)","https://robloxden.com/game-codes/anime-adventures"),("Beebom: Anime Adventures codes (December 11, 2026)","https://beebom.com/anime-adventures-codes/"),("Game Codes Today: Anime Adventures codes (December 12, 2026)","https://gamecodestoday.com/anime-adventures-codes"),("CodesHub: Anime Adventures codes (December 12, 2026)","https://getrobloxcodes.com/anime-adventures-codes"),("Bloxodes: Anime Adventures codes (December 12, 2026)","https://bloxodes.com/codes/anime-adventures"),("GamesRadar+: Anime Adventures codes (Dec 1, 2026)","https://www.gamesradar.com/games/strategy/anime-adventures-codes/"),("Radio Times: Anime Adventures codes (December 2026)","https://www.radiotimes.com/technology/gaming/anime-adventures-codes/"),("RBX Radar: Anime Adventures codes (December 12, 2026)","https://rbxradar.com/codes/anime-adventures")],
 body="""
-<p class="lead">Here are all the working <strong>Anime Adventures codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-08">December 8, 2026</time></strong>. There are <strong>8 working codes</strong>, including the two newest, <code>SORRY4SHUTDOWN</code> and <code>NIGHTMAREARENA</code>, plus <code>SWORDSMITH</code>, <code>2MILLIONFAVES</code> and the two Update 21 launch codes. Most of them need you to be <strong>level 10 or 20</strong>, so read the requirements before you type them in.</p>
+<p class="lead">Here are all the working <strong>Anime Adventures codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-12">December 12, 2026</time></strong>. There are <strong>9 working codes</strong>, including the three newest, <code>MATCHMAKINGFIX1226</code>, <code>SORRY4SHUTDOWN</code> and <code>NIGHTMAREARENA</code>, plus <code>SWORDSMITH</code>, <code>2MILLIONFAVES</code> and the two Update 21 launch codes. Most of them need you to be <strong>level 10 or 20</strong>, so read the requirements before you type them in.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
 <h2 id="active">All Working Anime Adventures Codes</h2>
 <div class="table-wrap"><table>
-<caption>Working codes – last checked December 8, 2026</caption>
+<caption>Working codes – last checked December 12, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Requirement</th></tr></thead>
 <tbody>
+<tr><td><code>MATCHMAKINGFIX1226</code></td><td>Free Gems, Star Remnants and Holiday Stars (new)</td><td>Level 20+</td></tr>
 <tr><td><code>SORRY4SHUTDOWN</code></td><td>Free Gems, Star Remnants and Holiday Stars (new)</td><td>Level 20+</td></tr>
 <tr><td><code>NIGHTMAREARENA</code></td><td>Free Gems, Star Remnants and Holiday Stars (new)</td><td>Level 20+</td></tr>
 <tr><td><code>SWORDSMITH</code></td><td>Free rewards (new; amounts not listed by any source)</td><td>Level 20+</td></tr>
@@ -28,10 +29,10 @@ body="""
 <tr><td><code>AACOMEBACK</code></td><td>Gems, Star Remnants and Holiday Stars</td><td>Level 10+</td></tr>
 <tr><td><code>APRILFOOLS</code></td><td>25 Star Remnants, 1,500 Gems, 1,500 April Fool tokens (amounts per the fan wiki)</td><td>Level 20+</td></tr>
 </tbody></table></div>
-<p class="small">Verification: on December 8, 2026, the two new codes were listed as working by Roblox Den, Beebom and Bloxodes, and the other six by Roblox Den, CodesHub and Bloxodes (five of them also by Beebom and Game Codes Today). Earlier, Gaming Route (December 2), GamesRadar+ (December 1) and Radio Times listed the older six too. We only list a code when at least two dated sources agree.</p>
+<p class="small">Verification: on December 12, 2026, the three newest codes (<code>MATCHMAKINGFIX1226</code>, <code>SORRY4SHUTDOWN</code> and <code>NIGHTMAREARENA</code>) were listed as working by Roblox Den, Beebom, Pocket Tactics, CodesHub and Bloxodes. <code>SWORDSMITH</code>, <code>SUMMERCOMEBACK</code>, <code>CELESTIALCOMPASSU21</code> and <code>AACOMEBACK</code> appear on all six trackers we read, <code>2MILLIONFAVES</code> on five (everyone except Pocket Tactics), and <code>APRILFOOLS</code> on Roblox Den, CodesHub and Bloxodes. Earlier, Gaming Route (December 2), GamesRadar+ (December 1) and Radio Times listed the older six too. We only list a code when at least two dated sources agree.</p>
 
 <h2 id="levels">Level Requirements Explained</h2>
-<p>If a code says it can't be redeemed, check your level first. Seven of the eight codes are locked behind a level: <code>AACOMEBACK</code> needs level 10, and <code>SORRY4SHUTDOWN</code>, <code>NIGHTMAREARENA</code>, <code>SWORDSMITH</code>, <code>2MILLIONFAVES</code>, <code>SUMMERCOMEBACK</code> and <code>APRILFOOLS</code> need level 20. New players should play story stages until level 20 and then come back to claim the full set. <code>CELESTIALCOMPASSU21</code> has no level gate but only works once per account.</p>
+<p>If a code says it can't be redeemed, check your level first. Eight of the nine codes are locked behind a level: <code>AACOMEBACK</code> needs level 10, and <code>MATCHMAKINGFIX1226</code>, <code>SORRY4SHUTDOWN</code>, <code>NIGHTMAREARENA</code>, <code>SWORDSMITH</code>, <code>2MILLIONFAVES</code>, <code>SUMMERCOMEBACK</code> and <code>APRILFOOLS</code> need level 20. New players should play story stages until level 20 and then come back to claim the full set. <code>CELESTIALCOMPASSU21</code> has no level gate but only works once per account.</p>
 
 <h2 id="redeem">How to Redeem Anime Adventures Codes</h2>
 <ol class="steps">
@@ -58,13 +59,13 @@ body="""
 <p>These no longer work according to at least two sources: <code>MERRYCHRISTMAS</code>, <code>CLOUD</code>, <code>CLOVER2</code>, <code>UNBREAKABLE</code>, <code>UPDATESOON5189</code>, <code>DUNGEONS</code>, <code>MILLIONFAVES</code>, <code>2BILLIONAA</code>, <code>UPDATE20RELEASE</code>, <code>UPD20INCOMING</code>, <code>ASSASSIN</code>, <code>UPDSOON</code>, <code>HOLIDAYS2024</code>, <code>MERRYCHRISTMAS2</code>, <code>SHUTDOWNCODE1230</code> and <code>RELEASE</code>. Destructoid's archive has dozens more older codes.</p>
 
 <h2 id="new">Where New Codes Come From</h2>
-<p>New codes usually arrive with updates and milestones, like the 2 million favorites code, SWORDSMITH appeared in the first days of December, and SORRY4SHUTDOWN and NIGHTMAREARENA followed by December 8. The game's Roblox title now shows Update 21.5. Update 21 went live on November 1, 2026 with two launch codes. Watch the official Gomu Roblox community and the game's title on Roblox, which changes with each update. We recheck this list whenever a tracker changes. Looking for codes in other top games? Try our <a href="blox-fruits-codes.html">Blox Fruits codes</a> or the <a href="the-strongest-battlegrounds-codes.html">Strongest Battlegrounds codes explainer</a>.</p>
+<p>New codes usually arrive with updates and milestones, like the 2 million favorites code, SWORDSMITH appeared in the first days of December, SORRY4SHUTDOWN and NIGHTMAREARENA followed by December 8, and MATCHMAKINGFIX1226 was on the trackers by December 12. In early December the game's Roblox title showed Update 21.5. Update 21 went live on November 1, 2026 with two launch codes. Watch the official Gomu Roblox community and the game's title on Roblox, which changes with each update. We recheck this list whenever a tracker changes. Looking for codes in other top games? Try our <a href="blox-fruits-codes.html">Blox Fruits codes</a> or the <a href="the-strongest-battlegrounds-codes.html">Strongest Battlegrounds codes explainer</a>.</p>
 """,
 faq=[
-("What are the working Anime Adventures codes?","As of December 8, 2026: SORRY4SHUTDOWN, NIGHTMAREARENA, SWORDSMITH, 2MILLIONFAVES, SUMMERCOMEBACK, CELESTIALCOMPASSU21, AACOMEBACK and APRILFOOLS."),
+("What are the working Anime Adventures codes?","As of December 12, 2026: MATCHMAKINGFIX1226, SORRY4SHUTDOWN, NIGHTMAREARENA, SWORDSMITH, 2MILLIONFAVES, SUMMERCOMEBACK, CELESTIALCOMPASSU21, AACOMEBACK and APRILFOOLS."),
 ("Why does my Anime Adventures code not work?","You may be below the level requirement (level 10 or 20), you may have already used it, or it may be mistyped. Codes are case-sensitive."),
 ("Where do you redeem codes in Anime Adventures?","Walk into the Codes circle near the spawn area in the lobby, type the code and press Redeem."),
-("What is the newest Anime Adventures code?","SWORDSMITH, which needs level 20+ and gives free rewards (no source lists the amounts). The newest code with listed rewards is 2MILLIONFAVES: a Star Remnant and 2,000 Gems at level 20+."),
+("What is the newest Anime Adventures code?","MATCHMAKINGFIX1226, which needs level 20+ and gives Gems, Star Remnants and Holiday Stars. SWORDSMITH (level 20+) is also recent, but no source lists its amounts."),
 ("Are there Update 21 codes?","Yes. SUMMERCOMEBACK and CELESTIALCOMPASSU21 launched with Update 21 on November 1, 2026."),
 ('Does CELESTIALCOMPASSU21 have extra requirements?','Per Roblox Den, redeeming needs a like and favorite on the game plus membership of the Gomu Roblox community, and each account can use it once.'),
 ],

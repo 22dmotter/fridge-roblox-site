@@ -8,18 +8,18 @@ _D = [
 ]
 G = make(
 slug="toilet-tower-defense-codes", game="Toilet Tower Defense", short="Toilet Tower Defense", dev="Telanthric Development",
-icon_slug="toilet-tower-defense", checked="2026-12-08", checked_human="December 8, 2026",
+icon_slug="toilet-tower-defense", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-04",
 title="Toilet Tower Defense Codes (December 2026)",
 h1="Toilet Tower Defense Codes (December 2026): 1 Working Code",
-desc="Toilet Tower Defense codes for December 2026, checked December 8: REBALANCE works for a free 2x Luck Boost. See the redeem steps and expired codes. Try it now!",
+desc="Toilet Tower Defense codes for December 2026, checked December 12: REBALANCE works for a free 2x Luck Boost. See the redeem steps and expired codes. Try it now!",
 kw="toilet tower defense codes",
 kw2=["toilet tower defense codes december 2026","toilet tower defense roblox codes","ttd codes","rebalance code toilet tower defense","toilet tower defense luck boost code"],
 related=["anime-adventures-codes","anime-vanguards-codes","blade-ball-codes","the-strongest-battlegrounds-codes"],
 sources=[
  ("Toilet Tower Defense on Roblox (official game page, Telanthric Development)", "https://www.roblox.com/games/13775256536/"),
- ("Roblox Den: Toilet Tower Defense codes (checked December 8, 2026)", "https://robloxden.com/game-codes/toilet-tower-defense"),
- ("CodesHub: Toilet Tower Defense codes (checked December 8, 2026)", "https://getrobloxcodes.com/toilet-tower-defense-codes"),
- ("Game Codes Today: Toilet Tower Defense codes (updated December 8, 2026)", "https://gamecodestoday.com/toilet-tower-defense-codes"),
+ ("Roblox Den: Toilet Tower Defense codes (updated December 11, 2026)","https://robloxden.com/game-codes/toilet-tower-defense"),
+ ("CodesHub: Toilet Tower Defense codes (updated December 12, 2026)","https://getrobloxcodes.com/toilet-tower-defense-codes"),
+ ("Game Codes Today: Toilet Tower Defense codes (updated December 12, 2026)","https://gamecodestoday.com/toilet-tower-defense-codes"),
  ("BloxRadar: Toilet Tower Defense page, quoting levvvel, rbxscoop and kodegg", "https://bloxradar.app/g/toilet-tower-defense-4778845442"),
 ],
 howto=("How to redeem Toilet Tower Defense codes", [
@@ -28,7 +28,7 @@ howto=("How to redeem Toilet Tower Defense codes", [
  ("Type it in", "Put the code in the Enter code field, spelled exactly as listed.", "redeem"),
  ("Redeem", "Click Redeem. The Luck Boost starts straight away.", "redeem"),
 ]),
-lead="Only one of the <strong>Toilet Tower Defense codes</strong> floating around works in December 2026: <code>REBALANCE</code>, which gives a <strong>2x Luck Boost for 30 minutes</strong>. We <strong>last checked on <time datetime=\"2026-12-08\">December 8, 2026</time></strong>. Everything else you may see listed is expired or disputed.",
+lead="Only one of the <strong>Toilet Tower Defense codes</strong> floating around works in December 2026: <code>REBALANCE</code>, which gives a <strong>2x Luck Boost for 30 minutes</strong>. We <strong>last checked on <time datetime=\"2026-12-12\">December 12, 2026</time></strong>. Everything else you may see listed is expired or disputed.",
 intro="""<p>Toilet Tower Defense is the Skibidi-themed tower defense game from Telanthric Development and iamEvan. You step on a platform to start a match, place Cameramen and other units, and beat waves of invading toilets, or survive as long as you can in Endless Mode. It launched in June 2023 and is still enormous: on December 4, 2026 the Roblox API showed around 38,000 players online and more than 6.2 billion visits, with an 86% like rating.</p>
 <p>Codes are rare in this game. CodesHub reports that redemption was removed around update 59, when trading arrived, and came back with the Rebalance Update in early November 2026, which is where <code>REBALANCE</code> comes from. Some older guides still say the code box does not exist, and that is out of date.</p>""",
 active=_A,
@@ -54,7 +54,7 @@ tips=["Save your summon currency and use <code>REBALANCE</code> only when you ar
       "Watch the Christmas event. BloxRadar's page lists an in-game Christmas event starting on December 5, with Main and Legacy modes, so a new code could come with it.",
       "Join the official Discord. Game Codes Today says Telanthric Development posts codes there, usually with updates.",
       "Do not trade away units for fake code rewards. Real codes never need anything from you but a typed word."],
-faq=[("How many Toilet Tower Defense codes are working?", "One as of December 8, 2026: REBALANCE, for a 2x Luck Boost lasting 30 minutes."),
+faq=[("How many Toilet Tower Defense codes are working?", "One as of December 12, 2026: REBALANCE, for a 2x Luck Boost lasting 30 minutes."),
      ("How do you redeem Toilet Tower Defense codes?", "Press Codes in the upper-right corner, put the code in the Enter code field and hit Redeem."),
      ("Does Toilet Tower Defense still have codes?", "Yes. Redemption was reportedly removed around update 59 and restored in the November 2026 Rebalance Update."),
      ("Are NiceUpdate, ScientistBoost and Parasites still working?", "NiceUpdate and ScientistBoost are expired: CodesHub lists them as expired and Roblox Den flags them. Parasites is unconfirmed, since only Roblox Den mentions it and it flags it for checking."),

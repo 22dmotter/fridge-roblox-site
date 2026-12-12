@@ -3,7 +3,7 @@ slug="roblox-codes-november-2026",
 title='Roblox Codes December 2026: Every Game in One List',
 h1='Roblox Codes December 2026: All Working Game Codes in One Place',
 desc='Roblox codes for December 2026: copy working codes for every game we track, with last-checked dates and expired lists, updated frequently. Browse by game now!',
-cat="Codes", game="Roblox", date="2026-11-11", modified="2026-12-08", videos=[],
+cat="Codes", game="Roblox", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="roblox codes",
 kw_secondary=["roblox codes december 2026","roblox game codes","roblox promo codes","working roblox codes","how to redeem roblox codes"],
 related=["how-to-get-free-items-in-roblox","blox-fruits-codes","anime-dice-codes","rivals-codes"],
@@ -21,7 +21,7 @@ body="""
 <p class="small">Counts come from each linked page's working-codes table. Disputed codes (only one source, or sources disagree) aren't counted.</p>
 
 <h2 id="promo">Roblox Promo Codes for Roblox Itself</h2>
-<p>Platform promo codes are different from game codes. As of December 8, 2026 only one works: <code>SPIDERCOLA</code>, for the Spider Cola shoulder pet. CodesHub and AppsAPK (both December 2026) list it as the only working site-wide code. Redeem it at <strong>roblox.com/redeem</strong> in a browser. See <a href="how-to-get-free-items-in-roblox.html">how to get free items in Roblox</a> for more freebies.</p>
+<p>Platform promo codes are different from game codes. As of December 12, 2026 only one works: <code>SPIDERCOLA</code>, for the Spider Cola shoulder pet. CodesHub and AppsAPK (both December 2026) list it as the only working site-wide code. Redeem it at <strong>roblox.com/redeem</strong> in a browser. See <a href="how-to-get-free-items-in-roblox.html">how to get free items in Roblox</a> for more freebies.</p>
 
 <h2 id="redeem">How to Redeem Roblox Game Codes</h2>
 <ol class="steps">
@@ -47,7 +47,7 @@ body="""
 <div class="callout warn"><strong>Stay safe:</strong> no code gives free Robux; Roblox says free Robux codes don't exist. Never use code generators, never log in to any site except roblox.com, never download "code tools" or scripts, and never paste anything into your browser console. Real codes are typed into the game itself.</div>
 """,
 faq=[
-("Where can I find all working Roblox codes?","This page lists the working codes for every game we track, with a copy button for each one. The latest full check of game codes and the Roblox promo code was December 8, 2026, and every game card shows its own last-checked date."),
+("Where can I find all working Roblox codes?","This page lists the working codes for every game we track, with a copy button for each one. The latest full check of game codes and the Roblox promo code was December 12, 2026, and every game card shows its own last-checked date."),
 ("How often are Roblox codes updated?","Codes on this page are updated frequently and rechecked regularly. Each game card shows the date we last checked it. We don't promise a fixed schedule, because developers add and retire codes on their own timing."),
 ("How do you know a Roblox code works?","A code is listed as working only when at least two independent sources agree it works, or the developer posted it. Codes that only one source lists are kept off the working list."),
 ("What happens to expired Roblox codes?","When sources mark a code expired or the game rejects it, we move it out of the working list and into that game's expired list on its own codes page."),

@@ -5,23 +5,23 @@ slug="murder-mystery-2-codes",
 title='Murder Mystery 2 Codes (December 2026) – MM2 Codes',
 h1='Murder Mystery 2 Codes (December 2026): Are There Any Working?',
 desc='Murder Mystery 2 codes for December 2026: no MM2 code works right now. See every expired code, how to redeem future codes and free event rewards. Read on!',
-cat="Codes", game="Murder Mystery 2", date="2026-11-11", modified="2026-12-08", videos=[],
+cat="Codes", game="Murder Mystery 2", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="murder mystery 2 codes",
 kw_secondary=["mm2 codes","mm2 codes 2026","murder mystery 2 codes december 2026","mm2 godly codes","how to redeem mm2 codes"],
 related=["rivals-codes","blox-fruits-codes","adopt-me-codes","recover-roblox-account","forsaken-codes"],
 chapters=[("0:00","Do MM2 codes exist right now?","active"),("0:20","Every expired MM2 code","expired"),("0:50","How to redeem (Inventory)","redeem"),("1:15","Free Halloween 2026 rewards","free"),("1:45","Fake Godly code scams","scams")],
-sources=[("Murder Mystery 2 on Roblox (official game page)","https://www.roblox.com/games/142823291/Murder-Mystery-2"),("Murder Mystery 2 Wiki: Codes","https://mm2wiki.org/wiki/codes/"),("Roblox Den: MM2 codes","https://robloxden.com/game-codes/murder-mystery-2"),("RBX Radar: MM2 codes (December 8, 2026)","https://rbxradar.com/codes/murder-mystery-2"),("CodesHub: Murder Mystery 2 codes (December 8, 2026)","https://getrobloxcodes.com/murder-mystery-2-codes"),("Bloxstatus: Murder Mystery 2 codes (December 8, 2026)","https://bloxstatus.com/games/murder-mystery-2/codes/")],
+sources=[("Murder Mystery 2 on Roblox (official game page)","https://www.roblox.com/games/142823291/Murder-Mystery-2"),("Murder Mystery 2 Wiki: Codes","https://mm2wiki.org/wiki/codes/"),("Roblox Den: MM2 codes","https://robloxden.com/game-codes/murder-mystery-2"),("RBX Radar: MM2 codes (December 12, 2026)","https://rbxradar.com/codes/murder-mystery-2"),("CodesHub: Murder Mystery 2 codes (December 12, 2026)","https://getrobloxcodes.com/murder-mystery-2-codes"),("Bloxstatus: Murder Mystery 2 codes (December 6, 2026)","https://bloxstatus.com/games/murder-mystery-2/codes/")],
 body="""
-<p class="lead">Searching for <strong>Murder Mystery 2 codes</strong>? Here's the honest answer: as of <time datetime="2026-12-08">December 8, 2026</time>, there are <strong>no working MM2 codes</strong>. Unlike some games, MM2 <em>does</em> have a code box, but every code ever released has expired. The last real one came out in 2019. Below you'll find the full expired list, how to redeem future codes, and the free rewards you can get instead.</p>
+<p class="lead">Searching for <strong>Murder Mystery 2 codes</strong>? Here's the honest answer: as of <time datetime="2026-12-12">December 12, 2026</time>, there are <strong>no working MM2 codes</strong>. Unlike some games, MM2 <em>does</em> have a code box, but every code ever released has expired. The last real one came out in 2019. Below you'll find the full expired list, how to redeem future codes, and the free rewards you can get instead.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
 <h2 id="active">Working Murder Mystery 2 Codes (December 2026)</h2>
 <div class="table-wrap"><table>
-<caption>Active MM2 codes – last checked December 8, 2026</caption>
+<caption>Active MM2 codes – last checked December 12, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Status</th></tr></thead>
 <tbody><tr><td colspan="3"><em>No working codes right now.</em></td></tr></tbody></table></div>
-<p>The MM2 Wiki says "there are no working codes right now," and on December 8 RBX Radar showed 0 active codes and Bloxstatus and CodesHub showed none either. Roblox Den now lists the old 2019 code <code class="code-maybe">B4CK2SK00L</code> (Skool knife) as active, but CodesHub lists it as expired and RBX Radar flags it as disputed, so we don't count it. A stray tracker has also listed <code class="code-maybe">FL4M</code> or marked <code class="code-maybe">2015</code> active, but no second source agrees, so we don't list them. Typing them costs nothing if you want to try.</p>
+<p>The MM2 Wiki says "there are no working codes right now," and on December 12 RBX Radar and CodesHub showed no active codes, while Bloxstatus (December 10) showed none either. Roblox Den now lists the old 2019 code <code class="code-maybe">B4CK2SK00L</code> (Skool knife) as active, but CodesHub lists it as expired and RBX Radar flags it as disputed, so we don't count it. A stray tracker has also listed <code class="code-maybe">FL4M</code> or marked <code class="code-maybe">2015</code> active, but no second source agrees, so we don't list them. Typing them costs nothing if you want to try.</p>
 
 <h2 id="expired">Expired Murder Mystery 2 Codes</h2>
 <p>Every public MM2 code gave a Common or Uncommon knife or a single Common pet. None ever gave a Godly.</p>
@@ -55,13 +55,13 @@ body="""
 <h2 id="more">Games That Do Have Codes</h2>
 <p>If you want codes that actually work today, try our <a href="rivals-codes.html">RIVALS codes</a> (free Keys), <a href="blox-fruits-codes.html">Blox Fruits codes</a> (2x EXP and stat resets) and <a href="adopt-me-codes.html">Adopt Me codes</a>. We'll update this MM2 codes page the moment a real code appears.</p>
 <h2 id="checked">How We Checked</h2>
-<p>On December 8, 2026 we rechecked Roblox Den, RBX Radar, CodesHub and Bloxstatus against the MM2 Wiki's code history. Apart from Roblox Den's single listing for B4CK2SK00L, none lists a currently active code, and the last codes all show as expired. MM2 still has a code box in the Inventory, so new codes are possible. When the developer releases one, it usually comes with an event or update. We only add a code here when the official channels or at least two trackers agree it works.</p>
+<p>On December 12, 2026 we rechecked Roblox Den, RBX Radar and CodesHub, plus Bloxstatus (December 10), against the MM2 Wiki's code history. Apart from Roblox Den's single listing for B4CK2SK00L, none lists a currently active code, and the last codes all show as expired. MM2 still has a code box in the Inventory, so new codes are possible. When the developer releases one, it usually comes with an event or update. We only add a code here when the official channels or at least two trackers agree it works.</p>
 """,
 faq=[
-("Are there any working MM2 codes?","No. As of December 8, 2026, no MM2 code is confirmed working. The game has a code box, but every released code has expired; the last one, COMB4T2, came out in 2019."),
+("Are there any working MM2 codes?","No. As of December 12, 2026, no MM2 code is confirmed working. The game has a code box, but every released code has expired; the last one, COMB4T2, came out in 2019."),
 ("Has any MM2 code given a Godly?","No. Every public MM2 code gave a Common or Uncommon knife or a Common pet. 'Godly code' offers are scams."),
-("Where do you redeem MM2 codes?","Open your Inventory in the lobby, find the Enter Code box in the bottom-right corner, type the code and press Redeem."),
+("Where do you redeem MM2 codes?","Go to your Inventory in the lobby. The Enter Code field is in its lower-right corner, so type your code there and press Redeem."),
 ("How can I get free items in MM2?","Play seasonal events, like the Halloween 2026 event that ended November 16, for Candies, free Keys, quest items and Bingo rewards."),
-('Does Murder Mystery 2 still have a code box?','Yes. The redeem box is still in the Inventory, but no code is confirmed working as of December 8, 2026.'),
+('Does Murder Mystery 2 still have a code box?','Yes. The redeem box is still in the Inventory, but no code is confirmed working as of December 12, 2026.'),
 ],
 )

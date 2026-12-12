@@ -2,28 +2,28 @@ G = dict(
 slug="fish-it-codes",
 title='Fish It Codes (December 2026) – Working Codes List',
 h1='Fish It Codes (December 2026): Free Potions, Lantern and Spin',
-desc='5 working Fish It codes for December 2026, checked Dec 8: Mutation II Potions, a Kerupuk Lantern and a Birthday Spin, plus the level 10 rule. Claim them now!',
-cat="Codes", game="Fish It!", date="2026-11-11", modified="2026-12-08", videos=[],
+desc='5 working Fish It codes for December 2026, checked Dec 12: Mutation II Potions, a Kerupuk Lantern and a Birthday Spin, plus the level 10 rule. Claim them now!',
+cat="Codes", game="Fish It!", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="fish it codes",
 kw_secondary=["fish it codes 2026","fish it roblox codes","elemental26 code","how to redeem fish it codes","fish it mutation potion code"],
 related=["fisch-codes","anime-adventures-codes","steal-a-brainrot-codes","throw-food-for-animals-codes"],
 chapters=[("0:00","Intro: free potions","active"),("0:15","The 2 working codes","active"),("0:40","Level 10 rule","level"),("1:00","How to redeem in the Shop","redeem"),("1:25","Disputed codes","disputed"),("1:50","Expired codes","expired")],
-sources=[("Fish It! on Roblox (official game page)","https://www.roblox.com/games/121864768012064/Fish-It"),("Roblox Den: Fish It codes (checked Dec 8, 2026)","https://robloxden.com/game-codes/fish-it"),("Bloxodes: Fish It codes (checked Dec 8, 2026)","https://bloxodes.com/codes/fish-it"),("Game Codes Today: Fish It codes (December 8, 2026)","https://gamecodestoday.com/fish-it-codes"),("CodesHub: Fish It codes (December 8, 2026)","https://getrobloxcodes.com/fish-it-codes"),("Bloxgamer: Fish It! codes (Dec 3, 2026)","https://bloxgamer.com/codes/fish-it/"),("Beebom: Fish It codes (rechecked Dec 8, 2026)","https://beebom.com/fish-it-codes/"),("Pocket Tactics: Fish It codes (rechecked Dec 8, 2026)","https://www.pockettactics.com/fish-it-codes")],
+sources=[("Fish It! on Roblox (official game page)","https://www.roblox.com/games/121864768012064/Fish-It"),("Roblox Den: Fish It codes (checked December 12, 2026)","https://robloxden.com/game-codes/fish-it"),("Bloxodes: Fish It codes (updated December 12, 2026)","https://bloxodes.com/codes/fish-it"),("Game Codes Today: Fish It codes (December 12, 2026)","https://gamecodestoday.com/fish-it-codes"),("CodesHub: Fish It codes (December 12, 2026)","https://getrobloxcodes.com/fish-it-codes"),("Bloxgamer: Fish It! codes (Dec 3, 2026)","https://bloxgamer.com/codes/fish-it/"),("Beebom: Fish It codes (checked December 12, 2026)","https://beebom.com/fish-it-codes/"),("Pocket Tactics: Fish It codes (updated December 11, 2026)","https://www.pockettactics.com/fish-it-codes")],
 body="""
-<p class="lead">Here are the working <strong>Fish It codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-08">December 8, 2026</time></strong>. There are <strong>5 working codes</strong>: three potion codes (<code>ELEMENTAL26</code>, <code>MUTATION2</code> and <code>POTIONSSS</code>, 2 Mutation II Potions each), <code>MERDEKA</code> for a Kerupuk Lantern and <code>BDAYSPINYAY</code> for a free Birthday Spin. You need to be <strong>level 10</strong> before the code box unlocks. The three potion codes were disputed last week; most trackers now list them as active.</p>
+<p class="lead">Here are the working <strong>Fish It codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-12">December 12, 2026</time></strong>. There are <strong>5 working codes</strong>: three potion codes (<code>ELEMENTAL26</code>, <code>MUTATION2</code> and <code>POTIONSSS</code>, 2 Mutation II Potions each), <code>MERDEKA</code> for a Kerupuk Lantern and <code>BDAYSPINYAY</code> for a free Birthday Spin. You need to be <strong>level 10</strong> before the code box unlocks. The three potion codes were disputed last week; most trackers now list them as active.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
 <h2 id="active">All Working Fish It Codes</h2>
 <div class="table-wrap"><table>
-<caption>Working codes – last checked December 8, 2026</caption>
+<caption>Working codes – last checked December 12, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Verification</th></tr></thead>
 <tbody>
-<tr><td><code>ELEMENTAL26</code></td><td>2 Mutation II Potions</td><td>Roblox Den, Game Codes Today, Bloxodes (Dec 8)</td></tr>
-<tr><td><code>MUTATION2</code></td><td>2 Mutation II Potions</td><td>Beebom, Pocket Tactics, CodesHub, Bloxodes (Dec 8); Roblox Den and Game Codes Today list it expired</td></tr>
-<tr><td><code>POTIONSSS</code></td><td>2 Mutation II Potions</td><td>Beebom, Pocket Tactics, CodesHub, Bloxodes (Dec 8); Roblox Den and Game Codes Today list it expired</td></tr>
-<tr><td><code>MERDEKA</code></td><td>Kerupuk Lantern (requires level 10)</td><td>Roblox Den, Beebom, Pocket Tactics, Game Codes Today, Bloxodes (Dec 8)</td></tr>
-<tr><td><code>BDAYSPINYAY</code></td><td>1 free Birthday Spin</td><td>Roblox Den, Beebom, Bloxodes (Dec 8)</td></tr>
+<tr><td><code>ELEMENTAL26</code></td><td>2 Mutation II Potions</td><td>Roblox Den, Game Codes Today, Bloxodes (Dec 12)</td></tr>
+<tr><td><code>MUTATION2</code></td><td>2 Mutation II Potions</td><td>Beebom, Pocket Tactics, CodesHub, Bloxodes (Dec 12); Roblox Den and Game Codes Today list it expired</td></tr>
+<tr><td><code>POTIONSSS</code></td><td>2 Mutation II Potions</td><td>Beebom, Pocket Tactics, CodesHub, Bloxodes (Dec 12); Roblox Den and Game Codes Today list it expired</td></tr>
+<tr><td><code>MERDEKA</code></td><td>Kerupuk Lantern (requires level 10)</td><td>Roblox Den, Beebom, Pocket Tactics, Game Codes Today, Bloxodes (Dec 12)</td></tr>
+<tr><td><code>BDAYSPINYAY</code></td><td>1 free Birthday Spin</td><td>Roblox Den, Beebom, Bloxodes (Dec 12)</td></tr>
 </tbody></table></div>
 <p class="small">We only list a code as working when at least two dated sources agree. Where trackers disagree, we go with the majority and say so in the table. <code class="code-maybe">2NDBIRTHDAY</code> is listed only by Roblox Den, so we left it out until a second source confirms it.</p>
 
@@ -41,7 +41,7 @@ body="""
 
 <h2 id="disputed">Fish It Codes That May Not Work</h2>
 <div class="table-wrap"><table>
-<caption>Disputed codes – checked December 8, 2026</caption>
+<caption>Disputed codes – checked December 12, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Why it's disputed</th></tr></thead>
 <tbody>
 <tr><td><code>WORMHYPE</code></td><td>Free rewards</td><td>Only Roblox Den and Bloxodes list it as active, and Bloxodes often mirrors Roblox Den, so it lacks an independent second source</td></tr>
@@ -64,7 +64,7 @@ body="""
 </ol>
 """,
 faq=[
-("What Fish It promo codes work right now?","As of December 8, 2026: ELEMENTAL26, MUTATION2 and POTIONSSS (2 Mutation II Potions each), MERDEKA (Kerupuk Lantern) and BDAYSPINYAY (1 free Birthday Spin)."),
+("What Fish It promo codes work right now?","As of December 12, 2026: ELEMENTAL26, MUTATION2 and POTIONSSS (2 Mutation II Potions each), MERDEKA (Kerupuk Lantern) and BDAYSPINYAY (1 free Birthday Spin)."),
 ("Why can't I redeem codes in Fish It?","You need to be level 10 first. Also check the spelling, and remember each code works once per account."),
 ("Where is the code box in Fish It?","Open the Shop at the top of the screen and scroll to the bottom."),
 ("Do DIVING and YEEHAW still work in Fish It?","Probably not. Beebom and Bloxodes list them as expired and Roblox Den says check. Only Pocket Tactics still lists them as active."),
