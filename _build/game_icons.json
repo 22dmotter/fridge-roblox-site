@@ -989,9 +989,9 @@
       "creatorId": 51718762,
       "gameUrl": "https://www.roblox.com/games/115862955981341/Road-to-Area-51",
       "icon": "assets/game-icons/road-to-area-51.webp",
-      "iconSource": "https://tr.rbxcdn.com/180DAY-f91172249bcae5e8628f8e1f59e2f9b9/512/512/Image/Png/noFilter",
-      "source": "Roblox games API + thumbnails API, checked 2026-12-12",
-      "note": null
+      "iconSource": "assets/area51/official-thumb-4.webp (official Roblox thumbnail, square centre crop)",
+      "source": "Roblox thumbnails API, checked 2026-12-12",
+      "note": "Official game icon was a temporary '12 HOURS' promo on 2026-12-12, so the grid uses a crop of official thumbnail 4 instead."
     }
   ]
 }
