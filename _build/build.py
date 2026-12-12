@@ -773,7 +773,7 @@ def page(path, title, desc, crumbs_items, body, active=None, og_type="website", 
 # working-code counts per codes page (from each page's verified table); None = game has no code system
 CODE_COUNTS = {"steal-an-egg-codes":None,"blox-fruits-codes":24,"rivals-codes":6,"99-nights-in-the-forest-codes":3,"jujutsu-shenanigans-codes":2,
  "murder-mystery-2-codes":0,"adopt-me-codes":0,"brookhaven-codes":None,"throw-food-for-animals-codes":None,"break-and-steal-an-egg-codes":None,
- "anime-adventures-codes":9,"forsaken-codes":None,"dandys-world-codes":2,"fisch-codes":2,"survive-your-ideas-codes":5,"fish-it-codes":5,
+ "anime-adventures-codes":9,"forsaken-codes":None,"dandys-world-codes":2,"fisch-codes":4,"survive-your-ideas-codes":5,"fish-it-codes":5,
  "violence-district-codes":None,"dont-splash-codes":2,"steal-a-brainrot-codes":1,"catalog-avatar-creator-codes":0,"the-strongest-battlegrounds-codes":None,
  "anime-dice-codes":27,"huzz-valley-codes":11}
 def codes_table():
@@ -1409,7 +1409,8 @@ if "fisch-macro" in BY:
     _fisch_macro_card = card(BY["fisch-macro"], "h2")
 _fisch_rules_card = card(BY["is-macroing-allowed-in-fisch"], "h2") if "is-macroing-allowed-in-fisch" in BY else ""
 _fisch_exo_card = card(BY["fisch-exopanda-macro"], "h2") if "fisch-exopanda-macro" in BY else ""
-_FISCH_HUB_MOD = max([_FISCH_CHECKED, _FISCH2_CHECKED, fischwikilib.FQ.QCHECKED, fischwikilib.FC.CCHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch","fisch-exopanda-macro") if x in BY])
+_fisch_xmas_cards = "".join(card(BY[x], "h3") for x in ("fisch-fischmas-3-update","fisch-fischmas-3-rods") if x in BY)
+_FISCH_HUB_MOD = max([_FISCH_CHECKED, _FISCH2_CHECKED, fischwikilib.FQ.QCHECKED, fischwikilib.FC.CCHECKED] + [g_mod(BY[x]) for x in ("fisch-codes","fisch-macro","is-macroing-allowed-in-fisch","fisch-exopanda-macro","fisch-fischmas-3-update","fisch-fischmas-3-rods") if x in BY])
 _FISCH_GAME_URL = "https://www.roblox.com/games/16732694052/Fisch"
 _fisch_n_guides = sum(1 for g in guides if g["game"]=="Fisch" and g["cat"]!="Codes" and not g.get("robots"))
 _fisch_working = CODE_COUNTS.get("fisch-codes")
@@ -1430,6 +1431,9 @@ _fisch_body = f"""{_fisch_hero}
 <p>Our Fisch wiki covers every obtainable <a href="fisch-rods.html">fishing rod</a> with two-source stats, a <a href="fisch-best-rods.html">best rods progression list</a> and the <a href="fisch-bait.html">bait list</a>. New this week: a <a href="fisch-fish.html">fish list with {_F2C['fish']:,} fish</a> by location, <a href="fisch-locations.html">{_F2C['loc']} locations</a>, <a href="fisch-mutations.html">{_F2C['mut']} mutations</a>, <a href="fisch-enchantments.html">{_F2C['ench']} enchantments</a>, <a href="fisch-totems.html">{_F2C['tot']} totems</a>, <a href="fisch-npcs.html">{_F2C['npc']} NPCs</a> and an <a href="fisch-events.html">events timeline</a>. Alongside them sit the checked codes list, the macro guide and a page on Fisch's macro rules. Rod and bait stats were last checked {fischwikilib.CHECKED_HUMAN}; the new pages were checked {fischwiki2lib.CH}.</p>
 <p>Every number on these pages was kept only if at least two sources agreed on it, and each page ends with a list of what we left out and why. Not sure where to start? Read the <a href="fisch-locations.html">locations page</a> to plan your trip, check the <a href="fisch-fish.html">fish list</a> for what lives there, then use the <a href="fisch-mutations.html">mutations</a> and <a href="fisch-enchantments.html">enchantments</a> pages to raise what each catch is worth.</p>
 {fischwikilib.wiki_cats_html()}
+<div class="sx-h"><h2 id="fischmas-3">Fischmas 3 Update (December 2026)</h2></div>
+<p>The Fisch Fischmas 3 update went live on December 12, 2026 and runs until January 9, 2027. Our <a href="fisch-fischmas-3-update.html">Fischmas 3 update guide</a> covers the trip to the North Pole, Santa's questline, Peppermints and the 47 new fish, and the <a href="fisch-fischmas-3-rods.html">new Fisch rods guide</a> compares the Nutcracker Caster, Gift Rod, Santa's Wishkeeper and Snowman Rod. These limited event rods are kept off the year-round rods list below.</p>
+<div class="grid">{_fisch_xmas_cards}</div>
 <div class="sx-h"><h2 id="rods">Fisch Rods</h2></div>
 <p>Start with the <a href="fisch-best-rods.html">best Fisch rods (2026)</a> progression list if you want to know what to buy next, or open the <a href="fisch-rods.html">full Fisch rods list</a> to sort every rod by Luck, Lure Speed, Control, Resilience and max weight. Popular rod guides: {fischwikilib.popular_links_html()}.</p>
 <div class="sx-h"><h2 id="rod-quests">Rod Quest Guides</h2></div>
@@ -1458,7 +1462,7 @@ write("roblox-fisch.html", (lambda h: h.replace("<body>", '<body class="home hub
     image=BASE+"assets/fisch/hub-hero.webp",
     image_alt="Official Fisch artwork from Roblox",
     ld=[
-        {"@context":"https://schema.org","@type":"WebPage","name":"Roblox Fisch","url":BASE+"roblox-fisch.html","dateModified":_FISCH_CHECKED,"publisher":ORG,
+        {"@context":"https://schema.org","@type":"WebPage","name":"Roblox Fisch","url":BASE+"roblox-fisch.html","dateModified":("2026-12-12T18:30:00-05:00" if _FISCH_HUB_MOD == "2026-12-12" else _FISCH_HUB_MOD),"publisher":ORG,
          "about":{"@type":"VideoGame","name":"Fisch","gamePlatform":"Roblox","url":"https://www.roblox.com/games/16732694052/Fisch","author":{"@type":"Organization","name":"Fisching"}}},
         {"@context":"https://schema.org","@type":"VideoGame","name":"Fisch","gamePlatform":"Roblox","url":"https://www.roblox.com/games/16732694052/Fisch","author":{"@type":"Organization","name":"Fisching"},"image":_fisch_icon},
     ],
@@ -1551,6 +1555,8 @@ _llms_items = (f"- [Roblox items]({BASE}{IL.SLUG}): How the Roblox Marketplace w
 _llms_items += "".join(f"- [{c['label']} on Roblox Guides]({BASE}{c['slug']}): Every Roblox {c['label'].lower()} item guide, with prices and how to get each.\n" for c in IH.cats_in_use() if c.get("indexed"))
 _llms_items += f"- [How to get free items on Roblox]({BASE}how-to-get-free-items-roblox.html): Marketplace Free filter steps, free Roblox-made items, free UGC limiteds, promo codes and scams to avoid.\n"
 _llms_items += f"- [How to get off-sale Roblox items]({BASE}how-to-get-off-sale-roblox-items.html): Limited vs plain off-sale items, buying from resellers, RAP, trading rules, event items and scams to avoid.\n"
+_llms_items += f"- [Fisch Fischmas 3 update]({BASE}fisch-fischmas-3-update.html): The December 12, 2026 Fisch Christmas update: North Pole, Santa questline, Peppermints, 47 new fish, relics and codes.\n"
+_llms_items += f"- [New Fisch rods in Fischmas 3]({BASE}fisch-fischmas-3-rods.html): Nutcracker Caster and Gift Rod stats and abilities, plus how to get Santa's Wishkeeper and the Snowman Rod.\n"
 write("llms.txt", f"""# Roblox Guides
 
 > Independent Roblox codes, game wikis and written guides from Fridge, the written companion to the Fridge YouTube channel.
