@@ -59,7 +59,7 @@ if(top){var tick=false;window.addEventListener('scroll',function(){if(tick)retur
 """
 
 
-WIKI_PAGES = {"roblox-one-block-horrors-but-gun.html", "roblox-the-forge.html", "roblox-fisch.html", "roblox-snipe-for-animals.html"}
+WIKI_PAGES = {"roblox-one-block-horrors-but-gun.html", "roblox-the-forge.html", "roblox-fisch.html", "roblox-snipe-for-animals.html", "roblox-road-to-area-51.html"}
 
 
 def build_guides(env):
