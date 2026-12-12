@@ -1,17 +1,9 @@
-"""Roblox item pages (roblox-item-<slug>.html) and the item card grid on roblox-items.html.
+"""Roblox item pages (roblox-item-<slug>.html) and the item cards they share with the items hub.
 
-Every price, ID, creator and on-sale status was read from Roblox's own catalog/economy data on December 10, 2026
-and confirmed by at least one independent source (listed per item in "sources" and on each page).
-Limited RAP/value numbers come from Rolimons and are cross-checked with Roblox and another tracker.
-Prices change: each page says "Price checked December 10, 2026"."""
+Data comes from data/items.json through itemsdata.py; this module only renders. Prices change: each page
+shows the date its price was checked (last_verified in the JSON)."""
 import html as _h
 import re
-
-CHECKED_ISO = "2026-12-10"
-CHECKED_HUMAN = "December 10, 2026"
-MODIFIED_TZ = "2026-12-10T23:30:00-05:00"
-PUBLISHED_TZ = "2026-12-09T21:30:00-05:00"      # first batch (six pages)
-PUBLISHED_TZ_2 = "2026-12-10T23:30:00-05:00"    # second batch (free items)
 
 
 def esc(s):
@@ -22,249 +14,18 @@ def rbx(n):
     return f"{n:,}"
 
 
-# Each item: kind is "free", "paid" or "limited". "rows" feed the infobox. Prose fields are our own words.
-ITEMS = [
- dict(
-  key="pal-hair", name="Pal Hair", kind="free", rid=63690008, itype="Asset", type_label="Hair accessory",
-  roblox_url="https://www.roblox.com/catalog/63690008/Pal-Hair", creator="Roblox", price_label="Free",
-  badge="Free", status="On sale (free)",
-  title="Pal Hair Roblox: How to Get the Free Bacon Hair",
-  desc="Pal Hair is the free Roblox hair players call bacon hair. See its price, item ID and the quick steps to add it to your avatar for 0 Robux. Get it now!",
-  h1="Pal Hair: How to Get the Free \u201cBacon Hair\u201d on Roblox",
-  lede="Pal Hair is the messy, layered hairstyle that gave Roblox the word \u201cbacon.\u201d It is made by Roblox, it costs nothing, and it takes about a minute to add to your avatar.",
-  extra_rows=[("Item ID", "63690008"), ("Released", "October 14, 2011")],
-  about=[
-   "If you have spent any time on Roblox, you have seen Pal Hair. Its layered strands look a bit like strips of bacon, so players nicknamed anyone wearing it a \u201cbacon hair.\u201d For years it came on new avatars by default, which is why the nickname stuck to brand-new players in particular.",
-   "Today the joke has flipped. Plenty of experienced players wear Pal Hair on purpose, either as a throwback or to look like a new player in games where that is funny. Because it is free and made by Roblox, it is also a safe first pick if you are building an outfit with no Robux at all.",
-  ],
-  steps=[
-   ("Open the official listing.", "Use the Roblox Marketplace link in the box on this page, or search the Marketplace for Pal Hair."),
-   ("Check the creator and price.", "The creator should be Roblox and the price should say Free. Many copycat hairs from other creators cost Robux, so check both before you press anything."),
-   ("Press Get.", "Confirm on the next screen. No Robux leaves your account while the price is 0."),
-   ("Put it on.", "Open the Avatar Editor, go to Hair, and pick Pal Hair. Take off your old hair first so the two do not overlap."),
-  ],
-  tips=[
-   "Pal Hair suits almost any look, from a plain starter outfit to a full meme avatar. Pair it with other free Roblox-made clothes if you want a classic early-2010s style for zero Robux.",
-   "Save the finished look as an outfit in the Avatar Editor. That way you can swap back to it in one tap after trying other hair.",
-  ],
-  faq=[
-   ("Is Pal Hair really free?", f"Yes. On {CHECKED_HUMAN} its Marketplace price was 0 Robux and it was on sale. Roblox can change a price at any time, so check that the item page still says Free."),
-   ("Why is it called bacon hair?", "The layered strands look a little like bacon, and since the hair came on new avatars for years, \u201cbacon\u201d became slang for a new player."),
-   ("What is the Pal Hair item ID?", "The item ID is 63690008. It is the number in the item's Marketplace address, not a code you redeem in a game."),
-  ],
-  sources=[
-   ("Pal Hair (Roblox Marketplace and Roblox economy API)", "https://www.roblox.com/catalog/63690008/Pal-Hair", "name, ID, creator, price 0, on sale, release date"),
-   ("Catalog:Pal Hair (Roblox Wiki on Fandom)", "https://roblox.fandom.com/wiki/Catalog:Pal_Hair", "bacon hair nickname, default hair for new avatars, free"),
-   ("Roblox Bacon Hair (games.gg)", "https://games.gg/roblox/guides/roblox-bacon-hair-meaning-how-to-get/", "free, ID 63690008, made by Roblox, release date"),
-  ],
- ),
- dict(
-  key="junkbot", name="Junkbot", kind="free", rid=589, itype="Bundle", type_label="Avatar bundle (body)",
-  roblox_url="https://www.roblox.com/bundles/589/Junkbot", creator="Roblox", price_label="Free",
-  badge="Free", status="On sale (free)",
-  title="Junkbot Roblox: How to Get the Free Junkbot Bundle",
-  desc="Junkbot is a free Roblox robot bundle with a full body, hat, battery and animations. See what is inside and how to claim it for 0 Robux. Get it today!",
-  h1="Junkbot: How to Get the Free Robot Bundle on Roblox",
-  lede="Junkbot turns your avatar into a scrappy little robot built from old toy parts. It is a full body bundle made by Roblox, and it is free.",
-  extra_rows=[("Bundle ID", "589"), ("Includes", "Head, torso, arms, legs, hat, battery, 7 animations")],
-  about=[
-   "Junkbot is one of the most popular free bundles in the Marketplace. It replaces your whole body with a boxy robot, adds a hat and a battery on the back, and comes with a set of Rthro-style movement animations. The idea is a thrown-away toy robot that came back to life, and the patched-together look fits that story.",
-   "Because it is a bundle, you are not stuck wearing all of it. You can wear only the head, keep your own body and add the battery, or mix the robot limbs with clothing. That makes it a handy free base for robot, sci-fi or meme outfits.",
-  ],
-  steps=[
-   ("Open the bundle page.", "Use the Roblox Marketplace link on this page, or search the Marketplace for Junkbot and filter the creator to Roblox."),
-   ("Make sure it says Free.", "The creator should be Roblox with the verified badge, and the price should read Free."),
-   ("Press Get and confirm.", "Every part of the bundle goes into your inventory at once."),
-   ("Equip the parts you want.", "In the Avatar Editor, wear the whole Junkbot outfit, or pick single parts from the head, body and accessory sections."),
-  ],
-  tips=[
-   "Junkbot's limbs are Rthro-sized, so they are taller and chunkier than the classic blocky body. If a game looks odd with them, switch back to your usual body parts and keep just the hat or battery.",
-   "Want the robot to move like a robot? Try the bundle's animations first, then swap in a different animation pack later if you prefer.",
-  ],
-  faq=[
-   ("Is Junkbot free?", f"Yes. On {CHECKED_HUMAN} the bundle was on sale for 0 Robux, sold by Roblox."),
-   ("Do I need a code to get Junkbot?", "No. There is no promo code or quest. You claim it straight from its Marketplace page. 589 is the bundle ID, not a code."),
-   ("Can I wear only part of Junkbot?", "Yes. Each part shows up separately in the Avatar Editor, so you can mix pieces with your own avatar."),
-  ],
-  sources=[
-   ("Junkbot (Roblox Marketplace and Roblox catalog API)", "https://www.roblox.com/bundles/589/Junkbot", "name, ID, creator, price 0, on sale, contents"),
-   ("Catalog:Junkbot (bundle) (Roblox Wiki on Fandom)", "https://roblox.fandom.com/wiki/Catalog:Junkbot_(bundle)", "free, Rthro bundle, contents"),
-   ("Junkbot price history (RoVitals)", "https://rovitals.com/marketplace/bundle/589", "price R$ 0"),
-  ],
- ),
- dict(
-  key="korblox-deathspeaker", name="Korblox Deathspeaker", kind="paid", rid=192, itype="Bundle", type_label="Avatar bundle (body)",
-  roblox_url="https://www.roblox.com/bundles/192/Korblox-Deathspeaker", creator="Roblox", price_label="17,000 Robux",
-  badge="R$ 17,000", status="On sale",
-  title="Korblox Deathspeaker Roblox: Price and How to Get It",
-  desc="Korblox Deathspeaker costs 17,000 Robux on Roblox. See what the bundle includes, why players want the leg, and how to buy it safely. Read the guide now!",
-  h1="Korblox Deathspeaker: Price and How to Get It on Roblox",
-  lede="Korblox Deathspeaker is the bundle behind the famous skinny \u201cKorblox leg.\u201d Roblox sells it for 17,000 Robux, and unlike Headless it stays on sale all year.",
-  extra_rows=[("Bundle ID", "192"), ("Includes", "Torso, both arms, both legs, hood"), ("Limited?", "No (cannot be resold)")],
-  about=[
-   "Korblox Deathspeaker is a full skeleton-knight body from Roblox's Korblox series, first released in December 2013. Most people buy it for one piece: the right leg, which is so thin it makes your avatar look like it is standing on a bone. That one-leg look has become a status symbol, because everyone knows it costs a lot of Robux.",
-   "It is not a Limited. Roblox sells as many copies as people want, so there is no resale market and no way to trade for it. The only way to own it is to buy it from Roblox. Its partner in the \u201crich avatar\u201d look, the Headless Horseman bundle, is different: it was off sale when we checked (last price 31,000 Robux) and usually only returns around Halloween.",
-  ],
-  steps=[
-   ("Save up 17,000 Robux.", "Check your balance at the top of the Roblox site or app. Robux bought from Roblox or earned through official programs are the only safe kind."),
-   ("Open the bundle page.", "Use the Roblox Marketplace link on this page. Confirm the creator is Roblox and the item is the bundle, not a look-alike leg from another creator."),
-   ("Check the price, then buy.", "Make sure the price shown is the one you expect, press Buy and read the confirmation screen before you confirm."),
-   ("Equip the leg (or the whole set).", "In the Avatar Editor, open the body section and pick Korblox Deathspeaker Right Leg for the classic look, or wear every piece for the full knight."),
-  ],
-  tips=[
-   "Buy it only if you really love the look. 17,000 Robux is a lot, and Roblox purchases are generally not refundable.",
-   "Ignore anyone offering a \u201cfree Korblox\u201d through a link, a game or a giveaway. The real item is only sold by Roblox, and those offers are a common way to steal accounts.",
-  ],
-  faq=[
-   ("How much is Korblox on Roblox?", f"17,000 Robux, and it was on sale when we checked on {CHECKED_HUMAN}."),
-   ("Is Korblox a Limited?", "No. It is a regular bundle, so it cannot be traded or resold, and Roblox does not run out of copies."),
-   ("Can I get Korblox for free?", "No. The real bundle has to be bought from Roblox. Free \u201cKorblox\u201d items are look-alikes from other creators, not the real leg."),
-  ],
-  sources=[
-   ("Korblox Deathspeaker (Roblox Marketplace and Roblox catalog API)", "https://www.roblox.com/bundles/192/Korblox-Deathspeaker", "ID, creator, price 17,000, on sale, contents"),
-   ("Korblox Deathspeaker: price, contents and how to get it (onlyfarms.gg)", "https://onlyfarms.gg/wiki/rblx/korblox-deathspeaker-meaning", "17,000 Robux, not Limited, no resale"),
-   ("Headless and Korblox price today (RoRadar)", "https://roradar.info/guides/roblox-headless-korblox", "17,000 on sale; Headless off sale, last 31,000"),
-   ("Catalog:Korblox Deathspeaker (bundle) (robloxs.wiki)", "https://robloxs.wiki/wiki/catalog/korblox-deathspeaker-bundle/", "price, contents, December 2013 release"),
-  ],
- ),
- dict(
-  key="oldschool-animation-pack", name="Oldschool Animation Pack", kind="paid", rid=667, itype="Bundle", type_label="Animation pack",
-  roblox_url="https://www.roblox.com/bundles/667/Oldschool-Animation-Pack", creator="Roblox", price_label="300 Robux",
-  badge="R$ 300", status="On sale",
-  title="Oldschool Animation Pack Roblox: Price and How to Get It",
-  desc="The Oldschool Animation Pack costs 300 Robux on Roblox. See which seven animations it changes and how to buy and equip it in a few steps. Check it out!",
-  h1="Oldschool Animation Pack: Price and How to Get It on Roblox",
-  lede="The Oldschool Animation Pack makes your avatar walk, run and jump like it is 2006 again. It is made by Roblox and costs 300 Robux.",
-  extra_rows=[("Bundle ID", "667"), ("Includes", "Idle, walk, run, jump, fall, climb, swim")],
-  about=[
-   "This pack swaps your avatar's everyday movement for stiff, retro animations based on early Roblox. Your arms swing straight, your jump looks like the old classic one, and the whole thing feels like a throwback. It is one of the most favorited animation packs in the whole Marketplace.",
-   "It used to be much cheaper. The pack originally sold for 80 Robux, and players noticed the jump to 300 Robux in mid-2026. If you bought it back then, you still own it and do not need to buy it again.",
-  ],
-  steps=[
-   ("Open the pack's page.", "Use the Roblox Marketplace link on this page, or search for Oldschool Animation Pack with the creator set to Roblox."),
-   ("Check the price.", "It should say 300 Robux. Make sure you have enough Robux in your balance."),
-   ("Buy it.", "Press Buy and confirm. All seven animations land in your inventory together."),
-   ("Equip the animations.", "Open the Avatar Editor, go to Animations, and choose the Oldschool ones for each slot you want to change."),
-  ],
-  tips=[
-   "You can mix packs. Many players use the Oldschool walk and run with a different idle, so it is worth trying each slot separately.",
-   "Some games use their own animations and ignore the ones you equip, so the pack shows up best in hangout and roleplay games.",
-  ],
-  faq=[
-   ("How much is the Oldschool Animation Pack?", f"300 Robux when we checked on {CHECKED_HUMAN}. It was on sale from Roblox."),
-   ("Why did the price go up?", "It originally cost 80 Robux and rose to 300 Robux in mid-2026, around the time other Roblox animation packs went up too."),
-   ("Does it work in every game?", "No. It works in games that let players use their own avatar animations. Games with custom movement may replace it."),
-  ],
-  sources=[
-   ("Oldschool Animation Pack (Roblox Marketplace and Roblox catalog API)", "https://www.roblox.com/bundles/667/Oldschool-Animation-Pack", "ID, creator, price 300, on sale, the seven animations"),
-   ("Catalog:Oldschool Animation Pack (robloxs.wiki)", "https://robloxs.wiki/wiki/catalog/oldschool-animation-pack/", "price 300, original price 80"),
-   ("Oldschool Animation Pack market data (IntelBricks)", "https://www.intelbricks.com/marketplace/item/667", "price R$ 300, for sale"),
-   ("Oldschool Animation Pack went from 80 to 300 Robux (r/roblox)", "https://www.reddit.com/r/roblox/comments/1us7cmk/oldschool_animation_pack_went_from_80_robux_to/", "price rise, July 2026"),
-  ],
- ),
- dict(
-  key="valkyrie-helm", name="Valkyrie Helm", kind="limited", rid=1365767, itype="Asset", type_label="Hat (Limited)",
-  roblox_url="https://www.roblox.com/catalog/1365767/Valkyrie-Helm", creator="Roblox",
-  rap=286262, value=290000, value_disputed=True, value_label="Value (Rolimons)",
-  price_label="Limited: RAP 286,262", badge="RAP 286,262", status="Off sale: resale only",
-  title="Valkyrie Helm Roblox: RAP, Value and How to Get It",
-  desc="Valkyrie Helm is a classic Roblox Limited with a RAP of 286,262 Robux. See its value, cheapest resale price and how players get one. Read the guide now!",
-  h1="Valkyrie Helm: RAP, Value and How to Get It on Roblox",
-  lede="The Valkyrie Helm is a winged Norse helmet from 2008 and one of the best-known Limiteds on Roblox. You can only get one from another player now.",
-  extra_rows=[("Item ID", "1365767"), ("Released", "January 26, 2008"), ("Value", "290,000 (Rolimons and BloxOP; see note)")],
-  value_note="Value is an estimate from trading sites, not a Roblox price. On December 11, 2026 Rolimons and BloxOP both listed 290,000, RoUtility listed 300,000 and RoTrades listed 270,000, so we show the majority figure, 290,000, and keep it marked disputed. RAP is worked out from Roblox\'s own sales and was 286,262 on Roblox\'s resale data, Rolimons, RoUtility and BloxOP, down from 292,402 on December 10. RoTrades and RBXInvest still showed 292,402, most likely because they update at other times. The cheapest listing moves all day (about 289,442 on Roblox\'s catalog data when read), so check the item page for the live number.",
-  about=[
-   "The Valkyrie Helm is a blue helmet with a pair of white wings, inspired by the valkyries of Norse myth. Roblox released it in January 2008, and it has long since gone off sale. Today it is a Limited, which means every copy changes hands between players.",
-   "It is popular with traders because it is easy to sell. Thousands of copies exist and dozens of sellers list it at once, so the price stays close to its RAP. Both Rolimons and RoUtility rated its demand very high on our latest check. That makes it a common \u201cstep up\u201d item for traders moving into bigger Limiteds.",
-  ],
-  steps=[
-   ("Know the going rate.", "Look at the RAP and the cheapest listing on the item page. A fair buy is usually near the RAP, which was 286,262 Robux when we checked."),
-   ("Open the official item page.", "Use the Roblox Marketplace link on this page. Confirm the creator is Roblox and the item shows the Limited tag."),
-   ("Buy from the resellers list.", "Scroll below the price chart and pick the cheapest seller you are happy with. Read the confirmation screen before you confirm."),
-   ("Or trade for it.", "If you own other Limiteds, you can offer them in a trade through Roblox's official Trade feature. Roblox has its own trading rules, so read its Trading on Roblox page first."),
-  ],
-  tips=[
-   "Never pay anyone outside Roblox for a Limited, and never send items first on trust. Roblox cannot undo trades or return items lost in off-platform deals.",
-   "Values move. Check the RAP and sales history on the day you buy, not a number you saw weeks ago.",
-  ],
-  faq=[
-   ("How much is the Valkyrie Helm worth?", f"On December 11, 2026 its RAP was 286,262 Robux, and Rolimons and BloxOP valued it at 290,000 (RoUtility said 300,000 and RoTrades said 270,000). The cheapest listing is usually close to the RAP but changes all day."),
-   ("Can I buy the Valkyrie Helm from Roblox?", "No. Roblox no longer sells it. You buy it from another player's resale listing or trade for it."),
-   ("What does RAP mean?", "RAP is Roblox's recent average price, worked out from what players actually paid for the item in recent sales."),
-  ],
-  sources=[
-   ("Valkyrie Helm (Roblox Marketplace and Roblox economy API)", "https://www.roblox.com/catalog/1365767/Valkyrie-Helm", "ID, creator, Limited, off sale, release date, average price 286,262"),
-   ("Valkyrie Helm (Rolimons)", "https://www.rolimons.com/item/1365767", "RAP 286,262, value 290,000, demand"),
-   ("Valkyrie Helm (RoUtility)", "https://routility.io/catalog/1365767", "RAP 286,262, value 300,000, cheapest listing, demand very high"),
-   ("Valkyrie Helm value, RAP and price history (BloxOP)", "https://bloxop.com/items/valkyrie-helm-1365767", "RAP 286,262, value 290,000"),
-   ("Valkyrie Helm (RoTrades)", "https://rotrades.com/items/1365767", "value 270,000, RAP not yet updated"),
-   ("Trading on Roblox (Roblox Support)", "https://en.help.roblox.com/hc/en-us/articles/203313310-Trading-on-Roblox", "how to buy or trade for a Limited"),
-   ("What RAP means (RoVitals)", "https://rovitals.com/marketplace/bundle/589", "what RAP stands for and how it differs from a site's own value"),
-  ],
- ),
- dict(
-  key="dominus-empyreus", name="Dominus Empyreus", kind="limited", rid=21070012, itype="Asset", type_label="Hat (Limited U)",
-  roblox_url="https://www.roblox.com/catalog/21070012/Dominus-Empyreus", creator="Roblox",
-  rap=13577229, value=110000000,
-  price_label="Limited U: RAP 13,577,229", badge="RAP 13.6M", status="Off sale: resale only",
-  title="Dominus Empyreus Roblox: RAP, Value and How to Get It",
-  desc="Dominus Empyreus is one of the rarest Roblox Limiteds, valued at 110 million Robux. See its RAP, history and why almost no one can buy it. Read more now!",
-  h1="Dominus Empyreus: RAP, Value and How to Get It on Roblox",
-  lede="Dominus Empyreus is the original hat in the Dominus series, a white hood from 2010 that is one of the rarest and most valuable items on Roblox.",
-  extra_rows=[("Item ID", "21070012"), ("Released", "January 23, 2010"), ("Original price", "13,337 Robux"), ("Value", "110,000,000 (Rolimons)")],
-  value_note="The RAP of 13,577,229 matched on Roblox, Rolimons, RoTrades and RBXPortfolio on December 10, 2026. The 110,000,000 value is an estimate from Rolimons, also shown on RoTrades. It is far above RAP because the item almost never sells, so its last few sales are years apart.",
-  about=[
-   "Dominus Empyreus is the hat that started the Dominus series, which is how Roblox itself describes it. It is a white hood with a dark, hidden face. Roblox sold it in January 2010 for 13,337 Robux as a Limited U, so only a small, fixed number of copies were ever made. It went off sale long ago, and every copy now sits in a player's inventory.",
-   "Because so few exist, the numbers look strange. The RAP is about 13.6 million Robux, but Rolimons values it at 110 million, since owners will not sell anywhere near the RAP. Both Rolimons and RoTrades rated its demand as terrible, which here means almost nobody can afford it, not that nobody wants it.",
-  ],
-  steps=[
-   ("Accept that it is out of reach for most players.", "There is no cheap way to get it. Anyone selling a \u201cDominus\u201d for a few Robux or real money is either selling a fake or running a scam."),
-   ("Check the official item page.", "Use the Roblox Marketplace link on this page. The creator is Roblox and the item has the Limited U tag."),
-   ("Look at the resellers list.", "When we checked, only a couple of copies were listed, and the cheapest asked about 618 million Robux, far above the RAP."),
-   ("Trade with Limiteds of similar value.", "Big Dominus deals happen through Roblox's official Trade feature between collectors. Read Roblox's Trading on Roblox page and never trade outside it."),
-  ],
-  tips=[
-   "Want the look without the price? Search the Marketplace for hooded hats from Roblox and check the price and creator before you buy. Some look similar, but none of them is the real Dominus.",
-   "Treat any \u201cfree Dominus\u201d giveaway as a scam. The real hat can only move between accounts through Roblox's own resale and trade system.",
-  ],
-  faq=[
-   ("How much is Dominus Empyreus worth?", f"On {CHECKED_HUMAN} its RAP was 13,577,229 Robux and Rolimons valued it at 110,000,000 Robux."),
-   ("How much did Dominus Empyreus cost originally?", "Roblox sold it for 13,337 Robux when it came out in January 2010."),
-   ("Can you still buy Dominus Empyreus?", "Not from Roblox. A copy only changes hands when an owner sells or trades it, and that is very rare."),
-  ],
-  sources=[
-   ("Dominus Empyreus (Roblox Marketplace and Roblox economy API)", "https://www.roblox.com/catalog/21070012/Dominus-Empyreus", "ID, creator, Limited U, off sale, release date, original price 13,337, RAP 13,577,229"),
-   ("Dominus Empyreus (Rolimons)", "https://www.rolimons.com/item/21070012", "RAP, value 110,000,000, best price, demand, original price"),
-   ("Dominus Empyreus (RoTrades)", "https://rotrades.com/items/21070012", "RAP, value, best price, demand"),
-   ("Dominus Empyreus value (RBXPortfolio)", "https://rbxportfolio.com/items/dominus-empyreus", "RAP 13,577,229, value 110,000,000"),
-   ("What RAP means (RoVitals)", "https://rovitals.com/marketplace/bundle/589", "what RAP stands for and how it differs from a site's own value"),
-  ],
- ),
-]
+import itemsdata as _D
 
-import itemsfree2 as _F2
-for _it in ITEMS:
-    _it["pub"] = PUBLISHED_TZ
-ITEMS += [dict(x, pub=PUBLISHED_TZ_2) for x in _F2.FREE2]
-import itemspopular as _P
-ITEMS += [dict(x, pub=_P.PUB_TZ, checked_iso=_P.CK_ISO, checked_human=_P.CK, mod_tz=_P.MOD_TZ) for x in _P.POPULAR]
-import itemspopular2 as _P2
-ITEMS += [dict(x, pub=_P2.PUB_TZ, checked_iso=_P2.CK_ISO, checked_human=_P2.CK, mod_tz=_P2.MOD_TZ) for x in _P2.POPULAR2]
-for _it in ITEMS:
-    if _it["key"] == "valkyrie-helm":
-        _it.update(checked_iso="2026-12-11", checked_human="December 11, 2026", mod_tz="2026-12-11T14:50:00-05:00")
-    # Each page carries its own "checked" date: older items were read on Dec 10, the newest batch on Dec 11.
-    _it.setdefault("checked_iso", CHECKED_ISO); _it.setdefault("checked_human", CHECKED_HUMAN); _it.setdefault("mod_tz", MODIFIED_TZ)
+# All item data lives in data/items.json (see _build/ITEMS.md). itemsdata validates it and maps each entry
+# to the field names used below, so adding an item means adding one JSON entry and its thumbnail.
+ITEMS, CATEGORIES = _D.load()
 LATEST_ISO = max(i["checked_iso"] for i in ITEMS)
 LATEST_HUMAN = [i["checked_human"] for i in ITEMS if i["checked_iso"] == LATEST_ISO][0]
 LATEST_MOD_TZ = max(i["mod_tz"] for i in ITEMS)
-# Page order inside the grids: free first, then paid, then off-sale.
+# Order used by the "More Roblox item guides" strip on item pages: free first, then paid, then off-sale
+# (stable, so items keep their order in data/items.json inside each group).
 _ORDER = {"free": 0, "paid": 1, "limited": 2, "offsale": 2}
 ITEMS.sort(key=lambda i: _ORDER[i["kind"]])
-for _it in ITEMS:
-    _it["slug"] = f"roblox-item-{_it['key']}.html"
-    _it["img"] = f"assets/items/roblox-item-{_it['key']}.webp"
-    _it["img_alt"] = f"{_it['name']} Roblox item thumbnail"
 
 BY_KEY = {i["key"]: i for i in ITEMS}
 BY_KEY_PATH = {i["slug"]: i for i in ITEMS}

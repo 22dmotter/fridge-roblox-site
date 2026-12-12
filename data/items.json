@@ -1,0 +1,3687 @@
+{
+ "schema_version": 1,
+ "items": [
+  {
+   "slug": "pal-hair",
+   "name": "Pal Hair",
+   "category": "hair",
+   "status": "free",
+   "type_label": "Hair accessory",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2011-10-14",
+   "offsale_date": null,
+   "catalog": {
+    "id": 63690008,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/63690008/Pal-Hair"
+   },
+   "image": "assets/items/roblox-item-pal-hair.webp",
+   "seo": {
+    "title": "Pal Hair Roblox: How to Get the Free Bacon Hair",
+    "description": "Pal Hair is the free Roblox hair players call bacon hair. See its price, item ID and the quick steps to add it to your avatar for 0 Robux. Get it now!",
+    "h1": "Pal Hair: How to Get the Free “Bacon Hair” on Roblox",
+    "lede": "Pal Hair is the messy, layered hairstyle that gave Roblox the word “bacon.” It is made by Roblox, it costs nothing, and it takes about a minute to add to your avatar."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "63690008"
+    ],
+    [
+     "Released",
+     "October 14, 2011"
+    ]
+   ],
+   "about": [
+    "If you have spent any time on Roblox, you have seen Pal Hair. Its layered strands look a bit like strips of bacon, so players nicknamed anyone wearing it a “bacon hair.” For years it came on new avatars by default, which is why the nickname stuck to brand-new players in particular.",
+    "Today the joke has flipped. Plenty of experienced players wear Pal Hair on purpose, either as a throwback or to look like a new player in games where that is funny. Because it is free and made by Roblox, it is also a safe first pick if you are building an outfit with no Robux at all."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the official listing.",
+     "Use the Roblox Marketplace link in the box on this page, or search the Marketplace for Pal Hair."
+    ],
+    [
+     "Check the creator and price.",
+     "The creator should be Roblox and the price should say Free. Many copycat hairs from other creators cost Robux, so check both before you press anything."
+    ],
+    [
+     "Press Get.",
+     "Confirm on the next screen. No Robux leaves your account while the price is 0."
+    ],
+    [
+     "Put it on.",
+     "Open the Avatar Editor, go to Hair, and pick Pal Hair. Take off your old hair first so the two do not overlap."
+    ]
+   ],
+   "tips": [
+    "Pal Hair suits almost any look, from a plain starter outfit to a full meme avatar. Pair it with other free Roblox-made clothes if you want a classic early-2010s style for zero Robux.",
+    "Save the finished look as an outfit in the Avatar Editor. That way you can swap back to it in one tap after trying other hair."
+   ],
+   "faq": [
+    [
+     "Is Pal Hair really free?",
+     "Yes. On December 10, 2026 its Marketplace price was 0 Robux and it was on sale. Roblox can change a price at any time, so check that the item page still says Free."
+    ],
+    [
+     "Why is it called bacon hair?",
+     "The layered strands look a little like bacon, and since the hair came on new avatars for years, “bacon” became slang for a new player."
+    ],
+    [
+     "What is the Pal Hair item ID?",
+     "The item ID is 63690008. It is the number in the item's Marketplace address, not a code you redeem in a game."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Pal Hair (Roblox Marketplace and Roblox economy API)",
+     "url": "https://www.roblox.com/catalog/63690008/Pal-Hair",
+     "used_for": "name, ID, creator, price 0, on sale, release date"
+    },
+    {
+     "title": "Catalog:Pal Hair (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Pal_Hair",
+     "used_for": "bacon hair nickname, default hair for new avatars, free"
+    },
+    {
+     "title": "Roblox Bacon Hair (games.gg)",
+     "url": "https://games.gg/roblox/guides/roblox-bacon-hair-meaning-how-to-get/",
+     "used_for": "free, ID 63690008, made by Roblox, release date"
+    }
+   ],
+   "added": "2026-12-09T21:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "junkbot",
+   "name": "Junkbot",
+   "category": "bundle",
+   "status": "free",
+   "type_label": "Avatar bundle (body)",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 589,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/589/Junkbot"
+   },
+   "image": "assets/items/roblox-item-junkbot.webp",
+   "seo": {
+    "title": "Junkbot Roblox: How to Get the Free Junkbot Bundle",
+    "description": "Junkbot is a free Roblox robot bundle with a full body, hat, battery and animations. See what is inside and how to claim it for 0 Robux. Get it today!",
+    "h1": "Junkbot: How to Get the Free Robot Bundle on Roblox",
+    "lede": "Junkbot turns your avatar into a scrappy little robot built from old toy parts. It is a full body bundle made by Roblox, and it is free."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "589"
+    ],
+    [
+     "Includes",
+     "Head, torso, arms, legs, hat, battery, 7 animations"
+    ]
+   ],
+   "about": [
+    "Junkbot is one of the most popular free bundles in the Marketplace. It replaces your whole body with a boxy robot, adds a hat and a battery on the back, and comes with a set of Rthro-style movement animations. The idea is a thrown-away toy robot that came back to life, and the patched-together look fits that story.",
+    "Because it is a bundle, you are not stuck wearing all of it. You can wear only the head, keep your own body and add the battery, or mix the robot limbs with clothing. That makes it a handy free base for robot, sci-fi or meme outfits."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the bundle page.",
+     "Use the Roblox Marketplace link on this page, or search the Marketplace for Junkbot and filter the creator to Roblox."
+    ],
+    [
+     "Make sure it says Free.",
+     "The creator should be Roblox with the verified badge, and the price should read Free."
+    ],
+    [
+     "Press Get and confirm.",
+     "Every part of the bundle goes into your inventory at once."
+    ],
+    [
+     "Equip the parts you want.",
+     "In the Avatar Editor, wear the whole Junkbot outfit, or pick single parts from the head, body and accessory sections."
+    ]
+   ],
+   "tips": [
+    "Junkbot's limbs are Rthro-sized, so they are taller and chunkier than the classic blocky body. If a game looks odd with them, switch back to your usual body parts and keep just the hat or battery.",
+    "Want the robot to move like a robot? Try the bundle's animations first, then swap in a different animation pack later if you prefer."
+   ],
+   "faq": [
+    [
+     "Is Junkbot free?",
+     "Yes. On December 10, 2026 the bundle was on sale for 0 Robux, sold by Roblox."
+    ],
+    [
+     "Do I need a code to get Junkbot?",
+     "No. There is no promo code or quest. You claim it straight from its Marketplace page. 589 is the bundle ID, not a code."
+    ],
+    [
+     "Can I wear only part of Junkbot?",
+     "Yes. Each part shows up separately in the Avatar Editor, so you can mix pieces with your own avatar."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Junkbot (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/589/Junkbot",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:Junkbot (bundle) (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Junkbot_(bundle)",
+     "used_for": "free, Rthro bundle, contents"
+    },
+    {
+     "title": "Junkbot price history (RoVitals)",
+     "url": "https://rovitals.com/marketplace/bundle/589",
+     "used_for": "price R$ 0"
+    }
+   ],
+   "added": "2026-12-09T21:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "woman",
+   "name": "Woman",
+   "category": "bundle",
+   "status": "free",
+   "type_label": "Avatar bundle (body)",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 239,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/239/Woman"
+   },
+   "image": "assets/items/roblox-item-woman.webp",
+   "seo": {
+    "title": "Woman Bundle Roblox: How to Get the Free Woman Avatar",
+    "description": "The Woman bundle is a free Roblox body with hair and a face, and one of the most favorited items on the site. See what it includes and get it today!",
+    "h1": "Woman Bundle: How to Get the Free Woman Avatar on Roblox",
+    "lede": "Woman is a free starter body made by Roblox. It comes with a full set of limbs, a face and a chestnut hair bun, and it is the most favorited free item Roblox sells."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "239"
+    ],
+    [
+     "Includes",
+     "Torso, arms, legs, face, hair bun"
+    ]
+   ],
+   "about": [
+    "Woman is a complete avatar base in one bundle. Roblox packs in a torso, both arms, both legs, a face head with a mood animation, and a hairstyle called Chestnut Bun. Put it all on and your avatar changes from the default look into a finished character without a single Robux spent.",
+    "It is also the single most favorited free item Roblox makes, which says a lot about how many players start here. Because it is built from separate parts, you can treat it as a toolbox instead of a costume: keep the body and swap the hair, or wear only the face and keep your own limbs."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the bundle page.",
+     "Use the Marketplace button in the box on this page, or search the Roblox Marketplace for Woman and set the creator to Roblox."
+    ],
+    [
+     "Confirm it is free.",
+     "The button should say Get and the price should read Free. If you see a number of Robux, you are on a different item."
+    ],
+    [
+     "Press Get.",
+     "The bundle and every piece inside it are added to your inventory straight away."
+    ],
+    [
+     "Wear what you like.",
+     "Go to the Avatar Editor, then Head & Body, and choose the Woman pieces. You can pick the whole set or one part at a time."
+    ]
+   ],
+   "tips": [
+    "Free clothes behave differently on different bodies, so try on a shirt or jacket before you save the outfit. Roblox's own free clothes are a good place to start.",
+    "Save the finished look as an outfit. Then you can jump back to it after testing other bodies."
+   ],
+   "faq": [
+    [
+     "Is the Woman bundle free?",
+     "Yes. On December 10, 2026 it cost 0 Robux and was on sale, sold by Roblox."
+    ],
+    [
+     "Can I use only part of the Woman bundle?",
+     "Yes. Each piece shows up separately in the Avatar Editor, so you can mix the face, hair or limbs with other items."
+    ],
+    [
+     "What is the Woman bundle ID?",
+     "The bundle ID is 239. It is the number in the Marketplace address, not a code you redeem."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Woman (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/239/Woman",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:Woman (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/woman/",
+     "used_for": "free, contents, most favorited item"
+    },
+    {
+     "title": "Woman, bundle 239 (rblxdb)",
+     "url": "https://rblxdb.com/bundles/woman-239",
+     "used_for": "0 Robux, bundle contents"
+    },
+    {
+     "title": "Free Roblox items finder (Domhaul)",
+     "url": "https://www.domhaul.com/roblox-free-items-finder",
+     "used_for": "Woman leads the most favorited free items"
+    }
+   ],
+   "added": "2026-12-10T23:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "man",
+   "name": "Man",
+   "category": "bundle",
+   "status": "free",
+   "type_label": "Avatar bundle (body)",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 238,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/238/Man"
+   },
+   "image": "assets/items/roblox-item-man.webp",
+   "seo": {
+    "title": "Man Bundle Roblox: How to Get the Free Man Avatar",
+    "description": "The Man bundle is a free Roblox body with brown hair and a face. See what is inside, how to claim it for 0 Robux and how to wear it. Get it now!",
+    "h1": "Man Bundle: How to Get the Free Man Avatar on Roblox",
+    "lede": "Man is the free body that pairs with Woman. Roblox gives you the limbs, a face and a brown haircut in one bundle, all for 0 Robux."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "238"
+    ],
+    [
+     "Includes",
+     "Torso, arms, legs, face, brown hair"
+    ]
+   ],
+   "about": [
+    "Man is one of the free base bodies from Roblox. The bundle holds a torso, both arms and legs, a face head with its mood animation, and a short brown hairstyle, so it works as a ready-made character the moment you equip it.",
+    "Plenty of players use it as a clean canvas. Its parts are separate pieces, which means you can wear just the face, just the haircut, or the whole thing. It is a sensible first stop if you want a different build from the default avatar and have no Robux to spend."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Find the bundle.",
+     "Tap the Marketplace link in the box on this page, or search the Marketplace for Man and filter the creator to Roblox."
+    ],
+    [
+     "Check the price.",
+     "It should say Free. Check the creator name too, because other creators upload look-alikes."
+    ],
+    [
+     "Press Get.",
+     "Everything in the bundle lands in your inventory at once."
+    ],
+    [
+     "Equip it.",
+     "Open the Avatar Editor, go to Head & Body, and choose the Man pieces you want. Remove your old hair first if you only want the face or body."
+    ]
+   ],
+   "tips": [
+    "If your clothes look odd after switching bodies, try a different shirt or pants. Some items sit differently on each body shape.",
+    "Want a quick style change? Keep Man's body but add one of Roblox's other free hairstyles from our item guides."
+   ],
+   "faq": [
+    [
+     "Is the Man bundle free?",
+     "Yes. When we checked on December 10, 2026, it cost 0 Robux and Roblox had it on sale."
+    ],
+    [
+     "What comes in the Man bundle?",
+     "A torso, both arms and legs, a face head with a mood animation, and brown hair."
+    ],
+    [
+     "Is 238 a code?",
+     "No. 238 is the bundle ID from the Marketplace address. You get the bundle by pressing Get on its page."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Man (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/238/Man",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:Man (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/man/",
+     "used_for": "free, contents, body bundle"
+    },
+    {
+     "title": "Man, item code 238 (RobloxID)",
+     "url": "https://robloxid.com/character/man-238/",
+     "used_for": "ID 238, free, creator Roblox"
+    },
+    {
+     "title": "Man: how to get (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/bodies/man",
+     "used_for": "claim steps with the Get button"
+    }
+   ],
+   "added": "2026-12-10T23:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "john",
+   "name": "John",
+   "category": "bundle",
+   "status": "free",
+   "type_label": "Avatar bundle (outfit)",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 126,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/126/John"
+   },
+   "image": "assets/items/roblox-item-john.webp",
+   "seo": {
+    "title": "John Roblox Bundle: How to Get the Free John Avatar",
+    "description": "John is a free Roblox bundle with a shirt, pants, hair, scarf and a full body. See what it includes and how to claim it for 0 Robux. Grab yours today!",
+    "h1": "John Bundle: How to Get the Free John Avatar on Roblox",
+    "lede": "John is a complete outfit made by Roblox: a full body, a shirt, pants, hair and a scarf. It costs nothing and covers every slot at once."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "126"
+    ],
+    [
+     "Includes",
+     "Body, head, shirt, pants, hair, scarf"
+    ]
+   ],
+   "about": [
+    "Unlike the plain body bundles, John arrives dressed. Besides the limbs and head, you get a shirt, a pair of pants, a haircut and a scarf, so one press of Get gives you a whole look. Roblox describes it as one of several free avatars you can swap out whenever you like.",
+    "That makes it a fast pick for new accounts and for anyone who just wants a finished avatar today. Since every piece is listed on its own, you can also pull out the scarf or the hair and use them with another outfit."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open John's page.",
+     "Use the Marketplace link in the box here, or search for John with the creator set to Roblox."
+    ],
+    [
+     "Look for the Free price.",
+     "The page should show Roblox as the creator and a Get button with no Robux cost."
+    ],
+    [
+     "Get the bundle.",
+     "Press Get. The body, clothes and accessories are all added to your inventory."
+    ],
+    [
+     "Put it on.",
+     "Open the Avatar Editor. Choose the whole outfit, or open the clothing, hair and accessory tabs to wear only some of the pieces."
+    ]
+   ],
+   "tips": [
+    "The scarf is the easiest piece to reuse. It looks good over plain free shirts, so it can lift a very basic outfit.",
+    "If your avatar looks cluttered, remove the old hair or hat first. Two hairstyles at once will overlap."
+   ],
+   "faq": [
+    [
+     "Is John free on Roblox?",
+     "Yes. On December 10, 2026 the bundle cost 0 Robux, and Roblox had it on sale."
+    ],
+    [
+     "What does the John bundle include?",
+     "A body, the Skeptic head, a shirt, pants, hair and a scarf, plus a mood animation."
+    ],
+    [
+     "Do I need a promo code for John?",
+     "No. There is no code or quest. Open the page, press Get, and equip it."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "John (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/126/John",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:John (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/john/",
+     "used_for": "free, contents, description"
+    },
+    {
+     "title": "John: free Roblox bundle (ElRobloxiano)",
+     "url": "https://exodials.com/en/gratis/john-paquete-gratis-ropa-cabello-bufanda-roblox",
+     "used_for": "free, no code needed, how to claim"
+    },
+    {
+     "title": "John (RoVitals)",
+     "url": "https://rovitals.com/marketplace/bundle/126",
+     "used_for": "price R$ 0"
+    }
+   ],
+   "added": "2026-12-10T23:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "roblox-boy",
+   "name": "ROBLOX Boy",
+   "category": "bundle",
+   "status": "free",
+   "type_label": "Avatar bundle (body)",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 109,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/109/ROBLOX-Boy"
+   },
+   "image": "assets/items/roblox-item-roblox-boy.webp",
+   "seo": {
+    "title": "ROBLOX Boy Bundle: How to Get the Free Roblox Boy Body",
+    "description": "The ROBLOX Boy bundle is a free five-part body from Roblox. See what is included, how it differs from Robloxian 2.0 and how to claim it. Get yours now!",
+    "h1": "ROBLOX Boy Bundle: How to Get the Free Body on Roblox",
+    "lede": "ROBLOX Boy is a free set of body parts made by Roblox. It is the package given to new male accounts, and anyone can still claim it for 0 Robux."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "109"
+    ],
+    [
+     "Includes",
+     "Torso, two arms, two legs"
+    ]
+   ],
+   "about": [
+    "ROBLOX Boy is a simple bundle with five parts: a torso, two arms and two legs. There is no hair and no head in it, so it only changes the shape of your body and leaves the rest of your outfit alone. Roblox's own description calls it a free package awarded to new users on sign-up.",
+    "Do not mix it up with Robloxian 2.0, a different bundle that costs 175 Robux. The free one is bundle 109. If you only want a different build and plan to keep your current face and clothes, this is a tidy, no-cost way to do it."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open bundle 109.",
+     "Use the Marketplace link in the box on this page. Check that the name is ROBLOX Boy and the creator is Roblox."
+    ],
+    [
+     "Make sure it says Free.",
+     "If a Robux price appears, you are looking at a different bundle such as Robloxian 2.0."
+    ],
+    [
+     "Press Get.",
+     "All five body parts are added to your inventory."
+    ],
+    [
+     "Equip the parts.",
+     "In the Avatar Editor, open Head & Body and select the ROBLOX Boy parts. Your hair, face and clothes stay as they were."
+    ]
+   ],
+   "tips": [
+    "Since the bundle has no head, pair it with a free face and hair from our other item guides to build a full free outfit.",
+    "Check your clothes after switching. Shirts and pants can look slightly different on a new body shape."
+   ],
+   "faq": [
+    [
+     "Is ROBLOX Boy free?",
+     "Yes. The bundle cost 0 Robux and was on sale when we checked on December 10, 2026."
+    ],
+    [
+     "Is ROBLOX Boy the same as Robloxian 2.0?",
+     "No. Robloxian 2.0 is a separate bundle (ID 311) that sold for 175 Robux in the catalog. ROBLOX Boy is the free one."
+    ],
+    [
+     "Does the bundle include a head?",
+     "No. It has a torso, two arms and two legs only."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "ROBLOX Boy (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/109/ROBLOX-Boy",
+     "used_for": "name, ID, creator, price 0, on sale, contents, description"
+    },
+    {
+     "title": "Catalog:ROBLOX Boy (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/roblox-boy/",
+     "used_for": "free, five parts, new male users"
+    },
+    {
+     "title": "ROBLOX Boy (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:ROBLOX_Boy",
+     "used_for": "free, awarded to new users"
+    },
+    {
+     "title": "Free ROBLOX Boy (ElRobloxiano)",
+     "url": "https://exodials.com/en/gratis/roblox-boy-paquete-gratis-cinco-partes",
+     "used_for": "0 Robux, Robloxian 2.0 is a separate paid bundle"
+    }
+   ],
+   "added": "2026-12-10T23:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "oakley",
+   "name": "Oakley",
+   "category": "bundle",
+   "status": "free",
+   "type_label": "Avatar bundle (outfit)",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 125,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/125/Oakley"
+   },
+   "image": "assets/items/roblox-item-oakley.webp",
+   "seo": {
+    "title": "Oakley Roblox Bundle: How to Get the Free Oakley Avatar",
+    "description": "Oakley is a free Roblox bundle with a shirt, pants, hair, glasses and a full body. See its contents and how to claim it for 0 Robux. Get it today!",
+    "h1": "Oakley Bundle: How to Get the Free Oakley Avatar on Roblox",
+    "lede": "Oakley is a ready-to-wear free avatar from Roblox with a full body, a shirt, pants, hair and a pair of glasses."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "125"
+    ],
+    [
+     "Includes",
+     "Body, head, shirt, pants, hair, glasses"
+    ]
+   ],
+   "about": [
+    "Oakley is a free outfit bundle. Alongside the body parts and the Skeptic head, it adds a shirt, pants, a hairstyle and glasses. It started out as an Xbox One bundle, and from November 2021 Roblox put it on sale for free on every platform.",
+    "The glasses are the standout piece, because they work with almost any face and hair. If the full outfit is not your style, take only the accessory and build around it."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the bundle.",
+     "Use the Marketplace link in the box on this page, or search for Oakley and set the creator to Roblox."
+    ],
+    [
+     "Check for Free.",
+     "The price must read Free. Roblox should be shown as the seller."
+    ],
+    [
+     "Press Get.",
+     "You receive all of the shirt, pants, hair, glasses and body parts together."
+    ],
+    [
+     "Equip your favorites.",
+     "In the Avatar Editor, select the whole outfit, or open the accessories tab to wear just the glasses."
+    ]
+   ],
+   "tips": [
+    "Glasses sit on the face, so they can clash with some facial accessories. If something looks off, take the other piece off.",
+    "Oakley and John come from the same family of free outfits, so try mixing a piece or two from each."
+   ],
+   "faq": [
+    [
+     "Is Oakley free on Roblox?",
+     "Yes. Its price was 0 Robux and it was on sale when we checked on December 10, 2026."
+    ],
+    [
+     "What is inside the Oakley bundle?",
+     "A full body with the Skeptic head, plus a shirt, pants, hair and glasses."
+    ],
+    [
+     "Was Oakley always free?",
+     "No. It began as an Xbox One bundle and became free for everyone in November 2021, according to two Roblox wikis."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Oakley (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/125/Oakley",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:Oakley (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/oakley/",
+     "used_for": "free, contents, free on all platforms since November 2021"
+    },
+    {
+     "title": "Oakley (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Oakley",
+     "used_for": "free, contents, Xbox One origin"
+    },
+    {
+     "title": "Oakley: free outfit, hair and glasses (ElRobloxiano)",
+     "url": "https://exodials.com/en/gratis/oakley-paquete-gratis-cabello-gafas-roblox",
+     "used_for": "free, no code needed"
+    }
+   ],
+   "added": "2026-12-10T23:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "knights-of-redcliff-paladin",
+   "name": "Knights of Redcliff: Paladin",
+   "category": "bundle",
+   "status": "free",
+   "type_label": "Avatar bundle (armor)",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2018-10",
+   "offsale_date": null,
+   "catalog": {
+    "id": 338,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/338/Knights-of-Redcliff-Paladin"
+   },
+   "image": "assets/items/roblox-item-knights-of-redcliff-paladin.webp",
+   "seo": {
+    "title": "Knights of Redcliff Paladin Roblox: Free Bundle Guide",
+    "description": "Knights of Redcliff: Paladin is a free Roblox armor bundle with a helmet, body and Rthro animations. See what you get and how to claim it. Get it today!",
+    "h1": "Knights of Redcliff: Paladin: How to Get the Free Armor Bundle",
+    "lede": "The Paladin is a free knight outfit from Roblox's Redcliff series. You get armored body parts, a helmet and a set of Rthro animations without paying anything."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "338"
+    ],
+    [
+     "Includes",
+     "Armor body, head, helmet, 7 Rthro animations"
+    ],
+    [
+     "Released",
+     "October 2018"
+    ]
+   ],
+   "about": [
+    "The Paladin is part of the Knights of Redcliff set, which Roblox released in October 2018. The bundle story is about the Redcliff knights standing against the Korblox, and the armor matches it: a heavy torso, arms and legs, a head, and a helmet to finish the look.",
+    "It is also an Rthro bundle, so the body uses Rthro proportions instead of the classic blocky shape, and it brings the seven Rthro movement animations with it. If you want a knight or medieval avatar for free, this is a solid pick."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the Paladin page.",
+     "Use the Marketplace link in the box here, or search for Knights of Redcliff and choose the Paladin."
+    ],
+    [
+     "Make sure it is free.",
+     "The bundle price should read Free and Roblox should be the creator. Other Redcliff bundles may cost Robux."
+    ],
+    [
+     "Press Get.",
+     "Every piece, including the animations, goes into your inventory."
+    ],
+    [
+     "Equip it.",
+     "Open the Avatar Editor, then Head & Body to pick the armor, and Animations if you want the Rthro movement."
+    ]
+   ],
+   "tips": [
+    "Rthro bodies have different proportions from the classic blocky body, so a few games may scale the avatar oddly. Switch back to your usual body if a game feels awkward.",
+    "The armor already covers most of the body, so extra shirts and pants rarely show. Spend your effort on the hair and accessories instead."
+   ],
+   "faq": [
+    [
+     "Is the Paladin bundle free?",
+     "Yes. On December 10, 2026 it cost 0 Robux and was on sale from Roblox."
+    ],
+    [
+     "Is it an Rthro bundle?",
+     "Yes. It includes the Rthro body and seven Rthro animations: idle, walk, run, jump, fall, climb and swim."
+    ],
+    [
+     "When did it come out?",
+     "Roblox released it in October 2018 as part of the Knights of Redcliff series."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Knights of Redcliff: Paladin (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/338/Knights-of-Redcliff-Paladin",
+     "used_for": "name, ID, creator, price 0, on sale, contents"
+    },
+    {
+     "title": "Catalog:Knights of Redcliff: Paladin (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/knights-of-redcliff-paladin/",
+     "used_for": "free, Rthro bundle, Redcliff series, October 2018"
+    },
+    {
+     "title": "Knights of Redcliff: Paladin (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Knights_of_Redcliff:_Paladin_(2018)",
+     "used_for": "free, Rthro, released October 2018"
+    },
+    {
+     "title": "Knights of Redcliff: Paladin (RoVitals)",
+     "url": "https://rovitals.com/marketplace/bundle/338",
+     "used_for": "price R$ 0, checked December 10, 2026"
+    }
+   ],
+   "added": "2026-12-10T23:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "rthro-animation-package",
+   "name": "Rthro Animation Package",
+   "category": "animation",
+   "status": "free",
+   "type_label": "Animation pack",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2018-10-23",
+   "offsale_date": null,
+   "catalog": {
+    "id": 356,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/356/Rthro-Animation-Package"
+   },
+   "image": "assets/items/roblox-item-rthro-animation-package.webp",
+   "seo": {
+    "title": "Rthro Animation Package Roblox: How to Get It Free",
+    "description": "The Rthro Animation Package is a free Roblox pack with walk, run, jump and four more animations. See how to claim it for 0 Robux and equip it. Get it now!",
+    "h1": "Rthro Animation Package: How to Get It Free on Roblox",
+    "lede": "This is Roblox's free set of Rthro movement animations. It changes how your avatar walks, runs, jumps and swims, and it costs 0 Robux."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "356"
+    ],
+    [
+     "Includes",
+     "Idle, walk, run, jump, fall, climb, swim"
+    ],
+    [
+     "Released",
+     "October 23, 2018"
+    ]
+   ],
+   "about": [
+    "Animation packs change the way your avatar moves, and this one is the free option. It has seven animations (idle, walk, run, jump, fall, climb and swim) designed for Rthro bodies. Roblox's description sums it up: made for a shiny new Rthro avatar.",
+    "Most paid packs cost hundreds of Robux, so a free one is a nice way to try a different movement style. It is not tradable, but you do not need to trade it, because it is free for everyone and you can claim it once and keep it."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the pack's page.",
+     "Use the Marketplace link in the box on this page, or search the Marketplace for Rthro Animation Package."
+    ],
+    [
+     "Check the price.",
+     "It should say Free, with Roblox as the creator."
+    ],
+    [
+     "Press Get.",
+     "All seven animations are added to your inventory."
+    ],
+    [
+     "Equip the animations.",
+     "Go to the Avatar Editor, open Animations, and choose the Rthro option for each movement slot you want to change."
+    ]
+   ],
+   "tips": [
+    "The pack fits Rthro bodies best. On a classic blocky body, the movement can look stretched or odd, so test it before you save.",
+    "You can mix packs by slot. Keep the Rthro walk and run, and swap in a different idle if you like."
+   ],
+   "faq": [
+    [
+     "Is the Rthro Animation Package free?",
+     "Yes. It cost 0 Robux and was on sale when we checked on December 10, 2026."
+    ],
+    [
+     "What animations does it include?",
+     "Idle, walk, run, jump, fall, climb and swim."
+    ],
+    [
+     "Will it work in every game?",
+     "No. Games that use their own animations may override it, so it shows up best in games that let players use their own avatar movement."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Rthro Animation Package (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/356/Rthro-Animation-Package",
+     "used_for": "name, ID, creator, price 0, on sale, seven animations, created October 23, 2018"
+    },
+    {
+     "title": "Catalog:Rthro Animation Package (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/rthro-animation-package/",
+     "used_for": "free, released October 23, 2018"
+    },
+    {
+     "title": "Rthro Animation Package (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Rthro_Animation_Package",
+     "used_for": "free animation package"
+    },
+    {
+     "title": "Rthro Animation Package (RobloxID)",
+     "url": "https://robloxid.com/animation/rthro-animation-package-356/",
+     "used_for": "ID 356, free, creator Roblox"
+    }
+   ],
+   "added": "2026-12-10T23:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "belle-of-belfast-long-red-hair",
+   "name": "Belle Of Belfast Long Red Hair",
+   "category": "hair",
+   "status": "free",
+   "type_label": "Hair accessory",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2019-03-13",
+   "offsale_date": null,
+   "catalog": {
+    "id": 2956239660,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/2956239660/Belle-Of-Belfast-Long-Red-Hair"
+   },
+   "image": "assets/items/roblox-item-belle-of-belfast-long-red-hair.webp",
+   "seo": {
+    "title": "Belle of Belfast Hair Roblox: How to Get It for Free",
+    "description": "Belle Of Belfast Long Red Hair is a free Roblox hairstyle from Roblox itself. See its item ID, how to claim it for 0 Robux and how to wear it. Get it now!",
+    "h1": "Belle Of Belfast Long Red Hair: How to Get It Free on Roblox",
+    "lede": "Belle Of Belfast Long Red Hair is a long, bright red hairstyle made by Roblox. It costs 0 Robux and is one of the most popular free hairs in the Marketplace."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "2956239660"
+    ],
+    [
+     "Released",
+     "March 13, 2019"
+    ]
+   ],
+   "about": [
+    "This long red hairstyle came out in March 2019 and has stayed free ever since. Roblox's own description is short and to the point: rock your red locks. It is a hair accessory, so it sits on your avatar's head and replaces whichever hairstyle you were wearing before.",
+    "It is one of the most favorited free hairs, which makes it a safe bet when you want an unusual color without paying. Red works well with dark outfits, and the length suits fantasy, anime and everyday looks alike."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the item page.",
+     "Use the Marketplace link in the box on this page, or search for Belle Of Belfast and choose the version made by Roblox."
+    ],
+    [
+     "Check the label.",
+     "It should read Free. Other creators sell similar red hair for Robux, so confirm Roblox is the seller."
+    ],
+    [
+     "Press Get.",
+     "The hair goes straight into your inventory."
+    ],
+    [
+     "Wear it.",
+     "Open the Avatar Editor, go to the hair section and choose it. Take off your old hair first, or the two will overlap."
+    ]
+   ],
+   "tips": [
+    "Long hair can hide small accessories on the back of the head, such as shoulder items. Check the preview from the side and back before you save.",
+    "A simple black or white outfit makes the red stand out the most."
+   ],
+   "faq": [
+    [
+     "Is Belle Of Belfast Long Red Hair free?",
+     "Yes. It cost 0 Robux and was on sale when we checked on December 10, 2026."
+    ],
+    [
+     "What is the item ID?",
+     "The ID is 2956239660. It is the number in the Marketplace link, not a code to redeem."
+    ],
+    [
+     "Is it a limited item?",
+     "No. It is not Limited, so there is no stock count and you do not need to rush."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Belle Of Belfast Long Red Hair (Roblox Marketplace and Roblox economy API)",
+     "url": "https://www.roblox.com/catalog/2956239660/Belle-Of-Belfast-Long-Red-Hair",
+     "used_for": "name, ID, creator, price 0, on sale, release date, description"
+    },
+    {
+     "title": "Catalog:Belle Of Belfast Long Red Hair (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/belle-of-belfast-long-red-hair/",
+     "used_for": "free, hair accessory, March 2019"
+    },
+    {
+     "title": "Belle Of Belfast Long Red Hair (RoRadar)",
+     "url": "https://roradar.info/ugc/2956239660",
+     "used_for": "free, released March 13, 2019"
+    },
+    {
+     "title": "Free Roblox hair IDs (rblxdb)",
+     "url": "https://rblxdb.com/catalog/hair/free",
+     "used_for": "listed as free hair with this ID"
+    }
+   ],
+   "added": "2026-12-10T23:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "stadium",
+   "name": "Stadium",
+   "category": "emote",
+   "status": "free",
+   "type_label": "Emote",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2019-06-24",
+   "offsale_date": null,
+   "catalog": {
+    "id": 3360686498,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/3360686498/Stadium"
+   },
+   "image": "assets/items/roblox-item-stadium.webp",
+   "seo": {
+    "title": "Stadium Emote Roblox: How to Get the Free Stadium Emote",
+    "description": "Stadium is a free Roblox cheering emote from Roblox. See its item ID, how to claim it for 0 Robux and how to use it with /e stadium. Get it today!",
+    "h1": "Stadium Emote: How to Get It Free on Roblox",
+    "lede": "Stadium is a free cheering emote made by Roblox. Claim it once, then play it in any game that allows emotes, using the emote wheel or a chat command."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "3360686498"
+    ],
+    [
+     "Chat command",
+     "/e stadium"
+    ],
+    [
+     "Released",
+     "June 24, 2019"
+    ]
+   ],
+   "about": [
+    "Stadium is a short celebration emote: your avatar cheers like a fan caught up in a match. Roblox released it in June 2019, and it has stayed free ever since. Its description is simply a long, crowd-style “wooo.”",
+    "Emotes are different from animation packs. An animation pack changes how you walk and run all the time, while an emote is something you choose to play, like a wave or a dance. Stadium is a good one to start with, because it fits wins, goals and any other happy moment."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the emote page.",
+     "Use the Marketplace link in the box on this page, or search the Marketplace for Stadium and pick the one made by Roblox."
+    ],
+    [
+     "Confirm it is free.",
+     "The page should show Free and Roblox as the creator."
+    ],
+    [
+     "Press Get.",
+     "The emote is added to your inventory."
+    ],
+    [
+     "Equip it.",
+     "Open the Avatar Editor, go to Animations, then Emotes, and drop Stadium into one of the slots on the emote wheel. You can keep up to eight emotes there."
+    ],
+    [
+     "Play it in a game.",
+     "Open the emote menu in a game and tap Stadium, or type /e stadium in chat."
+    ]
+   ],
+   "tips": [
+    "Emotes need an R15 avatar to show up on the wheel. If yours is R6, switch the body type to R15 in the Avatar Editor first.",
+    "Not every game allows emotes, and a few turn off the chat command. If nothing plays, try another game before assuming something is wrong."
+   ],
+   "faq": [
+    [
+     "Is the Stadium emote free?",
+     "Yes. It cost 0 Robux and was on sale when we checked on December 10, 2026."
+    ],
+    [
+     "How do I use the Stadium emote?",
+     "Equip it in the Avatar Editor's Emotes tab, then pick it from the emote wheel in a game, or type /e stadium in chat."
+    ],
+    [
+     "How many emotes can I equip?",
+     "You can equip up to eight emotes on the wheel at once, and swap them whenever you like."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Stadium (Roblox Marketplace and Roblox economy API)",
+     "url": "https://www.roblox.com/catalog/3360686498/Stadium",
+     "used_for": "name, ID, creator, price 0, on sale, release date, description"
+    },
+    {
+     "title": "Catalog:Stadium (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/stadium/",
+     "used_for": "free emote, /e stadium"
+    },
+    {
+     "title": "Stadium: Roblox emote (RoUtility)",
+     "url": "https://routility.io/all-items/3360686498",
+     "used_for": "free, on sale, released June 24, 2019"
+    },
+    {
+     "title": "How to equip emotes (Roblox Den)",
+     "url": "https://robloxden.com/guides/how-to-equip-emotes-in-roblox",
+     "used_for": "Avatar, Animations, Emotes, R15"
+    },
+    {
+     "title": "Stadium: free emote on Roblox (Minana Tech)",
+     "url": "https://minanatech.com/en/stadium-emote/",
+     "used_for": "cheering emote, free"
+    },
+    {
+     "title": "How to emote in Roblox (RobloxDatabase)",
+     "url": "https://robloxdatabase.com/guides/how-to-emote-in-roblox/",
+     "used_for": "R15 needed for the emote wheel"
+    },
+    {
+     "title": "Expanding Emotes (Roblox newsroom)",
+     "url": "https://about.roblox.com/newsroom/2019/08/expanding-emotes-more-animations-more-fun",
+     "used_for": "eight emote slots, /e chat command"
+    }
+   ],
+   "added": "2026-12-10T23:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "roblox-jacket",
+   "name": "ROBLOX Jacket",
+   "category": "clothing",
+   "status": "free",
+   "type_label": "Classic shirt",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2017-01-10",
+   "offsale_date": null,
+   "catalog": {
+    "id": 607785314,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/607785314/ROBLOX-Jacket"
+   },
+   "image": "assets/items/roblox-item-roblox-jacket.webp",
+   "seo": {
+    "title": "ROBLOX Jacket Roblox: How to Get the Free Jacket",
+    "description": "The ROBLOX Jacket is a free classic shirt made by Roblox. See its item ID, how to claim it for 0 Robux and how to wear it with other free pieces. Get it!",
+    "h1": "ROBLOX Jacket: How to Get the Free Classic Shirt on Roblox",
+    "lede": "The ROBLOX Jacket is a free classic shirt from Roblox. It gives your avatar a jacket look without spending any Robux."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "607785314"
+    ],
+    [
+     "Released",
+     "January 10, 2017"
+    ]
+   ],
+   "about": [
+    "This is a classic shirt, which means it is a flat picture that wraps around your avatar's torso and arms instead of being a separate 3D piece. Roblox released it in January 2017 and describes it as the latest ROBLOX jacket. It has been free for years.",
+    "Because it is plain clothing, it works well as the base layer of a free outfit. Wear it with free pants, a free hairstyle and one of the free body bundles in our item guides, and you have a full look that cost nothing."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the item page.",
+     "Use the Marketplace link in the box on this page, or search the Marketplace for ROBLOX Jacket."
+    ],
+    [
+     "Check the seller and price.",
+     "The creator should be Roblox and the price should say Free."
+    ],
+    [
+     "Press Get.",
+     "The shirt is added to your inventory."
+    ],
+    [
+     "Put it on.",
+     "In the Avatar Editor, open Clothing and then Shirts, and pick ROBLOX Jacket. It replaces the shirt you were wearing."
+    ]
+   ],
+   "tips": [
+    "A classic shirt only paints the torso and arms. Pair it with pants that match, because the shirt will not cover your legs.",
+    "If another shirt is already on, the jacket replaces it. Save your old outfit first if you want to switch back."
+   ],
+   "faq": [
+    [
+     "Is the ROBLOX Jacket free?",
+     "Yes. When we checked on December 10, 2026, it cost 0 Robux and was on sale."
+    ],
+    [
+     "Is the ROBLOX Jacket a limited item?",
+     "No. It is regular classic clothing with no stock limit."
+    ],
+    [
+     "What is the item ID?",
+     "The ID is 607785314. That is the number in the Marketplace link, not a code to redeem."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "ROBLOX Jacket (Roblox Marketplace and Roblox economy API)",
+     "url": "https://www.roblox.com/catalog/607785314/ROBLOX-Jacket",
+     "used_for": "name, ID, creator, price 0, on sale, release date, description"
+    },
+    {
+     "title": "Catalog:ROBLOX Jacket (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/roblox-jacket/",
+     "used_for": "free classic shirt, 2017"
+    },
+    {
+     "title": "ROBLOX Jacket (RobloxID)",
+     "url": "https://robloxid.com/classic-shirt/roblox-jacket-607785314/",
+     "used_for": "ID, free, creator Roblox"
+    },
+    {
+     "title": "ROBLOX Jacket (Bloxed)",
+     "url": "https://bloxed.gg/items/roblox-jacket-607785314",
+     "used_for": "price 0 R$, for sale"
+    }
+   ],
+   "added": "2026-12-10T23:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "true-blue-hair",
+   "name": "True Blue Hair",
+   "category": "hair",
+   "status": "free",
+   "type_label": "Hair accessory",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2016",
+   "offsale_date": null,
+   "catalog": {
+    "id": 451221329,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/451221329/True-Blue-Hair"
+   },
+   "image": "assets/items/roblox-item-true-blue-hair.webp",
+   "seo": {
+    "title": "True Blue Hair Roblox: How to Get the Free Blue Hair",
+    "description": "True Blue Hair is a free navy blue hairstyle made by Roblox and loved by over 2.4 million players. See its item ID and how to get it for 0 Robux. Get it now!",
+    "h1": "True Blue Hair: How to Get the Free Blue Hairstyle on Roblox",
+    "lede": "True Blue Hair is a swept-back hairstyle in deep navy blue, made by Roblox and priced at 0 Robux. More than 2.4 million players have favorited it."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "451221329"
+    ],
+    [
+     "Released",
+     "2016"
+    ]
+   ],
+   "about": [
+    "True Blue Hair is a wavy, swept-back style in a dark navy shade. Roblox released it in 2016, and the Marketplace description is a small pun on the phrase it is named after: “I like you best because you’re true blue.” It is a single hair accessory, so it sits on whatever head and body you already wear.",
+    "People pick it for the color. Navy goes with nearly everything, from a plain hoodie to a bright costume, and it makes a free avatar look planned instead of random. Its favorite count is above 2.4 million, which makes it one of the most-liked free hairstyles Roblox sells."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the real listing.",
+     "Press the Marketplace button in the box on this page, or search for True Blue Hair and set the creator filter to Roblox."
+    ],
+    [
+     "Look at the price.",
+     "It should read Free and the creator should be Roblox. Other creators sell similar blue hair for Robux, so a quick glance saves you a mistake."
+    ],
+    [
+     "Press Get.",
+     "Confirm the pop-up. The hair is added to your inventory and nothing is taken from your balance."
+    ],
+    [
+     "Wear it.",
+     "Open the Avatar Editor, choose Hair, and select True Blue Hair. Remove your current hair first if the two overlap."
+    ]
+   ],
+   "tips": [
+    "Blue hair stands out most against light or neutral clothes. A white or gray top lets the color do the work.",
+    "Saving the finished look as an outfit means you can swap back to it after trying other hairstyles."
+   ],
+   "faq": [
+    [
+     "Is True Blue Hair free?",
+     "Yes. On December 11, 2026 it cost 0 Robux and was on sale from Roblox. A price can change at any time, so check the item page before you press Get."
+    ],
+    [
+     "What is the True Blue Hair item ID?",
+     "The ID is 451221329. It is the number in the item’s Marketplace address, not a code you type into a game."
+    ],
+    [
+     "Is True Blue Hair a Limited?",
+     "No. It is an ordinary Marketplace item, so it has no copy limit and cannot be traded or resold."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "True Blue Hair (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/451221329/True-Blue-Hair",
+     "used_for": "name, ID, creator, price 0, on sale, not Limited, favorites"
+    },
+    {
+     "title": "Catalog:True Blue Hair (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/true-blue-hair/",
+     "used_for": "free, hair accessory, 2016, favorites, description"
+    },
+    {
+     "title": "True Blue Hair: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/hairstyles/true-blue-hair",
+     "used_for": "free, asset ID, how to claim, 2016"
+    },
+    {
+     "title": "True Blue Hair price and history (RoVitals)",
+     "url": "https://rovitals.com/marketplace/asset/451221329",
+     "used_for": "price R$ 0, favorites 2.47 million"
+    }
+   ],
+   "added": "2026-12-11T08:20:00-05:00",
+   "last_verified": "2026-12-11",
+   "modified": "2026-12-11T08:20:00-05:00"
+  },
+  {
+   "slug": "orange-beanie-with-black-hair",
+   "name": "Orange Beanie with Black Hair",
+   "category": "hair",
+   "status": "free",
+   "type_label": "Hair accessory",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2017-10",
+   "offsale_date": null,
+   "catalog": {
+    "id": 1103003368,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/1103003368/Orange-Beanie-with-Black-Hair"
+   },
+   "image": "assets/items/roblox-item-orange-beanie-with-black-hair.webp",
+   "seo": {
+    "title": "Orange Beanie with Black Hair Roblox: Free Item Guide",
+    "description": "Orange Beanie with Black Hair is a free Roblox accessory with long black hair and a Halloween-orange beanie. See the item ID and how to claim it. Get yours!",
+    "h1": "Orange Beanie with Black Hair: How to Get It Free on Roblox",
+    "lede": "This free Roblox accessory combines a bright orange beanie with long black hair in a single piece. It costs 0 Robux and has over 2.3 million favorites."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "1103003368"
+    ],
+    [
+     "Released",
+     "October 2017"
+    ]
+   ],
+   "about": [
+    "Orange Beanie with Black Hair is exactly what the name says: a slouchy orange knit cap with a curtain of straight black hair coming out from under it. Because both parts are one accessory, you wear it as a single hair item and do not need a separate hat slot.",
+    "Roblox gave it a seasonal description, “She doesn’t need a reason to love the Halloween season,” and it first appeared in October 2017. It has stuck around ever since, and the favorite count has passed 2.3 million. A bold orange against black is also an easy way to get a fall or Halloween avatar without spending anything."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Find the Roblox listing.",
+     "Use the Marketplace button on this page, or search for the item by name and filter the creator to Roblox."
+    ],
+    [
+     "Confirm the details.",
+     "The creator should be Roblox and the price should say Free. If a Robux price shows, you have opened a look-alike."
+    ],
+    [
+     "Press Get.",
+     "After you confirm, the accessory lands in your inventory at no cost."
+    ],
+    [
+     "Put it on.",
+     "Go to the Avatar Editor, open Hair, and pick Orange Beanie with Black Hair. Take off any other hair first so the two do not clip together."
+    ]
+   ],
+   "tips": [
+    "Dark clothes make the orange pop. Black or charcoal outfits are the easiest match.",
+    "Want the Halloween look all year? Add a free jacket or a pair of dark pants and the outfit still costs nothing."
+   ],
+   "faq": [
+    [
+     "Is the Orange Beanie with Black Hair free?",
+     "Yes. On December 11, 2026 it was listed at 0 Robux, sold by Roblox and on sale."
+    ],
+    [
+     "What is the item ID for Orange Beanie with Black Hair?",
+     "It is 1103003368, the number you see in the item’s Marketplace link. It is not a promo code."
+    ],
+    [
+     "Do I need a code to get it?",
+     "No code and no game quest are involved. You press Get on the Marketplace page while it is free."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Orange Beanie with Black Hair (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/1103003368/Orange-Beanie-with-Black-Hair",
+     "used_for": "name, ID, creator, price 0, on sale, description, favorites"
+    },
+    {
+     "title": "Catalog:Orange Beanie with Black Hair (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/orange-beanie-with-black-hair/",
+     "used_for": "free, hair accessory, October 2017, favorites"
+    },
+    {
+     "title": "Orange Beanie with Black Hair: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/hairstyles/orange-beanie-with-black-hair",
+     "used_for": "asset ID, October 2017, how to claim"
+    },
+    {
+     "title": "Orange Beanie with Black Hair price and history (RoVitals)",
+     "url": "https://rovitals.com/marketplace/asset/1103003368",
+     "used_for": "price R$ 0, description, favorites 2.37 million"
+    }
+   ],
+   "added": "2026-12-11T08:20:00-05:00",
+   "last_verified": "2026-12-11",
+   "modified": "2026-12-11T08:20:00-05:00"
+  },
+  {
+   "slug": "salute",
+   "name": "Salute",
+   "category": "emote",
+   "status": "free",
+   "type_label": "Emote",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2019-06-24",
+   "offsale_date": null,
+   "catalog": {
+    "id": 3360689775,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/3360689775/Salute"
+   },
+   "image": "assets/items/roblox-item-salute.webp",
+   "seo": {
+    "title": "Salute Emote Roblox: How to Get the Free /e salute",
+    "description": "The Salute emote is a free Roblox emote you trigger with /e salute or the emote menu. See its item ID and how to equip it in a few steps. Get it today!",
+    "h1": "Salute Emote: How to Get the Free /e salute on Roblox",
+    "lede": "Salute is a free emote from Roblox that makes your avatar snap a quick salute. It has been in the Marketplace since June 2019 and has over 1.7 million favorites."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "3360689775"
+    ],
+    [
+     "Released",
+     "June 24, 2019"
+    ],
+    [
+     "Chat command",
+     "/e salute"
+    ]
+   ],
+   "about": [
+    "Salute is one of the first wave of emotes Roblox launched in 2019, alongside Stadium, Tilt, Hello, Point and Shrug. Most of that first wave was free, and Salute is still free today, which helps explain why so many players own it.",
+    "An emote is a short animation you trigger on demand, unlike an animation pack that changes how you walk. Salute is useful in roleplay and military-style games, for greeting a friend, or as a joke when someone gives you an order. Roblox lets you keep up to eight emotes on your avatar at a time, so a free one like this is an easy slot to fill."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the Salute page.",
+     "Use the Marketplace button in the box on this page, or search for Salute and set the creator to Roblox."
+    ],
+    [
+     "Check that it is free.",
+     "The page should show Free and Roblox as the creator. Press Get and confirm."
+    ],
+    [
+     "Equip it.",
+     "In the Avatar Editor, open the Emotes section and drop Salute into one of your emote slots."
+    ],
+    [
+     "Use it in a game.",
+     "Open the emote menu and pick Salute, or type /e salute in chat. Owning the emote is enough for the chat command, even if it is not equipped."
+    ]
+   ],
+   "tips": [
+    "Put the emotes you use most in the first slots so they are quick to reach in the middle of a match.",
+    "Pair Salute with Stadium or Hello for a free set of greetings that costs nothing."
+   ],
+   "faq": [
+    [
+     "Is the Salute emote free?",
+     "Yes. On December 11, 2026 it was on sale for 0 Robux, sold by Roblox."
+    ],
+    [
+     "How do I do the Salute emote?",
+     "Type /e salute in chat, or open the emote menu and choose Salute after you have claimed it."
+    ],
+    [
+     "What is the Salute item ID?",
+     "The ID is 3360689775. It identifies the Marketplace item and is not something you redeem."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Salute (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/3360689775/Salute",
+     "used_for": "name, ID, creator, price 0, on sale, release date, favorites"
+    },
+    {
+     "title": "Expanding Emotes: More Animations, More Fun (Roblox Newsroom)",
+     "url": "https://about.roblox.com/newsroom/2019/08/expanding-emotes-more-animations-more-fun",
+     "used_for": "first wave of emotes, /e salute, emote menu, eight slots"
+    },
+    {
+     "title": "Salute: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/emotes/salute",
+     "used_for": "release date, asset ID, how to claim"
+    },
+    {
+     "title": "Salute Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/salute-3360689775/",
+     "used_for": "price free, creator Roblox, favorites 1.78 million"
+    },
+    {
+     "title": "Salute Emote (Bloxed.gg)",
+     "url": "https://bloxed.gg/emotes/salute",
+     "used_for": "/e salute command, claim first, free"
+    }
+   ],
+   "added": "2026-12-11T08:20:00-05:00",
+   "last_verified": "2026-12-11",
+   "modified": "2026-12-11T08:20:00-05:00"
+  },
+  {
+   "slug": "silly-fun",
+   "name": "Silly Fun",
+   "category": "face",
+   "status": "free",
+   "type_label": "Dynamic head (face)",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2009-02",
+   "offsale_date": null,
+   "catalog": {
+    "id": 299652,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/299652/Silly-Fun"
+   },
+   "image": "assets/items/roblox-item-silly-fun.webp",
+   "seo": {
+    "title": "Silly Fun Face Roblox: How to Get the Free Dynamic Head",
+    "description": "Silly Fun is a free Roblox dynamic head with a goofy grin and tongue, around since 2009. See its bundle ID and how to get it for 0 Robux. Get it today!",
+    "h1": "Silly Fun Face: How to Get the Free Dynamic Head on Roblox",
+    "lede": "Silly Fun is a goofy, tongue-out face that Roblox has sold since 2009 and still gives away for 0 Robux. It is one of the best-known faces on the platform."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "299652"
+    ],
+    [
+     "Classic face ID",
+     "7699174"
+    ],
+    [
+     "First sold",
+     "February 2009"
+    ]
+   ],
+   "about": [
+    "Silly Fun is one of the longest-running faces on the platform. Roblox first listed it in February 2009 as a classic face, and the description still reads “Super Silly Fun Face?” Today it is sold as a bundle called a dynamic head, which means the face can move and change expression instead of staying frozen.",
+    "The older face asset, ID 7699174, is still how many sites and guides refer to it, while the bundle you actually get now carries ID 299652. A lopsided grin with the tongue sticking out and tiny dot eyes makes it a favorite for joke avatars, and because it costs nothing, a new account can wear it on day one."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the Silly Fun page.",
+     "Press the Marketplace button in the box on this page, or search for Silly Fun and set the creator to Roblox."
+    ],
+    [
+     "Check the price.",
+     "It should say Free and the creator should be Roblox. If you see a Robux price, you opened a different item."
+    ],
+    [
+     "Press Get.",
+     "Confirm the pop-up and the bundle is added to your inventory."
+    ],
+    [
+     "Wear it.",
+     "Open the Avatar Editor, go to Head & Body, then Heads, and select Silly Fun. Dynamic heads show the animation only if your avatar can use them."
+    ]
+   ],
+   "tips": [
+    "Dynamic heads can move their mouth and brows, so test the face in a game that supports facial animation before you decide it fits.",
+    "A plain outfit keeps attention on the face. A colorful costume plus this grin goes for a more chaotic look."
+   ],
+   "faq": [
+    [
+     "Is the Silly Fun face free?",
+     "Yes. On December 12, 2026 Roblox listed it at 0 Robux and it was on sale. Prices can change, so check the page before you press Get."
+    ],
+    [
+     "What is the Silly Fun item ID?",
+     "The bundle ID is 299652. The older classic face it replaced used ID 7699174. Neither number is a code you redeem."
+    ],
+    [
+     "When did Silly Fun come out?",
+     "February 2009, according to the Roblox Wiki and Roblox Den. It has stayed in the Marketplace ever since."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Silly Fun (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/299652/Silly-Fun",
+     "used_for": "name, bundle ID, creator, price 0, on sale, description"
+    },
+    {
+     "title": "Catalog:Silly Fun (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/silly-fun/",
+     "used_for": "February 6, 2009 release, free, classic face ID 7699174, dynamic head"
+    },
+    {
+     "title": "Silly Fun: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/faces/silly-fun",
+     "used_for": "released February 2009, asset ID 7699174, how to claim"
+    }
+   ],
+   "added": "2026-12-12T09:20:00-05:00",
+   "last_verified": "2026-12-12",
+   "modified": "2026-12-12T09:20:00-05:00"
+  },
+  {
+   "slug": "man-face",
+   "name": "Man Face",
+   "category": "face",
+   "status": "free",
+   "type_label": "Dynamic head (face)",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2012",
+   "offsale_date": null,
+   "catalog": {
+    "id": 949,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/949/Man-Face"
+   },
+   "image": "assets/items/roblox-item-man-face.webp",
+   "seo": {
+    "title": "Man Face Roblox: How to Get the Free Dynamic Head",
+    "description": "Man Face is a free Roblox dynamic head from 2012 with a heavy-browed smirk, liked by over 180,000 players. See its ID and how to get it. Get it now!",
+    "h1": "Man Face: How to Get the Free Dynamic Head on Roblox",
+    "lede": "Man Face is a heavy-browed smirk that Roblox has offered since 2012. It costs 0 Robux and has been favorited by well over 180,000 players."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "949"
+    ],
+    [
+     "Classic face ID",
+     "86487700"
+    ],
+    [
+     "First sold",
+     "2012"
+    ]
+   ],
+   "about": [
+    "Man Face dates back to 2012 as a classic face. It is now sold as a dynamic head, so the face you get is a bundle that contains the head itself, a mood setting and a set of brows. The listing greets visitors with “Hey there, handsome!”",
+    "More than 180,000 players have favorited it. Part of the draw is the expression: thick brows and a one-sided smirk that fit a serious character just as easily as a joke one. Because it is free, it also works as a spare face to try before you spend Robux on a fancier one."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the listing.",
+     "Use the Marketplace button on this page, or search for Man Face and filter the creator to Roblox."
+    ],
+    [
+     "Confirm it is free.",
+     "Look for Free and Roblox as the creator before you press anything."
+    ],
+    [
+     "Press Get.",
+     "Approve the pop-up and the bundle lands in your inventory."
+    ],
+    [
+     "Equip it.",
+     "In the Avatar Editor, open Head & Body, choose Heads, and pick Man Face. Remove any other face first so they do not stack."
+    ]
+   ],
+   "tips": [
+    "Its brows are part of the bundle, so you do not need a separate eyebrow item to match.",
+    "Put it on with a free outfit from our items list for a complete zero-Robux look."
+   ],
+   "faq": [
+    [
+     "Is Man Face free on Roblox?",
+     "Yes. On December 12, 2026 it was listed at 0 Robux and on sale from Roblox."
+    ],
+    [
+     "What is the Man Face item ID?",
+     "The bundle ID is 949. The classic face it came from uses ID 86487700. These are catalog numbers, not codes."
+    ],
+    [
+     "What does the Man Face bundle include?",
+     "A head, a mood setting and brows, according to the Roblox listing. It is a dynamic head, so it can animate."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Man Face (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/949/Man-Face",
+     "used_for": "name, bundle ID, creator, price 0, on sale, bundle contents, favorites"
+    },
+    {
+     "title": "Catalog:Man Face (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/man-face/",
+     "used_for": "2012 release, free, classic face ID 86487700, favorites over 186,700"
+    },
+    {
+     "title": "Man Face: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/faces/man-face",
+     "used_for": "2012 release, asset ID 86487700, how to claim"
+    },
+    {
+     "title": "Man Face Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/man-face-949/",
+     "used_for": "item code 949, price free, creator Roblox"
+    }
+   ],
+   "added": "2026-12-12T09:20:00-05:00",
+   "last_verified": "2026-12-12",
+   "modified": "2026-12-12T09:20:00-05:00"
+  },
+  {
+   "slug": "zip-hoodie-black",
+   "name": "Zip Hoodie - Black",
+   "category": "clothing",
+   "status": "free",
+   "type_label": "Layered jacket",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 7192553841,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/7192553841/Zip-Hoodie-Black"
+   },
+   "image": "assets/items/roblox-item-zip-hoodie-black.webp",
+   "seo": {
+    "title": "Zip Hoodie - Black Roblox: How to Get It for Free",
+    "description": "The Zip Hoodie - Black is a free layered jacket from Roblox with nearly 500,000 favorites. See its item ID and how to get and wear it. Get the hoodie today!",
+    "h1": "Zip Hoodie - Black: How to Get the Free Layered Jacket on Roblox",
+    "lede": "The Zip Hoodie - Black is a free layered jacket made by Roblox. Nearly 500,000 players have favorited it, and it costs nothing."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "7192553841"
+    ],
+    [
+     "Type",
+     "Layered jacket"
+    ]
+   ],
+   "about": [
+    "This is a plain black hoodie with a zipper down the front, built as layered clothing. Layered clothing wraps around an avatar’s body and sits over other layers, so a hoodie like this can go on top of a shirt without poking through it. Roblox describes it as a laidback hoodie for a couch day or an adventure.",
+    "Free layered pieces from Roblox are popular because they fit many body shapes and cost nothing. This one has close to 500,000 favorites, and black is easy to pair with almost any pants, hair or accessories, which is probably why so many people grab it first."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the official page.",
+     "Press the Marketplace button on this page, or search for Zip Hoodie - Black and set the creator to Roblox."
+    ],
+    [
+     "Check price and creator.",
+     "The price should read Free and the creator should be Roblox. Other creators sell similar hoodies for Robux."
+    ],
+    [
+     "Press Get.",
+     "Approve the pop-up and the jacket is added to your inventory."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open Clothing, then Jackets, and select Zip Hoodie - Black. Put a shirt under it if you want a layered look."
+    ]
+   ],
+   "tips": [
+    "Layered clothing looks best with a body that has the right scale, so check the fit in the editor before you save an outfit.",
+    "Pair it with a free hairstyle and pants for an outfit that costs 0 Robux in total."
+   ],
+   "faq": [
+    [
+     "Is the Zip Hoodie - Black free?",
+     "Yes. On December 12, 2026 it was listed at 0 Robux, sold by Roblox and on sale."
+    ],
+    [
+     "What is the item ID for the Zip Hoodie - Black?",
+     "The ID is 7192553841. It is the number in the item’s Marketplace link, not a promo code."
+    ],
+    [
+     "Is it layered clothing?",
+     "Yes. It is a layered jacket, so it fits over other clothing instead of replacing a shirt."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Zip Hoodie - Black (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/7192553841/Zip-Hoodie-Black",
+     "used_for": "name, ID, creator, price 0, on sale, description, favorites"
+    },
+    {
+     "title": "Catalog:Zip Hoodie - Black (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/zip-hoodie-black/",
+     "used_for": "free, jacket, layered clothing, description"
+    },
+    {
+     "title": "Zip Hoodie - Black: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/clothing/zip-hoodie-black",
+     "used_for": "asset ID 7192553841, description, how to claim"
+    },
+    {
+     "title": "Zip Hoodie - Black Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/zip-hoodie-black-7192553841/",
+     "used_for": "price free, creator Roblox, favorites about 495,000"
+    }
+   ],
+   "added": "2026-12-12T09:20:00-05:00",
+   "last_verified": "2026-12-12",
+   "modified": "2026-12-12T09:20:00-05:00"
+  },
+  {
+   "slug": "knit-sweater-black",
+   "name": "Knit Sweater - Black",
+   "category": "clothing",
+   "status": "free",
+   "type_label": "Layered sweater",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 9240757332,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/9240757332/Knit-Sweater-Black"
+   },
+   "image": "assets/items/roblox-item-knit-sweater-black.webp",
+   "seo": {
+    "title": "Knit Sweater - Black Roblox: How to Get It for Free",
+    "description": "The Knit Sweater - Black is a free layered sweater from Roblox with over 300,000 favorites. See its item ID and how to get and wear it. Grab it today!",
+    "h1": "Knit Sweater - Black: How to Get the Free Sweater on Roblox",
+    "lede": "The Knit Sweater - Black is a free layered sweater made by Roblox, with more than 300,000 favorites. It costs nothing and suits winter outfits."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "9240757332"
+    ],
+    [
+     "Type",
+     "Layered sweater"
+    ]
+   ],
+   "about": [
+    "This is a chunky black knit sweater in Roblox’s layered clothing format, the kind that wraps around the avatar’s body rather than being painted on. Roblox gave it a short joke for a description: “The pickiest knit-pickers pick this knit.”",
+    "It has been favorited over 300,000 times, and in December a warm sweater is an obvious pick for winter outfits. It costs nothing, comes from Roblox itself, and a dark knit goes with scarves, beanies and most hair colors, so it is a low-effort base for a cozy look."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the item page.",
+     "Use the Marketplace button on this page, or search for Knit Sweater - Black and filter the creator to Roblox."
+    ],
+    [
+     "Confirm it is free.",
+     "The price should say Free. A Robux price means you are on a copy made by another creator."
+    ],
+    [
+     "Press Get.",
+     "Approve the pop-up to add it to your inventory."
+    ],
+    [
+     "Put it on.",
+     "In the Avatar Editor, open Clothing, then Sweaters, and pick Knit Sweater - Black."
+    ]
+   ],
+   "tips": [
+    "Add a free beanie or scarf from the free-items guide to finish a winter outfit without spending Robux.",
+    "Save the look as an outfit so you can switch back after trying other layers."
+   ],
+   "faq": [
+    [
+     "Is the Knit Sweater - Black free?",
+     "Yes. On December 12, 2026 Roblox listed it at 0 Robux and it was on sale."
+    ],
+    [
+     "What is the Knit Sweater - Black item ID?",
+     "The ID is 9240757332. It identifies the Marketplace item and is not a code you type in."
+    ],
+    [
+     "What kind of item is it?",
+     "A layered sweater, so it sits over other clothes and adjusts to your avatar’s body."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Knit Sweater - Black (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/9240757332/Knit-Sweater-Black",
+     "used_for": "name, ID, creator, price 0, on sale, description, favorites"
+    },
+    {
+     "title": "Catalog:Knit Sweater - Black (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/knit-sweater-black/",
+     "used_for": "free, sweater, layered clothing, description"
+    },
+    {
+     "title": "Knit Sweater - Black: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/clothing/knit-sweater-black",
+     "used_for": "asset ID 9240757332, description, how to claim"
+    },
+    {
+     "title": "Knit Sweater - Black Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/knit-sweater-black-9240757332/",
+     "used_for": "price free, creator Roblox, favorites about 306,000"
+    }
+   ],
+   "added": "2026-12-12T09:20:00-05:00",
+   "last_verified": "2026-12-12",
+   "modified": "2026-12-12T09:20:00-05:00"
+  },
+  {
+   "slug": "shrug",
+   "name": "Shrug",
+   "category": "emote",
+   "status": "free",
+   "type_label": "Emote",
+   "creator": "Roblox",
+   "price_robux": 0,
+   "price_label": "Free",
+   "badge": "Free",
+   "status_label": "On sale (free)",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2019-08",
+   "offsale_date": null,
+   "catalog": {
+    "id": 3576968026,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/3576968026/Shrug"
+   },
+   "image": "assets/items/roblox-item-shrug.webp",
+   "seo": {
+    "title": "Shrug Emote Roblox: How to Get the Free /e shrug",
+    "description": "The Shrug emote is a free Roblox emote you play with /e shrug or the emote menu, with over 9 million favorites. See its item ID and how to equip it. Get it now!",
+    "h1": "Shrug Emote: How to Get the Free /e shrug on Roblox",
+    "lede": "Shrug is a free emote from Roblox that makes your avatar shrug its shoulders. More than 9 million players have favorited it, which puts it near the top of the emote charts."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "3576968026"
+    ],
+    [
+     "Released",
+     "August 2019"
+    ],
+    [
+     "Chat command",
+     "/e shrug"
+    ]
+   ],
+   "about": [
+    "Shrug came out in August 2019 as part of Roblox’s first group of emotes, listed in the announcement alongside Salute, Stadium, Tilt, Hello and Point. Its description fits the move perfectly: “I was about to ask you the same question…”",
+    "An emote is a short animation that you trigger on purpose, so it does not change how you walk the way an animation pack does. Shrug works for “I don’t know” moments, awkward jokes and roleplay. With more than 9 million favorites on Roblox, it is one of the best-liked emotes there is, and it costs nothing."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the Shrug page.",
+     "Use the Marketplace button on this page, or search for Shrug and set the creator to Roblox."
+    ],
+    [
+     "Check that it is free.",
+     "The page should show Free with Roblox as the creator. Press Get and confirm."
+    ],
+    [
+     "Equip it.",
+     "In the Avatar Editor, open the Emotes section and add Shrug to one of your emote slots."
+    ],
+    [
+     "Play it in a game.",
+     "On PC, press the slash key and type /e shrug. On mobile or console, open the emote menu and choose Shrug. You must own it first."
+    ]
+   ],
+   "tips": [
+    "Games can switch emotes off, so if nothing happens, try a different experience before you assume something is wrong.",
+    "Pair Shrug with Salute or Stadium for a small set of free emotes that cover most moods."
+   ],
+   "faq": [
+    [
+     "Is the Shrug emote free?",
+     "Yes. On December 12, 2026 it was on sale for 0 Robux, sold by Roblox."
+    ],
+    [
+     "How do I do the Shrug emote?",
+     "Type /e shrug in chat on PC, or open the emote menu on mobile or console and select Shrug, after you have claimed it."
+    ],
+    [
+     "What is the Shrug item ID?",
+     "The ID is 3576968026. It names the Marketplace item and is not something you redeem."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Shrug (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/3576968026/Shrug",
+     "used_for": "name, ID, creator, price 0, on sale, description, favorites over 9 million"
+    },
+    {
+     "title": "Expanding Emotes: More Animations, More Fun (Roblox Newsroom)",
+     "url": "https://about.roblox.com/newsroom/2019/08/expanding-emotes-more-animations-more-fun",
+     "used_for": "August 2019 first wave of emotes, Shrug in the list, /e command, emote menu"
+    },
+    {
+     "title": "Catalog:Shrug (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/shrug/",
+     "used_for": "free, August 2019, description, favorites"
+    },
+    {
+     "title": "Shrug: How to Get and Information (Roblox Den)",
+     "url": "https://robloxden.com/promo-codes/free-items/types/emotes/shrug",
+     "used_for": "August 2019, asset ID, how to claim"
+    },
+    {
+     "title": "Shrug Emote (Bloxed.gg)",
+     "url": "https://bloxed.gg/emotes/shrug",
+     "used_for": "/e shrug on PC, emote menu on mobile and console, claim first"
+    },
+    {
+     "title": "Shrug Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/shrug-3576968026/",
+     "used_for": "price free, creator Roblox, favorites about 9.1 million"
+    }
+   ],
+   "added": "2026-12-12T09:20:00-05:00",
+   "last_verified": "2026-12-12",
+   "modified": "2026-12-12T09:20:00-05:00"
+  },
+  {
+   "slug": "korblox-deathspeaker",
+   "name": "Korblox Deathspeaker",
+   "category": "bundle",
+   "status": "paid",
+   "type_label": "Avatar bundle (body)",
+   "creator": "Roblox",
+   "price_robux": 17000,
+   "price_label": "17,000 Robux",
+   "badge": "R$ 17,000",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 192,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/192/Korblox-Deathspeaker"
+   },
+   "image": "assets/items/roblox-item-korblox-deathspeaker.webp",
+   "seo": {
+    "title": "Korblox Deathspeaker Roblox: Price and How to Get It",
+    "description": "Korblox Deathspeaker costs 17,000 Robux on Roblox. See what the bundle includes, why players want the leg, and how to buy it safely. Read the guide now!",
+    "h1": "Korblox Deathspeaker: Price and How to Get It on Roblox",
+    "lede": "Korblox Deathspeaker is the bundle behind the famous skinny “Korblox leg.” Roblox sells it for 17,000 Robux, and unlike Headless it stays on sale all year."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "192"
+    ],
+    [
+     "Includes",
+     "Torso, both arms, both legs, hood"
+    ],
+    [
+     "Limited?",
+     "No (cannot be resold)"
+    ]
+   ],
+   "about": [
+    "Korblox Deathspeaker is a full skeleton-knight body from Roblox's Korblox series, first released in December 2013. Most people buy it for one piece: the right leg, which is so thin it makes your avatar look like it is standing on a bone. That one-leg look has become a status symbol, because everyone knows it costs a lot of Robux.",
+    "It is not a Limited. Roblox sells as many copies as people want, so there is no resale market and no way to trade for it. The only way to own it is to buy it from Roblox. Its partner in the “rich avatar” look, the Headless Horseman bundle, is different: it was off sale when we checked (last price 31,000 Robux) and usually only returns around Halloween."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Save up 17,000 Robux.",
+     "Check your balance at the top of the Roblox site or app. Robux bought from Roblox or earned through official programs are the only safe kind."
+    ],
+    [
+     "Open the bundle page.",
+     "Use the Roblox Marketplace link on this page. Confirm the creator is Roblox and the item is the bundle, not a look-alike leg from another creator."
+    ],
+    [
+     "Check the price, then buy.",
+     "Make sure the price shown is the one you expect, press Buy and read the confirmation screen before you confirm."
+    ],
+    [
+     "Equip the leg (or the whole set).",
+     "In the Avatar Editor, open the body section and pick Korblox Deathspeaker Right Leg for the classic look, or wear every piece for the full knight."
+    ]
+   ],
+   "tips": [
+    "Buy it only if you really love the look. 17,000 Robux is a lot, and Roblox purchases are generally not refundable.",
+    "Ignore anyone offering a “free Korblox” through a link, a game or a giveaway. The real item is only sold by Roblox, and those offers are a common way to steal accounts."
+   ],
+   "faq": [
+    [
+     "How much is Korblox on Roblox?",
+     "17,000 Robux, and it was on sale when we checked on December 10, 2026."
+    ],
+    [
+     "Is Korblox a Limited?",
+     "No. It is a regular bundle, so it cannot be traded or resold, and Roblox does not run out of copies."
+    ],
+    [
+     "Can I get Korblox for free?",
+     "No. The real bundle has to be bought from Roblox. Free “Korblox” items are look-alikes from other creators, not the real leg."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Korblox Deathspeaker (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/192/Korblox-Deathspeaker",
+     "used_for": "ID, creator, price 17,000, on sale, contents"
+    },
+    {
+     "title": "Korblox Deathspeaker: price, contents and how to get it (onlyfarms.gg)",
+     "url": "https://onlyfarms.gg/wiki/rblx/korblox-deathspeaker-meaning",
+     "used_for": "17,000 Robux, not Limited, no resale"
+    },
+    {
+     "title": "Headless and Korblox price today (RoRadar)",
+     "url": "https://roradar.info/guides/roblox-headless-korblox",
+     "used_for": "17,000 on sale; Headless off sale, last 31,000"
+    },
+    {
+     "title": "Catalog:Korblox Deathspeaker (bundle) (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/korblox-deathspeaker-bundle/",
+     "used_for": "price, contents, December 2013 release"
+    }
+   ],
+   "added": "2026-12-09T21:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "oldschool-animation-pack",
+   "name": "Oldschool Animation Pack",
+   "category": "animation",
+   "status": "paid",
+   "type_label": "Animation pack",
+   "creator": "Roblox",
+   "price_robux": 300,
+   "price_label": "300 Robux",
+   "badge": "R$ 300",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 667,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/667/Oldschool-Animation-Pack"
+   },
+   "image": "assets/items/roblox-item-oldschool-animation-pack.webp",
+   "seo": {
+    "title": "Oldschool Animation Pack Roblox: Price and How to Get It",
+    "description": "The Oldschool Animation Pack costs 300 Robux on Roblox. See which seven animations it changes and how to buy and equip it in a few steps. Check it out!",
+    "h1": "Oldschool Animation Pack: Price and How to Get It on Roblox",
+    "lede": "The Oldschool Animation Pack makes your avatar walk, run and jump like it is 2006 again. It is made by Roblox and costs 300 Robux."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "667"
+    ],
+    [
+     "Includes",
+     "Idle, walk, run, jump, fall, climb, swim"
+    ]
+   ],
+   "about": [
+    "This pack swaps your avatar's everyday movement for stiff, retro animations based on early Roblox. Your arms swing straight, your jump looks like the old classic one, and the whole thing feels like a throwback. It is one of the most favorited animation packs in the whole Marketplace.",
+    "It used to be much cheaper. The pack originally sold for 80 Robux, and players noticed the jump to 300 Robux in mid-2026. If you bought it back then, you still own it and do not need to buy it again."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the pack's page.",
+     "Use the Roblox Marketplace link on this page, or search for Oldschool Animation Pack with the creator set to Roblox."
+    ],
+    [
+     "Check the price.",
+     "It should say 300 Robux. Make sure you have enough Robux in your balance."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and confirm. All seven animations land in your inventory together."
+    ],
+    [
+     "Equip the animations.",
+     "Open the Avatar Editor, go to Animations, and choose the Oldschool ones for each slot you want to change."
+    ]
+   ],
+   "tips": [
+    "You can mix packs. Many players use the Oldschool walk and run with a different idle, so it is worth trying each slot separately.",
+    "Some games use their own animations and ignore the ones you equip, so the pack shows up best in hangout and roleplay games."
+   ],
+   "faq": [
+    [
+     "How much is the Oldschool Animation Pack?",
+     "300 Robux when we checked on December 10, 2026. It was on sale from Roblox."
+    ],
+    [
+     "Why did the price go up?",
+     "It originally cost 80 Robux and rose to 300 Robux in mid-2026, around the time other Roblox animation packs went up too."
+    ],
+    [
+     "Does it work in every game?",
+     "No. It works in games that let players use their own avatar animations. Games with custom movement may replace it."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Oldschool Animation Pack (Roblox Marketplace and Roblox catalog API)",
+     "url": "https://www.roblox.com/bundles/667/Oldschool-Animation-Pack",
+     "used_for": "ID, creator, price 300, on sale, the seven animations"
+    },
+    {
+     "title": "Catalog:Oldschool Animation Pack (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/oldschool-animation-pack/",
+     "used_for": "price 300, original price 80"
+    },
+    {
+     "title": "Oldschool Animation Pack market data (IntelBricks)",
+     "url": "https://www.intelbricks.com/marketplace/item/667",
+     "used_for": "price R$ 300, for sale"
+    },
+    {
+     "title": "Oldschool Animation Pack went from 80 to 300 Robux (r/roblox)",
+     "url": "https://www.reddit.com/r/roblox/comments/1us7cmk/oldschool_animation_pack_went_from_80_robux_to/",
+     "used_for": "price rise, July 2026"
+    }
+   ],
+   "added": "2026-12-09T21:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "stylish-animation-pack",
+   "name": "Stylish Animation Pack",
+   "category": "animation",
+   "status": "paid",
+   "type_label": "Animation pack",
+   "creator": "Roblox",
+   "price_robux": 300,
+   "price_label": "300 Robux",
+   "badge": "R$ 300",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 83,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/83/Stylish-Animation-Pack"
+   },
+   "image": "assets/items/roblox-item-stylish-animation-pack.webp",
+   "seo": {
+    "title": "Stylish Animation Pack Roblox: Price and How to Get It",
+    "description": "The Stylish Animation Pack costs 300 Robux and has over 3.6 million favorites. See its seven animations, R15 needs and how to buy and equip it. Read the guide!",
+    "h1": "Stylish Animation Pack: Price and How to Get It on Roblox",
+    "lede": "The Stylish Animation Pack gives an R15 avatar a fresh set of everyday movements. Roblox sells it for 300 Robux, and more than 3.6 million players have favorited it."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "83"
+    ],
+    [
+     "Includes",
+     "Idle, walk, run, jump, fall, climb, swim"
+    ],
+    [
+     "Needs",
+     "R15 avatar"
+    ]
+   ],
+   "about": [
+    "This is one of Roblox’s long-running animation packs, and its favorite count is above 3.6 million, which puts it among the most-liked items in the whole Marketplace. The pack replaces all seven of your basic movements: standing still, walking, running, jumping, falling, climbing and swimming.",
+    "Roblox’s own description calls it “stylish, yet practical.” It only works on R15 avatars, because the older R6 body has a different set of joints. Some older sites still list a price of 80 Robux, but Roblox charges 300 today."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Check your avatar type.",
+     "The pack needs an R15 avatar. In the Avatar Editor, look at your body type and switch to R15 if you are on R6."
+    ],
+    [
+     "Open the bundle page.",
+     "Use the Marketplace button on this page. Confirm the creator is Roblox and that you have the bundle, not a single animation."
+    ],
+    [
+     "Buy it for 300 Robux.",
+     "Press Buy, check the amount on the confirmation screen and approve it."
+    ],
+    [
+     "Equip the animations.",
+     "In the Avatar Editor, open Animations and choose the Stylish option for each slot, or just the ones you like."
+    ]
+   ],
+   "tips": [
+    "You do not have to use all seven. Many players keep the Stylish walk and run and leave the rest on another pack.",
+    "Games with their own movement systems may ignore your pack, so test it somewhere that uses regular avatar animations."
+   ],
+   "faq": [
+    [
+     "How much is the Stylish Animation Pack?",
+     "300 Robux on December 11, 2026, sold by Roblox and on sale."
+    ],
+    [
+     "Does the Stylish Animation Pack work on R6?",
+     "No. The pack is built for R15 bodies only, so switch your avatar to R15 first."
+    ],
+    [
+     "What animations does it change?",
+     "Seven: idle, walk, run, jump, fall, climb and swim."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Stylish Animation Pack (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/83/Stylish-Animation-Pack",
+     "used_for": "ID, creator, price 300, on sale, seven animations, R15 note, favorites"
+    },
+    {
+     "title": "Catalog:Stylish Animation Pack (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/stylish-animation-pack/",
+     "used_for": "price 300, original price 80, R15 animation pack"
+    },
+    {
+     "title": "Stylish Animation Pack Roblox ID code (RobloxID)",
+     "url": "https://robloxid.com/animation/stylish-animation-pack-83/",
+     "used_for": "bundle ID 83, older price 80, favorites 3.2 million"
+    },
+    {
+     "title": "Roblox Animation Pack and Bundle IDs (Bloxodes)",
+     "url": "https://bloxodes.com/catalog/roblox-items-and-bundles/roblox-animations",
+     "used_for": "price 300, favorites 3.6 million"
+    }
+   ],
+   "added": "2026-12-11T08:20:00-05:00",
+   "last_verified": "2026-12-11",
+   "modified": "2026-12-11T08:20:00-05:00"
+  },
+  {
+   "slug": "robloxian-2-0",
+   "name": "Robloxian 2.0",
+   "category": "bundle",
+   "status": "paid",
+   "type_label": "Avatar bundle (body)",
+   "creator": "Roblox",
+   "price_robux": 175,
+   "price_label": "175 Robux",
+   "badge": "R$ 175",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2010",
+   "offsale_date": null,
+   "catalog": {
+    "id": 311,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/311/Robloxian-2-0"
+   },
+   "image": "assets/items/roblox-item-robloxian-2-0.webp",
+   "seo": {
+    "title": "Robloxian 2.0 Roblox: Price and How to Get the Bundle",
+    "description": "Robloxian 2.0 is the classic Roblox body package, now 175 Robux, with over 2.5 million favorites. See what is inside and how to buy and wear it. Read more!",
+    "h1": "Robloxian 2.0: Price and How to Get the Classic Body on Roblox",
+    "lede": "Robloxian 2.0 is the first official Roblox body package, released in 2010. It still sells for 175 Robux and has more than 2.5 million favorites."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "311"
+    ],
+    [
+     "Released",
+     "2010"
+    ],
+    [
+     "Includes",
+     "Torso, both arms, both legs"
+    ]
+   ],
+   "about": [
+    "Robloxian 2.0 is a set of body parts: one torso, two arms and two legs. Roblox describes it as the first official body package, and it came out in 2010. It gives your avatar a slimmer build than the default blocky one.",
+    "Newer bodies have come and gone since, but this one keeps its audience. More than 2.5 million players have favorited it, and it suits classic or retro outfits. It is not free, so it sits with the other paid bundles, at 175 Robux."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the bundle.",
+     "Press the Marketplace button on this page. Make sure the creator is Roblox and the name is exactly Robloxian 2.0."
+    ],
+    [
+     "Check your balance.",
+     "You need 175 Robux. If your balance is short, add Robux through Roblox itself rather than a third-party site."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and read the confirmation screen before you approve."
+    ],
+    [
+     "Wear the parts.",
+     "In the Avatar Editor, open Head & Body and choose the Robloxian 2.0 pieces. You can wear all five or only the ones you want."
+    ]
+   ],
+   "tips": [
+    "Classic bodies pair well with simple shirts and pants. A free outfit from our items list can complete the look.",
+    "Because the pieces are separate, you can mix Robloxian 2.0 arms with other legs if you like an uneven build."
+   ],
+   "faq": [
+    [
+     "How much is Robloxian 2.0?",
+     "175 Robux when we checked on December 11, 2026. It was on sale from Roblox."
+    ],
+    [
+     "What is in the Robloxian 2.0 bundle?",
+     "A torso, a left and right arm, and a left and right leg."
+    ],
+    [
+     "Is Robloxian 2.0 a Limited?",
+     "No. It is a normal bundle, so it cannot be resold or traded and Roblox does not run out of copies."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Robloxian 2.0 (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/311/Robloxian-2-0",
+     "used_for": "ID, creator, price 175, on sale, five body parts, description, favorites"
+    },
+    {
+     "title": "Catalog:Robloxian 2.0 (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/robloxian-20/",
+     "used_for": "price 175, 2010 release, first body package, favorites"
+    },
+    {
+     "title": "Robloxian 2.0, bundle ID 311 (rblxdb)",
+     "url": "https://rblxdb.com/bundles/robloxian-2-0-311",
+     "used_for": "price 175 Robux, bundle ID 311, six items inside"
+    },
+    {
+     "title": "Avatar (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Avatar",
+     "used_for": "introduced in 2010 as a package, price 175"
+    }
+   ],
+   "added": "2026-12-11T08:20:00-05:00",
+   "last_verified": "2026-12-11",
+   "modified": "2026-12-11T08:20:00-05:00"
+  },
+  {
+   "slug": "adidas-community-animation-pack",
+   "name": "adidas Community Animation Pack",
+   "category": "animation",
+   "status": "paid",
+   "type_label": "Animation pack",
+   "creator": "adidas",
+   "price_robux": 300,
+   "price_label": "300 Robux",
+   "badge": "R$ 300",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2025-06-06",
+   "offsale_date": null,
+   "catalog": {
+    "id": 2623795,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/2623795/adidas-Community-Animation-Pack"
+   },
+   "image": "assets/items/roblox-item-adidas-community-animation-pack.webp",
+   "seo": {
+    "title": "adidas Community Animation Pack Roblox: Price Guide",
+    "description": "The adidas Community Animation Pack costs 300 Robux and has about 3 million favorites. See its seven player-made moves, R15 needs and how to buy it. Read more!",
+    "h1": "adidas Community Animation Pack: Price and How to Get It on Roblox",
+    "lede": "This animation pack was voted into existence by players. It costs 300 Robux and has about 3 million favorites."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "2623795"
+    ],
+    [
+     "Released",
+     "June 6, 2025"
+    ],
+    [
+     "Includes",
+     "Walk, run, idle, jump, swim, fall, climb"
+    ]
+   ],
+   "about": [
+    "adidas teamed up with the Catalog Avatar Creator game to build what both adidas and Roblox’s own description call the first community-inspired animation pack. Players submitted ideas, and then the community voted for a winner in each category. adidas says more than 2 million Roblox users voted.",
+    "The result is a seven-part pack that swaps your walk, run, idle, jump, swim, fall and climb for skating, grooving and wall-walking moves. Roblox lists the winners by username in the description, including AltiWyre, who won both walk and run. Roblox first listed it on June 6, 2025, and the page now shows adidas as the creator."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Check your body type.",
+     "Animation packs work with R15 avatars. In the Avatar Editor, look at your body type and switch to R15 if needed."
+    ],
+    [
+     "Open the bundle.",
+     "Press the Marketplace button on this page. Make sure the name says adidas Community Animation Pack and that you have the bundle, not one of its separate animations."
+    ],
+    [
+     "Buy it for 300 Robux.",
+     "Press Buy and read the amount on the confirmation screen before you approve."
+    ],
+    [
+     "Equip the animations.",
+     "In the Avatar Editor, open Animations and choose the adidas option for each slot you want to change."
+    ]
+   ],
+   "tips": [
+    "You can mix packs. Keep the adidas run and swim, and use a different pack for idle, if that suits you better.",
+    "Some games use their own movement code and ignore your equipped animations, so test the pack in a game that uses normal avatar animations."
+   ],
+   "faq": [
+    [
+     "How much is the adidas Community Animation Pack?",
+     "300 Robux on December 12, 2026. Roblox listed it as on sale."
+    ],
+    [
+     "Who made the animations?",
+     "Community members. Winners in each category are credited by username in the item description, such as AltiWyre for walk and run."
+    ],
+    [
+     "When did the adidas Community Animation Pack come out?",
+     "June 6, 2025, according to the Roblox page and the Roblox Wiki."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "adidas Community Animation Pack (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/2623795/adidas-Community-Animation-Pack",
+     "used_for": "ID, creator adidas, price 300, on sale, winners, created June 6, 2025, favorites about 3 million"
+    },
+    {
+     "title": "Catalog:Adidas Community Animation Pack (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/adidas-community-animation-pack/",
+     "used_for": "300 Robux, June 6, 2025, community-voted, favorites 2.97 million"
+    },
+    {
+     "title": "Created with the community, for the community (adidas on LinkedIn)",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7338237190570733569",
+     "used_for": "first community-inspired animation pack, voting in Catalog Avatar Creator, over 2 million voters"
+    }
+   ],
+   "added": "2026-12-12T09:20:00-05:00",
+   "last_verified": "2026-12-12",
+   "modified": "2026-12-12T09:20:00-05:00"
+  },
+  {
+   "slug": "christmas-hat-red-santa",
+   "name": "Christmas Hat Red Santa",
+   "category": "hat",
+   "status": "paid",
+   "type_label": "Hat accessory (UGC)",
+   "creator": "Chibi Couture",
+   "price_robux": 95,
+   "price_label": "95 Robux",
+   "badge": "R$ 95",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2025-10-22",
+   "offsale_date": null,
+   "catalog": {
+    "id": 72173440970233,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/72173440970233/Christmas-Hat-Red-Santa-Holiday-New-Year-Natal"
+   },
+   "image": "assets/items/roblox-item-christmas-hat-red-santa.webp",
+   "seo": {
+    "title": "Christmas Hat Red Santa Roblox: Price and How to Get It",
+    "description": "Christmas Hat Red Santa is a 95 Robux Santa hat by the Chibi Couture group with over 27,000 favorites. See its price, creator and how to buy it. Read the guide!",
+    "h1": "Christmas Hat Red Santa: Price and How to Get It on Roblox",
+    "lede": "This fluffy red Santa hat from the Chibi Couture group costs 95 Robux and has more than 27,000 favorites, a holiday pick for December."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "72173440970233"
+    ],
+    [
+     "Creator",
+     "Chibi Couture (group)"
+    ],
+    [
+     "Released",
+     "October 22, 2025"
+    ]
+   ],
+   "about": [
+    "The full listing name is much longer, Christmas Hat Red Santa Holiday New Year Natal plus an emoji, because creators pack keywords into names to be found in search. We shorten it here. It is a hat accessory made by the verified group Chibi Couture and put on sale on October 22, 2025.",
+    "It is not made by Roblox. It is a UGC item, which means a community creator made it and sets the price, so it can change. More than 27,000 players have favorited it. It is a red cap with a thick white fur trim and a pom-pom, the classic Santa look."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Open the listing.",
+     "Press the Marketplace button on this page. The creator should be Chibi Couture with the verified badge."
+    ],
+    [
+     "Check the cost.",
+     "It should show 95 Robux. Similar Santa hats from other creators cost the same or less, so compare a few before you pay."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and read the confirmation screen. You need 95 Robux in your balance."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open Accessories, then Hats, and select the Christmas Hat Red Santa. Take off other hats first."
+    ]
+   ],
+   "tips": [
+    "Santa hats are cheap and plentiful, and a free beanie or hair item could do the same job if you are watching your Robux.",
+    "Hats from other creators can sit differently on the head. Preview your avatar in the editor before you save the outfit."
+   ],
+   "faq": [
+    [
+     "How much is the Christmas Hat Red Santa?",
+     "95 Robux on December 12, 2026, on sale from the Chibi Couture group. Creators can change the price."
+    ],
+    [
+     "Who made the Christmas Hat Red Santa?",
+     "Chibi Couture, a verified community group, not Roblox itself."
+    ],
+    [
+     "When did it come out?",
+     "October 22, 2025, according to Roblox and RoRadar."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Christmas Hat Red Santa Holiday New Year Natal (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/72173440970233/Christmas-Hat-Red-Santa-Holiday-New-Year-Natal",
+     "used_for": "ID, creator Chibi Couture, price 95, on sale, created October 22, 2025, favorites about 27,000"
+    },
+    {
+     "title": "Christmas Hat Red Santa Holiday New Year Natal (RoRadar)",
+     "url": "https://roradar.info/ugc/72173440970233",
+     "used_for": "price 95, favorites 27K, released October 22, 2025, creator, head accessory"
+    }
+   ],
+   "added": "2026-12-12T09:20:00-05:00",
+   "last_verified": "2026-12-12",
+   "modified": "2026-12-12T09:20:00-05:00"
+  },
+  {
+   "slug": "valkyrie-helm",
+   "name": "Valkyrie Helm",
+   "category": "hat",
+   "status": "limited",
+   "type_label": "Hat (Limited)",
+   "creator": "Roblox",
+   "price_robux": null,
+   "price_label": "Limited: RAP 286,262",
+   "badge": "RAP 286,262",
+   "status_label": "Off sale: resale only",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": 286262,
+   "value": 290000,
+   "value_label": "Value (Rolimons)",
+   "value_text": null,
+   "value_disputed": true,
+   "value_note": "Value is an estimate from trading sites, not a Roblox price. On December 11, 2026 Rolimons and BloxOP both listed 290,000, RoUtility listed 300,000 and RoTrades listed 270,000, so we show the majority figure, 290,000, and keep it marked disputed. RAP is worked out from Roblox's own sales and was 286,262 on Roblox's resale data, Rolimons, RoUtility and BloxOP, down from 292,402 on December 10. RoTrades and RBXInvest still showed 292,402, most likely because they update at other times. The cheapest listing moves all day (about 289,442 on Roblox's catalog data when read), so check the item page for the live number.",
+   "released": "2008-01-26",
+   "offsale_date": null,
+   "catalog": {
+    "id": 1365767,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/1365767/Valkyrie-Helm"
+   },
+   "image": "assets/items/roblox-item-valkyrie-helm.webp",
+   "seo": {
+    "title": "Valkyrie Helm Roblox: RAP, Value and How to Get It",
+    "description": "Valkyrie Helm is a classic Roblox Limited with a RAP of 286,262 Robux. See its value, cheapest resale price and how players get one. Read the guide now!",
+    "h1": "Valkyrie Helm: RAP, Value and How to Get It on Roblox",
+    "lede": "The Valkyrie Helm is a winged Norse helmet from 2008 and one of the best-known Limiteds on Roblox. You can only get one from another player now."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "1365767"
+    ],
+    [
+     "Released",
+     "January 26, 2008"
+    ],
+    [
+     "Value",
+     "290,000 (Rolimons and BloxOP; see note)"
+    ]
+   ],
+   "about": [
+    "The Valkyrie Helm is a blue helmet with a pair of white wings, inspired by the valkyries of Norse myth. Roblox released it in January 2008, and it has long since gone off sale. Today it is a Limited, which means every copy changes hands between players.",
+    "It is popular with traders because it is easy to sell. Thousands of copies exist and dozens of sellers list it at once, so the price stays close to its RAP. Both Rolimons and RoUtility rated its demand very high on our latest check. That makes it a common “step up” item for traders moving into bigger Limiteds."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Know the going rate.",
+     "Look at the RAP and the cheapest listing on the item page. A fair buy is usually near the RAP, which was 286,262 Robux when we checked."
+    ],
+    [
+     "Open the official item page.",
+     "Use the Roblox Marketplace link on this page. Confirm the creator is Roblox and the item shows the Limited tag."
+    ],
+    [
+     "Buy from the resellers list.",
+     "Scroll below the price chart and pick the cheapest seller you are happy with. Read the confirmation screen before you confirm."
+    ],
+    [
+     "Or trade for it.",
+     "If you own other Limiteds, you can offer them in a trade through Roblox's official Trade feature. Roblox has its own trading rules, so read its Trading on Roblox page first."
+    ]
+   ],
+   "tips": [
+    "Never pay anyone outside Roblox for a Limited, and never send items first on trust. Roblox cannot undo trades or return items lost in off-platform deals.",
+    "Values move. Check the RAP and sales history on the day you buy, not a number you saw weeks ago."
+   ],
+   "faq": [
+    [
+     "How much is the Valkyrie Helm worth?",
+     "On December 11, 2026 its RAP was 286,262 Robux, and Rolimons and BloxOP valued it at 290,000 (RoUtility said 300,000 and RoTrades said 270,000). The cheapest listing is usually close to the RAP but changes all day."
+    ],
+    [
+     "Can I buy the Valkyrie Helm from Roblox?",
+     "No. Roblox no longer sells it. You buy it from another player's resale listing or trade for it."
+    ],
+    [
+     "What does RAP mean?",
+     "RAP is Roblox's recent average price, worked out from what players actually paid for the item in recent sales."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Valkyrie Helm (Roblox Marketplace and Roblox economy API)",
+     "url": "https://www.roblox.com/catalog/1365767/Valkyrie-Helm",
+     "used_for": "ID, creator, Limited, off sale, release date, average price 286,262"
+    },
+    {
+     "title": "Valkyrie Helm (Rolimons)",
+     "url": "https://www.rolimons.com/item/1365767",
+     "used_for": "RAP 286,262, value 290,000, demand"
+    },
+    {
+     "title": "Valkyrie Helm (RoUtility)",
+     "url": "https://routility.io/catalog/1365767",
+     "used_for": "RAP 286,262, value 300,000, cheapest listing, demand very high"
+    },
+    {
+     "title": "Valkyrie Helm value, RAP and price history (BloxOP)",
+     "url": "https://bloxop.com/items/valkyrie-helm-1365767",
+     "used_for": "RAP 286,262, value 290,000"
+    },
+    {
+     "title": "Valkyrie Helm (RoTrades)",
+     "url": "https://rotrades.com/items/1365767",
+     "used_for": "value 270,000, RAP not yet updated"
+    },
+    {
+     "title": "Trading on Roblox (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/203313310-Trading-on-Roblox",
+     "used_for": "how to buy or trade for a Limited"
+    },
+    {
+     "title": "What RAP means (RoVitals)",
+     "url": "https://rovitals.com/marketplace/bundle/589",
+     "used_for": "what RAP stands for and how it differs from a site's own value"
+    }
+   ],
+   "added": "2026-12-09T21:30:00-05:00",
+   "last_verified": "2026-12-11",
+   "modified": "2026-12-11T14:50:00-05:00"
+  },
+  {
+   "slug": "dominus-empyreus",
+   "name": "Dominus Empyreus",
+   "category": "hat",
+   "status": "limited",
+   "type_label": "Hat (Limited U)",
+   "creator": "Roblox",
+   "price_robux": null,
+   "price_label": "Limited U: RAP 13,577,229",
+   "badge": "RAP 13.6M",
+   "status_label": "Off sale: resale only",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": 13577229,
+   "value": 110000000,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": "The RAP of 13,577,229 matched on Roblox, Rolimons, RoTrades and RBXPortfolio on December 10, 2026. The 110,000,000 value is an estimate from Rolimons, also shown on RoTrades. It is far above RAP because the item almost never sells, so its last few sales are years apart.",
+   "released": "2010-01-23",
+   "offsale_date": null,
+   "catalog": {
+    "id": 21070012,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/21070012/Dominus-Empyreus"
+   },
+   "image": "assets/items/roblox-item-dominus-empyreus.webp",
+   "seo": {
+    "title": "Dominus Empyreus Roblox: RAP, Value and How to Get It",
+    "description": "Dominus Empyreus is one of the rarest Roblox Limiteds, valued at 110 million Robux. See its RAP, history and why almost no one can buy it. Read more now!",
+    "h1": "Dominus Empyreus: RAP, Value and How to Get It on Roblox",
+    "lede": "Dominus Empyreus is the original hat in the Dominus series, a white hood from 2010 that is one of the rarest and most valuable items on Roblox."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "21070012"
+    ],
+    [
+     "Released",
+     "January 23, 2010"
+    ],
+    [
+     "Original price",
+     "13,337 Robux"
+    ],
+    [
+     "Value",
+     "110,000,000 (Rolimons)"
+    ]
+   ],
+   "about": [
+    "Dominus Empyreus is the hat that started the Dominus series, which is how Roblox itself describes it. It is a white hood with a dark, hidden face. Roblox sold it in January 2010 for 13,337 Robux as a Limited U, so only a small, fixed number of copies were ever made. It went off sale long ago, and every copy now sits in a player's inventory.",
+    "Because so few exist, the numbers look strange. The RAP is about 13.6 million Robux, but Rolimons values it at 110 million, since owners will not sell anywhere near the RAP. Both Rolimons and RoTrades rated its demand as terrible, which here means almost nobody can afford it, not that nobody wants it."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Accept that it is out of reach for most players.",
+     "There is no cheap way to get it. Anyone selling a “Dominus” for a few Robux or real money is either selling a fake or running a scam."
+    ],
+    [
+     "Check the official item page.",
+     "Use the Roblox Marketplace link on this page. The creator is Roblox and the item has the Limited U tag."
+    ],
+    [
+     "Look at the resellers list.",
+     "When we checked, only a couple of copies were listed, and the cheapest asked about 618 million Robux, far above the RAP."
+    ],
+    [
+     "Trade with Limiteds of similar value.",
+     "Big Dominus deals happen through Roblox's official Trade feature between collectors. Read Roblox's Trading on Roblox page and never trade outside it."
+    ]
+   ],
+   "tips": [
+    "Want the look without the price? Search the Marketplace for hooded hats from Roblox and check the price and creator before you buy. Some look similar, but none of them is the real Dominus.",
+    "Treat any “free Dominus” giveaway as a scam. The real hat can only move between accounts through Roblox's own resale and trade system."
+   ],
+   "faq": [
+    [
+     "How much is Dominus Empyreus worth?",
+     "On December 10, 2026 its RAP was 13,577,229 Robux and Rolimons valued it at 110,000,000 Robux."
+    ],
+    [
+     "How much did Dominus Empyreus cost originally?",
+     "Roblox sold it for 13,337 Robux when it came out in January 2010."
+    ],
+    [
+     "Can you still buy Dominus Empyreus?",
+     "Not from Roblox. A copy only changes hands when an owner sells or trades it, and that is very rare."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Dominus Empyreus (Roblox Marketplace and Roblox economy API)",
+     "url": "https://www.roblox.com/catalog/21070012/Dominus-Empyreus",
+     "used_for": "ID, creator, Limited U, off sale, release date, original price 13,337, RAP 13,577,229"
+    },
+    {
+     "title": "Dominus Empyreus (Rolimons)",
+     "url": "https://www.rolimons.com/item/21070012",
+     "used_for": "RAP, value 110,000,000, best price, demand, original price"
+    },
+    {
+     "title": "Dominus Empyreus (RoTrades)",
+     "url": "https://rotrades.com/items/21070012",
+     "used_for": "RAP, value, best price, demand"
+    },
+    {
+     "title": "Dominus Empyreus value (RBXPortfolio)",
+     "url": "https://rbxportfolio.com/items/dominus-empyreus",
+     "used_for": "RAP 13,577,229, value 110,000,000"
+    },
+    {
+     "title": "What RAP means (RoVitals)",
+     "url": "https://rovitals.com/marketplace/bundle/589",
+     "used_for": "what RAP stands for and how it differs from a site's own value"
+    }
+   ],
+   "added": "2026-12-09T21:30:00-05:00",
+   "last_verified": "2026-12-10",
+   "modified": "2026-12-10T23:30:00-05:00"
+  },
+  {
+   "slug": "super-super-happy-face",
+   "name": "Super Super Happy Face",
+   "category": "face",
+   "status": "limited",
+   "type_label": "Face (Limited U)",
+   "creator": "Roblox",
+   "price_robux": null,
+   "price_label": "Limited U: RAP 85,430",
+   "badge": "RAP 85,430",
+   "status_label": "Off sale: resale only",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": 85430,
+   "value": null,
+   "value_label": "Value (sites disagree)",
+   "value_text": "55,000 to 100,000",
+   "value_disputed": true,
+   "value_note": "RAP is Roblox’s own number, and on December 11, 2026 Roblox’s resale data and Rolimons both showed 85,430. RoTrades (86,154) and Rotility (86,033) were a little different, most likely because they update at other times. Value is a trading-site estimate and the sites do not agree: Rolimons and RoUtility said 90,000, Bloxed.gg said 100,000 and RoTrades said 55,000. With no clear majority we mark it disputed and show the whole range. The cheapest listing moves all day, so open the item page for the live number.",
+   "released": "2016-09",
+   "offsale_date": null,
+   "catalog": {
+    "id": 494291269,
+    "type": "Asset",
+    "url": "https://www.roblox.com/bundles/158380697314856/Super-Super-Happy-Face"
+   },
+   "image": "assets/items/roblox-item-super-super-happy-face.webp",
+   "seo": {
+    "title": "Super Super Happy Face Roblox: RAP and How to Get It",
+    "description": "Super Super Happy Face is a famous Roblox Limited face with a RAP near 85,430 Robux. See its value, history and how players buy one. Read the guide now!",
+    "h1": "Super Super Happy Face: RAP, Value and How to Get It on Roblox",
+    "lede": "Super Super Happy Face is a grinning Limited U face that Roblox sold for 100 Robux in 2016. Today the only way to own one is to buy it from another player."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "494291269"
+    ],
+    [
+     "Bundle ID",
+     "158380697314856"
+    ],
+    [
+     "Released",
+     "September 2016"
+    ],
+    [
+     "Original price",
+     "100 Robux"
+    ]
+   ],
+   "about": [
+    "Super Super Happy Face is a wide-open smile with squinting eyes and pink blush marks. Roblox released it in September 2016 for 100 Robux, and Roblox no longer sells it. Roblox now lists it as a dynamic head bundle, but collectors still know it by the old face ID, 494291269.",
+    "It is one of the best-known faces in the Marketplace. Its old classic-face listing had more than three million favorites. The price has drifted over recent months, which is normal for a Limited: owners price against the RAP, and a few large sales can nudge it up or down."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Check the going rate first.",
+     "Open the item page and compare the RAP, which was about 85,430 Robux when we looked, with the cheapest listing. A price far above or below the RAP deserves a second look."
+    ],
+    [
+     "Use the official bundle page.",
+     "Press the Marketplace button on this page. The creator is Roblox and the item carries the Limited U label."
+    ],
+    [
+     "Buy from the resellers list.",
+     "Scroll to the sellers section, pick a listing you are happy with and confirm it. Roblox moves the Robux and the face for you."
+    ],
+    [
+     "Or trade for it.",
+     "If you own other Limiteds, you can offer them in a trade through Roblox’s own Trade feature. Roblox’s Trading on Roblox page explains who can trade."
+    ]
+   ],
+   "tips": [
+    "Dynamic heads can move, so if you use it you also get its mood animation. That is a good reason to test it in the Avatar Editor before you decide it fits your style.",
+    "Be wary of anyone offering a “free” or very cheap one off-site. The real face only changes hands through Roblox’s resale and trade tools."
+   ],
+   "faq": [
+    [
+     "How much is Super Super Happy Face worth?",
+     "On December 11, 2026 its RAP was 85,430 Robux on Roblox and Rolimons. Trading sites disagree on its value, with estimates from 55,000 to 100,000."
+    ],
+    [
+     "Can I buy Super Super Happy Face from Roblox?",
+     "No. Roblox no longer sells it. You buy it from another player’s resale listing or get it in a trade."
+    ],
+    [
+     "What was Super Super Happy Face’s original price?",
+     "Roblox sold it for 100 Robux when it released in September 2016."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Super Super Happy Face (Roblox Marketplace and Roblox catalog and resale data)",
+     "url": "https://www.roblox.com/bundles/158380697314856/Super-Super-Happy-Face",
+     "used_for": "IDs, creator, Limited U, off sale, original price 100, RAP 85,430"
+    },
+    {
+     "title": "Super Super Happy Face (Rolimons)",
+     "url": "https://www.rolimons.com/bundle/158380697314856",
+     "used_for": "RAP 85,430, value 90,000, dynamic head"
+    },
+    {
+     "title": "Super Super Happy Face (RoUtility)",
+     "url": "https://routility.io/catalog/494291269",
+     "used_for": "RAP 85,430, value 90,000"
+    },
+    {
+     "title": "Super Super Happy Face (RoTrades)",
+     "url": "https://rotrades.com/items/494291269",
+     "used_for": "RAP 86,154, value 55,000"
+    },
+    {
+     "title": "Catalog:Super Super Happy Face (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/super-super-happy-face/",
+     "used_for": "limited unique, 2016, original price 100, both IDs"
+    },
+    {
+     "title": "Super Super Happy Face (Bloxed.gg)",
+     "url": "https://bloxed.gg/items/super-super-happy-face-494291269",
+     "used_for": "value 100,000, RAP"
+    }
+   ],
+   "added": "2026-12-11T08:20:00-05:00",
+   "last_verified": "2026-12-11",
+   "modified": "2026-12-11T08:20:00-05:00"
+  },
+  {
+   "slug": "sparkle-time-fedora",
+   "name": "Sparkle Time Fedora",
+   "category": "hat",
+   "status": "limited",
+   "type_label": "Hat (Limited)",
+   "creator": "Roblox",
+   "price_robux": null,
+   "price_label": "Limited: RAP 3,085,652",
+   "badge": "RAP 3.1M",
+   "status_label": "Off sale: resale only",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": 3085652,
+   "value": null,
+   "value_label": "Value (sites disagree)",
+   "value_text": "2,500,000 to 2,700,000",
+   "value_disputed": true,
+   "value_note": "RAP is Roblox’s number, and on December 11, 2026 Roblox’s resale data, Rolimons and RoTrades all showed 3,085,652. Value is where the trading sites split. Rolimons and BloxOP said 2,500,000, while RoTrades and RoUtility said 2,700,000. Neither figure has a majority, so we mark value as disputed and show both ends. Check the cheapest listing on the item page, because it changes through the day.",
+   "released": "2007-12-23",
+   "offsale_date": null,
+   "catalog": {
+    "id": 1285307,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/1285307/Sparkle-Time-Fedora"
+   },
+   "image": "assets/items/roblox-item-sparkle-time-fedora.webp",
+   "seo": {
+    "title": "Sparkle Time Fedora Roblox: RAP, Value and How to Get It",
+    "description": "Sparkle Time Fedora is an iconic Roblox Limited hat from 2007 with a RAP of 3,085,652 Robux. See its value, history and how players get one. Read the guide!",
+    "h1": "Sparkle Time Fedora: RAP, Value and How to Get It on Roblox",
+    "lede": "The Sparkle Time Fedora is a glittering gold hat from 2007 and the hat that gave a whole family of Limiteds its name. Only 765 copies exist, and every one is owned by a player."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "1285307"
+    ],
+    [
+     "Released",
+     "December 23, 2007"
+    ],
+    [
+     "Copies",
+     "765"
+    ]
+   ],
+   "about": [
+    "The Sparkle Time Fedora is a pale gold fedora with a silver band and a shiny, faceted finish. Roblox released it on December 23, 2007, and and it is now a Limited with only 765 copies. That tiny supply and its age help explain the high demand that both Rolimons and RoTrades report.",
+    "It also started a series. Later Sparkle Time Fedoras in other colors, such as purple, red and teal, are separate Limiteds with their own prices, but the original gold one is the reference point. Both Rolimons and RoTrades rate its demand as high, and the RAP of roughly 3.1 million Robux makes it a top-end item rather than a casual purchase."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Know what it should cost.",
+     "Look at the RAP, about 3,085,652 Robux when we checked, and the cheapest listing on the item page. Treat the RAP as a guide, not a fixed price."
+    ],
+    [
+     "Open the official item page.",
+     "Use the Marketplace button on this page. The creator should be Roblox and the item should show the Limited tag."
+    ],
+    [
+     "Check the resellers.",
+     "With only 765 copies, there are often just a few sellers. Compare the cheapest ones and read the confirmation screen before you buy."
+    ],
+    [
+     "Consider a trade.",
+     "Owners of other valuable Limiteds can offer a trade through Roblox’s official Trade feature. Read Roblox’s Trading on Roblox page first."
+    ]
+   ],
+   "tips": [
+    "At this price, double-check the item name and ID. Other creators sell cheap hats with similar names, and those are not the real Limited.",
+    "Never pay for a Limited outside Roblox or send an item first on trust. Roblox cannot reverse trades or recover items lost in deals made elsewhere."
+   ],
+   "faq": [
+    [
+     "How much is the Sparkle Time Fedora worth?",
+     "On December 11, 2026 its RAP was 3,085,652 Robux. Trading sites put its value between 2,500,000 and 2,700,000, and they disagree."
+    ],
+    [
+     "How many Sparkle Time Fedoras exist?",
+     "765 copies, according to the Roblox Wiki, Rotility and CyberVu."
+    ],
+    [
+     "Can I buy the Sparkle Time Fedora from Roblox?",
+     "No. Roblox stopped selling it long ago. You can only buy it from a player’s resale listing or trade for it."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Sparkle Time Fedora (Roblox Marketplace and Roblox catalog and resale data)",
+     "url": "https://www.roblox.com/catalog/1285307/Sparkle-Time-Fedora",
+     "used_for": "ID, creator, Limited, off sale, release date, RAP 3,085,652"
+    },
+    {
+     "title": "Sparkle Time Fedora (Rolimons)",
+     "url": "https://www.rolimons.com/item/1285307",
+     "used_for": "RAP 3,085,652, value 2,500,000, demand high"
+    },
+    {
+     "title": "Sparkle Time Fedora (RoTrades)",
+     "url": "https://rotrades.com/items/1285307",
+     "used_for": "RAP 3,085,652, value 2,700,000, demand high"
+    },
+    {
+     "title": "Sparkle Time Fedora value (RoUtility)",
+     "url": "https://routility.io/catalog/1285307",
+     "used_for": "RAP, value 2,700,000"
+    },
+    {
+     "title": "Sparkle Time Fedora value, RAP and price history (BloxOP)",
+     "url": "https://bloxop.com/items/sparkle-time-fedora-1285307",
+     "used_for": "RAP, value 2,500,000, demand high"
+    },
+    {
+     "title": "Catalog:Sparkle Time Fedora (robloxs.wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/sparkle-time-fedora/",
+     "used_for": "release date December 23, 2007, 765 copies, Limited"
+    },
+    {
+     "title": "Sparkle Time Fedora: RAP price and history (CyberVu)",
+     "url": "https://cybervu.net/roblox/limiteds/1285307",
+     "used_for": "RAP 3,085,652, 765 units"
+    }
+   ],
+   "added": "2026-12-11T08:20:00-05:00",
+   "last_verified": "2026-12-11",
+   "modified": "2026-12-11T08:20:00-05:00"
+  },
+  {
+   "slug": "headless-horseman",
+   "name": "Headless Horseman",
+   "category": "bundle",
+   "status": "off-sale",
+   "type_label": "Avatar bundle (body)",
+   "creator": "Roblox",
+   "price_robux": null,
+   "price_label": "Off sale (last price 31,000 Robux)",
+   "badge": "Off sale",
+   "status_label": "Off sale since November 3, 2026",
+   "last_price_robux": 31000,
+   "last_price_label": "31,000 Robux",
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": "2026-11-03",
+   "catalog": {
+    "id": 201,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/201/Headless-Horseman"
+   },
+   "image": "assets/items/roblox-item-headless-horseman.webp",
+   "seo": {
+    "title": "Headless Horseman Roblox: Price and When It Returns",
+    "description": "Headless Horseman is the 31,000 Robux Roblox bundle that returns each Halloween. See why it is off sale now, what it includes and how to buy it. Read more!",
+    "h1": "Headless Horseman: Price and When It Comes Back on Roblox",
+    "lede": "Headless Horseman is the bundle behind the famous headless look. Roblox sells it for 31,000 Robux around Halloween, and right now it is off sale."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "201"
+    ],
+    [
+     "Last price",
+     "31,000 Robux"
+    ],
+    [
+     "2026 sale",
+     "October 1 to November 3"
+    ],
+    [
+     "Limited?",
+     "No (cannot be resold)"
+    ]
+   ],
+   "about": [
+    "Headless Horseman is a full body bundle from Roblox that includes the Headless Head, the thing most people want, plus a torso, arms, legs, a new head and a mood animation. Equip the head and your avatar looks like it has none, which is why the look is so recognizable in games and videos.",
+    "It is a seasonal item. In 2026 Roblox put it on sale on October 1 at 31,000 Robux and took it off sale on November 3, 2026. Players with Roblox Plus got a discount of 10 percent, or 20 percent after three months in a row. If you missed it, the next chance is most likely the following autumn."
+   ],
+   "explain": [
+    "Off sale means Roblox has stopped selling the item for now. The Buy button is gone from the page, even though the item and its price are still listed. Nothing is wrong with your account, and there is nothing to unlock.",
+    "Headless Horseman is not a Limited, so owners cannot resell or trade it. That is the big difference from items like Valkyrie Helm. Nobody can sell you a copy, and any seller offering one is either scamming you or selling a look-alike.",
+    "Roblox does not announce return dates. The bundle has come back around Halloween in recent years and left again in the first days of November, but that is a pattern, not a promise. Check the item page each autumn."
+   ],
+   "steps": [
+    [
+     "Open the official bundle page.",
+     "Use the Marketplace button on this page. The creator should be Roblox and the bundle ID should be 201."
+    ],
+    [
+     "Check whether it is on sale.",
+     "On December 11, 2026 the page showed it off sale. When it returns, the page shows 31,000 Robux and a Buy button."
+    ],
+    [
+     "Be ready with Robux.",
+     "If you want it, save the 31,000 Robux ahead of time, because it has historically stayed on sale for about a month."
+    ],
+    [
+     "Buy only from Roblox.",
+     "When it is on sale, press Buy on the official page and read the confirmation. Avoid look-alike items from other creators with the same name."
+    ]
+   ],
+   "tips": [
+    "If you want the look for less, search for headless-style accessories from other creators and compare them carefully. They are not the real bundle, and they do not carry its price tag.",
+    "Roblox Plus members pay less for avatar items, so the discount can matter at this price. Check the final price on the confirmation screen."
+   ],
+   "faq": [
+    [
+     "How much is the Headless Horseman bundle?",
+     "31,000 Robux. It is off sale at the moment, so you cannot buy it until Roblox puts it back."
+    ],
+    [
+     "When does Headless Horseman come back?",
+     "Roblox has put it on sale around Halloween most years, from about October 1, but it gives no date in advance."
+    ],
+    [
+     "Can I get Headless Horseman from another player?",
+     "No. It is not a Limited, so it cannot be traded or resold."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Headless Horseman (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/201/Headless-Horseman",
+     "used_for": "ID, creator, price 31,000, off sale, not Limited, contents"
+    },
+    {
+     "title": "Headless Horseman on Roblox in 2026: price, dates and IDs (Endgame Tools)",
+     "url": "https://endgametools.com/en/roblox/news/roblox-headless-horseman",
+     "used_for": "2026 dates, yearly pattern, Plus discount, not tradable"
+    },
+    {
+     "title": "Headless Horseman Roblox 2026: Price and Off-Sale Date (ClaimCodes)",
+     "url": "https://claimcodes.gg/blog/headless-horseman-roblox/",
+     "used_for": "31,000 price, off sale November 3, Plus discount, not tradable"
+    },
+    {
+     "title": "Roblox Headless Horseman bundle: Price and how to get it (The Spike)",
+     "url": "https://www.thespike.gg/roblox/beginner-guides/headless-horseman",
+     "used_for": "price, October 1 return, Plus discount, bundle ID 201"
+    },
+    {
+     "title": "Headless Horseman (Roblox Wiki on Fandom)",
+     "url": "https://roblox.fandom.com/wiki/Catalog:Headless_Horseman",
+     "used_for": "original price 31,000, ID 201"
+    }
+   ],
+   "added": "2026-12-11T08:20:00-05:00",
+   "last_verified": "2026-12-11",
+   "modified": "2026-12-11T08:20:00-05:00"
+  },
+  {
+   "slug": "the-classic-roblox-fedora",
+   "name": "The Classic ROBLOX Fedora",
+   "category": "hat",
+   "status": "limited",
+   "type_label": "Hat (Limited)",
+   "creator": "Roblox",
+   "price_robux": null,
+   "price_label": "Limited: RAP 471,797",
+   "badge": "RAP 472K",
+   "status_label": "Off sale: resale only",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": 471797,
+   "value": null,
+   "value_label": "Value (sites disagree)",
+   "value_text": "430,000 to 475,000",
+   "value_disputed": true,
+   "value_note": "RAP is Roblox’s own number. On December 12, 2026 Roblox’s resale data, Rolimons, BloxOP, CyberVu and RBXInvest all showed 471,797, while RoTrades was a little lower at 468,701. Value is where trading sites split: Rolimons and BloxOP said 460,000, RoTrades said 430,000 and Rotility said 475,000. No figure has a majority, so we mark value as disputed and show the range. The cheapest listing was about 499,000 Robux on Roblox and changes through the day.",
+   "released": "2007-05-31",
+   "offsale_date": null,
+   "catalog": {
+    "id": 1029025,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/1029025/The-Classic-ROBLOX-Fedora"
+   },
+   "image": "assets/items/roblox-item-the-classic-roblox-fedora.webp",
+   "seo": {
+    "title": "The Classic ROBLOX Fedora: RAP, Value and How to Buy",
+    "description": "The Classic ROBLOX Fedora is a 2007 Limited hat with a RAP of 471,797 Robux and Amazing demand on most trade sites. See its value and how to buy one. Read more!",
+    "h1": "The Classic ROBLOX Fedora: RAP, Value and How to Get It on Roblox",
+    "lede": "The Classic ROBLOX Fedora is a plain black hat from 2007 that has become a well-traded Limited. Its RAP is 471,797 Robux, and most trading sites rate its demand as Amazing."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "1029025"
+    ],
+    [
+     "Released",
+     "May 31, 2007"
+    ],
+    [
+     "Original price",
+     "900 Robux"
+    ]
+   ],
+   "about": [
+    "The Classic ROBLOX Fedora is a black felt hat with no band, and it dates back to May 31, 2007, so it is one of the earliest hats Roblox ever sold. Roblox first sold it for 900 Robux. It later turned into a Limited, and now it can only be bought from other players or won in a trade.",
+    "Demand is the reason it earns a place here. Rolimons, BloxOP and Rotility all rate it Amazing, the top demand level, and sale counts for the past month came to between 24 and 26 on two trackers. Only RoTrades calls demand Normal. Its RAP, meanwhile, is close to half a million Robux, so it is a serious purchase."
+   ],
+   "explain": null,
+   "steps": [
+    [
+     "Know what it should cost.",
+     "Look at the RAP, 471,797 Robux when we checked, and the cheapest listing on the item page, which was about 499,000. Treat RAP as a guide, not a fixed price."
+    ],
+    [
+     "Open the official item page.",
+     "Use the Marketplace button on this page. The creator should be Roblox and the item should carry the Limited label."
+    ],
+    [
+     "Compare the sellers.",
+     "Check the lowest few listings and read the confirmation screen before you buy anything."
+    ],
+    [
+     "Consider a trade.",
+     "Owners of other valuable Limiteds can offer a trade through Roblox’s official Trade feature. Read Roblox’s Trading on Roblox page first."
+    ]
+   ],
+   "tips": [
+    "Double-check the exact name and ID. Other creators sell cheap fedoras with similar names, and those are not the real Limited.",
+    "Never pay for a Limited outside Roblox or send an item first on trust. Roblox cannot reverse trades or recover items lost in deals made elsewhere."
+   ],
+   "faq": [
+    [
+     "How much is The Classic ROBLOX Fedora worth?",
+     "On December 12, 2026 its RAP was 471,797 Robux. Trading sites put its value between 430,000 and 475,000, and they disagree."
+    ],
+    [
+     "Can I buy The Classic ROBLOX Fedora from Roblox?",
+     "No. Roblox stopped selling it. You can only buy it from a player’s resale listing or trade for it."
+    ],
+    [
+     "Is demand high for the Classic Fedora?",
+     "Most trading sites say so. Rolimons, BloxOP and Rotility rate it Amazing, while RoTrades rates it Normal."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "The Classic ROBLOX Fedora (Roblox Marketplace and Roblox catalog and resale data)",
+     "url": "https://www.roblox.com/catalog/1029025/The-Classic-ROBLOX-Fedora",
+     "used_for": "ID, creator, Limited, off sale, original price 900, RAP 471,797, lowest listing"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora (Rolimons)",
+     "url": "https://www.rolimons.com/item/1029025",
+     "used_for": "RAP 471,797, value 460,000, demand Amazing"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora (RoTrades)",
+     "url": "https://rotrades.com/items/1029025",
+     "used_for": "RAP 468,701, value 430,000, demand Normal"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora value, RAP and price history (BloxOP)",
+     "url": "https://bloxop.com/items/the-classic-roblox-fedora-1029025",
+     "used_for": "RAP 471,797, value 460,000, demand Amazing, best price"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora value, RAP and price history (Rotility)",
+     "url": "https://rotility.com/item/1029025",
+     "used_for": "released May 31, 2007, value 475,000, demand Amazing"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora: RAP price and history (CyberVu)",
+     "url": "https://cybervu.net/roblox/limiteds/1029025",
+     "used_for": "RAP 471,797, lowest price, 26 sales in 30 days"
+    },
+    {
+     "title": "The Classic ROBLOX Fedora price and value (RBXInvest)",
+     "url": "https://rbxinvest.com/item/1029025",
+     "used_for": "RAP 471,797, original price 900, created May 31, 2007, 24 sales in 30 days"
+    },
+    {
+     "title": "Catalog:The Classic ROBLOX Fedora (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/the-classic-roblox-fedora/",
+     "used_for": "published May 31, 2007, 900 Robux original price, Limited"
+    }
+   ],
+   "added": "2026-12-12T09:20:00-05:00",
+   "last_verified": "2026-12-12",
+   "modified": "2026-12-12T09:20:00-05:00"
+  }
+ ]
+}
