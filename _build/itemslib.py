@@ -143,8 +143,8 @@ body.cxp .it .sx:first-child{margin-top:34px}
 
 /* ===== v2: Fridge identity (studs, angled edge, showcase, spotlight, rarity glows) ===== */
 .ix-hero{position:relative;padding:24px 0 44px;border-bottom:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),0 100%)}
-.ix-hero:after{background:radial-gradient(circle,rgba(255,255,255,.075) 0 2px,transparent 3px) 0 0/28px 28px,radial-gradient(560px 300px at 86% 8%,rgba(167,139,250,.2),rgba(167,139,250,0) 70%),radial-gradient(520px 260px at 96% 90%,rgba(255,176,32,.16),rgba(255,176,32,0) 70%),linear-gradient(90deg,rgba(10,15,20,.97) 0,rgba(10,15,20,.86) 50%,rgba(10,15,20,.62) 100%),linear-gradient(0deg,#0a0f14 0,rgba(10,15,20,0) 30%)}
-.ix-hero .wrap{position:relative}
+.ix-hero:after{background:radial-gradient(560px 300px at 86% 8%,rgba(167,139,250,.2),rgba(167,139,250,0) 70%),radial-gradient(520px 260px at 96% 90%,rgba(255,176,32,.16),rgba(255,176,32,0) 70%),linear-gradient(90deg,rgba(10,15,20,.97) 0,rgba(10,15,20,.86) 50%,rgba(10,15,20,.62) 100%),linear-gradient(0deg,#0a0f14 0,rgba(10,15,20,0) 30%)}
+.ix-hero .wrap{position:relative;z-index:1}
 .ix-kick:before{display:none}
 .ix-kick{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:var(--acc);font-weight:800;letter-spacing:.14em}
 .ix-kick i{display:inline-block;width:11px;height:15px;background:var(--acc);transform:skewX(-14deg);box-shadow:3px 3px 0 rgba(0,0,0,.55)}
@@ -208,6 +208,8 @@ body.cxp .it .sx:first-child{margin-top:34px}
 .ix-spb:not(:has(.ip-dis)):after{content:"";display:block;height:1.45rem;margin-top:8px}
 @media(min-width:960px){.ix-spi{width:84px;height:84px}.ix-spn{font-size:.95rem}.ix-rap{font-size:clamp(1.05rem,1.75vw,1.4rem)}}
 @media(min-width:1160px){.ix-spi{width:96px;height:96px}.ix-spn{font-size:1.02rem}}
+/* hero pattern: faint offset brick outlines, faded at the edges and behind the text */
+.ix-hero>.ix-pat{position:absolute;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='112'%20height='56'%20viewBox='0%200%20112%2056'%3E%3Cpath%20d='M0%20.5H112M0%2028.5H112M.5%200V28M56.5%200V28M28.5%2028V56M84.5%2028V56'%20fill='none'%20stroke='%23c8c2ff'%20stroke-opacity='.045'%20stroke-width='1'/%3E%3C/svg%3E") 0 0/112px 56px;-webkit-mask-image:radial-gradient(ellipse 62% 78% at 8% 38%,#000 0,rgba(0,0,0,.75) 38%,rgba(0,0,0,.28) 70%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 62% 78% at 8% 38%,#000 0,rgba(0,0,0,.75) 38%,rgba(0,0,0,.28) 70%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 @media(prefers-reduced-motion:reduce){.ix-sc,.ix-sp:after{animation:none!important}.ix-sp:after{display:none}.ix-stats a,.ix-sp{transition:none!important}}
 """
 
@@ -268,7 +270,7 @@ def body(byline_html):
              f'<li><a class="st-free" href="{SLUG}?status=free#items" aria-label="{grp["free"]} free items"><b>{grp["free"]}</b><span>Free</span></a></li>'
              f'<li><a class="st-paid" href="{SLUG}?status=paid#items" aria-label="{grp["paid"]} paid items"><b>{grp["paid"]}</b><span>Paid</span></a></li>'
              f'<li><a class="st-off" href="{SLUG}?status=offsale#items" aria-label="{grp["offsale"]} off-sale and Limited items"><b>{grp["offsale"]}</b><span>Off sale</span></a></li></ul>')
-    hero = f"""<section class="hh ix-hero" id="top"><div class="wrap">{{CRUMBS}}<div class="ix-hero-in">
+    hero = f"""<section class="hh ix-hero" id="top"><span class="ix-pat" aria-hidden="true"></span><div class="wrap">{{CRUMBS}}<div class="ix-hero-in">
 <p class="hh-kicker ix-kick"><i aria-hidden="true"></i>Fridge's Roblox items hub</p>
 <h1>{esc(H1)}</h1>
 <p class="hh-lede">Every Roblox item we have a guide for, in one searchable list. Open an item to see its ID, its price or RAP and the steps to get it.</p>

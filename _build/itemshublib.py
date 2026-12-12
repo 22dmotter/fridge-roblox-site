@@ -19,7 +19,7 @@ HUB_SLUG = "roblox-items.html"
 INDEX_PATH = "assets/items-index.json"
 JS_PATH = "assets/items-hub.js"
 # The hub layout itself changed on this date; the hub's "Last updated" is the later of this and the newest item check.
-HUB_MOD_TZ = "2026-12-12T13:56:00-05:00"
+HUB_MOD_TZ = "2026-12-12T14:07:00-05:00"
 HUB_MOD_ISO = HUB_MOD_TZ[:10]
 
 ITEMS = IPL.ITEMS
