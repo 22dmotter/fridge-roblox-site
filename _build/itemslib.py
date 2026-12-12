@@ -195,6 +195,19 @@ body.cxp .it .sx:first-child{margin-top:34px}
 .ix-spot-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
 .ix-spot-list li{flex:none}
 }
+/* spotlight text fix: stacked card content so names and RAP numbers fit at every width */
+.ix-sp{flex-direction:column;align-items:stretch;gap:0;padding:14px 14px 13px}
+.ix-rk{position:static;align-self:flex-start;order:-1;margin:0 0 6px;padding:2px 9px 1px;border-radius:999px;font-size:.72rem;line-height:1.4;letter-spacing:.02em;color:#e9e3ff;background:rgba(167,139,250,.2);border:1px solid rgba(196,181,253,.45)}
+.ix-spi{align-self:center;width:92px;height:92px;margin:0 0 10px}
+.ix-spb{flex:1;width:100%;gap:0}
+.ix-spt{display:block}
+.ix-spn{display:block;margin:3px 0 0;min-height:2.7em;font-size:1rem;line-height:1.35;text-wrap:balance;overflow-wrap:break-word}
+.ix-rap{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(196,181,253,.22);width:100%;font-size:clamp(1.2rem,5.4vw,1.45rem);line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.ix-rap small{display:block;margin:0}
+.ix-sp .ip-dis{margin-top:8px;align-self:flex-start}
+.ix-spb:not(:has(.ip-dis)):after{content:"";display:block;height:1.45rem;margin-top:8px}
+@media(min-width:960px){.ix-spi{width:84px;height:84px}.ix-spn{font-size:.95rem}.ix-rap{font-size:clamp(1.05rem,1.75vw,1.4rem)}}
+@media(min-width:1160px){.ix-spi{width:96px;height:96px}.ix-spn{font-size:1.02rem}}
 @media(prefers-reduced-motion:reduce){.ix-sc,.ix-sp:after{animation:none!important}.ix-sp:after{display:none}.ix-stats a,.ix-sp{transition:none!important}}
 """
 
