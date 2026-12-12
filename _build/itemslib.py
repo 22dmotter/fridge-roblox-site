@@ -285,7 +285,7 @@ def body(byline_html):
     newest = sorted([i for i in IPL.ITEMS if i["kind"] == "free"], key=lambda i: IH._ts(i["pub"]), reverse=True)[:8]
     mini = "".join(f'<li><a class="ix-mini" href="{i["slug"]}"><span class="ix-mi"><img src="{i["img"]}" width="96" height="96" alt="{esc(i["img_alt"])}" loading="lazy" decoding="async"></span>'
                    f'<b>{esc(i["name"])}</b><span class="ip-badge ip-free">Free</span></a></li>' for i in newest)
-    strip = sec_plain("ix-new", "Fresh from Fridge: newest free items",
+    strip = sec_plain("ix-new", "Newest free items",
         f'<ul class="ix-strip">{mini}</ul>', f'<a class="sx-top" href="{SLUG}?status=free#items">See all {grp["free"]} free items <span aria-hidden="true">\u2192</span></a>')
     spot = _spotlight()
     items = IH.hub_browse(1)
