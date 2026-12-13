@@ -29,4 +29,5 @@ G = F.make(slug="the-forge-updates", order=24, kw="the forge update",
 
 # Dec 2026 quality pass: under ~600 words of original text, no further two-source facts available,
 # zero Search Console impressions Sep-Dec 2026. Kept live for readers, removed from the index.
-G["robots"] = "noindex,follow"
+# Dec 13, 2026: re-indexed now that the page carries Fridge's own playthrough notes from his videos.
+# G["robots"] = "noindex,follow"

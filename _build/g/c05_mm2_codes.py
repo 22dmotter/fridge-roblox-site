@@ -2,8 +2,8 @@ _EXP=[("F1RSTC0D3","Gifted knife (Uncommon)"),("R3PT1L3","Reptile knife"),("2015
 _rows="".join(f"<tr><td><code>{c}</code></td><td>{r}</td><td>Expired</td></tr>" for c,r in _EXP)
 G = dict(
 slug="murder-mystery-2-codes",
-title='Murder Mystery 2 Codes (December 2026) – MM2 Codes',
-h1='Murder Mystery 2 Codes (December 2026): Are There Any Working?',
+title='MM2 Codes (December 2026): Murder Mystery 2 Codes',
+h1='MM2 Codes (December 2026): Are There Any Working Murder Mystery 2 Codes?',
 desc='Murder Mystery 2 codes for December 2026: no MM2 code works right now. See every expired code, how to redeem future codes and free event rewards. Read on!',
 cat="Codes", game="Murder Mystery 2", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="murder mystery 2 codes",
@@ -58,6 +58,7 @@ body="""
 <p>On December 12, 2026 we rechecked Roblox Den, RBX Radar and CodesHub, plus Bloxstatus (December 10), against the MM2 Wiki's code history. Apart from Roblox Den's single listing for B4CK2SK00L, none lists a currently active code, and the last codes all show as expired. MM2 still has a code box in the Inventory, so new codes are possible. When the developer releases one, it usually comes with an event or update. We only add a code here when the official channels or at least two trackers agree it works.</p>
 """,
 faq=[
+("What are the codes for MM2 right now?","There are no working codes for MM2 right now. As of December 12, 2026, every Murder Mystery 2 code ever released has expired, so any site listing new MM2 codes is guessing. The full expired list and the redeem steps are on this page."),
 ("Are there any working MM2 codes?","No. As of December 12, 2026, no MM2 code is confirmed working. The game has a code box, but every released code has expired; the last one, COMB4T2, came out in 2019."),
 ("Has any MM2 code given a Godly?","No. Every public MM2 code gave a Common or Uncommon knife or a Common pet. 'Godly code' offers are scams."),
 ("Where do you redeem MM2 codes?","Go to your Inventory in the lobby. The Enter Code field is in its lower-right corner, so type your code there and press Redeem."),

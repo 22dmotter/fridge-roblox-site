@@ -71,6 +71,7 @@ def jl(n):
 
 
 _D = {}
+MERGED = True   # one-page-per-weapon pages were merged into the weapons page (Dec 2026)
 
 
 def D():
@@ -79,7 +80,8 @@ def D():
         have = set(os.listdir(os.path.join(HERE, "..", A, "weapons")))
         for w in _D["w"]:
             w["img"] = w["slug"] if w["slug"] + ".webp" in have else None
-            w["path"] = "rivals-" + w["slug"] + ".html"
+            w["old"] = "rivals-" + w["slug"] + ".html"   # merged into the weapons page (Dec 2026); nginx 301s the old URL
+            w["path"] = WPN + "#about-" + w["slug"]
             w["role"], w["play"], w["tips"], w["pairs"] = RN.W[w["n"]]
     return _D
 
@@ -289,7 +291,7 @@ def weapons_body():
     bund = [w for w in ws if w.get("bundle")]
     rep = D()["report"]
     lede = (f"Every weapon in RIVALS in one sortable table: {len(ws)} weapons across the four loadout slots, with each one's type, unlock route, Key price and base damage. "
-            "Click any name for its own page with stats, tips and loadout ideas.")
+            "Click any name to jump to our notes on how to play it, further down this page.")
     links = [(TIER, "Tier list"), (KEYS, "How to get Keys"), (CODES, "Free Key codes"), (GAME_URL, "Play on Roblox", True)]
     inner = f"""<p class="lead">A RIVALS loadout always has four slots: one Primary, one Secondary, one Melee and one Utility. There are {cnt['Primary']} primaries, {cnt['Secondary']} secondaries, {cnt['Melee']} melee weapons and {cnt['Utility']} utilities in the table below. Prices are in Keys, the currency you earn by playing, and only show where at least two sources agree.</p>
 {fb}
@@ -301,11 +303,12 @@ def weapons_body():
 <h2 id="start">The Free Starter Loadout</h2>
 <p>New accounts start with the Assault Rifle, Handgun, Fists and Grenade. That set covers every range, so there is no rush to replace it. A sensible first purchase fixes one specific weakness: a Katana or Scythe for a better melee, a Shorty or Uzi for close-range backup, or a Medkit for sustain once you can afford it.</p>
 <h2 id="bundles">Robux Bundles</h2>
-<p>{len(bund)} weapons can also be unlocked through a Robux bundle as well as Keys. The bundle name is on each weapon's page; we list the Robux price only where two sources match. Bundles are a shortcut, never a requirement: every weapon in the table except the mode-exclusive ones and the Jump Pad can be bought with Keys you earn by playing.</p>
+<p>{len(bund)} weapons can also be unlocked through a Robux bundle as well as Keys. The bundle name is in each weapon's notes below; we list the Robux price only where two sources match. Bundles are a shortcut, never a requirement: every weapon in the table except the mode-exclusive ones and the Jump Pad can be bought with Keys you earn by playing.</p>
 <h2 id="modes">Mode-Exclusive Weapons</h2>
-<p>{len(mode)} weapons cannot be bought at all: {', '.join(mode[:-1])} and {mode[-1]}. They only appear in RIVALS RNG, where a dice rolls random weapons, and some also appear in Gun Game, which ends on the Glass Cannon and Glast Shard. They are listed for completeness and have their own pages.</p>
+<p>{len(mode)} weapons cannot be bought at all: {', '.join(mode[:-1])} and {mode[-1]}. They only appear in RIVALS RNG, where a dice rolls random weapons, and some also appear in Gun Game, which ends on the Glass Cannon and Glast Shard. They are listed for completeness and have notes below like every other weapon.</p>
 <h2 id="how">How We Checked These Numbers</h2>
 <p>Slots and types come from the RIVALS Fandom wiki's weapon list and match Bloxodes' weapon database. Key prices match on at least two of the Fandom wiki, the Miraheze wiki, Bloxodes and the Roblox Fandom RIVALS article, with the newest additions also checked against named guides. Damage is the base damage per hit, shown only where the Fandom wiki agrees with a second source; Update 25 changed damage drop-off for many guns, so where sources disagree we show a dash instead of guessing.</p>
+{weapon_notes(ws)}
 {faq_block("RIVALS Weapons FAQ", weapons_faq())}
 {left_out(["Damage for " + str(sum(1 for w in ws if w['stats'].get('damage') is None)) + " weapons: the wikis we checked list different numbers (often because of the Update 25 drop-off changes), so the column shows a dash.",
            "Robux prices for retired or one-source bundles, such as the Season 1 Bundle that once included the Warper and the Medkit Bundle price.",
@@ -313,6 +316,20 @@ def weapons_body():
 {related([TIER, KEYS, CODES, GUIDE, FAQP])}
 {src_list(["fdwpn", "mh", "bxw", "rbx", "ts", "sg"])}"""
     return wrap(WPN, hero("RIVALS <b>Weapons</b>", lede, links, "crossroads"), inner)
+
+
+def weapon_notes(ws):
+    """Our own play notes for every weapon, merged here from the old one-page-per-weapon layout (Dec 2026)."""
+    out = ['<h2 id="notes">How to Play Every Weapon</h2><p>Short notes in our own words for each weapon: what it is good at, a few tips and what to pair it with. Grouped by slot, cheapest first.</p>']
+    for w in sorted(ws, key=lambda x: (SLOTS.index(x["cat"]), cost_sort(x), x["n"])):
+        tips = "".join(f"<li>{esc(t)}</li>" for t in w["tips"])
+        pairs = ", ".join(esc(x) for x in w["pairs"])
+        b = w.get("bundle") or {}
+        bun = (f' Also in the {esc(b["name"])}' + (f' ({n(b["robux"])} Robux)' if b.get("robux") else "") + '.') if b.get("name") else ""
+        out.append(f'<section class="am-note" id="about-{w["slug"]}"><h3>{wthumb(w)} {esc(w["n"])}</h3>'
+                   f'<p class="small">{esc(w["cat"])} &middot; {esc(w["type"])} &middot; {esc(unlock_txt(w))}{bun}</p>'
+                   f'<p><strong>{esc(w["role"])}.</strong> {esc(w["play"])}</p><ul>{tips}</ul><p class="small">Pairs well with: {pairs}.</p></section>')
+    return "\n".join(out)
 
 
 # ---------------- individual weapon pages ----------------
@@ -949,13 +966,13 @@ def hub_body():
     strip = "".join(f'<li><a class="rv-tchip" href="{w["path"]}">{wthumb(w, 40)}<span>{esc(w["n"])}</span></a></li>' for w in feat)
     lede = (f"The complete RIVALS wiki in our own words: all {len(ws)} weapons with stats and pictures, a tier list, every map and mode, Ranked, Keys, cosmetics and controls, "
             "with each fact checked against two sources.")
-    links = [(WPN, "Weapons"), (TIER, "Tier list"), (CODES, "Codes"), (GAME_URL, "Play on Roblox", True)]
+    links = [(CODES, "Codes"), (GUIDE, "Beginner guide"), (WPN, "Weapons"), (TIER, "Tier list"), (GAME_URL, "Play on Roblox", True)]
     inner = f"""<section class="sx" aria-labelledby="about-h"><div class="sx-h"><h2 id="about-h">What Is RIVALS?</h2></div>
 <p>RIVALS is a fast first-person shooter on Roblox made by Nosniy Games. Players fight duels from 1v1 to 5v5, and the first team to win five rounds wins the match. A loadout always has four slots, Primary, Secondary, Melee and Utility, and you unlock new weapons with Keys earned by playing. On top of normal duels there is a Ranked ladder, big-lobby modes such as Free For All and Team Deathmatch, and a rotating slot of party modes like RIVALS RNG and Spleef.</p>
 {stats}</section>
 <section class="sx" aria-labelledby="pages-h"><div class="sx-h"><h2 id="pages-h">Explore the RIVALS Wiki</h2></div><div class="hgrid">{cards}</div></section>
 <section class="sx" aria-labelledby="pop-h"><div class="sx-h"><h2 id="pop-h">Popular Weapons</h2></div><ul class="rv-tw rv-strip">{strip}</ul>
-<p>Every weapon has its own page with an infobox, stats, how to unlock it, tips and loadout partners. Start with the <a href="{WPN}">full weapons table</a> or jump to our <a href="{TIER}">tier list</a>.</p></section>
+<p>The weapons page has a sortable table plus our own notes on every weapon: how to play it, quick tips and loadout partners. Start with the <a href="{WPN}">full weapons table</a> or jump to our <a href="{TIER}">tier list</a>.</p></section>
 <section class="sx" aria-labelledby="start-h"><div class="sx-h"><h2 id="start-h">New Player? Start Here</h2></div>
 <ol><li>Read the <a href="{GUIDE}">beginner guide</a> and the <a href="{CTRL}">controls page</a>.</li><li>Redeem the current <a href="{CODES}">RIVALS codes</a> for free Keys.</li>
 <li>Pick your first weapon with the <a href="{TIER}">tier list</a>, then test it in the Shooting Range.</li><li>When you meet the requirements, climb the <a href="{RANK}">Ranked ladder</a>.</li></ol></section>
@@ -1057,7 +1074,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
             paths.append(path)
         report[path] = wc
         print("rivals", path, "T", len(t), "D", len(desc), "words", wc)
-    for w in W():
+    for w in ([] if MERGED else W()):
         path = w["path"]; t = weapon_title(w); desc = weapon_desc(w)
         _check(t, desc, path)
         body, faq = weapon_body(w); wc = _words(body)

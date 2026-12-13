@@ -65,9 +65,9 @@ body="""
 <p>According to the game page and official community, nearly everything in Catalog Avatar Creator is free to use. You can try on hats, hair, limiteds, bundles and animation packs, browse more than 50 million community outfits and save avatars you make. You only spend Robux when you buy an item to keep, and it goes to your normal Roblox inventory. The game also sells Sponsor Tokens and one-session items like the Big Avatar Potion (29 Robux), but you don't need any of them.</p>
 """,
 faq=[
-("Are there any working Catalog Avatar Creator promo codes?","None are confirmed as of December 12, 2026. DAPPER has expired: Bloxodes and TechWiser list it as expired, Roblox Den only marks it Check, and no current source lists it as active."),
+("Are there any working Catalog Avatar Creator promo codes?","No. There are zero working Catalog Avatar Creator codes as of December 12, 2026. The last known code, DAPPER, has expired: Bloxodes and TechWiser list it as expired and no current source lists it as active. If a new code comes out, it will be added here."),
 ("How do you redeem codes in Catalog Avatar Creator?","Open chat in the game, type /redeem followed by a space and the code, then press Enter."),
-("Does Catalog Avatar Creator give free Robux?","No. No code in the game has ever been reported to give Robux."),
+("Does Catalog Avatar Creator give free Robux?","No. Every CAC code so far has been for avatar items, and none has paid out Robux. Any site promising Robux from a CAC code is a scam."),
 ("How do I get free items in Catalog Avatar Creator?","Try items on for free, then claim 0-Robux Roblox items like Pal Hair or the Roblox Visor from the Marketplace."),
 ("Is the Catalog Avatar Creator Backpack still free?","No. All free copies are gone; it can only be bought from resellers now."),
 ('What does CAC stand for?','CAC is short for Catalog Avatar Creator, the avatar try-on game by Muneeb on Roblox.'),

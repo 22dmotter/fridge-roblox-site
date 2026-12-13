@@ -105,7 +105,7 @@ body="""
 """,
 faq=[
 ("How many Anime Dice codes are working?","27 codes are working as of December 12, 2026, each listed as active by at least two of Roblox Den, Beebom, Pocket Tactics, CodesHub and Bloxodes."),
-("What are the newest Anime Dice codes?","The newest Anime Dice codes are BIOMES (2 Harvest Jackpots) and UPDATE12 (60 Gems, 60 Trait Rerolls and 3 Lucky Spins)."),
+("What are the newest Anime Dice codes?","Two codes arrived most recently: BIOMES, worth 2 Harvest Jackpots, and UPDATE12, which pays out 60 Gems, 60 Trait Rerolls and 3 Lucky Spins."),
 ("How do you redeem codes in Anime Dice?","Tap Shop along the left edge, find the Codes area further down, enter your code in the Enter Code field and hit Redeem."),
 ("Why is my Anime Dice code not working?","The code has probably expired, or it was typed incorrectly. Copy it exactly from the list. Each code can only be redeemed once per account."),
 ("How often do new Anime Dice codes come out?","New codes usually arrive with each numbered update and when the game hits like or player-count milestones."),

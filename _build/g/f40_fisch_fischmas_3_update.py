@@ -44,7 +44,7 @@ body="""
 
 <figure class="post-fig"><img src="assets/fisch/fischmas-3-update.webp" width="768" height="432" loading="eager" alt="Fisch Fischmas 3 update cover art: an angler in a Santa hat reels in a huge red Christmas present at a snowy fishing village"><figcaption>The official Fisch thumbnail for the Fischmas 3 update (Roblox game page).</figcaption></figure>
 
-<p>In a hurry? The new rods have their own page: <a href="fisch-fischmas-3-rods.html">every new Fisch rod in Fischmas 3, with stats</a>. Free rewards are on the <a href="fisch-codes.html">Fisch codes page</a>, and the <a href="roblox-fisch.html">Fisch wiki hub</a> links every rod, fish and bait list on the site.</p>
+<p>Looking for every other rod? Our <a href="fisch-rods.html">Fisch rods list</a> has all of them with stats. In a hurry? The new rods have their own page: <a href="fisch-fischmas-3-rods.html">every new Fisch rod in Fischmas 3, with stats</a>. Free rewards are on the <a href="fisch-codes.html">Fisch codes page</a>, and the <a href="roblox-fisch.html">Fisch wiki hub</a> links every rod, fish and bait list on the site.</p>
 
 <h2 id="glance">Fisch Fischmas 3 Update at a Glance</h2>
 <div class="table-wrap"><table>

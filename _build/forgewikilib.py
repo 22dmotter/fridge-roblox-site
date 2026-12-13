@@ -449,6 +449,27 @@ def _item_ld(item, BASE, ORG, PERSON):
         },
     ]
 
+def list_faq(items):
+    from collections import Counter
+    reg = Counter(i.get("location") for i in items if i.get("location"))
+    top = ", ".join(f"{k} ({v})" for k, v in reg.most_common(3))
+    traits = sum(1 for i in items if i.get("trait") and i["trait"] != "None")
+    return [
+        ("How many ores are in The Forge?", f"This list has {len(items)} ores that at least two sources confirm. The areas with the most are {top}. New ores arrive with updates, so the count will grow."),
+        ("Which pickaxe do I need to mine better ores?", "Each area's rocks need more mine power than the last, so ores open up as you upgrade your pickaxe. Our pickaxe progression guide covers which pickaxes to buy and which to skip."),
+        ("Do ores have traits?", f"Some do. {traits} of the {len(items)} ores on this list have a trait that carries into the gear you forge, and each ore's page lists it. The rest have none."),
+        ("Why does an ore show a dash instead of a number?", "We only show a stat when two independent sources agree. A dash means they disagree or only one source lists it, so we leave it out instead of guessing."),
+        ("What should I do with ores I do not need?", "Forge them into armor and sell it. Crafted gear sells for far more than raw ore, which is why Fridge does this with his leftover ores in his money guide."),
+    ]
+
+
+def _with_faq(body, items):
+    faq = list_faq(items)
+    html_ = '<section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">The Forge Ores FAQ</h2>' + "".join(
+        f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq) + "</section>\n"
+    return body.replace('<h2 id="src-h">', html_ + '<h2 id="src-h">', 1)
+
+
 def write_pages(page, write, BASE, ORG, PERSON):
     data = load_data()
     items = data["items"]
@@ -476,13 +497,14 @@ def write_pages(page, write, BASE, ORG, PERSON):
         "dateModified": CHECKED,
         "publisher": ORG,
         "about": {"@type": "VideoGame", "name": "The Forge", "gamePlatform": "Roblox"},
-    }]
+    }, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in list_faq(items)]}]
     write(list_path, page(
         list_path,
         list_title,
         list_desc,
         list_crumbs,
-        list_body(data, items),
+        _with_faq(list_body(data, items), items),
         active="roblox-the-forge.html",
         og_type="website",
         image=BASE + _ver("assets/forge/ores-og.webp"),

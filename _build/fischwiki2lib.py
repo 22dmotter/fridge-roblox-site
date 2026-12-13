@@ -900,7 +900,7 @@ def rods_body(rods):
 <section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Fisch Rods FAQ</h2>{faq_html(rods_faq(rods))}</section>"""
     mod = dict(rods=len(rods))
     stats = [(len(rods), "rods"), (len(q), "quest rods"), (len(b), "Bestiary rods"), (len(cr), "crafted rods"), (sum(1 for x in rods if x["group"] == "shop"), "shop rods")]
-    hero_h = hero("Fisch <b>Rods</b>", f"All {len(rods)} year-round rods plus {len(EVENT_RODS)} limited Fischmas 3 rods, with two-source stats, filters, sorting, a stage-by-stage summary and how to unlock the quest, Bestiary and crafted ones.", [(BEST, "Best rods"), (BAIT, "Bait"), (FISH, "Fish"), (ENCH, "Enchantments")])
+    hero_h = hero("Fisch <b>Rods List</b>", f"All {len(rods)} year-round rods plus {len(EVENT_RODS)} limited Fischmas 3 rods, with two-source stats, filters, sorting, a stage-by-stage summary and how to unlock the quest, Bestiary and crafted ones.", [(BEST, "Best rods"), (BAIT, "Bait"), (FISH, "Fish"), (ENCH, "Enchantments")])
     hero_h = hero_dated(hero_h)
     return f'{hero_h}\n<div class="wrap hub-page sfa-page">\n{subnav(RODS)}\n{HK.stats(stats)}\n<article>\n{inner}\n</article>\n</div>'
 
@@ -1039,7 +1039,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
         report[path] = wc
         print("fisch2", path, "T", len(t), "D", len(desc), "prose words", wc)
     # upgraded rods page
-    t = "Fisch Rods List (2026): Stats, Passives & How to Get"
+    t = "Fisch Rods List (2026): Stats, Passives and How to Get"
     desc = f"Fisch rods list: {len(rods)} year-round rods plus {len(EVENT_RODS)} limited Fischmas 3 rods, with stats, passives and how to get each one, filterable and sortable. Compare them now!"
     _check(t, desc, RODS)
     body = rods_body(rods)

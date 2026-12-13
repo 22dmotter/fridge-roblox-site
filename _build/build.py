@@ -97,6 +97,10 @@ MODIFIED_OVERRIDES = {"throw-food-for-animals-guide": "2026-12-03",
     **{x: "2026-12-03" for x in ("the-forge-afk-farming","the-forge-goblin-cave","the-forge-volcanic-depths","the-forge-heavenly-pickaxe",
                                  "the-forge-prismatic-pickaxe","the-forge-pickaxe-progression","the-forge-dragon-head-pickaxe",
                                  "the-forge-island-3-guide","the-forge-raven-cave")}}
+import experiencelib as XP
+for _g in guides:
+    if XP.has(_g["slug"]):   # guides that gained a "From Fridge's Playthrough" section in this pass
+        _g["modified"] = max(_g.get("modified") or "", XP.UPDATED); _g["modified_tz"] = XP.UPDATED_TS
 def g_mod(g): return max(g.get("modified") or MODIFIED_OVERRIDES.get(g["slug"]) or TODAY, g["date"])
 SITE_MOD = max([TODAY] + [g_mod(g) for g in guides])
 
@@ -198,7 +202,7 @@ article.post{min-width:0}article.post h1{font-size:clamp(1.7rem,5vw,2.5rem);marg
 .post ol.steps{counter-reset:s;list-style:none;padding:0}.post ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 50px;margin:8px 0;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
 .post ol.steps>li:before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--ink);font-weight:800;text-align:center;line-height:26px;font-size:.85rem}
 .callout{border-left:4px solid var(--acc);background:rgba(255,176,32,.08);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
-.chapters{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:18px 0}.chapters h2{margin:0 0 4px;font-size:1.2rem}.chapters ol{margin:8px 0 0;padding-left:22px}.chapters .ts{display:inline-block;min-width:3.2em;font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700}
+.chapters{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:18px 0}.chapters h2{margin:0 0 4px;font-size:1.2rem}.chapters ol{margin:8px 0 0;padding-left:22px}.chapters .ts{display:inline-block;min-width:3.2em;font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700}.am-note{scroll-margin-top:210px;border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.am-note h3{display:flex;align-items:center;gap:8px;margin:0 0 4px}.xp,#route{scroll-margin-top:84px}.xp{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:var(--r);padding:14px 18px;margin:22px 0}.xp h2{margin-top:0}.xp-list{padding-left:0;list-style:none}.xp-list li{margin:0 0 10px;padding-left:4.2em;text-indent:-4.2em}.xp-list .ts{display:inline-block;min-width:3.6em;text-indent:0;font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700}
 .callout.warn{border-left-color:#ff6b3d;background:rgba(255,107,61,.10)}.callout.warn strong:first-child{color:#ff9a75}.side-box ul{margin:0;padding-left:20px}
 .table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px}
 .table-wrap,nav.main,.sfa-chips{scrollbar-width:thin;scrollbar-color:#5a6670 transparent}
@@ -625,7 +629,8 @@ def header(active, prefix=""):
 
 def footer(prefix=""):
     latest = "".join(f'<li><a href="{prefix}{g["slug"]}.html">{esc(g["h1"].split(":")[0])}</a></li>' for g in guides[:5])
-    cats = "".join(f'<li><a href="{prefix}{v[0]}">{v[1]}</a></li>' for v in CATS.values())
+    cats = "".join(f'<li><a href="{prefix}{v[0]}">{v[1]}</a></li>' for v in CATS.values() if v[0] not in ("tag-events.html", "tag-tips.html"))
+    cats += f'<li><a href="{prefix}roblox-fisch.html">Fisch wiki</a></li><li><a href="{prefix}roblox-the-forge.html">The Forge wiki</a></li>'
     return f"""</main>
 <footer class="site"><div class="wrap cols">
 <div><div class="foot-brand"><img src="{prefix}assets/logo.svg?v=rg3" width="28" height="28" alt=""><h2>Fridge</h2></div><p>Roblox codes, guides and event coverage from the Fridge YouTube channel. Guides are updated with new videos and re-checked for accuracy.</p><p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a></p></div>
@@ -756,7 +761,22 @@ def _crawl_hygiene(s):
     s = re.sub(r'("date(?:Modified|Published)":\s*")(\d{4}-\d{2}-\d{2})(")', lambda m: m.group(1) + _ny_midnight(m.group(2)) + m.group(3), s)
     s = re.sub(r'(<meta property="article:(?:modified|published)_time" content=")(\d{4}-\d{2}-\d{2})(")', lambda m: m.group(1) + _ny_midnight(m.group(2)) + m.group(3), s)
     return s
+_MERGED = {}
+def merged_urls():
+    """Old one-page-per-item URLs (Adopt Me pets, RIVALS weapons) that now live as sections of their parent page."""
+    if not _MERGED:
+        import adoptmelib as _am, rivalslib as _rv
+        for x in _am.PL() + _rv.W():
+            _MERGED[x["old"]] = x["path"]
+    return _MERGED
+
+_MERGED_RE = re.compile(r'(?<![\w/-])((?:adopt-me|rivals)-[a-z0-9-]+\.html)')
+
 def write(path, s):
+    if path.endswith(".html") or path == "llms.txt":
+        mu = merged_urls()
+        s = _MERGED_RE.sub(lambda m: mu.get(m.group(1), m.group(1)), s)
+        s = re.sub(r'(https://[a-z.]+/)((?:adopt-me|rivals)-[a-z0-9-]+\.html)', lambda m: m.group(1) + mu.get(m.group(2), m.group(2)), s)
     if path.endswith(".html"):
         if path not in WRITTEN: WRITTEN.append(path)
         if "_all_games" in globals():
@@ -828,8 +848,12 @@ def popular_links(exclude=()):
     return "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for u,t in items)
 
 # ---------- guide pages ----------
+import experiencelib as XP
 for g in guides:
     body = g["body"]
+    if XP.has(g["slug"]):
+        # Fridge's own experience from his videos, placed before the closing sections of the guide body
+        body = body + "\n" + XP.section(g["slug"], [v[0] for v in g["videos"]], video_embed, g["game"])
     for i,v in enumerate(g["videos"]):
         body = body.replace("{VIDEO%d}"%i, video_embed(v[0],v[1],g["game"], poster=(g["cover"] if i==0 and g.get("cover") else None)))
     sh = g.get("shorts", [])
@@ -1371,8 +1395,21 @@ _forge_working = CODE_COUNTS.get("the-forge-codes")
 _forge_stats = [(_ORE_PAGE_COUNT, "ores listed"), (_forge_n_guides, "walkthrough guides")] + ([(_forge_working, "working codes")] if _forge_working is not None else [])
 _forge_lede = (f"The written companion to Fridge's The Forge videos: a {_ORE_PAGE_COUNT}-ore list with two-source stats, working codes and walkthroughs for forging, races, pickaxes, armor and money.")
 _forge_hero = HK.hero("Roblox game wiki · The Forge Community", "Roblox <b>The Forge</b>", _forge_lede, "assets/forge/hub-hero.webp",
-    [("the-forge-ores.html","Ores"),("the-forge-beginners-guide.html","Beginner guide"),("the-forge-codes.html","Codes"),(_FORGE_GAME_URL,"Play on Roblox",True)], TODAY, MOD_HUMAN)
+    [("the-forge-codes.html","Codes"),("the-forge-beginners-guide.html","Beginner guide"),("the-forge-ores.html","Ores"),(_FORGE_GAME_URL,"Play on Roblox",True)], TODAY, MOD_HUMAN)
 _forge_tabs = HK.subnav([("roblox-the-forge.html","Overview"),("the-forge-ores.html","Ores"),("the-forge-races-guide.html","Races"),("the-forge-pickaxe-progression.html","Pickaxes"),("the-forge-runes-guide.html","Runes"),("the-forge-armor-guide.html","Armor"),("the-forge-codes.html","Codes")],"roblox-the-forge.html","The Forge pages")
+
+_forge_faq = [('What should I do first in The Forge?', 'Pick a race, take the starter pickaxe and quest, mine pebbles in the first cave and forge your first weapon from about three ores. Then sell the weaker weapon and buy the bronze pickaxe. The beginner guide walks through every step.'), ('Which pickaxe should I skip?', "In Fridge's playthrough he skipped the platinum pickaxe on the first island (5,000 for 24 mine power) and bought the cheaper Stonewalker's pickaxe in the cave instead, then skipped mythril and uranium in World 2 to save for Lightite."), ('What is the fastest way to make money?', 'Kill mobs in caves for essences and sell them to the Greedy Cey, and forge leftover ores into armor before selling, because raw ore sells for very little. The money guide covers the best spot for each island.'), ('Can you AFK in The Forge without a macro?', 'Yes. Hold your mouse down while mining, press Escape while still holding, then click Resume. Your character keeps mining while your mouse is free. The AFK guide shows the best spots.'), ('How do I reroll my race?', 'Open the backpack, click Shop, scroll to Rolls and choose Go to Race Menu. Free rerolls come from codes, so check the codes page for working ones.')]
+_forge_faq_html = '<section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">The Forge FAQ</h2>' + "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q,a in _forge_faq) + '</section>'
+_forge_route = """<div class="sx-h"><h2 id="route">Fridge's Route Through The Forge</h2></div>
+<p>I have put upwards of 100 hours into The Forge, so here is the short version of how I would play it again, in the order I would do it. Every step links to the full walkthrough.</p>
+<ol>
+<li><strong>First island.</strong> Pick a race, mine pebbles in the cave and forge your first sword from three ores. Keep the arrow in the yellow while melting, because that decides how it turns out. Sell the weaker weapon and buy the bronze pickaxe right away. (<a href="the-forge-beginners-guide.html">Beginner guide</a>)</li>
+<li><strong>Pickaxes.</strong> Buy up to gold, skip platinum (5,000 for 24 mine power) and get the Stonewalker's pickaxe in the cave for about a third of the price. In World 2, go titanium and then save straight up for Lightite. (<a href="the-forge-pickaxe-progression.html">Pickaxe progression</a>)</li>
+<li><strong>Money.</strong> Essences from cave mobs are where the money is. Sell them to the Greedy Cey and forge your leftover ores into armor before selling, since raw ore barely sells. One 5 to 10 minute session in the World 2 danger cave made me $2,225. (<a href="the-forge-money-guide.html">Money guide</a>)</li>
+<li><strong>AFK.</strong> You do not need a macro: hold your mouse down while mining, press Escape, then Resume, and your character keeps swinging. On Island 3, the two icy boulders at the end of the spider cave are my favourite spot. (<a href="the-forge-afk-farming.html">AFK farming</a>)</li>
+<li><strong>Island 3.</strong> Sensei Moro's quests unlock each pickaxe, so money alone is not enough. Bring better than Knight armor; a heavy Knight chest plate does almost nothing there. (<a href="the-forge-island-3-guide.html">Island 3 guide</a>)</li>
+</ol>
+<p>My honest opinion: The Forge is fun, but it leans hard on RNG. Some Island 3 ores sit around 1 in 50,000, and a single heavy chest plate can take over 40 ores with no guarantee. Go in expecting a grind, use the AFK trick, and do not burn your best ore chasing one roll. My full thoughts are on the <a href="the-forge-updates.html">updates page</a>.</p>"""
 _forge_body = f"""{_forge_hero}
 <div class="wrap hub-page">
 {_forge_tabs}
@@ -1383,7 +1420,9 @@ _forge_body = f"""{_forge_hero}
 <p>The ores wiki now covers 114 confirmed ores, from Stonewake's Cross through Goblin Cave, Frostspire Expanse, The Peak, Raven Cave, Bamboo Forest, and the Holy Tree, with official icons and two-source stats.</p>
 {_forge_wiki_cats}
 <p>New players should start with the <a href="the-forge-beginners-guide.html">beginner guide</a>, then the <a href="the-forge-forging-guide.html">forging guide</a> and <a href="the-forge-money-guide.html">money guide</a>. Planned next: weapons and a fuller armor list, added only once each entry has two agreeing sources.</p>
+{_forge_route}
 <div class="grid">{_guides_card}{''.join(_forge_cards)}</div>
+{_forge_faq_html}
 </article>
 </div>"""
 write("roblox-the-forge.html", (lambda h: h.replace("<body>", '<body class="home hubp">', 1))(page(
@@ -1396,7 +1435,8 @@ write("roblox-the-forge.html", (lambda h: h.replace("<body>", '<body class="home
     image=BASE+"assets/forge/hub-hero.webp",
     image_alt="Official The Forge artwork from Roblox",
     ld=[{"@context":"https://schema.org","@type":"WebPage","name":"Roblox The Forge","url":BASE+"roblox-the-forge.html","dateModified":TODAY,"publisher":ORG,
-         "about":{"@type":"VideoGame","name":"The Forge","gamePlatform":"Roblox","url":_FORGE_GAME_URL}}],
+         "about":{"@type":"VideoGame","name":"The Forge","gamePlatform":"Roblox","url":_FORGE_GAME_URL}},
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in _forge_faq]}],
 )))
 
 # ---------- The Forge wiki pilot (data-driven from forge_data.json) ----------
@@ -1438,7 +1478,7 @@ _fisch_working = CODE_COUNTS.get("fisch-codes")
 _fisch_stats = [(len(fischwikilib.load_rods()), "rods"), (f"{_F2C['fish']:,}", "fish"), (_F2C["mut"], "mutations"), (_F2C["loc"], "locations"), (_F2C["ench"], "enchantments"), (_F2C["tot"], "totems"), (_F2C["npc"], "NPCs"), (len(fischwikilib.load_baits()), "baits"), (_fisch_n_guides, "walkthrough guides")] + ([(_fisch_working, "working codes")] if _fisch_working is not None else [])
 _fisch_lede = f"Every Fisch rod, fish, mutation, enchantment, totem and NPC that two sources agree on, plus a best-rods progression list, the bait list, working codes and the AFK macro guide, from the written companion to Fridge's Fisch videos."
 _fisch_hero = HK.hero("Roblox game wiki · Fisching", "Roblox <b>Fisch Wiki</b>", _fisch_lede, "assets/fisch/hub-hero.webp",
-    [("fisch-rods.html","Rods"),("fisch-fish.html","Fish"),("fisch-mutations.html","Mutations"),("fisch-locations.html","Locations"),("fisch-best-rods.html","Best rods"),("fisch-bait.html","Bait"),("fisch-codes.html","Codes"),(_FISCH_GAME_URL,"Play on Roblox",True)], _FISCH_HUB_MOD, human(_FISCH_HUB_MOD))
+    [("fisch-codes.html","Codes"),("fisch-best-rods.html","Best rods"),("fisch-rods.html","Rods list"),("fisch-fish.html","Fish"),("fisch-mutations.html","Mutations"),("fisch-locations.html","Locations"),("fisch-bait.html","Bait"),(_FISCH_GAME_URL,"Play on Roblox",True)], _FISCH_HUB_MOD, human(_FISCH_HUB_MOD))
 _fisch_tabs = fischwiki2lib.subnav("roblox-fisch.html")
 _fisch_body = f"""{_fisch_hero}
 <div class="wrap hub-page">

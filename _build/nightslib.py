@@ -1247,7 +1247,7 @@ def hub_body():
                       (str(c["classes"]), "classes"), (str(c["badges"]), "badges")])
     lede = (f"The complete 99 Nights in the Forest wiki: {c['classes']} classes, {c['weapons']} weapons, {c['crafting']} recipes, {c['mobs']} creatures, every badge and update, "
             "plus survival guides, with each fact checked against two sources.")
-    links = [(CLS, "Classes"), (NIGHT, "Night-by-night"), (CODES, "Codes"), (GAME_URL, "Play on Roblox", True)]
+    links = [(CODES, "Codes"), (GUIDE, "Beginner guide"), (CLS, "Classes"), (NIGHT, "Night-by-night"), (GAME_URL, "Play on Roblox", True)]
     inner = f"""<section class="sx" aria-labelledby="about-h"><div class="sx-h"><h2 id="about-h">What Is 99 Nights in the Forest?</h2></div>
 <p>99 Nights in the Forest is a Roblox survival game from {esc(DEV)}. You and your friends wake up at a campfire deep in a foggy forest. Four children have been taken, something with antlers is watching from the trees, and the goal is to stay alive for 99 nights. During the day you chop wood, loot cabins, hunt and craft. At night you retreat to the fire, because the Deer cannot be hurt and only the light keeps it away.</p>
 <p>The game went up on Roblox in March 2025 and became one of the biggest experiences on the platform. On {CH} it showed {g['visits'] / 1e9:.1f} billion visits and {g['playing']:,} people playing at once. Updates land almost every week, adding biomes, monsters, classes and events, so this wiki tracks the official event list and both major fan databases to keep up.</p>

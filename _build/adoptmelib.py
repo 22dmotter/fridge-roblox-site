@@ -94,6 +94,7 @@ def jl(n):
 
 
 _D = {}
+MERGED = True   # one-page-per-pet pages were merged into the pets list (Dec 2026)
 
 
 def D():
@@ -102,7 +103,8 @@ def D():
         have = set(os.listdir(os.path.join(HERE, "..", A, "pets")))
         for p in _D["p"]:
             p["img"] = p["slug"] if p["slug"] + ".webp" in have else None
-            p["path"] = "adopt-me-" + p["slug"] + ".html"
+            p["old"] = "adopt-me-" + p["slug"] + ".html"   # merged into the pets list (Dec 2026); nginx 301s the old URL
+            p["path"] = PETS + "#about-" + p["slug"]
             p["note"] = AN.N[p["n"]]
     return _D
 
@@ -272,7 +274,7 @@ def pets_faq():
             ("What are the rarities in Adopt Me?", "There are five: Common, Uncommon, Rare, Ultra-Rare and Legendary. Since April 2026 the game shows them in white, green, blue, purple and orange, and this wiki uses the same colours."),
             ("What is the rarest pet in Adopt Me?", "There is no official ranking. Pets from old events and retired eggs, such as the Shadow Dragon, Bat Dragon and Giraffe, can no longer be bought or hatched from a shop egg, which is why players treat them as the rarest."),
             ("Which legendary pets can you still get?", "From this list, the Unicorn and Dragon (Retired Egg), the Golden and Diamond Dragon (Gemstone Egg, bought with Stars), the Alicorn (Cracked, Pet and Royal Eggs) and the new Strawberry Hatchlings while the Christmas event runs."),
-            ("How do I get a pet in Adopt Me?", "Hatch an egg from the Nursery, buy a pet in an event shop, earn one with Stars or event currency, or trade with another player. Each pet page here explains the exact route.")]
+            ("How do I get a pet in Adopt Me?", "Hatch an egg from the Nursery, buy a pet in an event shop, earn one with Stars or event currency, or trade with another player. The pet notes on this page explain the route for each one.")]
 
 
 def pets_body():
@@ -289,7 +291,7 @@ def pets_body():
     tiers = "".join(f'<li>{badge(r)} <strong>{r}</strong>: {cnt[r]} of the pets below. {TIER_TXT[r]}</li>' for r in reversed(RARS))
     avail = [p for p in ps if p["status"] in ("available", "event")]
     lede = ("The Adopt Me pets list players search for most: 40 pets with rarity, how each one was released, what it cost and whether you can still get it. "
-            "Every pet has its own page with a picture, Neon details and FAQs.")
+            "Click any name to jump to our notes on that pet further down this page.")
     links = [(EGGS, "Eggs and odds"), (NEON, "Neon pets"), (XMAS, "Christmas 2026 pets"), (GAME_URL, "Play on Roblox", True)]
     inner = f"""<p class="lead">Adopt Me has hundreds of pets, but most searches are about the same few dozen: the famous event dragons, the legendaries from retired eggs, the free starters and whatever is new this week. This list covers {len(ps)} of them. Facts are shown only where the Adopt Me Fandom wiki and at least one other source agree, and you can filter by rarity or search by name.</p>
 {fb}
@@ -304,12 +306,23 @@ def pets_body():
 <p>When an event ends or an egg is retired, the number of those pets in the game stops growing. Players keep using them to make Neons and Mega Neons, which takes four pets each time, so the supply of normal copies slowly shrinks. That is the simple reason the 2019 Halloween and Christmas pets are still the most requested in trading. We do not publish trade values: they change every week and the value sites disagree, so check a live list before you accept a deal.</p>
 <h2 id="how">How We Checked This List</h2>
 <p>Rarity, release date, price and origin for each pet come from the Adopt Me Fandom wiki and were matched against Gamersberg's pet pages, the Miraheze wiki, Bloxodes' pet database, or the egg pages on two wikis. Hatch chances are shown on pet pages only where two sources give the same number. The descriptions are written by us.</p>
+{pet_notes(ps)}
 {faq_block("Adopt Me Pets FAQ", pets_faq())}
 {left_out(["Popular pets we could not confirm in two sources, such as the Queen Bee, Peacock, Griffin, Snow Owl, Axolotl, Sugar Glider, Hedgehog, Dalmatian and Sloth. They will get pages once a second source covers them.",
            "A total pet count: the Fandom wiki and Bloxodes list different totals.", "Trade values of any kind."])}
 {related([EGGS, NEON, AGES, TRADE, XMAS, FAQP])}
 {src_list(["fdpets", "gbpets", "bxpets", "mh", "xglorm", "xrep"])}"""
     return wrap(PETS, hero("Adopt Me <b>Pets List</b>", lede, links, "pets"), inner)
+
+
+def pet_notes(ps):
+    """Our own write-up for every pet, merged here from the old one-page-per-pet layout (Dec 2026)."""
+    out = ['<h2 id="notes">Notes on Every Pet</h2><p>Our own short write-up for each pet in the table, newest rarity first. The table above has the hard facts; these notes cover why players want each one.</p>']
+    for p in sorted(ps, key=lambda x: (-RARS.index(x["r"]), x["rel"], x["n"])):
+        out.append(f'<section class="am-note" id="about-{p["slug"]}"><h3>{pthumb(p)} {esc(p["n"])}</h3>'
+                   f'<p class="small">{badge(p["r"])} {esc(p["origin"])} &middot; released {human(p["rel"])} &middot; {esc(STATUS[p["status"]])}</p>'
+                   f'<p>{esc(p["note"])}</p></section>')
+    return "\n".join(out)
 
 
 TIER_TXT = {"Legendary": "The rarest tier and the slowest to raise. Event dragons and unicorns live here.",
@@ -555,7 +568,7 @@ def eggs_body():
 {t2}
 <p>Each limited Bucks egg was sold for 750 Bucks and replaced by the next one a few months later. Once an egg is retired its pets stop being made, which is why the Safari, Jungle and Farm Eggs produced so many of today's most wanted pets.</p>
 <h2 id="pets">What Is Inside Each Egg</h2>
-<p>Pets that both wikis list for each egg. Coloured dots show rarity, and names with a link have their own page here.</p>
+<p>Pets that both wikis list for each egg. Coloured dots show rarity, and names with a link jump to our notes in the pets list.</p>
 <div class="am-eggs">{cards}</div>
 {credit()}
 <h2 id="which">Which Egg Should You Buy?</h2>
@@ -901,13 +914,13 @@ def hub_body():
     strip = "".join(f'<li><a class="am-tchip" href="{p["path"]}">{pthumb(p, 40)}<span>{esc(p["n"])}</span></a></li>' for p in feat)
     lede = (f"The Adopt Me game wiki in our own words: {len(ps)} popular pets with pictures, every egg and its odds, Neon and Mega Neon, ages, potions, trading, Bucks and the Christmas 2026 update, "
             "each fact checked against two sources.")
-    links = [(PETS, "Pets list"), (XMAS, "Christmas 2026"), (CODES, "Codes"), (GAME_URL, "Play on Roblox", True)]
+    links = [(CODES, "Codes"), (GUIDE, "Beginner guide"), (PETS, "Pets list"), (XMAS, "Christmas 2026"), (GAME_URL, "Play on Roblox", True)]
     inner = f"""<section class="sx" aria-labelledby="about-h"><div class="sx-h"><h2 id="about-h">What Is Adopt Me?</h2></div>
 <p>Adopt Me! is one of the biggest games on Roblox, made by Uplift Games. You hatch pets from eggs, care for them until they grow up, and build and decorate your own house. Pets come in five rarities, from Common to Legendary, and four Full Grown pets of the same kind can be fused into a glowing Neon. Limited pets from events and retired eggs can only be traded for once they leave the shop, which is what makes trading such a big part of the game. New updates arrive almost every week, and right now the Christmas 2026 event is live.</p>
 {stats}</section>
 <section class="sx" aria-labelledby="pages-h"><div class="sx-h"><h2 id="pages-h">Explore the Adopt Me Wiki</h2></div><div class="hgrid">{cards}</div></section>
 <section class="sx" aria-labelledby="pop-h"><div class="sx-h"><h2 id="pop-h">Popular Pets</h2></div><ul class="rv-tw rv-strip">{strip}</ul>
-<p>Each pet has its own page with an infobox, how to get it, its Neon look, aging tips and FAQs. Start with the <a href="{PETS}">full pets list</a> or see what is in each <a href="{EGGS}">egg</a>.</p></section>
+<p>The pets list has a sortable table plus our own notes on every pet: where it came from, whether you can still get it and why players want it. Start with the <a href="{PETS}">full pets list</a> or see what is in each <a href="{EGGS}">egg</a>.</p></section>
 <section class="sx" aria-labelledby="start-h"><div class="sx-h"><h2 id="start-h">New Player? Start Here</h2></div>
 <ol><li>Read the <a href="{GUIDE}">beginner guide</a> for your first hour.</li><li>Learn where Bucks come from in the <a href="{BUCKS}">Bucks guide</a>.</li>
 <li>Pick an egg with the <a href="{EGGS}">eggs and odds page</a>.</li><li>Plan your first Neon with the <a href="{NEON}">Neon guide</a>, then check the <a href="{XMAS}">Christmas 2026 pets</a> before they leave.</li></ol></section>
@@ -1007,7 +1020,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
             paths.append(path)
         report[path] = wc
         print("adoptme", path, "T", len(t), "D", len(desc), "words", wc)
-    for p in PL():
+    for p in ([] if MERGED else PL()):
         path = p["path"]; t = pet_title(p); desc = pet_desc(p)
         _check(t, desc, path)
         body, faq = pet_body(p); wc = _words(body)

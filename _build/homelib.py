@@ -699,7 +699,21 @@ def build_home(env):
 <p class="hr-note">Fan-made and not affiliated with Roblox Corporation. Read the <a href="disclaimer.html">disclaimer</a> and <a href="editorial-policy.html">editorial policy</a>.</p></div>
 <div class="hr-about-r"><h2 id="faq-h">Frequently asked questions</h2><div class="hr-faq">{"".join(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in FAQ)}</div></div></section>"""
 
-    return hero + '<div class="wrap hr-main">' + wiki_sec + lists + codes_sec + channel + about + '</div>'
+    top = [("fisch-rods.html", "Fisch Rods List", "Every rod with stats and how to get it"),
+           ("fisch-codes.html", "Fisch Codes", "Working and expired codes with check dates"),
+           ("fisch-fischmas-3-update.html", "Fisch Fischmas 3 Update", "North Pole, event rods and quests"),
+           ("fisch-macro.html", "Fisch Macro", "How AFK fishing macros work"),
+           ("roblox-promo-codes.html", "Roblox Promo Codes", "Free items you can still redeem"),
+           ("murder-mystery-2-codes.html", "MM2 Codes", "Do any Murder Mystery 2 codes work?"),
+           ("the-forge-codes.html", "The Forge Codes", "Free rerolls and rewards"),
+           ("the-forge-ores.html", "The Forge Ores", "114 ores with stats and locations"),
+           ("how-to-get-free-items-roblox.html", "Free Roblox Items", "How to get free items on Roblox")]
+    top_sec = ('<section class="hr-sec" id="top-guides" aria-labelledby="top-h"><div class="hr-h"><h2 id="top-h">Top guides</h2>'
+               '<a href="guides.html">All guides <span aria-hidden="true">→</span></a></div>'
+               '<p class="hr-intro">The pages readers open most, all in one place.</p><ul class="hr-list hr-top">'
+               + "".join(f'<li><a href="{h}"><span class="hr-t"><b>{esc(t)}</b><small>{esc(d)}</small></span></a></li>' for h, t, d in top)
+               + '</ul></section>')
+    return hero + '<div class="wrap hr-main">' + top_sec + wiki_sec + lists + codes_sec + channel + about + '</div>'
 
 # Homepage codes board: count the big working-codes total up from 0 to the value already in the HTML.
 # The HTML keeps the real number (SEO, no-JS visitors); JS only reads it and animates the text.
