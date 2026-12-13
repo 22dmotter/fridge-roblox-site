@@ -5966,6 +5966,2138 @@
    "added": "2026-12-12T15:42:00-05:00",
    "last_verified": "2026-12-12",
    "modified": "2026-12-12T15:42:00-05:00"
+  },
+  {
+   "slug": "toy-animation-pack",
+   "name": "Toy Animation Pack",
+   "category": "animation",
+   "status": "paid",
+   "type_label": "Animation pack",
+   "creator": "Roblox",
+   "price_robux": 300,
+   "price_label": "300 Robux",
+   "badge": "R$ 300",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 43,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/43/Toy-Animation-Pack"
+   },
+   "image": "assets/items/roblox-item-toy-animation-pack.webp",
+   "seo": {
+    "title": "Toy Animation Pack Roblox: Price and How to Get It",
+    "description": "Toy Animation Pack costs 300 Robux on Roblox. See which seven movements it changes, who can use it and how to equip the set. Read the guide now!",
+    "h1": "Toy Animation Pack: Price and How to Get It on Roblox",
+    "lede": "The Toy Animation Pack makes an R15 avatar move like a stiff plastic figure. Roblox sells it for 300 Robux and players have favorited it more than 3 million times."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "43"
+    ],
+    [
+     "Includes",
+     "Idle, walk, run, jump, fall, climb, swim"
+    ],
+    [
+     "Needs",
+     "R15 avatar"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Toy is a seven-part movement bundle made by Roblox. It replaces how your avatar stands, walks, runs, jumps, falls, climbs and swims with a stiff, doll-like style. The description says it is built for R15 avatars only. On December 12, 2026 it had over 3 million favorites, so plenty of players clearly like the look.",
+    "The price is 300 Robux today. Some older fan sites still list 250, which was an earlier price, so go by the number on the Roblox page. The pack suits toy, doll and robot-style outfits, and it is easy to try before you commit to a whole look."
+   ],
+   "steps": [
+    [
+     "Check your body type.",
+     "The pack only works on R15 avatars. Open the Avatar Editor and switch from R6 to R15 if you need to."
+    ],
+    [
+     "Open the bundle page.",
+     "Use the Marketplace button on this page and make sure Roblox is the creator and that you are looking at the whole Toy Animation Pack, not one piece of it."
+    ],
+    [
+     "Buy it for 300 Robux.",
+     "Press Buy, read the amount on the confirmation screen and approve it."
+    ],
+    [
+     "Equip it.",
+     "Open Animations in the Avatar Editor and choose Toy for each movement slot you want to change."
+    ]
+   ],
+   "tips": [
+    "You do not have to use all seven. Toy for walking and running, with a calmer pack for standing still, is a popular mix.",
+    "If a game uses its own movement, your pack may not show up there. Test it in a game that uses regular avatar animations."
+   ],
+   "faq": [
+    [
+     "How much is the Toy Animation Pack?",
+     "300 Robux on December 12, 2026, sold by Roblox and on sale. Prices can change, so check the page before you buy."
+    ],
+    [
+     "Does the Toy Animation Pack work on R6?",
+     "No. Roblox says it works with R15 avatars only, so switch your body type first."
+    ],
+    [
+     "Why do some sites say 250 Robux?",
+     "Older pages show an earlier price. Roblox and Roblox Wiki both list 300 Robux now, so we use 300."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Toy Animation Pack (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/43/Toy-Animation-Pack",
+     "used_for": "name, ID, creator, price 300, on sale, seven animations, R15 note, favorites"
+    },
+    {
+     "title": "Catalog:Toy Animation Pack (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/toy-animation-pack/",
+     "used_for": "price 300 (earlier price 250), R15 note"
+    }
+   ],
+   "added": "2026-12-12T20:30:00-05:00",
+   "modified": "2026-12-12T20:30:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "robot-animation-pack",
+   "name": "Robot Animation Pack",
+   "category": "animation",
+   "status": "paid",
+   "type_label": "Animation pack",
+   "creator": "Roblox",
+   "price_robux": 300,
+   "price_label": "300 Robux",
+   "badge": "R$ 300",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 82,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/82/Robot-Animation-Pack"
+   },
+   "image": "assets/items/roblox-item-robot-animation-pack.webp",
+   "seo": {
+    "title": "Robot Animation Pack Roblox: Price and How to Get It",
+    "description": "Robot Animation Pack costs 300 Robux on Roblox. Find out what its seven movements change, which avatars can use it and how to equip it. Read the guide!",
+    "h1": "Robot Animation Pack: Price and How to Get It on Roblox",
+    "lede": "The Robot Animation Pack gives an R15 avatar a stiff, mechanical way of moving. It costs 300 Robux from Roblox and has close to 2 million favorites."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "82"
+    ],
+    [
+     "Includes",
+     "Idle, walk, run, jump, fall, climb, swim"
+    ],
+    [
+     "Needs",
+     "R15 avatar"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Robot is a Roblox animation bundle that covers all seven basic movements: idle, walk, run, jump, fall, climb and swim. Roblox writes that it only works with R15 avatars. Its description jokes about a robot who loves heavy metal but knows just one dance, which tells you the mood.",
+    "On December 12, 2026 the pack had almost 2 million favorites and sold for 300 Robux. That makes it a handy pick for any sci-fi, cyborg or toy-robot avatar, because the movement does half of the costume work for you."
+   ],
+   "steps": [
+    [
+     "Check your body type.",
+     "The pack only works on R15 avatars. Open the Avatar Editor and switch from R6 to R15 if you need to."
+    ],
+    [
+     "Open the bundle page.",
+     "Use the Marketplace button on this page and make sure Roblox is the creator and that you are looking at the whole Robot Animation Pack, not one piece of it."
+    ],
+    [
+     "Buy it for 300 Robux.",
+     "Press Buy, read the amount on the confirmation screen and approve it."
+    ],
+    [
+     "Equip it.",
+     "Open Animations in the Avatar Editor and choose Robot for each movement slot you want to change."
+    ]
+   ],
+   "tips": [
+    "Pair it with a metal or sci-fi outfit. The stiff steps look best when the avatar matches.",
+    "Switch back anytime. Your other packs stay in your inventory, so trying Robot costs nothing extra once you own it."
+   ],
+   "faq": [
+    [
+     "How much is the Robot Animation Pack?",
+     "300 Robux on December 12, 2026. Roblox is the seller and the bundle was on sale."
+    ],
+    [
+     "Is the Robot Animation Pack R15 only?",
+     "Yes. Roblox says the pack works with R15 avatars only."
+    ],
+    [
+     "What does the pack include?",
+     "Seven animations: idle, walk, run, jump, fall, climb and swim."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Robot Animation Pack (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/82/Robot-Animation-Pack",
+     "used_for": "name, ID, creator, price 300, on sale, seven animations, R15 note, favorites"
+    },
+    {
+     "title": "Catalog:Robot Animation Pack (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/robot-animation-pack/",
+     "used_for": "price 300, description"
+    }
+   ],
+   "added": "2026-12-12T20:31:00-05:00",
+   "modified": "2026-12-12T20:31:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "ninja-animation-package",
+   "name": "Ninja Animation Package",
+   "category": "animation",
+   "status": "paid",
+   "type_label": "Animation pack",
+   "creator": "Roblox",
+   "price_robux": 750,
+   "price_label": "750 Robux",
+   "badge": "R$ 750",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 75,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/75/Ninja-Animation-Package"
+   },
+   "image": "assets/items/roblox-item-ninja-animation-package.webp",
+   "seo": {
+    "title": "Ninja Animation Package Roblox: Price and Guide",
+    "description": "Ninja Animation Package costs 750 Robux on Roblox. See what its seven movements change, who can use it and how to equip it. Read the guide now!",
+    "h1": "Ninja Animation Package: Price and How to Get It on Roblox",
+    "lede": "The Ninja Animation Package gives an R15 avatar a stealthy, ready-to-pounce way of moving. At 750 Robux it costs more than twice what the Toy, Robot and Cartoony packs cost."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "75"
+    ],
+    [
+     "Includes",
+     "Idle, walk, run, jump, fall, climb, swim"
+    ],
+    [
+     "Needs",
+     "R15 avatar"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "This is Roblox’s ninja-themed movement set, built for R15 avatars. It changes idle, walk, run, jump, fall, climb and swim. The store text is about being quick and silent, and the poses are made to match that stealthy idea. More than 1.7 million players had favorited it by December 12, 2026.",
+    "At 750 Robux, it costs more than twice what the Toy, Robot and Cartoony packs ask for, so it is the pricey one of the group. If you only want one ninja move, you can still switch just the slots you like and keep your old pack for the rest."
+   ],
+   "steps": [
+    [
+     "Check your body type.",
+     "The pack only works on R15 avatars. Open the Avatar Editor and switch from R6 to R15 if you need to."
+    ],
+    [
+     "Open the bundle page.",
+     "Use the Marketplace button on this page and make sure Roblox is the creator and that you are looking at the whole Ninja Animation Package, not one piece of it."
+    ],
+    [
+     "Buy it for 750 Robux.",
+     "Press Buy, read the amount on the confirmation screen and approve it."
+    ],
+    [
+     "Equip it.",
+     "Open Animations in the Avatar Editor and choose Ninja for each movement slot you want to change."
+    ]
+   ],
+   "tips": [
+    "Look at the cheaper 300 Robux packs first if you are not sure. Ninja is the same kind of item at a higher price.",
+    "Black outfits, masks and hoods are a natural match for the stealth look."
+   ],
+   "faq": [
+    [
+     "How much is the Ninja Animation Package?",
+     "750 Robux on December 12, 2026, sold by Roblox and on sale."
+    ],
+    [
+     "Does it work on R6?",
+     "No. The package is for R15 avatars only."
+    ],
+    [
+     "Can I use only some of the animations?",
+     "Yes. The Avatar Editor lets you set each movement slot separately, so you can use just the Ninja run or walk if you like."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Ninja Animation Package (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/75/Ninja-Animation-Package",
+     "used_for": "name, ID, creator, price 750, on sale, seven animations, R15 note, favorites"
+    },
+    {
+     "title": "Catalog:Ninja Animation Package (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/ninja-animation-package/",
+     "used_for": "price 750, description"
+    }
+   ],
+   "added": "2026-12-12T20:32:00-05:00",
+   "modified": "2026-12-12T20:32:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "cartoony-animation-package",
+   "name": "Cartoony Animation Package",
+   "category": "animation",
+   "status": "paid",
+   "type_label": "Animation pack",
+   "creator": "Roblox",
+   "price_robux": 300,
+   "price_label": "300 Robux",
+   "badge": "R$ 300",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 56,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/56/Cartoony-Animation-Package"
+   },
+   "image": "assets/items/roblox-item-cartoony-animation-package.webp",
+   "seo": {
+    "title": "Cartoony Animation Package Roblox: Price and Guide",
+    "description": "Cartoony Animation Package costs 300 Robux on Roblox. See its seven movements, the R15 rule and how to equip the set step by step. Read the guide now!",
+    "h1": "Cartoony Animation Package: Price and How to Get It on Roblox",
+    "lede": "The Cartoony Animation Package gives an R15 avatar a bouncy, cheerful way of moving. It costs 300 Robux from Roblox and has over 1.6 million favorites."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "56"
+    ],
+    [
+     "Includes",
+     "Idle, walk, run, jump, fall, climb, swim"
+    ],
+    [
+     "Needs",
+     "R15 avatar"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Cartoony is a Roblox-made set of seven movements: idle, walk, run, jump, fall, climb and swim. Roblox says it works with R15 avatars only. The description is a cheerful old-cartoon line about a swell day, and the pack aims for that same upbeat style.",
+    "It cost 300 Robux on December 12, 2026 and had more than 1.6 million favorites. It is a good first pack if you want lively movement without a high price, and it works with almost any outfit because the mood is playful rather than themed."
+   ],
+   "steps": [
+    [
+     "Check your body type.",
+     "The pack only works on R15 avatars. Open the Avatar Editor and switch from R6 to R15 if you need to."
+    ],
+    [
+     "Open the bundle page.",
+     "Use the Marketplace button on this page and make sure Roblox is the creator and that you are looking at the whole Cartoony Animation Package, not one piece of it."
+    ],
+    [
+     "Buy it for 300 Robux.",
+     "Press Buy, read the amount on the confirmation screen and approve it."
+    ],
+    [
+     "Equip it.",
+     "Open Animations in the Avatar Editor and choose Cartoony for each movement slot you want to change."
+    ]
+   ],
+   "tips": [
+    "Mix and match: a cartoony walk with a calm idle can look more natural than all seven at once.",
+    "Some games override avatar movement. If nothing changes, try a different game."
+   ],
+   "faq": [
+    [
+     "How much is the Cartoony Animation Package?",
+     "300 Robux on December 12, 2026, from Roblox and on sale."
+    ],
+    [
+     "Is Cartoony R6 or R15?",
+     "R15 only, according to Roblox."
+    ],
+    [
+     "How many animations does it have?",
+     "Seven: idle, walk, run, jump, fall, climb and swim."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Cartoony Animation Package (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/56/Cartoony-Animation-Package",
+     "used_for": "name, ID, creator, price 300, on sale, seven animations, R15 note, favorites"
+    },
+    {
+     "title": "Catalog:Cartoony Animation Package (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/cartoony-animation-package/",
+     "used_for": "price 300, description"
+    }
+   ],
+   "added": "2026-12-12T20:33:00-05:00",
+   "modified": "2026-12-12T20:33:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "superhero",
+   "name": "Superhero",
+   "category": "bundle",
+   "status": "paid",
+   "type_label": "Avatar bundle (body)",
+   "creator": "Roblox",
+   "price_robux": 230,
+   "price_label": "230 Robux",
+   "badge": "R$ 230",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 299,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/299/Superhero"
+   },
+   "image": "assets/items/roblox-item-superhero.webp",
+   "seo": {
+    "title": "Superhero Bundle Roblox: Price and How to Get It",
+    "description": "Superhero costs 230 Robux on Roblox. See which body parts the bundle includes, how it looks on your avatar and how to buy it safely. Read the guide now!",
+    "h1": "Superhero Bundle: Price and How to Get It on Roblox",
+    "lede": "Superhero is a Roblox body bundle that gives an avatar a strong, muscular build. It sells for 230 Robux and has over 1.3 million favorites."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "299"
+    ],
+    [
+     "Includes",
+     "Torso, both arms, both legs"
+    ],
+    [
+     "Limited?",
+     "No (cannot be resold)"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Superhero swaps your avatar’s torso, arms and legs for a bulky, muscular set made by Roblox. It is a body bundle, so it changes the shape of the character rather than adding clothes. Roblox’s short description is a boast about being faster than a plane and stronger than a train.",
+    "The price on December 12, 2026 was 230 Robux, and it had more than 1.3 million favorites. Older fan pages show an earlier launch date for this bundle than the one in the catalog, so we leave the date out. It is a good base for a hero, a gym-goer or a joke strongman outfit."
+   ],
+   "steps": [
+    [
+     "Save up 230 Robux.",
+     "Check your balance at the top of the Roblox site or app. Only Robux bought from Roblox or earned in official programs are safe to use."
+    ],
+    [
+     "Open the bundle page.",
+     "Use the Marketplace button on this page. The creator should be Roblox and the item should be the full bundle."
+    ],
+    [
+     "Check the price, then buy.",
+     "Press Buy and read the confirmation screen before you approve it."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open the body section and pick the Superhero pieces. Put on every piece for the full look."
+    ]
+   ],
+   "tips": [
+    "Bundles cannot be resold or traded, so buy it only if you will really wear it.",
+    "Try it with your usual clothes in the editor preview before you save the outfit."
+   ],
+   "faq": [
+    [
+     "How much is the Superhero bundle?",
+     "230 Robux on December 12, 2026, on sale from Roblox."
+    ],
+    [
+     "Is Superhero a Limited?",
+     "No. It is a normal bundle that Roblox sells, so it cannot be traded."
+    ],
+    [
+     "What body parts come with it?",
+     "The torso, both arms and both legs."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Superhero (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/299/Superhero",
+     "used_for": "name, ID, creator, price 230, on sale, body parts, favorites"
+    },
+    {
+     "title": "Catalog:Superhero (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/superhero/",
+     "used_for": "price 230, bundle contents"
+    }
+   ],
+   "added": "2026-12-12T20:34:00-05:00",
+   "modified": "2026-12-12T20:34:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "udzal",
+   "name": "Ud'zal",
+   "category": "bundle",
+   "status": "paid",
+   "type_label": "Avatar bundle (Rthro body)",
+   "creator": "Roblox",
+   "price_robux": 250,
+   "price_label": "250 Robux",
+   "badge": "R$ 250",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 495,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/495/Udzal"
+   },
+   "image": "assets/items/roblox-item-udzal.webp",
+   "seo": {
+    "title": "Ud'zal Roblox Bundle: Price and How to Get It",
+    "description": "Ud'zal costs 250 Robux on Roblox. See what the Korblox-lore bundle includes, how it looks and how to buy it safely, step by step. Read the guide now!",
+    "h1": "Ud'zal Bundle: Price and How to Get It on Roblox",
+    "lede": "Ud'zal is the undead Korblox lord, sold by Roblox as a full Rthro body bundle for 250 Robux, with over 1.4 million favorites."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "495"
+    ],
+    [
+     "Includes",
+     "Head, torso, arms, legs, special effect, idle and walk"
+    ],
+    [
+     "Limited?",
+     "No (cannot be resold)"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Ud'zal is the “All-Father” of the Korblox in Roblox’s story: an undead master who was betrayed by the twelve Deathspeakers and brought back as a creature of war. The bundle gives you a full dark-blue bone-and-armor body, with its own head, torso, arms, legs, a special effect and idle and walk animations.",
+    "On December 12, 2026 it cost 250 Robux, a tiny fraction of the 17,000 Robux for Korblox Deathspeaker. It is an Rthro bundle, which means the body has different proportions from the classic blocky avatar. More than 1.4 million players have favorited it."
+   ],
+   "steps": [
+    [
+     "Save up 250 Robux.",
+     "Check your balance at the top of the Roblox site or app. Only Robux bought from Roblox or earned in official programs are safe to use."
+    ],
+    [
+     "Open the bundle page.",
+     "Use the Marketplace button on this page. The creator should be Roblox and the item should be the full bundle."
+    ],
+    [
+     "Check the price, then buy.",
+     "Press Buy and read the confirmation screen before you approve it."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open the body section and pick the Ud'zal pieces. Put on every piece for the full look."
+    ]
+   ],
+   "tips": [
+    "Rthro bodies are scaled differently, so check how hats and hair sit on the head before you save.",
+    "If you like the Korblox look but not the price of the Deathspeaker leg, this is the cheaper way to get the same lore."
+   ],
+   "faq": [
+    [
+     "How much is Ud'zal on Roblox?",
+     "250 Robux on December 12, 2026, on sale from Roblox."
+    ],
+    [
+     "Is Ud'zal the same as Korblox Deathspeaker?",
+     "No. They share the Korblox story, but they are separate bundles with different prices and looks."
+    ],
+    [
+     "Does the bundle include a head?",
+     "Yes. The bundle list includes a head, torso, both arms, both legs and a special effect."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Ud'zal (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/495/Udzal",
+     "used_for": "name, ID, creator, price 250, on sale, bundle contents, favorites, story text"
+    },
+    {
+     "title": "Catalog:Ud'zal (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/udzal/",
+     "used_for": "price 250, Rthro bundle, special effect, Korblox story"
+    }
+   ],
+   "added": "2026-12-12T20:35:00-05:00",
+   "modified": "2026-12-12T20:35:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "mr-toilet",
+   "name": "Mr. Toilet",
+   "category": "bundle",
+   "status": "paid",
+   "type_label": "Avatar bundle (body)",
+   "creator": "Roblox",
+   "price_robux": 350,
+   "price_label": "350 Robux",
+   "badge": "R$ 350",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": null,
+   "offsale_date": null,
+   "catalog": {
+    "id": 591,
+    "type": "Bundle",
+    "url": "https://www.roblox.com/bundles/591/Mr-Toilet"
+   },
+   "image": "assets/items/roblox-item-mr-toilet.webp",
+   "seo": {
+    "title": "Mr. Toilet Roblox Bundle: Price and How to Get It",
+    "description": "Mr. Toilet costs 350 Robux on Roblox. See what the joke bundle includes, what it looks like on your avatar and how to buy it. Read the guide now!",
+    "h1": "Mr. Toilet Bundle: Price and How to Get It on Roblox",
+    "lede": "Mr. Toilet is a silly Roblox bundle that turns your avatar into a toilet-themed character. It sells for 350 Robux and has nearly 900,000 favorites."
+   },
+   "infobox_rows": [
+    [
+     "Bundle ID",
+     "591"
+    ],
+    [
+     "Includes",
+     "Head, torso, arms, legs, face, hat, tank, flies, idle and run"
+    ],
+    [
+     "Limited?",
+     "No (cannot be resold)"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Mr. Toilet is a joke character made by Roblox, and it has a lot of extras: a head, torso, arms and legs, plus a face, a hat, a water tank and a cloud of flies. It also comes with its own idle and run animations, plus Rthro-style climb, fall, jump, swim and walk animations.",
+    "The price was 350 Robux on December 12, 2026, and it had almost 900,000 favorites. Roblox Wiki lists it with Roblox’s toy line. It is a goofy pick for roleplay and hangout games."
+   ],
+   "steps": [
+    [
+     "Save up 350 Robux.",
+     "Check your balance at the top of the Roblox site or app. Only Robux bought from Roblox or earned in official programs are safe to use."
+    ],
+    [
+     "Open the bundle page.",
+     "Use the Marketplace button on this page. The creator should be Roblox and the item should be the full bundle."
+    ],
+    [
+     "Check the price, then buy.",
+     "Press Buy and read the confirmation screen before you approve it."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open the body section and pick the Mr. Toilet pieces. Put on every piece for the full look."
+    ]
+   ],
+   "tips": [
+    "The accessories are separate pieces, so you can remove the hat or the flies if they get in the way.",
+    "It is a costume bundle, so check that the head and hat do not clash with other accessories you already wear."
+   ],
+   "faq": [
+    [
+     "How much is Mr. Toilet on Roblox?",
+     "350 Robux on December 12, 2026, from Roblox and on sale."
+    ],
+    [
+     "Is Mr. Toilet a Limited?",
+     "No. It is a regular bundle, so it cannot be traded."
+    ],
+    [
+     "What comes with the bundle?",
+     "A head, torso, both arms, both legs, a face, a hat, a water tank, flies and idle and run animations, plus Rthro-style movement animations."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Mr. Toilet (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/bundles/591/Mr-Toilet",
+     "used_for": "name, ID, creator, price 350, on sale, bundle contents, favorites"
+    },
+    {
+     "title": "Catalog:Mr. Toilet (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/mr-toilet/",
+     "used_for": "price 350, Roblox toy line"
+    }
+   ],
+   "added": "2026-12-12T20:36:00-05:00",
+   "modified": "2026-12-12T20:36:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "monkey",
+   "name": "Monkey",
+   "category": "emote",
+   "status": "paid",
+   "type_label": "Emote",
+   "creator": "Roblox",
+   "price_robux": 55,
+   "price_label": "55 Robux",
+   "badge": "R$ 55",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2019-08",
+   "offsale_date": null,
+   "catalog": {
+    "id": 3716636630,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/3716636630/Monkey"
+   },
+   "image": "assets/items/roblox-item-monkey.webp",
+   "seo": {
+    "title": "Monkey Emote Roblox: Price and How to Get It",
+    "description": "Monkey is a Roblox dance emote that costs 55 Robux. See its item ID, release date and how to equip it on your emote wheel. Read the guide now!",
+    "h1": "Monkey Emote: Price and How to Get It on Roblox",
+    "lede": "Monkey is a dance-style emote from Roblox that costs 55 Robux. More than 1.8 million players have favorited it since 2019."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "3716636630"
+    ],
+    [
+     "Creator",
+     "Roblox"
+    ],
+    [
+     "Released",
+     "August 23, 2019"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Monkey is an emote made by Roblox and released on August 23, 2019. The catalog text is a joke about an old dance that still feels cool. With over 1.8 million favorites on December 12, 2026, it is a well-liked paid emote.",
+    "Emotes are played on purpose, so this one only runs when you pick it from the wheel. It is a quick way to add personality to a hangout or a roleplay game. The price is 55 Robux. Roblox Wiki still lists 50, which is the old price floor, so we use the number Roblox shows now."
+   ],
+   "steps": [
+    [
+     "Open the emote page.",
+     "Use the Marketplace link in the box on this page, or search for Monkey and pick the one made by Roblox."
+    ],
+    [
+     "Check the price.",
+     "It should show 55 Robux and list Roblox as the creator."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and confirm the purchase. The emote is added to your inventory."
+    ],
+    [
+     "Equip it.",
+     "Open the Avatar Editor, go to Animations, then Emotes, and drop Monkey into a slot on the emote wheel."
+    ],
+    [
+     "Play it in a game.",
+     "Open the emote menu in a game and tap Monkey."
+    ]
+   ],
+   "tips": [
+    "You can keep up to eight emotes on the wheel, so Monkey can sit next to free ones like Applaud.",
+    "Some games turn emotes off. Try another game if nothing plays."
+   ],
+   "faq": [
+    [
+     "How much is the Monkey emote?",
+     "55 Robux on December 12, 2026, from Roblox and on sale. Roblox Wiki shows 50 because it quotes an older price floor."
+    ],
+    [
+     "How do I use the Monkey emote?",
+     "Equip it in the Avatar Editor, then pick it from the emote menu in a game."
+    ],
+    [
+     "When was Monkey released?",
+     "August 23, 2019, according to both Roblox and Roblox Wiki."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Monkey (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/3716636630/Monkey",
+     "used_for": "name, ID, creator, price 55, on sale, release date, favorites"
+    },
+    {
+     "title": "Catalog:Monkey (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/monkey/",
+     "used_for": "release date, Roblox as creator, price floor note (lists 50)"
+    },
+    {
+     "title": "Monkey (RoRadar)",
+     "url": "https://roradar.info/ugc/3716636630",
+     "used_for": "price 55, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:37:00-05:00",
+   "modified": "2026-12-12T20:37:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "godlike",
+   "name": "Godlike",
+   "category": "emote",
+   "status": "paid",
+   "type_label": "Emote",
+   "creator": "Roblox",
+   "price_robux": 80,
+   "price_label": "80 Robux",
+   "badge": "R$ 80",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2019-09",
+   "offsale_date": null,
+   "catalog": {
+    "id": 3823158750,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/3823158750/Godlike"
+   },
+   "image": "assets/items/roblox-item-godlike.webp",
+   "seo": {
+    "title": "Godlike Emote Roblox: Price and How to Get It",
+    "description": "Godlike is a Roblox emote that costs 80 Robux. See its item ID, release month and how to put it on your emote wheel in minutes. Read the guide now!",
+    "h1": "Godlike Emote: Price and How to Get It on Roblox",
+    "lede": "Godlike is a proud-pose emote from Roblox that costs 80 Robux. More than 1.3 million players have favorited it since September 2019."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "3823158750"
+    ],
+    [
+     "Creator",
+     "Roblox"
+    ],
+    [
+     "Released",
+     "September 2019"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Godlike is a paid emote from Roblox, put on sale in September 2019. Its short store text is a joke about people bowing before your glory, so it works best as a boastful pose after a win or a big moment in a game. It had over 1.3 million favorites on December 12, 2026.",
+    "It costs 80 Robux, the highest of the three paid emotes we added. Roblox’s catalog gives September 6 as the date and Roblox Wiki says September 9, so we only state the month. Like all emotes, it plays only when you choose it."
+   ],
+   "steps": [
+    [
+     "Open the emote page.",
+     "Use the Marketplace link in the box on this page, or search for Godlike and pick the one made by Roblox."
+    ],
+    [
+     "Check the price.",
+     "It should show 80 Robux and list Roblox as the creator."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and confirm the purchase. The emote is added to your inventory."
+    ],
+    [
+     "Equip it.",
+     "Open the Avatar Editor, go to Animations, then Emotes, and drop Godlike into a slot on the emote wheel."
+    ],
+    [
+     "Play it in a game.",
+     "Open the emote menu in a game and tap Godlike."
+    ]
+   ],
+   "tips": [
+    "Check that no other emote is in the same slot before you equip it.",
+    "Emotes can be turned off by a game, so test it in a few places."
+   ],
+   "faq": [
+    [
+     "How much is the Godlike emote?",
+     "80 Robux on December 12, 2026, from Roblox and on sale."
+    ],
+    [
+     "How do I use Godlike?",
+     "Equip it in the Avatar Editor, then pick it from the emote menu in a game."
+    ],
+    [
+     "When did Godlike come out?",
+     "September 2019. Roblox lists September 6 and Roblox Wiki lists September 9, so we only state the month."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Godlike (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/3823158750/Godlike",
+     "used_for": "name, ID, creator, price 80, on sale, favorites"
+    },
+    {
+     "title": "Catalog:Godlike (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/godlike/",
+     "used_for": "price 80, September 2019 release"
+    },
+    {
+     "title": "Godlike (RoRadar)",
+     "url": "https://roradar.info/ugc/3823158750",
+     "used_for": "price 80, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:38:00-05:00",
+   "modified": "2026-12-12T20:38:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "curtsy",
+   "name": "Curtsy",
+   "category": "emote",
+   "status": "paid",
+   "type_label": "Emote",
+   "creator": "Roblox",
+   "price_robux": 55,
+   "price_label": "55 Robux",
+   "badge": "R$ 55",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2020",
+   "offsale_date": null,
+   "catalog": {
+    "id": 4646306583,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/4646306583/Curtsy"
+   },
+   "image": "assets/items/roblox-item-curtsy.webp",
+   "seo": {
+    "title": "Curtsy Emote Roblox: Price and How to Get It",
+    "description": "Curtsy is a polite Roblox emote that costs 55 Robux. See its item ID, release year and how to add it to your emote wheel in minutes. Read the guide now!",
+    "h1": "Curtsy Emote: Price and How to Get It on Roblox",
+    "lede": "Curtsy is a polite greeting emote from Roblox that costs 55 Robux. More than 1.5 million players have favorited it since 2020."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "4646306583"
+    ],
+    [
+     "Creator",
+     "Roblox"
+    ],
+    [
+     "Released",
+     "2020"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Curtsy is a paid emote from Roblox, released at the turn of January and February 2020. The store text is just a polite “how do you do?”, so it fits formal outfits, royal roleplay and fancy hangouts. On December 12, 2026 it had over 1.5 million favorites.",
+    "The price is 55 Robux. Roblox Wiki lists 50 Robux because it quotes an older price floor, so we use the amount Roblox shows now. Roblox’s catalog gives February 1 and the wiki says January 31, so we state only the year."
+   ],
+   "steps": [
+    [
+     "Open the emote page.",
+     "Use the Marketplace link in the box on this page, or search for Curtsy and pick the one made by Roblox."
+    ],
+    [
+     "Check the price.",
+     "It should show 55 Robux and list Roblox as the creator."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and confirm the purchase. The emote is added to your inventory."
+    ],
+    [
+     "Equip it.",
+     "Open the Avatar Editor, go to Animations, then Emotes, and drop Curtsy into a slot on the emote wheel."
+    ],
+    [
+     "Play it in a game.",
+     "Open the emote menu in a game and tap Curtsy."
+    ]
+   ],
+   "tips": [
+    "It looks best with a dress, a suit or a costume bundle, but it works on any avatar.",
+    "Remember the limit of eight emotes on the wheel. Swap one out if you are full."
+   ],
+   "faq": [
+    [
+     "How much is the Curtsy emote?",
+     "55 Robux on December 12, 2026, from Roblox and on sale. Roblox Wiki shows 50 because it quotes an older price floor."
+    ],
+    [
+     "How do I use Curtsy?",
+     "Equip it in the Avatar Editor, then pick it from the emote menu in a game."
+    ],
+    [
+     "When was Curtsy released?",
+     "Around the start of February 2020. Roblox says February 1 and Roblox Wiki says January 31, so we only state the year."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Curtsy (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/4646306583/Curtsy",
+     "used_for": "name, ID, creator, price 55, on sale, favorites"
+    },
+    {
+     "title": "Catalog:Curtsy (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/curtsy/",
+     "used_for": "release around January 31, 2020, price floor note (lists 50)"
+    },
+    {
+     "title": "Curtsy (RoRadar)",
+     "url": "https://roradar.info/ugc/4646306583",
+     "used_for": "price 55, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:39:00-05:00",
+   "modified": "2026-12-12T20:39:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "rainbow-fun-fedora",
+   "name": "Rainbow Fun Fedora",
+   "category": "hat",
+   "status": "paid",
+   "type_label": "Hat (fedora)",
+   "creator": "Basic Games Fun (group)",
+   "price_robux": 96,
+   "price_label": "96 Robux",
+   "badge": "R$ 96",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2024-04",
+   "offsale_date": null,
+   "catalog": {
+    "id": 17165040274,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/17165040274/Rainbow-Fun-Fedora"
+   },
+   "image": "assets/items/roblox-item-rainbow-fun-fedora.webp",
+   "seo": {
+    "title": "Rainbow Fun Fedora Roblox: Price and How to Get It",
+    "description": "Rainbow Fun Fedora costs 96 Robux on Roblox. See its item ID, creator and why over 17 million players favorited it. Read the guide before you buy!",
+    "h1": "Rainbow Fun Fedora: Price and How to Get It on Roblox",
+    "lede": "The Rainbow Fun Fedora is a black fedora with a rainbow band, sold by the group Basic Games Fun for 96 Robux. It has over 17 million favorites."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "17165040274"
+    ],
+    [
+     "Creator",
+     "Basic Games Fun (group)"
+    ],
+    [
+     "Released",
+     "April 16, 2024"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "The Rainbow Fun Fedora is a black hat with a rainbow stripe around the band, released on April 16, 2024 by a verified group called Basic Games Fun, not by Roblox. Its description says it is the most-favorited item on Roblox. We can confirm the huge number: over 17 million favorites on December 12, 2026, far above any other item in this batch.",
+    "The fedora costs 96 Robux. It is a simple, colorful hat that works with almost any outfit, which helps explain the favorites. Because it is player-made, other sellers upload similar hats, so always check the creator before you pay."
+   ],
+   "steps": [
+    [
+     "Open the listing.",
+     "Press the Marketplace button on this page. The creator should be Basic Games Fun with the verified badge."
+    ],
+    [
+     "Check the cost.",
+     "It should show 96 Robux. Hats that look like it from other creators may cost more or less."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and read the confirmation screen. You need 96 Robux in your balance."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open Accessories, then Hats, and select the Rainbow Fun Fedora. Take off other hats first."
+    ]
+   ],
+   "tips": [
+    "A lookalike hat is not the same item. Compare the item ID on the page with the one in the box here.",
+    "Preview the hat on your avatar in the editor, because creator-made hats can sit differently on some heads."
+   ],
+   "faq": [
+    [
+     "How much is the Rainbow Fun Fedora?",
+     "96 Robux on December 12, 2026, on sale from the Basic Games Fun group. Creators can change the price."
+    ],
+    [
+     "Who made the Rainbow Fun Fedora?",
+     "Basic Games Fun, a verified community group, not Roblox itself."
+    ],
+    [
+     "How many favorites does it have?",
+     "More than 17 million on December 12, 2026, according to Roblox and RoRadar."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Rainbow Fun Fedora (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/17165040274/Rainbow-Fun-Fedora",
+     "used_for": "name, ID, creator, price 96, on sale, release date, favorites, description"
+    },
+    {
+     "title": "Rainbow Fun Fedora (RoRadar)",
+     "url": "https://roradar.info/ugc/17165040274",
+     "used_for": "price 96, favorites over 17 million, release date"
+    }
+   ],
+   "added": "2026-12-12T20:40:00-05:00",
+   "modified": "2026-12-12T20:40:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "holiday-crown",
+   "name": "Holiday Crown",
+   "category": "hat",
+   "status": "paid",
+   "type_label": "Hat accessory",
+   "creator": "Roblox",
+   "price_robux": 95,
+   "price_label": "95 Robux",
+   "badge": "R$ 95",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2013-12",
+   "offsale_date": null,
+   "catalog": {
+    "id": 139152472,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/139152472/Holiday-Crown"
+   },
+   "image": "assets/items/roblox-item-holiday-crown.webp",
+   "seo": {
+    "title": "Holiday Crown Roblox: Price and How to Get the Hat",
+    "description": "Holiday Crown costs 95 Robux on Roblox. See its item ID, what it looks like and how to wear this leafy festive hat on your avatar. Read the guide now!",
+    "h1": "Holiday Crown: Price and How to Get It on Roblox",
+    "lede": "The Holiday Crown is a festive wreath-style hat made by Roblox. It costs 95 Robux and has over 900,000 favorites."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "139152472"
+    ],
+    [
+     "Creator",
+     "Roblox"
+    ],
+    [
+     "Released",
+     "December 2013"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "The Holiday Crown is a Roblox-made hat built from green leaves with red and yellow baubles on top, like a tiny holiday tree. Roblox first released it in December 2013, and it is still on sale. The store text jokes that you did not need the lower branches of the tree anyway.",
+    "It costs 95 Robux, and more than 900,000 players had favorited it on December 12, 2026. Because it is a real Roblox hat and not a copy, it is a safe pick for holiday outfits. The release date differs by a few days between Roblox and Roblox Wiki, so we state only the month."
+   ],
+   "steps": [
+    [
+     "Open the listing.",
+     "Press the Marketplace button on this page. The creator should be Roblox."
+    ],
+    [
+     "Check the cost.",
+     "It should show 95 Robux. Roblox sells it year-round, so you do not have to wait for December."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and read the confirmation screen. You need 95 Robux in your balance."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open Accessories, then Hats, and select the Holiday Crown. Take off other hats first."
+    ]
+   ],
+   "tips": [
+    "It sits on top of the head like a wreath, so a plain hairstyle underneath looks best.",
+    "Look for the Roblox creator name. Many copies exist from other creators."
+   ],
+   "faq": [
+    [
+     "How much is the Holiday Crown?",
+     "95 Robux on December 12, 2026, on sale from Roblox."
+    ],
+    [
+     "Can I buy the Holiday Crown all year?",
+     "Yes. It was on sale when we checked, and we did not see a seasonal limit."
+    ],
+    [
+     "When was it released?",
+     "December 2013. Roblox says December 20 and Roblox Wiki says December 24, so we only state the month."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Holiday Crown (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/139152472/Holiday-Crown",
+     "used_for": "name, ID, creator, price 95, on sale, favorites, description"
+    },
+    {
+     "title": "Catalog:Holiday Crown (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/holiday-crown/",
+     "used_for": "price 95, December 2013 release, appearance"
+    },
+    {
+     "title": "Holiday Crown (RoRadar)",
+     "url": "https://roradar.info/ugc/139152472",
+     "used_for": "price 95, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:41:00-05:00",
+   "modified": "2026-12-12T20:41:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "kitty-ears",
+   "name": "Kitty Ears",
+   "category": "hat",
+   "status": "paid",
+   "type_label": "Hat accessory",
+   "creator": "Roblox",
+   "price_robux": 95,
+   "price_label": "95 Robux",
+   "badge": "R$ 95",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2008-01",
+   "offsale_date": null,
+   "catalog": {
+    "id": 1374269,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/1374269/Kitty-Ears"
+   },
+   "image": "assets/items/roblox-item-kitty-ears.webp",
+   "seo": {
+    "title": "Kitty Ears Roblox: Price and How to Get the Hat",
+    "description": "Kitty Ears cost 95 Robux on Roblox. See their item ID, what they look like and how to wear this classic cat-ear hat. Read the guide before you buy!",
+    "h1": "Kitty Ears: Price and How to Get It on Roblox",
+    "lede": "Kitty Ears is a classic black cat-ear hat from Roblox. It costs 95 Robux and has been in the catalog since January 2008."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "1374269"
+    ],
+    [
+     "Creator",
+     "Roblox"
+    ],
+    [
+     "Released",
+     "January 2008"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Kitty Ears are a pair of black cat ears with pink accents, made by Roblox. They have been in the catalog since January 2008, which is a very long time on the Marketplace. Over 600,000 players had favorited them on December 12, 2026.",
+    "The price is 95 Robux. Roblox Wiki also lists January 2008, but with a date two days off from the catalog, so we state only the month. They fit on top of the head and pair well with most hair, costumes and anime-style looks."
+   ],
+   "steps": [
+    [
+     "Open the listing.",
+     "Press the Marketplace button on this page. The creator should be Roblox."
+    ],
+    [
+     "Check the cost.",
+     "It should show 95 Robux. Be careful with copies from other creators."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and read the confirmation screen. You need 95 Robux in your balance."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open Accessories, then Hats, and select the Kitty Ears. Take off other hats first."
+    ]
+   ],
+   "tips": [
+    "They look best with short hair, which does not cover the ears.",
+    "Other creators sell cat ears with different colors, so compare before you buy."
+   ],
+   "faq": [
+    [
+     "How much are Kitty Ears?",
+     "95 Robux on December 12, 2026, on sale from Roblox."
+    ],
+    [
+     "Who made Kitty Ears?",
+     "Roblox itself. Cat-ear hats from other creators are lookalikes."
+    ],
+    [
+     "When did Kitty Ears come out?",
+     "January 2008. Roblox says January 29 and Roblox Wiki says January 31, so we state only the month."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Kitty Ears (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/1374269/Kitty-Ears",
+     "used_for": "name, ID, creator, price 95, on sale, favorites, description"
+    },
+    {
+     "title": "Catalog:Kitty Ears (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/kitty-ears/",
+     "used_for": "price 95, January 2008 release, appearance"
+    },
+    {
+     "title": "Kitty Ears (RoRadar)",
+     "url": "https://roradar.info/ugc/1374269",
+     "used_for": "price 95, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:42:00-05:00",
+   "modified": "2026-12-12T20:42:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "beautiful-hair-for-beautiful-people",
+   "name": "Beautiful Hair for Beautiful People",
+   "category": "hair",
+   "status": "paid",
+   "type_label": "Hair accessory",
+   "creator": "Roblox",
+   "price_robux": 95,
+   "price_label": "95 Robux",
+   "badge": "R$ 95",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2009-10-06",
+   "offsale_date": null,
+   "catalog": {
+    "id": 16630147,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/16630147/Beautiful-Hair-for-Beautiful-People"
+   },
+   "image": "assets/items/roblox-item-beautiful-hair-for-beautiful-people.webp",
+   "seo": {
+    "title": "Beautiful Hair for Beautiful People: Roblox Price",
+    "description": "Beautiful Hair for Beautiful People costs 95 Robux on Roblox. See its item ID, look and how to wear this classic hairstyle. Read the guide now!",
+    "h1": "Beautiful Hair for Beautiful People: Price and How to Get It",
+    "lede": "Beautiful Hair for Beautiful People is a classic short black hairstyle from Roblox. It costs 95 Robux and has over 1.8 million favorites."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "16630147"
+    ],
+    [
+     "Creator",
+     "Roblox"
+    ],
+    [
+     "Released",
+     "October 6, 2009"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Beautiful Hair for Beautiful People is a short black hairstyle with a spiky side part. Roblox released it on October 6, 2009, and it has stayed in the catalog since. Its store text is a friendly line about everyone being beautiful. More than 1.8 million players had favorited it on December 12, 2026.",
+    "It costs 95 Robux today. Roblox Wiki also lists the October 6, 2009 date. The hairstyle is the first of a whole series, and other colors of it are sold separately, so make sure the one you open is the black original made by Roblox."
+   ],
+   "steps": [
+    [
+     "Open the listing.",
+     "Press the Marketplace button on this page. The creator should be Roblox."
+    ],
+    [
+     "Check the cost.",
+     "It should show 95 Robux. Retextured versions use a different item ID and may cost differently."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and read the confirmation screen. You need 95 Robux in your balance."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open Accessories, then Hair, and select Beautiful Hair for Beautiful People. Remove any other hair first."
+    ]
+   ],
+   "tips": [
+    "A hat will sit over or push into this hair, so try both together in the editor.",
+    "If you want another color, search for the series name and check the creator and price on each result."
+   ],
+   "faq": [
+    [
+     "How much is Beautiful Hair for Beautiful People?",
+     "95 Robux on December 12, 2026, on sale from Roblox."
+    ],
+    [
+     "When did it come out?",
+     "October 6, 2009, according to Roblox, RoRadar and Roblox Wiki."
+    ],
+    [
+     "Is it free?",
+     "No. It costs 95 Robux. The free hairs we list are different items."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Beautiful Hair for Beautiful People (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/16630147/Beautiful-Hair-for-Beautiful-People",
+     "used_for": "name, ID, creator, price 95, on sale, release date, favorites"
+    },
+    {
+     "title": "Catalog:Beautiful Hair for Beautiful People (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/beautiful-hair-for-beautiful-people/",
+     "used_for": "price 95, release date, appearance"
+    },
+    {
+     "title": "Beautiful Hair for Beautiful People (RoRadar)",
+     "url": "https://roradar.info/ugc/16630147",
+     "used_for": "price 95, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:43:00-05:00",
+   "modified": "2026-12-12T20:43:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "black-messy-hairstyle",
+   "name": "Black Messy Hairstyle",
+   "category": "hair",
+   "status": "paid",
+   "type_label": "Hair accessory (UGC)",
+   "creator": "DIDIgamedev",
+   "price_robux": 65,
+   "price_label": "65 Robux",
+   "badge": "R$ 65",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2021-08",
+   "offsale_date": null,
+   "catalog": {
+    "id": 7259123616,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/7259123616/Black-Messy-Hairstyle"
+   },
+   "image": "assets/items/roblox-item-black-messy-hairstyle.webp",
+   "seo": {
+    "title": "Black Messy Hairstyle Roblox: Price and Guide",
+    "description": "Black Messy Hairstyle costs 65 Robux on Roblox. See its item ID, creator and how to wear this popular shaggy hair. Read the guide before you buy!",
+    "h1": "Black Messy Hairstyle: Price and How to Get It on Roblox",
+    "lede": "Black Messy Hairstyle is a shaggy black hair accessory made by the creator DIDIgamedev. It costs 65 Robux and has over 900,000 favorites."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "7259123616"
+    ],
+    [
+     "Creator",
+     "DIDIgamedev"
+    ],
+    [
+     "Released",
+     "August 15, 2021"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Black Messy Hairstyle is a short, tousled black hairstyle made by the creator DIDIgamedev and put on sale on August 15, 2021. It is not from Roblox itself, and the creator is a regular user without a verified badge. Even so, more than 900,000 players had favorited it on December 12, 2026.",
+    "It costs 65 Robux, which is 30 Robux less than Beautiful Hair for Beautiful People. The creator’s listing points to other colors of the same style, so you can match it to your avatar. Always check the creator name, since copies with similar names exist."
+   ],
+   "steps": [
+    [
+     "Open the listing.",
+     "Press the Marketplace button on this page. The creator should be DIDIgamedev."
+    ],
+    [
+     "Check the cost.",
+     "It should show 65 Robux. Similar hair from other creators may cost more or less."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and read the confirmation screen. You need 65 Robux in your balance."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open Accessories, then Hair, and select Black Messy Hairstyle. Take off other hair first."
+    ]
+   ],
+   "tips": [
+    "The listing links to other colors from the same creator, so check them if black does not suit your outfit.",
+    "Because it is made by a player, preview it on your avatar before you save the outfit."
+   ],
+   "faq": [
+    [
+     "How much is the Black Messy Hairstyle?",
+     "65 Robux on December 12, 2026, on sale from DIDIgamedev. Creators can change prices."
+    ],
+    [
+     "Who made it?",
+     "DIDIgamedev, an individual creator, not Roblox."
+    ],
+    [
+     "When was it released?",
+     "August 15, 2021, according to Roblox and RoRadar."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Black Messy Hairstyle (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/7259123616/Black-Messy-Hairstyle",
+     "used_for": "name, ID, creator, price 65, on sale, release date, favorites"
+    },
+    {
+     "title": "Black Messy Hairstyle (RoRadar)",
+     "url": "https://roradar.info/ugc/7259123616",
+     "used_for": "price 65, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:44:00-05:00",
+   "modified": "2026-12-12T20:44:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "bear-face-mask",
+   "name": "Bear Face Mask",
+   "category": "face",
+   "status": "paid",
+   "type_label": "Face accessory",
+   "creator": "Roblox",
+   "price_robux": 100,
+   "price_label": "100 Robux",
+   "badge": "R$ 100",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2017-11-21",
+   "offsale_date": null,
+   "catalog": {
+    "id": 1192464705,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/1192464705/Bear-Face-Mask"
+   },
+   "image": "assets/items/roblox-item-bear-face-mask.webp",
+   "seo": {
+    "title": "Bear Face Mask Roblox: Price and How to Get It",
+    "description": "Bear Face Mask costs 100 Robux on Roblox. See its item ID, release date and how to wear this popular mask on your avatar. Read the guide now!",
+    "h1": "Bear Face Mask: Price and How to Get It on Roblox",
+    "lede": "Bear Face Mask is a black mouth mask with a bear snout, made by Roblox. It costs 100 Robux and has over 2.2 million favorites."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "1192464705"
+    ],
+    [
+     "Creator",
+     "Roblox"
+    ],
+    [
+     "Released",
+     "November 21, 2017"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Bear Face Mask is a black mask that covers the mouth and carries a bear snout on the front. Roblox released it on November 21, 2017, for the Black Friday sale, and it is still on sale. On December 12, 2026 it had more than 2.2 million favorites, one of the biggest counts in this batch.",
+    "The mask costs 100 Robux and works on top of any face, because it is an accessory rather than a face. Roblox, RoRadar and Roblox Wiki all agree on the price and the date. Roblox’s store text is a joke about trying beary hard not to get sick."
+   ],
+   "steps": [
+    [
+     "Open the listing.",
+     "Press the Marketplace button on this page. The creator should be Roblox."
+    ],
+    [
+     "Check the cost.",
+     "It should show 100 Robux and list the Bear Face Mask."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and confirm. You need 100 Robux in your balance."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open Accessories, then Face, and select Bear Face Mask. You can still wear your normal face under it."
+    ]
+   ],
+   "tips": [
+    "It is an accessory, so keep your favorite free face on underneath.",
+    "Other creators sell bear masks, so make sure the creator is Roblox."
+   ],
+   "faq": [
+    [
+     "How much is the Bear Face Mask?",
+     "100 Robux on December 12, 2026, on sale from Roblox."
+    ],
+    [
+     "When did it come out?",
+     "November 21, 2017, per Roblox and Roblox Wiki."
+    ],
+    [
+     "Does it replace my face?",
+     "No. It is a face accessory, so it sits over the mouth on top of your face."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Bear Face Mask (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/1192464705/Bear-Face-Mask",
+     "used_for": "name, ID, creator, price 100, on sale, release date, favorites, description"
+    },
+    {
+     "title": "Catalog:Bear Face Mask (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/bear-face-mask/",
+     "used_for": "price 100, November 21, 2017 release, appearance"
+    },
+    {
+     "title": "Bear Face Mask (RoRadar)",
+     "url": "https://roradar.info/ugc/1192464705",
+     "used_for": "price 100, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:45:00-05:00",
+   "modified": "2026-12-12T20:45:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "bandit",
+   "name": "Bandit",
+   "category": "face",
+   "status": "paid",
+   "type_label": "Face accessory",
+   "creator": "Roblox",
+   "price_robux": 95,
+   "price_label": "95 Robux",
+   "badge": "R$ 95",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2010-01",
+   "offsale_date": null,
+   "catalog": {
+    "id": 20642008,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/20642008/Bandit"
+   },
+   "image": "assets/items/roblox-item-bandit.webp",
+   "seo": {
+    "title": "Bandit Roblox Face Mask: Price and How to Get It",
+    "description": "Bandit costs 95 Robux on Roblox. See the item ID, what this black bandana face accessory looks like and how to wear it step by step. Read the guide now!",
+    "h1": "Bandit Face Mask: Price and How to Get It on Roblox",
+    "lede": "Bandit is a black bandana face accessory from Roblox. It costs 95 Robux and has been in the catalog since January 2010."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "20642008"
+    ],
+    [
+     "Creator",
+     "Roblox"
+    ],
+    [
+     "Released",
+     "January 2010"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Bandit is a black bandana that covers the lower face, made by Roblox and released in January 2010. Its store text asks whether you are a train robber or a bank robber, and says you do not have to pick. More than 550,000 players had favorited it on December 12, 2026.",
+    "It costs 95 Robux. Roblox says January 14 and Roblox Wiki says January 13, so we use only the month. It is a face accessory, so it goes on top of any face and suits cowboy, outlaw or ninja outfits."
+   ],
+   "steps": [
+    [
+     "Open the listing.",
+     "Press the Marketplace button on this page. The creator should be Roblox."
+    ],
+    [
+     "Check the cost.",
+     "It should show 95 Robux and list Bandit."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and read the confirmation screen. You need 95 Robux in your balance."
+    ],
+    [
+     "Wear it.",
+     "In the Avatar Editor, open Accessories, then Face, and select Bandit. Your usual face stays on under it."
+    ]
+   ],
+   "tips": [
+    "Try it with a cowboy hat or a hood for a quick outlaw look.",
+    "There are many similar masks. Check the creator and item ID."
+   ],
+   "faq": [
+    [
+     "How much is the Bandit face accessory?",
+     "95 Robux on December 12, 2026, on sale from Roblox."
+    ],
+    [
+     "When was it released?",
+     "January 2010. Roblox says January 14 and Roblox Wiki says January 13, so we state only the month."
+    ],
+    [
+     "Is Bandit a face or a mask?",
+     "Roblox lists it as a face accessory, so you wear it over your face."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Bandit (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/20642008/Bandit",
+     "used_for": "name, ID, creator, price 95, on sale, favorites, description"
+    },
+    {
+     "title": "Catalog:Bandit (Roblox Wiki)",
+     "url": "https://robloxs.wiki/wiki/catalog/bandit/",
+     "used_for": "price 95, January 2010 release"
+    },
+    {
+     "title": "Bandit (RoRadar)",
+     "url": "https://roradar.info/ugc/20642008",
+     "used_for": "price 95, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:46:00-05:00",
+   "modified": "2026-12-12T20:46:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "off-shoulder-jacket-pink",
+   "name": "Off-Shoulder Jacket Pink",
+   "category": "clothing",
+   "status": "paid",
+   "type_label": "Layered jacket",
+   "creator": "Spiraxy",
+   "price_robux": 70,
+   "price_label": "70 Robux",
+   "badge": "R$ 70",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2022-03",
+   "offsale_date": null,
+   "catalog": {
+    "id": 9059176760,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/9059176760/Off-Shoulder-Jacket-Pink"
+   },
+   "image": "assets/items/roblox-item-off-shoulder-jacket-pink.webp",
+   "seo": {
+    "title": "Off-Shoulder Jacket Pink Roblox: Price and Guide",
+    "description": "Off-Shoulder Jacket Pink costs 70 Robux on Roblox. See its item ID, creator and how to wear this pale pink layered jacket. Read the guide now!",
+    "h1": "Off-Shoulder Jacket Pink: Price and How to Get It on Roblox",
+    "lede": "Off-Shoulder Jacket Pink is a pale pink layered jacket made by the creator Spiraxy. It costs 70 Robux and has over 300,000 favorites."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "9059176760"
+    ],
+    [
+     "Creator",
+     "Spiraxy"
+    ],
+    [
+     "Released",
+     "March 10, 2022"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Off-Shoulder Jacket Pink is a soft pink jacket with a wide neckline, made by the verified creator Spiraxy and released on March 10, 2022. It is layered clothing, which means it wraps around your avatar’s body instead of being a flat picture. More than 300,000 players had favorited it on December 12, 2026.",
+    "It costs 70 Robux. The listing’s description now reads “Content Deleted”, so there is no store text to quote, but the page still shows the price and the item as on sale. It pairs well with simple pants, skirts and light hairstyles."
+   ],
+   "steps": [
+    [
+     "Open the item page.",
+     "Use the Marketplace link in the box on this page. The creator should be Spiraxy with the verified badge."
+    ],
+    [
+     "Check the price.",
+     "It should show 70 Robux. Look-alike jackets from other creators may be cheaper or pricier."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and confirm. You need 70 Robux in your balance."
+    ],
+    [
+     "Put it on.",
+     "In the Avatar Editor, open Clothing and then Jackets, and pick Off-Shoulder Jacket Pink."
+    ]
+   ],
+   "tips": [
+    "Layered clothing works best with a compatible body, so preview it in the editor.",
+    "Other colors from the same creator may exist, so search the creator’s name if you want a different shade."
+   ],
+   "faq": [
+    [
+     "How much is the Off-Shoulder Jacket Pink?",
+     "70 Robux on December 12, 2026, on sale from Spiraxy. Creators can change prices."
+    ],
+    [
+     "Who made it?",
+     "Spiraxy, a verified creator, not Roblox."
+    ],
+    [
+     "When was it released?",
+     "March 10, 2022, according to Roblox and RoRadar."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Off-Shoulder Jacket Pink (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/9059176760/Off-Shoulder-Jacket-Pink",
+     "used_for": "name, ID, creator, price 70, on sale, release date, favorites"
+    },
+    {
+     "title": "Off-Shoulder Jacket Pink (RoRadar)",
+     "url": "https://roradar.info/ugc/9059176760",
+     "used_for": "price 70, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:47:00-05:00",
+   "modified": "2026-12-12T20:47:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "squirrel-suit",
+   "name": "Squirrel Suit",
+   "category": "clothing",
+   "status": "paid",
+   "type_label": "Bodysuit (UGC)",
+   "creator": "Reverse_Polarity",
+   "price_robux": 120,
+   "price_label": "120 Robux",
+   "badge": "R$ 120",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2023-03",
+   "offsale_date": null,
+   "catalog": {
+    "id": 12954546076,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/12954546076/Squirrel-Suit"
+   },
+   "image": "assets/items/roblox-item-squirrel-suit.webp",
+   "seo": {
+    "title": "Squirrel Suit Roblox: Price and How to Get It",
+    "description": "Squirrel Suit costs 120 Robux on Roblox. See its item ID, creator and how to wear this full-body squirrel costume. Read the guide before you buy!",
+    "h1": "Squirrel Suit: Price and How to Get It on Roblox",
+    "lede": "Squirrel Suit is a full-body squirrel costume made by the creator Reverse_Polarity. It costs 120 Robux and has over 260,000 favorites."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "12954546076"
+    ],
+    [
+     "Creator",
+     "Reverse_Polarity"
+    ],
+    [
+     "Released",
+     "March 31, 2023"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "Squirrel Suit is a full-body squirrel costume with a big bushy tail, made by the verified creator Reverse_Polarity and put on sale on March 31, 2023. The listing name has trophy emojis around it, which we drop here. On December 12, 2026 it had more than 260,000 favorites.",
+    "It costs 120 Robux, which is the priciest of the clothing items we added. In the description the creator shares that the squirrel which inspired the suit visits their balcony. It is a fun pick for animal roleplay and costume hangouts."
+   ],
+   "steps": [
+    [
+     "Open the item page.",
+     "Use the Marketplace link in the box on this page. The creator should be Reverse_Polarity with the verified badge."
+    ],
+    [
+     "Check the price.",
+     "It should show 120 Robux. Costume items from other creators can look similar, so compare the ID."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and confirm. You need 120 Robux in your balance."
+    ],
+    [
+     "Put it on.",
+     "In the Avatar Editor, open Clothing and then Bodysuits, and pick Squirrel Suit."
+    ]
+   ],
+   "tips": [
+    "A full-body costume covers most of your outfit, so keep your other clothes simple.",
+    "Preview the tail and hands from several angles before you save the outfit."
+   ],
+   "faq": [
+    [
+     "How much is the Squirrel Suit?",
+     "120 Robux on December 12, 2026, on sale from Reverse_Polarity. Creators can change prices."
+    ],
+    [
+     "Who made it?",
+     "Reverse_Polarity, a verified creator, not Roblox."
+    ],
+    [
+     "What is the item ID?",
+     "12954546076. That is the number in the Marketplace link, not a code to redeem."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Squirrel Suit (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/12954546076/Squirrel-Suit",
+     "used_for": "name, ID, creator, price 120, on sale, release date, favorites, description"
+    },
+    {
+     "title": "Squirrel Suit (RoRadar)",
+     "url": "https://roradar.info/ugc/12954546076",
+     "used_for": "price 120, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:48:00-05:00",
+   "modified": "2026-12-12T20:48:00-05:00",
+   "last_verified": "2026-12-12"
+  },
+  {
+   "slug": "oversized-knitted-rock-band-sweater-black",
+   "name": "Oversized Knitted Rock Band Sweater Black",
+   "category": "clothing",
+   "status": "paid",
+   "type_label": "Layered sweater",
+   "creator": "PureSweetener",
+   "price_robux": 75,
+   "price_label": "75 Robux",
+   "badge": "R$ 75",
+   "status_label": "On sale",
+   "last_price_robux": null,
+   "last_price_label": null,
+   "rap": null,
+   "value": null,
+   "value_label": null,
+   "value_text": null,
+   "value_disputed": false,
+   "value_note": null,
+   "released": "2022-04",
+   "offsale_date": null,
+   "catalog": {
+    "id": 9448504499,
+    "type": "Asset",
+    "url": "https://www.roblox.com/catalog/9448504499/Oversized-Knitted-Rock-Band-Sweater-Black"
+   },
+   "image": "assets/items/roblox-item-oversized-knitted-rock-band-sweater-black.webp",
+   "seo": {
+    "title": "Knitted Rock Band Sweater Roblox: Price and Guide",
+    "description": "Oversized Knitted Rock Band Sweater Black costs 75 Robux on Roblox. See its item ID and how to wear this baggy skull sweater. Read the guide now!",
+    "h1": "Oversized Knitted Rock Band Sweater Black: Price and Guide",
+    "lede": "Oversized Knitted Rock Band Sweater Black is a baggy black sweater with a skull graphic, made by PureSweetener. It costs 75 Robux and has over 300,000 favorites."
+   },
+   "infobox_rows": [
+    [
+     "Item ID",
+     "9448504499"
+    ],
+    [
+     "Creator",
+     "PureSweetener"
+    ],
+    [
+     "Released",
+     "April 23, 2022"
+    ]
+   ],
+   "explain": null,
+   "about": [
+    "This is a loose black knitted sweater with a skull graphic on the front, made by the verified creator PureSweetener on April 23, 2022. The sleeves are so long they hide your hands, which the creator jokes about in the listing. It is layered clothing and had over 300,000 favorites on December 12, 2026.",
+    "It costs 75 Robux. The creator lists the same style in other colors, so you can find a match for your look. The full item name is long, so we use the short version “Knitted Rock Band Sweater” in the page title."
+   ],
+   "steps": [
+    [
+     "Open the item page.",
+     "Use the Marketplace link in the box on this page. The creator should be PureSweetener with the verified badge."
+    ],
+    [
+     "Check the price.",
+     "It should show 75 Robux. Other colors of the same sweater cost similar amounts."
+    ],
+    [
+     "Buy it.",
+     "Press Buy and confirm. You need 75 Robux in your balance."
+    ],
+    [
+     "Put it on.",
+     "In the Avatar Editor, open Clothing and then Sweaters, and pick Oversized Knitted Rock Band Sweater Black."
+    ]
+   ],
+   "tips": [
+    "Sleeves that long cover your hands, so skip gloves and watches.",
+    "Black goes with nearly anything. Pair it with jeans or a skirt."
+   ],
+   "faq": [
+    [
+     "How much is the Oversized Knitted Rock Band Sweater Black?",
+     "75 Robux on December 12, 2026, on sale from PureSweetener. Creators can change prices."
+    ],
+    [
+     "Who made it?",
+     "PureSweetener, a verified creator, not Roblox."
+    ],
+    [
+     "When was it released?",
+     "April 23, 2022, according to Roblox and RoRadar."
+    ]
+   ],
+   "sources": [
+    {
+     "title": "Oversized Knitted Rock Band Sweater Black (Roblox Marketplace and Roblox catalog data)",
+     "url": "https://www.roblox.com/catalog/9448504499/Oversized-Knitted-Rock-Band-Sweater-Black",
+     "used_for": "name, ID, creator, price 75, on sale, release date, favorites, description"
+    },
+    {
+     "title": "Oversized Knitted Rock Band Sweater Black (RoRadar)",
+     "url": "https://roradar.info/ugc/9448504499",
+     "used_for": "price 75, favorites, release date"
+    }
+   ],
+   "added": "2026-12-12T20:49:00-05:00",
+   "modified": "2026-12-12T20:49:00-05:00",
+   "last_verified": "2026-12-12"
   }
  ]
 }
