@@ -6,7 +6,7 @@ desc="Where to buy Roblox gift cards in 2026: official retailers, digital vs phy
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="where to buy roblox gift cards",
 kw_secondary=["roblox gift card guide","roblox gift card value","roblox party pack","roblox gift card scams","roblox credit vs robux code"],
-related=["redeem-roblox-gift-card","roblox-parental-controls-guide","how-to-get-free-items-in-roblox","how-to-change-roblox-username"],
+related=["redeem-roblox-gift-card","roblox-parental-controls-guide","how-to-get-free-items-roblox","how-to-change-roblox-username"],
 chapters=[("0:00","Intro","where"),("0:10","Where to buy","where"),("0:20","Which card to pick","types"),("0:35","Value: bonus Robux and items","value"),("0:45","Credit vs Robux codes","credit"),("0:55","Scams to avoid","scams")],
 howto=("How to buy a Roblox gift card safely",[("Pick an official seller","Buy from roblox.com/giftcards or a listed retailer like Target, Walmart or Amazon.","where"),("Choose the card type","Pick a physical card, digital card, Party Pack or Mini Pack.","types"),("Check the packaging","Make sure physical cards are sealed and the PIN area isn't scratched.","scams"),("Keep the receipt","Hold onto the receipt until the card is redeemed.","scams")]),
 sources=[("Roblox Gift Cards (official page and FAQ)","https://www.roblox.com/giftcards"),("Roblox Support: Gift Cards section","https://en.help.roblox.com/hc/en-us/sections/115001354646-Gift-Cards"),("FTC: Gift card scams","https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams")],
@@ -58,7 +58,7 @@ body="""
 <p>Gift cards are a good way to cap spending since there's no card on file. Pair them with <a href="roblox-parental-controls-guide.html">Roblox parental controls</a> to set monthly spending limits and notifications. Roblox's own safety hub at roblox.com/safety covers spending too.</p>
 
 <h2 id="free">Want Free Stuff Instead?</h2>
-<p>There's no legit way to get free Robux, but there are free items. See <a href="how-to-get-free-items-in-roblox.html">how to get free items in Roblox</a> and the <a href="roblox-codes-november-2026.html">Roblox codes hub</a>.</p>
+<p>There's no legit way to get free Robux, but there are free items. See <a href="how-to-get-free-items-roblox.html">how to get free items in Roblox</a> and the <a href="roblox-codes-november-2026.html">Roblox codes hub</a>.</p>
 """,
 faq=[
 ("Where can I buy Roblox gift cards?","Online at roblox.com/giftcards, or at retailers including Albertsons, Amazon, CVS, Dollar General, Dollar Tree, Family Dollar, Kroger, Target, Walgreens and Walmart (varies by region)."),

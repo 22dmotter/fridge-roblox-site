@@ -9,8 +9,9 @@ EFFECTIVE = "November 12, 2026"
 EFFECTIVE_ISO = "2026-11-12"
 PRIVACY_UPDATED = "December 7, 2026"
 PRIVACY_UPDATED_ISO = "2026-12-07"
-TRUST_UPDATED = "December 7, 2026"
-TRUST_UPDATED_ISO = "2026-12-07"
+TRUST_UPDATED = "December 12, 2026"
+TRUST_UPDATED_ISO = "2026-12-12"
+TRUST_UPDATED_TS = "2026-12-12T23:55:00-05:00"
 
 EMAIL = "blazingblox49@gmail.com"
 def email_link(text=None):
@@ -155,7 +156,7 @@ def contact_body():
 <p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe to Fridge on YouTube</a> <a class="btn ghost" href="about.html">About this site</a></p>
 </article></div>"""
 
-def about_body():
+def about_body(videos_html=""):
     return f"""<div class="wrap">{{CRUMBS}}
 <article class="post">
 <h1>About Roblox Guides and Fridge</h1>
@@ -166,6 +167,14 @@ def about_body():
 <p>Roblox Guides is run by <strong>Fridge</strong>, the independent Roblox YouTube channel <a href="{YT}" rel="noopener" target="_blank">@Fridgetherealone</a>. Fridge has been an independent Roblox creator since August 2025 and is based in Georgia, United States. The channel grew from zero to more than 30,000 subscribers (it passed 30,000 in October 2026) and covers Roblox games such as Fisch, Scrooms, Steal an Egg, Anime Dice and The Forge.</p>
 <p>The website exists so the research behind each video can be read, searched and checked without scrubbing through a video. When a guide is paired with a Fridge video, the written steps follow what the video shows and add sourced details the video does not cover. Guides carry the byline “Fridge.” Roblox Guides is the site name.</p>
 
+<h2 id="different">What you get here that a plain list does not</h2>
+<ul>
+<li><strong>Footage from Fridge’s own play:</strong> 27 guides include captioned frames from Fridge’s videos, and each caption links to the moment in the video it came from.</li>
+<li><strong>Videos next to the steps:</strong> where Fridge has filmed a topic, the guide has the video built in, so you can read the steps and watch them in the same place. The Forge section alone links about 80 of Fridge’s Forge videos and Shorts.</li>
+<li><strong>Conflicts shown, not hidden:</strong> when two trackers disagree on a code, a price or a stat, the page says which source says what instead of quietly picking one.</li>
+<li><strong>Dates you can trust:</strong> every guide shows when it was last checked, and bigger changes are logged on the <a href="site-updates.html">site updates</a> page.</li>
+</ul>
+{videos_html}
 <h2 id="covers">What the site covers</h2>
 <ul>
 <li><strong>Codes:</strong> working lists for popular games, plus honest pages when a game has no code system — for example <a href="anime-dice-codes.html">Anime Dice codes</a>, <a href="huzz-valley-codes.html">Huzz Valley codes</a> and <a href="steal-an-egg-codes.html">Steal an Egg codes</a>.</li>
@@ -251,8 +260,14 @@ def editorial_body():
 <h2 id="leaks">Leaks, rumors and videos</h2>
 <p>Unconfirmed leaks and rumors are labeled as such and are never written as if they had already happened. When a written guide is paired with a Fridge video, settings or numbers are taken from the video description or from two other sources, not from memory.</p>
 
+<h2 id="wikis">How we use wikis, trackers and our own videos</h2>
+<p>Game wikis and code trackers are where we check numbers, not where we copy words. We read them to confirm a stat, a price or a release date, then write the description, tips and comparisons ourselves. Pictures taken from a wiki are credited on the page under that wiki’s license. Details that only one source mentions are dropped. Where a Fridge video covers a topic, the guide links to it or uses captioned frames from it, so you can see the step happen in the game.</p>
+
+<h2 id="indexing">Which pages we ask search engines to show</h2>
+<p>Some pages are mostly a stat table or share most of their wording with sibling pages, such as single pet, weapon, rod or item entries. Those pages stay open for readers who click through from a list, but they carry a noindex tag and are left out of the sitemap until they have enough writing of their own. Our build checks every page for this before it goes live, and a page is put back in the sitemap once it passes.</p>
+
 <h2 id="dates">Visible dates and sources</h2>
-<p>Guides show a published date, a “Last updated” date, and, where we relied on outside pages, a Sources list. Thin reference pages that cannot yet meet this standard stay readable but are marked noindex until they have enough original writing.</p>
+<p>Guides show a published date, a “Last updated” date, and, where we relied on outside pages, a Sources list. Bigger changes to the site are logged on the <a href="site-updates.html">site updates</a> page. Thin reference pages that cannot yet meet this standard stay readable but are marked noindex until they have enough original writing.</p>
 
 <h2 id="corrections">How to request a correction</h2>
 <p>If a code has stopped working, a step has changed after an update, or a citation no longer matches what the source says, email {email_link()} and include the page link plus what you think is wrong. The claim is rechecked against the original sources before the page is changed. The “Last updated” date moves when the fix goes in. We do not add a new code or stat from one report alone.</p>
@@ -264,4 +279,46 @@ def editorial_body():
 <h2 id="more">Related pages</h2>
 <p>See also <a href="about.html">About</a>, <a href="contact.html">Contact</a>, the <a href="disclaimer.html">Disclaimer</a>, <a href="terms.html">Terms of Use</a> and the <a href="privacy-policy.html">Privacy Policy</a>.</p>
 <p><a class="btn" href="contact.html">Send a correction</a> <a class="btn ghost" href="about.html">About this site</a></p>
+</article></div>"""
+
+
+UPDATES = [
+ ("2026-12-12", "Quality pass across the site", "Pages that were mostly shared template text, such as many single pet, weapon and item entries, are still open to readers but are no longer offered to search engines until they get more original writing ({noindexed} pages in this pass). The older free items guide was merged into the newer one, a broken link on The Forge Prismatic Pickaxe page was fixed, and the long author and footer text repeated on every page was cut down."),
+ ("2026-12-12", "Items hub, 41 free and 26 paid items", "The Roblox items section became a searchable hub with Free, Paid and Off sale filters and seven category pages. Twenty-one free items and twenty popular paid items were added, each with a price checked against at least two sources."),
+ ("2026-12-12", "Codes refresh and new game wikis", "Every codes page was checked again, for 318 working codes across 40 games. A Road to Area 51 game wiki and a guide to the Fisch Fischmas 3 update, with its new rods, went live."),
+ ("2026-12-11", "More item guides", "Ten free item pages and eight popular item pages were added, and the Valkyrie Helm price figures were refreshed."),
+ ("2026-12-10", "Items section and a new homepage", "The first six Roblox item guides launched, and the homepage was rebuilt around a live board of working codes."),
+ ("2026-12-08", "Codes recheck and four new codes pages", "All codes pages were checked again. New pages cover Anime Pixel Legends, 100 Miles Down the River, Stand Out and Criminal Simulator, plus a page for Roblox promo codes."),
+ ("2026-12-07", "Easier to read codes", "Working codes now show in green and expired codes in red on every page, and the homepage was redesigned."),
+ ("2026-12-06", "Adopt Me and RIVALS wikis", "Game wikis for Adopt Me and RIVALS went live, each with a hub and ten guides."),
+ ("2026-12-05", "Editorial policy and Fisch quests", "The editorial and corrections policy page was published. Fisch gained step-by-step quest guides for its quest rods and crafting recipes for its crafted rods."),
+ ("2026-12-04", "Four new game wikis", "Wikis for 99 Nights in the Forest, Half Punch, One Block Horrors But Gun and Snipe For Animals were added, the Fisch wiki grew to cover fish, locations and events, and eight more games got codes pages."),
+ ("2026-12-03", "Own-words rewrite and video frames", "Descriptions across the site were rewritten in our own words and checked with a copy detector. Captioned frames from Fridge’s own videos were added to 27 guides."),
+ ("2026-12-02", "Thin pages cleaned up", "Short ore entries that were mostly a stat table were set to noindex, leftover placeholder text was removed and the trust pages were expanded."),
+ ("2026-11-16", "Fisch game wiki", "A Fisch hub with current codes went up, and Fridge’s AFK Fisch macro video was added to its guide."),
+ ("2026-11-15", "The Forge ores for all three worlds", "The Forge ore wiki gained the World 2 and World 3 ores, and Fridge’s voice chat video and race reroll Short were added to their guides."),
+ ("2026-11-14", "Games page and The Forge ore wiki", "The Games page became a simple icon grid, and The Forge ore wiki started with its first ores."),
+ ("2026-11-12", "Trust pages and a new address", "The site moved to robloxguides.org and gained its privacy policy, terms, contact page and Fridge’s age verification video guide."),
+ ("2026-11-11", "The Forge section and codes pages", "The Forge section launched with Fridge’s Forge videos built into its guides, along with codes pages for the most played Roblox games and ten general Roblox guides."),
+ ("2026-11-10", "Roblox Guides launches", "The site opened with its first guides, including ten evergreen Roblox help topics such as FPS, lag and account recovery."),
+]
+
+def updates_body(noindexed):
+    import datetime
+    rows = []
+    last = None
+    for d, title, text in UPDATES:
+        human_d = datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
+        rows.append(f'<li><p><strong><time datetime="{d}">{human_d}</time> · {title}.</strong> {text.format(noindexed=noindexed)}</p></li>')
+    return f"""<div class="wrap">{{CRUMBS}}
+<article class="post">
+<h1>Site Updates: What Changed on Roblox Guides</h1>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · <strong>Last updated:</strong> <time datetime="{TRUST_UPDATED_ISO}">{TRUST_UPDATED}</time></p>
+<p class="lead">This is the running log of bigger changes to Roblox Guides: new game wikis, codes rechecks, new sections and clean-up work. Small fixes, like a single expired code, show up as a new “Last updated” date on the page itself instead of here.</p>
+<h2 id="how">How we keep pages current</h2>
+<p>Codes pages are checked against at least two sources and get a fresh date each time. Wikis and item guides are rechecked when a game update lands, when Fridge posts a new video about the topic, or when a reader emails a correction. When a page cannot meet our standard yet, we keep it readable but stop offering it to search engines, and we say so here.</p>
+<h2 id="log">Change log</h2>
+<ul class="changelog">{''.join(rows)}</ul>
+<h2 id="more">Help us keep it right</h2>
+<p>Spotted a dead code or a step that changed after an update? Email {email_link()} with the page link. See the <a href="editorial-policy.html">editorial policy</a> for how corrections are checked, or read <a href="about.html">about Fridge</a>.</p>
 </article></div>"""

@@ -8,7 +8,7 @@ ld_type="Article",
 published_tz="2026-12-10T23:30:00-05:00", modified_tz="2026-12-12T09:20:00-05:00",
 kw_primary="how to get free items on roblox",
 kw_secondary=["free roblox items","free items roblox","roblox free avatar items","free ugc limiteds roblox","roblox marketplace free filter"],
-related=["roblox-promo-codes","how-to-get-free-items-in-roblox","roblox-gift-card-guide","catalog-avatar-creator-codes"],
+related=["roblox-promo-codes","roblox-gift-card-guide","catalog-avatar-creator-codes"],
 image_alt="How to get free items on Roblox guide cover from Roblox Guides",
 sources=[
 ("The Marketplace (Roblox Support)","https://en.help.roblox.com/hc/en-us/articles/203313300-The-Marketplace"),

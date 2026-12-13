@@ -6,7 +6,7 @@ desc="How to join a Roblox group in 2026, now called Communities: find one, join
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="join a roblox group",
 kw_secondary=["how to join a roblox group","roblox communities","join a roblox community","roblox group limit","create a roblox community"],
-related=["roblox-age-verification","how-to-get-free-items-in-roblox","add-trusted-friends-roblox","how-to-report-a-player-on-roblox"],
+related=["roblox-age-verification","how-to-get-free-items-roblox","add-trusted-friends-roblox","how-to-report-a-player-on-roblox"],
 chapters=[("0:00","Intro: groups are now Communities","rename"),("0:10","Find a community","find"),("0:20","Join or request to join","join"),("0:35","Verification requirements","verify"),("0:45","Limits and leaving","limits"),("0:55","Create your own","create")],
 howto=("How to join a Roblox group (Community)",[("Find the community","Search for it in Roblox, or open its link from a game page or social post.","find"),("Open the community page","Check the name, owner and member count so you have the right one.","find"),("Press Join Community","Select Join Community. If manual approval is on, your request goes to the owner.","join"),("Verify if asked","Some communities require phone, email or ID verification before you can join.","verify")]),
 sources=[("Roblox Support: How to create a Community","https://en.help.roblox.com/hc/en-us/articles/203313730-How-to-create-a-Community"),("Roblox Support: Join Requirements for Communities","https://en.help.roblox.com/hc/en-us/articles/39978135454228-Join-Requirements-for-Communities"),("Roblox Community Standards","https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards")],
@@ -24,7 +24,7 @@ body="""
 <li><strong>From search:</strong> search on Roblox and switch the results to Communities.</li>
 <li><strong>From a link:</strong> developers share community links on X, Discord and YouTube. Check the URL is on roblox.com before you click.</li>
 </ul>
-<p>Joining a game's community often gets you codes, perks or free items. See <a href="how-to-get-free-items-in-roblox.html">how to get free items in Roblox</a> and our <a href="roblox-codes-november-2026.html">Roblox codes hub</a>.</p>
+<p>Joining a game's community often gets you codes, perks or free items. See <a href="how-to-get-free-items-roblox.html">how to get free items in Roblox</a> and our <a href="roblox-codes-november-2026.html">Roblox codes hub</a>.</p>
 
 <h2 id="join">How to Join a Roblox Group (Community)</h2>
 <ol class="steps">

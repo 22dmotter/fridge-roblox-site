@@ -6,7 +6,7 @@ desc='Roblox codes for December 2026: copy working codes for every game we track
 cat="Codes", game="Roblox", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="roblox codes",
 kw_secondary=["roblox codes december 2026","roblox game codes","roblox promo codes","working roblox codes","how to redeem roblox codes"],
-related=["how-to-get-free-items-in-roblox","blox-fruits-codes","anime-dice-codes","rivals-codes"],
+related=["how-to-get-free-items-roblox","blox-fruits-codes","anime-dice-codes","rivals-codes"],
 chapters=[("0:00","Intro: every code in one place","table"),("0:10","The full codes table","table"),("0:25","Roblox promo code","promo"),("0:35","How to redeem","redeem"),("0:45","Where new codes appear","new"),("0:55","Safety warnings","safety")],
 howto=("How to redeem Roblox game codes",[("Open the game","Launch the Roblox game the code belongs to and wait for it to load.","redeem"),("Find the code box","Look for a Codes, Rewards, gift or X/Twitter button, or a code area in the lobby.","redeem"),("Enter the code","Type or paste the code exactly, with no extra spaces.","redeem"),("Redeem","Press Redeem, Submit or Enter and check your inventory.","redeem")]),
 sources=[("Roblox Support: How Do I Redeem a Promo Code?","https://en.help.roblox.com/hc/en-us/articles/360029650831-How-Do-I-Redeem-a-Promo-Code"),("Roblox Gift Cards (official FAQ)","https://www.roblox.com/giftcards"),("CodesHub: Roblox promo codes (December 2026)","https://getrobloxcodes.com/roblox-promo-codes"),("AppsAPK: Roblox promo codes (December 2026)","https://www.appsapk.com/roblox-promo-codes/")],
@@ -21,7 +21,7 @@ body="""
 <p class="small">Counts come from each linked page's working-codes table. Disputed codes (only one source, or sources disagree) aren't counted.</p>
 
 <h2 id="promo">Roblox Promo Codes for Roblox Itself</h2>
-<p>Platform promo codes are different from game codes. As of December 12, 2026 only one works: <code>SPIDERCOLA</code>, for the Spider Cola shoulder pet. CodesHub and AppsAPK (both December 2026) list it as the only working site-wide code. Redeem it at <strong>roblox.com/redeem</strong> in a browser. See <a href="how-to-get-free-items-in-roblox.html">how to get free items in Roblox</a> for more freebies.</p>
+<p>Platform promo codes are different from game codes. As of December 12, 2026 only one works: <code>SPIDERCOLA</code>, for the Spider Cola shoulder pet. CodesHub and AppsAPK (both December 2026) list it as the only working site-wide code. Redeem it at <strong>roblox.com/redeem</strong> in a browser. See <a href="how-to-get-free-items-roblox.html">how to get free items in Roblox</a> for more freebies.</p>
 
 <h2 id="redeem">How to Redeem Roblox Game Codes</h2>
 <ol class="steps">

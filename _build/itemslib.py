@@ -288,7 +288,7 @@ def body(byline_html):
         '<article class="ix-hc ix-hc-free" id="free"><h2>Getting items for free</h2>'
         '<p>Plenty of items cost nothing. Choose 0 as the price in the Marketplace filters to hide everything that costs Robux. To see only items made by Roblox, pick Roblox in the creator filter. '
         'Free items from community creators sometimes come in a limited number of copies, so they can sell out.</p>'
-        '<div class="it-ctas"><a class="btn" href="how-to-get-free-items-roblox.html">How to get free items on Roblox</a><a class="btn ghost" href="how-to-get-free-items-in-roblox.html">Our November free items guide</a>'
+        '<div class="it-ctas"><a class="btn" href="how-to-get-free-items-roblox.html">How to get free items on Roblox</a>'
         '<a class="btn ghost" href="roblox-promo-codes.html">Roblox promo codes</a></div></article>'
         '<article class="ix-hc ix-hc-ltd" id="offsale"><h2>Getting items that are off sale</h2>'
         '<p>Some items you want are no longer sold by Roblox. A Limited or Limited U can still be bought from another player or won in a trade, while a plain off-sale item only returns if Roblox brings it back. Our guide explains resellers, RAP, trading rules, event items and the scams to avoid.</p>'

@@ -632,11 +632,10 @@ def footer(prefix=""):
 <div><h2>Latest guides</h2><ul>{latest}</ul></div>
 <div><h2>Categories</h2><ul>{cats}<li><a href="{prefix}games.html">Games</a></li><li><a href="{prefix}about.html">About Fridge</a></li><li><a href="{prefix}sitemap.xml">Sitemap</a></li></ul></div>
 </div><div class="wrap legal">
-<p class="legal-nav"><a href="{prefix}about.html">About</a><a href="{prefix}contact.html">Contact</a><a href="{prefix}editorial-policy.html">Editorial policy</a><a href="{prefix}privacy-policy.html">Privacy Policy</a><a href="{prefix}terms.html">Terms of Use</a><a href="{prefix}disclaimer.html">Disclaimer</a></p>
-<p class="small">Site email: {email_link()}</p>
-<p class="small disclosure"><strong>Disclosure:</strong> This site may display advertisements, including ads served by Google. Links to third-party tools such as ExoPanda are provided for context and are not sponsored unless a page says otherwise. We are not affiliated with those vendors or with Roblox Corporation.</p>
-<p class="small">If you are in the EEA, the UK or Switzerland, Google requires a Google-certified consent management platform before personalized ads can be shown. We have not added an unofficial cookie banner. After AdSense approval, the operator intends to enable Google's Privacy &amp; messaging GDPR (and applicable US state) messages. See the <a href="{prefix}privacy-policy.html">Privacy Policy</a> for cookies, ads and your choices.</p>
-<p class="small">© 2026 Fridge (@Fridgetherealone). Not affiliated with Roblox Corporation or any game developer. Game names belong to their owners.</p>
+<p class="legal-nav"><a href="{prefix}about.html">About</a><a href="{prefix}contact.html">Contact</a><a href="{prefix}editorial-policy.html">Editorial policy</a><a href="{prefix}privacy-policy.html">Privacy Policy</a><a href="{prefix}terms.html">Terms of Use</a><a href="{prefix}disclaimer.html">Disclaimer</a><a href="{prefix}site-updates.html">Site updates</a></p>
+<p class="small">Site email: {email_link()} · <a href="{prefix}site-updates.html">Site updates</a></p>
+<p class="small disclosure">This site may show ads, including ads served by Google. Cookie and ad choices are in the <a href="{prefix}privacy-policy.html">Privacy Policy</a>.</p>
+<p class="small">© 2026 Fridge (@Fridgetherealone). Not affiliated with Roblox Corporation or any game developer.</p>
 </div></footer>
 </body>
 </html>
@@ -740,14 +739,19 @@ def _promo_rel(m):
         return tag[:r.start()] + f' rel="{" ".join(vals)}"' + tag[r.end():]
     return tag[:-1] + f' rel="{" ".join(want + ["noopener"])}">'
 _GM_PENDING = []
+WRITTEN = []
 def write(path, s):
     if path.endswith(".html"):
+        if path not in WRITTEN: WRITTEN.append(path)
         if "_all_games" in globals():
             s = GM.fill(s, _all_games, GAME_HUB_NAMES, esc, OUT)
         elif "<!--GM:" in s:
             _GM_PENDING.append(path)   # filled right after the game catalog exists
         s = re.sub(r'<a\s[^>]*href="(https?://(?:www\.)?([a-z0-9.-]+))[^"]*"[^>]*>',
                    lambda m: _promo_rel(m) if any(m.group(2).lower().endswith(h) for h in PROMO_HOSTS + AFFILIATE_HOSTS) else m.group(0), s)
+    if path == "llms.txt" and NOINDEX:
+        # keep llms.txt in step with the sitemap: no links to pages the substance gate (or a builder) set to noindex
+        s = "\n".join(l for l in s.split("\n") if not any(f"({BASE}{p})" in l for p in NOINDEX))
     with open(os.path.join(OUT, path), "w") as f: f.write(s)
 
 ORG = {"@type":"Organization","@id":BASE+"#organization","name":"Roblox Guides","alternateName":"Fridge","url":BASE,"logo":BASE+"assets/icon-512.png","sameAs":[YT],"founder":{"@type":"Person","name":"Fridge","url":BASE+"about.html"}}
@@ -1474,18 +1478,25 @@ from legalpages import privacy_body, terms_body, contact_body, about_body, discl
 import legalpages
 
 def write_legal(path, title, desc, crumb, body, page_type="WebPage"):
-    ld = [{"@context":"https://schema.org","@type":page_type,"name":title.split("|")[0].strip(),"url":BASE+path,"dateModified":legalpages.TRUST_UPDATED_ISO,"publisher":ORG,"author":PERSON}]
+    ld = [{"@context":"https://schema.org","@type":page_type,"name":title.split("|")[0].strip(),"url":BASE+path,"dateModified":legalpages.TRUST_UPDATED_TS,"publisher":ORG,"author":PERSON}]
     if path == "about.html":
         ld[0]["mainEntity"] = {**PERSON,
                                "description":"Independent YouTube creator since August 2025. Grew from 0 to 30,000+ subscribers on the Fridge channel and runs Roblox Guides.",
                                "homeLocation":{"@type":"Place","name":"Georgia, United States"}}
     write(path, page(path, title, desc, [("Home","index.html"),(crumb,path)], body, active="about.html" if path=="about.html" else path, ld=ld))
 
+def _about_videos_html():
+    vg = [g for g in guides if g.get("videos")]
+    if not vg:
+        return ""
+    items = "".join(f'<li><a href="{g["slug"]}.html">{esc(g["h1"].split(":")[0])}</a></li>' for g in sorted(vg, key=lambda g: g["date"], reverse=True)[:12])
+    return (f'<h2 id="videos">Guides built around Fridge videos</h2><p>{len(vg)} written guides on this site are paired with a Fridge video or Short. A few of the newest:</p><ul>{items}</ul>')
+
 ab_ld_name = "About Roblox Guides and Fridge"
 write_legal("about.html",
     "About Roblox Guides and Fridge | Official Site",
     "Meet Roblox Guides and Fridge (@Fridgetherealone): who runs the site, how we verify codes with a two-source rule, and how often pages are updated. Read it!",
-    "About", about_body(), page_type="AboutPage")
+    "About", about_body(_about_videos_html()), page_type="AboutPage")
 write_legal("privacy-policy.html",
     "Privacy Policy | Roblox Guides",
     "How Roblox Guides handles logs, YouTube embeds, cookies and ads, including Google AdSense disclosures, COPPA, GDPR and CCPA rights. Read the policy!",
@@ -1518,8 +1529,48 @@ nf += header("", prefix=P) + f"""<div class="wrap">{bc_html([("Home",P+"index.ht
 <div class="grid">{"".join(card(BY[s]).replace('href="', 'href="'+P).replace('href="'+P+'http','href="http') for s in ["steal-an-egg-codes","anime-dice-codes","scrooms-beginners-guide"])}</div></div>""" + footer(prefix=P)
 write("404.html", nf)
 
+# ---------- unique-substance gate ----------
+# A page is offered to search engines only if enough of its main text is its own. We count word 5-grams in <main>
+# (nav removed) that appear on at most two pages of this build. Pages under SUBSTANCE_MIN own 5-grams are rewritten
+# to noindex,follow and dropped from the sitemap. Trust pages and the main hubs are exempt.
+SUBSTANCE_MIN = 300
+SUBSTANCE_EXEMPT = {"index.html","about.html","contact.html","privacy-policy.html","terms.html","disclaimer.html","editorial-policy.html","site-updates.html","404.html","guides.html","games.html"}
+def _main_tokens(h):
+    m = re.search(r'<main[^>]*>([\s\S]*?)</main>', h); b = m.group(1) if m else h
+    b = re.sub(r'<(script|style|svg|noscript)[\s\S]*?</\1>', ' ', b); b = re.sub(r'<nav[\s\S]*?</nav>', ' ', b)
+    b = html.unescape(re.sub(r'<[^>]+>', ' ', b))
+    return re.findall(r"[a-z0-9']+", b.lower())
+_SH = {}
+for _p in WRITTEN:
+    with open(os.path.join(OUT, _p)) as _f: _t = _main_tokens(_f.read())
+    _SH[_p] = {' '.join(_t[i:i+5]) for i in range(max(0, len(_t) - 4))}
+_DF = {}
+for _s in _SH.values():
+    for _x in _s: _DF[_x] = _DF.get(_x, 0) + 1
+SUBSTANCE = {}
+GATED = []
+for _p in WRITTEN:
+    SUBSTANCE[_p] = sum(1 for _x in _SH[_p] if _DF[_x] <= 2)
+    if _p in SUBSTANCE_EXEMPT or _p in NOINDEX or SUBSTANCE[_p] >= SUBSTANCE_MIN:
+        continue
+    _fp = os.path.join(OUT, _p)
+    with open(_fp) as _f: _h = _f.read()
+    _h2 = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex,follow">', _h, count=1)
+    if _h2 != _h:
+        with open(_fp, "w") as _f: _f.write(_h2)
+        NOINDEX.add(_p); GATED.append(_p)
+del _SH, _DF
+print(f"substance gate: {len(GATED)} pages set to noindex (under {SUBSTANCE_MIN} own 5-grams)")
+with open(os.path.join(os.path.dirname(__file__), "substance-report.json"), "w") as _f:
+    json.dump({"min": SUBSTANCE_MIN, "gated": sorted(GATED), "scores": dict(sorted(SUBSTANCE.items()))}, _f, indent=1)
+
+write_legal("site-updates.html",
+    "Site Updates and Changelog | Roblox Guides",
+    "See what changed on Roblox Guides: new game wikis, codes rechecks, new item guides and clean-up work, each with its date. Check the latest updates!",
+    "Site updates", legalpages.updates_body(len(GATED)))
+
 # ---------- sitemap / robots ----------
-urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),(IL.SLUG,IL.UPDATED_ISO,"0.7","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("editorial-policy.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
+urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),(IL.SLUG,IL.UPDATED_ISO,"0.7","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("editorial-policy.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("site-updates.html",legalpages.TRUST_UPDATED_ISO,"0.5","weekly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
        [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items() if v[0]!="guides.html"] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, fischwikilib.LASTMOD.get(p, _FISCH_CHECKED), "0.7", "weekly") for p in _FISCH_WIKI_PATHS] + \

@@ -6,7 +6,7 @@ desc="Roblox avatar ideas for 2026: 15 outfit styles from free and budget builds
 cat="Tips", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="roblox avatar ideas",
 kw_secondary=["roblox outfit ideas","cheap roblox avatar ideas","free roblox avatar","roblox avatar styles 2026","roblox outfits"],
-related=["how-to-get-free-items-in-roblox","equip-multiple-accessories-roblox","catalog-avatar-creator-codes","how-to-emote-roblox"],
+related=["how-to-get-free-items-roblox","equip-multiple-accessories-roblox","catalog-avatar-creator-codes","how-to-emote-roblox"],
 chapters=[("0:00","Intro","free"),("0:10","Free and budget looks","free"),("0:25","Popular styles","styles"),("0:40","Themed and seasonal","themed"),("0:50","Build and save an outfit","build"),("0:55","Pro tips","tips")],
 howto=("How to build and save a Roblox outfit",[("Open the Avatar editor","Go to Avatar in the Roblox app or website.","build"),("Pick a body and head","Choose a body, head and skin tone that fit the style.","build"),("Add clothing and accessories","Layer shirts, pants, jackets and up to 10 accessories.","build"),("Save as an outfit","Use Create Outfit or Save to keep the look for quick switching.","build")]),
 sources=[("Roblox Support: How to Customize Your Avatar","https://en.help.roblox.com/hc/en-us/articles/203313600-How-to-Customize-Your-Avatar"),("Roblox Marketplace","https://www.roblox.com/catalog"),("Roblox Avatar editor","https://www.roblox.com/my/avatar")],
@@ -17,7 +17,7 @@ body="""
 
 <h2 id="free">Free and Budget Roblox Avatar Ideas</h2>
 <ol>
-<li><strong>The all-free starter.</strong> Filter the Marketplace by price "Free" and mix free hair, faces and clothes. Our guide to <a href="how-to-get-free-items-in-roblox.html">free items in Roblox</a> has more sources.</li>
+<li><strong>The all-free starter.</strong> Filter the Marketplace by price "Free" and mix free hair, faces and clothes. Our guide to <a href="how-to-get-free-items-roblox.html">free items in Roblox</a> has more sources.</li>
 <li><strong>Classic noob, done on purpose.</strong> Yellow skin, blue torso, green legs. Free and instantly recognizable.</li>
 <li><strong>Headless-look on a budget.</strong> Use a dark or transparent-style free head and a hood to fake the expensive Headless Horseman look.</li>
 <li><strong>Monochrome.</strong> One color head to toe using free or cheap items. Black, white or pink all work.</li>

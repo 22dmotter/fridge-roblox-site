@@ -8,7 +8,7 @@ G = make(
  h1='Dress To Impress Codes (December 2026): All 26 Working DTI Codes',
  desc='All 26 working Dress To Impress codes for December 2026: free DTI outfits, hair and accessories, plus expired codes, expiry notes and redeem steps. Get them!',
  kw2=['dti codes', 'dress to impress codes 2026', 'dress to impress codes not expired', 'how to redeem dti codes', 'lanadolldress code'],
- related=['catalog-avatar-creator-codes', 'roblox-avatar-ideas', 'brookhaven-codes', 'how-to-get-free-items-in-roblox'],
+ related=['catalog-avatar-creator-codes', 'roblox-avatar-ideas', 'brookhaven-codes', 'how-to-get-free-items-roblox'],
  place_url='https://www.roblox.com/games/15101393044/Dress-To-Impress',
  universe=5203828273,
  rd_slug='dress-to-impress',
@@ -24,6 +24,6 @@ G = make(
  about="<p>Dress To Impress is the Roblox fashion game where you dress for a theme, walk the runway and get voted into the top three. It's made by the Dress To Impress Group, launched in October 2023 and has more than 11.3 billion visits. Codes give free clothing, hair and accessories from creator collabs, so they're the easiest way to grow your wardrobe without Robux. Unlike most games, Dress To Impress codes rarely expire unless they're tied to an event, which is why this list is so long.</p>",
  tips=['Redeem every creator code once; items from Dress To Impress codes stay in your wardrobe forever.', 'Mix code items with themed outfits. Bunny Slippers, Mermaid Tail and Biker Helmet fit a lot of themes.', 'Check the in-game update notes for new event items; code items and event items can be mixed in the same outfit.', 'Need outfit ideas? Our <a href="roblox-avatar-ideas.html">Roblox avatar ideas</a> guide works great for runway themes too.'],
  newcodes="New DTI codes usually appear first in posts from @_Dress2Impress on X, in the in-game update notes and in the official Discord (linked on the game's Roblox page). The game released codes in past Novembers (4BILLION in 2024, GLINDA and ELPHABA in 2025) and a New Year code each December, but nothing is announced yet. We add new Dress To Impress codes here as soon as two sources confirm them.",
- links_html='Love dress-up games? Try <a href="catalog-avatar-creator-codes.html">Catalog Avatar Creator codes</a> and our guide to <a href="how-to-get-free-items-in-roblox.html">free items in Roblox</a>.',
+ links_html='Love dress-up games? Try <a href="catalog-avatar-creator-codes.html">Catalog Avatar Creator codes</a> and our guide to <a href="how-to-get-free-items-roblox.html">free items in Roblox</a>.',
  faq_extra=[('Do the Dress To Impress anniversary codes still work?', 'Probably not. The Dress To Impress Wiki says 3YEARS and ANNIVERSARY expired on December 1, 2026, and as of December 12 CodesHub, Game Codes Today and Bloxodes list them as expired too, so we moved them to the expired list. The 26 codes in our table are confirmed active.')],
 )

@@ -43,7 +43,7 @@ cat="Codes", game="Roblox", date="2026-12-08", modified="2026-12-12", videos=[],
 ld_type="Article",
 kw_primary="roblox promo codes",
 kw_secondary=["roblox promo codes december 2026","roblox promo code","spidercola","roblox redeem code","roblox promotional codes"],
-related=["roblox-codes-november-2026","how-to-get-free-items-in-roblox","redeem-roblox-gift-card","catalog-avatar-creator-codes"],
+related=["roblox-codes-november-2026","how-to-get-free-items-roblox","redeem-roblox-gift-card","catalog-avatar-creator-codes"],
 sources=[
     ("Roblox Support: How Do I Redeem a Promo Code?", "https://en.help.roblox.com/hc/en-us/articles/360029650831-How-Do-I-Redeem-a-Promo-Code"),
     ("Pro Game Guides: Roblox Promo Codes (updated December 3, 2026)", "https://progameguides.com/roblox/roblox-promo-codes/"),

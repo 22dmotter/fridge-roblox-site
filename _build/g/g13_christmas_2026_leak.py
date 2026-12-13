@@ -9,7 +9,7 @@ cover="assets/thumbs/roblox-christmas-event-2026-leak.webp",
 image_alt="Screenshot of a private Roblox experience titled Slippers, created by the Twin Atlas Events group, with no public thumbnail.",
 kw_primary="roblox christmas event 2026",
 kw_secondary=["roblox winter event 2026 leaks","roblox christmas 2026 leak","roblox slippers event","twin atlas events slippers","roblox holiday event 2026"],
-related=["roblox-codes-november-2026","equip-multiple-accessories-roblox","how-to-get-free-items-in-roblox","roblox-hollow-event-guide","adopt-me-codes","fisch-codes","grow-a-garden-codes","rivals-codes"],
+related=["roblox-codes-november-2026","equip-multiple-accessories-roblox","how-to-get-free-items-roblox","roblox-hollow-event-guide","adopt-me-codes","fisch-codes","grow-a-garden-codes","rivals-codes"],
 chapters=[
 ("0:00","Status on December 6, 2026","status"),
 ("0:20","Is there an official Roblox Christmas event?","official"),
@@ -85,7 +85,7 @@ body="""
 <li>In RIVALS, wait for the Festive Event to go live on December 11 in the evening ET; the reward list is still blank.</li>
 </ul>
 <p>To join a confirmed game event, open that experience on Roblox, scroll to its Events tab, and tap <strong>Notify Me</strong> on the official card. Then play the game during the listed window. There is no central 2026 Christmas hub to teleport through, and no official "claim slippers" page.</p>
-<p>For promo codes that some of these games already use, start with our <a href="roblox-codes-november-2026.html">Roblox codes hub</a> and the individual lists for <a href="adopt-me-codes.html">Adopt Me</a>, <a href="grow-a-garden-codes.html">Grow a Garden</a>, <a href="fisch-codes.html">Fisch</a> and <a href="rivals-codes.html">RIVALS</a>. We have not found official Roblox-wide Christmas 2026 codes. Ignore third-party generators and any site that asks for your password. For safer freebies in general, see <a href="how-to-get-free-items-in-roblox.html">how to get free items in Roblox</a>.</p>
+<p>For promo codes that some of these games already use, start with our <a href="roblox-codes-november-2026.html">Roblox codes hub</a> and the individual lists for <a href="adopt-me-codes.html">Adopt Me</a>, <a href="grow-a-garden-codes.html">Grow a Garden</a>, <a href="fisch-codes.html">Fisch</a> and <a href="rivals-codes.html">RIVALS</a>. We have not found official Roblox-wide Christmas 2026 codes. Ignore third-party generators and any site that asks for your password. For safer freebies in general, see <a href="how-to-get-free-items-roblox.html">how to get free items in Roblox</a>.</p>
 
 <h2 id="slippers">The Slippers Leak: What Is Still Unconfirmed</h2>
 <p>The November leak has not turned into a public event. A private experience titled <strong>Slippers</strong>, under the group <strong>Twin Atlas Events</strong>, still resolves as unavailable. We rechecked place ID <code>92925615265308</code> on December 6, 2026. The public page continues to show a "Title Unavailable" state, which matches a private or restricted experience, not a launch hub. Twin Atlas has built hubs for recent official events, including The Hollow, as the studio also describes on its own site. That history is why trackers connected the place to a possible winter event. It does not, by itself, confirm a name, a date or a slippers item.</p>

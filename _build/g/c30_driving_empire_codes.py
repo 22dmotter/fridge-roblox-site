@@ -8,7 +8,7 @@ G = make(
  h1='Driving Empire Codes (December 2026): Working Cash Codes',
  desc='All 7 working Driving Empire codes for December 2026: free Cash plus a Rocket Car, a Nissan GT-R and a Fairway Zoomer, with redeem steps. Redeem them now!',
  kw2=['driving empire codes 2026', 'driving empire cash codes', 'rambo code driving empire', 'how to redeem driving empire codes', 'driving empire nascar codes'],
- related=['blox-fruits-codes', 'basketball-zero-codes', 'roblox-codes-november-2026', 'how-to-get-free-items-in-roblox'],
+ related=['blox-fruits-codes', 'basketball-zero-codes', 'roblox-codes-november-2026', 'how-to-get-free-items-roblox'],
  place_url='https://www.roblox.com/games/3351674303/Driving-Empire',
  universe=1202096104,
  rd_slug='driving-empire',
@@ -22,7 +22,7 @@ G = make(
  req='',
  expiry=['RAMBO and UWU may be tied to recent car releases, so they may not last long. USA250, 2MLIKES, ZOOM and RECORD are back on most trackers\' active lists, so redeem them while they work.', "200KMEMBERS is a community-milestone code from 2025 that's still active.", 'Holiday codes like GOBBLEGOBBLE and HAPPYXMAS expired after their seasons, so watch for new ones around Christmas.'],
  about="<p>Driving Empire from Voldex launched in June 2019 and has more than 3.4 billion visits. You buy and race real-world-style cars, trucks and race vehicles, and the November 6 update added the Homestead-Miami Speedway track and NASCAR haulers. Cash from codes goes straight toward your next car.</p><p>Cash is the only currency these codes give, so they're most useful early on, when 100,000 Cash covers a decent starter car. Later, races, jobs and events earn far more per hour than any code.</p>",
- tips=['Redeem all three codes for 175,000 Cash before buying a car.', "Save Cash for limited weekend vehicles while they're in the dealership.", 'Race events pay better than free driving.', 'Find more freebies in our <a href="how-to-get-free-items-in-roblox.html">free items in Roblox</a> guide.'],
+ tips=['Redeem all three codes for 175,000 Cash before buying a car.', "Save Cash for limited weekend vehicles while they're in the dealership.", 'Race events pay better than free driving.', 'Find more freebies in our <a href="how-to-get-free-items-roblox.html">free items in Roblox</a> guide.'],
  newcodes="Voldex posts Driving Empire codes on its Discord and X and in the game's update notes. Codes often appear with big updates and community-member milestones.",
  links_html='More codes: <a href="blox-fruits-codes.html">Blox Fruits</a> and <a href="basketball-zero-codes.html">Basketball Zero</a>.',
 )

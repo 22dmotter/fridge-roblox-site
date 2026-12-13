@@ -130,7 +130,7 @@ ld_type="Article",
 published_tz=NOW_TZ, modified_tz=NOW_TZ,
 kw_primary="how to get off-sale roblox items",
 kw_secondary=["off sale roblox items","how to buy offsale items roblox","roblox limiteds","roblox rap","roblox trading requirements","roblox offsale scams"],
-related=["how-to-get-free-items-roblox","roblox-promo-codes","how-to-get-free-items-in-roblox","roblox-gift-card-guide"],
+related=["how-to-get-free-items-roblox","roblox-promo-codes","roblox-gift-card-guide"],
 body=_BODY.replace("@@TABLE@@", _table()),
 image_alt="How to get off-sale Roblox items guide cover from Roblox Guides",
 sources=[
