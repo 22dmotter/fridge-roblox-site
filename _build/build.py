@@ -740,6 +740,22 @@ def _promo_rel(m):
     return tag[:-1] + f' rel="{" ".join(want + ["noopener"])}">'
 _GM_PENDING = []
 WRITTEN = []
+# ---------- crawl hygiene (applied to every HTML page in write) ----------
+# 1) /index.html answers with a 301 to / (nginx.conf), so internal links point straight at the root instead of
+#    sending crawlers through a redirect on every page ("./" also works when SITE_BASE is a subfolder).
+# 2) JSON-LD and Open Graph dates that are a bare YYYY-MM-DD get an explicit America/New_York offset, so every
+#    datePublished/dateModified carries a timezone (Google reads bare dates ambiguously).
+from zoneinfo import ZoneInfo as _ZI
+from datetime import datetime as _DT
+_NY = _ZI("America/New_York")
+def _ny_midnight(d):
+    t = _DT.strptime(d, "%Y-%m-%d").replace(tzinfo=_NY)
+    o = t.strftime("%z"); return d + "T00:00:00" + o[:3] + ":" + o[3:]
+def _crawl_hygiene(s):
+    s = re.sub(r'href="(/?)index\.html(?=[#?"])', lambda m: 'href="' + (m.group(1) or "./"), s)
+    s = re.sub(r'("date(?:Modified|Published)":\s*")(\d{4}-\d{2}-\d{2})(")', lambda m: m.group(1) + _ny_midnight(m.group(2)) + m.group(3), s)
+    s = re.sub(r'(<meta property="article:(?:modified|published)_time" content=")(\d{4}-\d{2}-\d{2})(")', lambda m: m.group(1) + _ny_midnight(m.group(2)) + m.group(3), s)
+    return s
 def write(path, s):
     if path.endswith(".html"):
         if path not in WRITTEN: WRITTEN.append(path)
@@ -749,6 +765,7 @@ def write(path, s):
             _GM_PENDING.append(path)   # filled right after the game catalog exists
         s = re.sub(r'<a\s[^>]*href="(https?://(?:www\.)?([a-z0-9.-]+))[^"]*"[^>]*>',
                    lambda m: _promo_rel(m) if any(m.group(2).lower().endswith(h) for h in PROMO_HOSTS + AFFILIATE_HOSTS) else m.group(0), s)
+        s = _crawl_hygiene(s)
     if path == "llms.txt" and NOINDEX:
         # keep llms.txt in step with the sitemap: no links to pages the substance gate (or a builder) set to noindex
         s = "\n".join(l for l in s.split("\n") if not any(f"({BASE}{p})" in l for p in NOINDEX))
