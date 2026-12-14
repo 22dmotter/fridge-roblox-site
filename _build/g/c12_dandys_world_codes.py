@@ -2,7 +2,7 @@ G = dict(
 slug="dandys-world-codes",
 title="Dandy's World Codes (December 2026) – 2 Working",
 h1="Dandy's World Codes (December 2026): 2 Working Codes",
-desc="Dandy's World codes for December 2026: 2 working codes for 50 Ichor and an American Dream 2026 profile print, with redeem steps and expired codes. Claim now!",
+desc="Dandy's World codes for December 2026: 2 working codes for 50 Ichor and an American Dream 2026 profile print, with redeem steps and expired codes. Claim now.",
 cat="Codes", game="Dandy's World", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="dandy's world codes",
 kw_secondary=["dandys world codes","dandy's world codes 2026","dandy's world ichor code","how to redeem dandy's world codes","dandy's world halloween code"],

@@ -2,7 +2,7 @@ G = dict(
 slug="how-to-appear-offline-roblox",
 title="How to Appear Offline on Roblox (2026): Hide Status",
 h1="How to Appear Offline on Roblox in 2026 (PC, Mobile and Console)",
-desc="How to appear offline on Roblox in 2026: set Online Status to No one, hide the game you're playing and stop activity updates on any device. Go invisible now!",
+desc="How to appear offline on Roblox in 2026: set Online Status to No one, hide the game you're playing and stop activity updates on any device. Go invisible now.",
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="how to appear offline on roblox",
 kw_secondary=["roblox appear offline","roblox online status","how to appear offline on roblox mobile","hide current experience roblox","how to appear offline on roblox xbox"],

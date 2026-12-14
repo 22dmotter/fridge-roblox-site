@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-combat-guide", order=23, kw="block and parry in the forge",
  title="How to Block and Parry in The Forge (+ Boss Tips)",
  h1="How to Block and Parry in The Forge, and How to Beat the Bosses",
- desc="How to block and parry in The Forge on PC and mobile, when to dodge instead, the full controls, and how to fight the Golem and other bosses. Take less damage!",
+ desc="How to block and parry in The Forge on PC and mobile, when to dodge instead, the full controls, and how to fight the Golem and other bosses. Take less damage.",
  kw2=["the forge how to parry","the forge how to block","the forge controls","the forge bosses","the forge golem boss"],
  related=["the-forge-island-3-guide","the-forge-volcanic-depths","the-forge-armor-guide","the-forge-races-guide"],
  ids=["l0RBaPDTXfc","sHHgEuaZ5GA"],

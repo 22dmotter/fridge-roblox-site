@@ -13,7 +13,7 @@ slug="criminal-simulator-codes", game="Criminal Simulator", short="Criminal Simu
 icon_slug="criminal-simulator", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-08",
 title="Criminal Simulator Codes (December 2026): 5 Working",
 h1="Criminal Simulator Codes (December 2026): 5 Working Codes",
-desc="5 working Criminal Simulator codes for December 2026, checked December 12: POLICE, ISLAND, CITY and HEIST for 4,750 free Cash plus a level up. Claim them now!",
+desc="5 working Criminal Simulator codes for December 2026, checked December 12: POLICE, ISLAND, CITY and HEIST for 4,750 free Cash plus a level up. Claim them now.",
 kw="criminal simulator codes",
 kw2=["criminal simulator codes december 2026","criminal simulator roblox codes","criminal simulator cash codes","police code criminal simulator","how to redeem criminal simulator codes"],
 related=["steal-a-brainrot-codes","steal-with-spider-arms-codes","violence-district-codes","driving-empire-codes"],

@@ -54,9 +54,9 @@ CSS = r"""
 /* ===== Shared game hub look (hubkit.py) ===== */
 .hub-hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--hl);padding:18px 0 34px;background:#0a0f14}
 .hub-hero-bg{position:absolute;inset:-12px;z-index:-2;background:center 45%/cover no-repeat;filter:blur(4px) saturate(1.15);opacity:.55}
-.hub-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,15,20,.97) 0,rgba(10,15,20,.82) 45%,rgba(10,15,20,.35) 100%),linear-gradient(0deg,#0a0f14 0,rgba(10,15,20,0) 40%)}
+.hub-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.03)}
 .hub-hero-in{max-width:680px;margin-top:18px}
-.hub-hero h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:0 0 14px}
+.hub-hero h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.1;letter-spacing:-.025em;font-weight:600;margin:0 0 14px}
 .hub-hero h1 b{color:var(--acc)}
 .hub-page{line-height:1.6}
 .hub-subnav-wrap{display:flex;align-items:center;gap:4px;position:relative;margin:0 0 6px;border-bottom:1px solid var(--hl);background:#0a0f14}
@@ -65,7 +65,7 @@ CSS = r"""
 .hub-subnav-wrap.can-right .hub-subnav{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 32px),transparent 100%)}
 .hub-subnav-wrap.can-left .hub-subnav{mask-image:linear-gradient(90deg,transparent 0,#000 32px,#000 100%)}
 .hub-subnav-wrap.can-left.can-right .hub-subnav{mask-image:linear-gradient(90deg,transparent 0,#000 32px,#000 calc(100% - 32px),transparent 100%)}
-.hub-subnav a{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--hl2);font-weight:700;font-size:.88rem;text-decoration:none;color:#cbd8e3}
+.hub-subnav a{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--hl2);font-weight:600;font-size:.88rem;text-decoration:none;color:#cbd8e3}
 .hub-subnav a:hover,.hub-subnav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--ink)}
 .hub-subnav-btn{display:none;flex:none;width:28px;height:28px;padding:0;border:1px solid var(--hl2);border-radius:50%;background:#121920;color:#cbd8e3;cursor:pointer;align-items:center;justify-content:center}
 .hub-subnav-btn:hover{background:var(--acc);color:var(--ink);border-color:var(--acc)}

@@ -2,7 +2,7 @@ G = dict(
 slug="best-roblox-pets-2026",
 title="Best Roblox Pets 2026: Adopt Me and Pet Sim 99",
 h1="Best Roblox Pets 2026: Top Adopt Me and Pet Simulator 99 Pets",
-desc="The best Roblox pets in 2026: top Adopt Me pets by value, the strongest Pet Simulator 99 Titanics, Update 101 pets and safe trading tips. See the list!",
+desc="The best Roblox pets in 2026: top Adopt Me pets by value, the strongest Pet Simulator 99 Titanics, Update 101 pets and safe trading tips. See the list.",
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="best roblox pets",
 kw_secondary=["best roblox pets 2026","best adopt me pets","most valuable adopt me pets","best pet simulator 99 pets","ps99 update 101"],

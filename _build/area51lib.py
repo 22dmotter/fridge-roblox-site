@@ -396,7 +396,7 @@ CSS = r"""
 .a51-store{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--hl);border-radius:12px;padding:10px}
 .a51-store-ic{flex:0 0 56px;height:56px;border-radius:10px;background:#0e1620;display:flex;align-items:center;justify-content:center}
 .a51-store-ic img{width:48px;height:48px;object-fit:contain}
-.a51-store b{font-size:.95rem}.a51-store small{color:var(--acc);font-weight:700;margin-left:6px}.a51-store em{display:block;font-style:normal;font-size:.84rem;color:#b3c4d2}
+.a51-store b{font-size:.95rem}.a51-store small{color:var(--acc);font-weight:600;margin-left:6px}.a51-store em{display:block;font-style:normal;font-size:.84rem;color:#b3c4d2}
 .a51-giants{columns:2;padding-left:1.2em}
 @media(min-width:640px){.a51-store-list{grid-template-columns:repeat(2,1fr)}.a51-giants{columns:3}}
 """
@@ -406,7 +406,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
     crumbs = [("Home", "index.html"), ("Games", "games.html"), (GAME, HUB)]
     paths = []
     t = "Road to Area 51 Wiki: Codes, Classes & Guide"
-    d = "Road to Area 51 wiki: 8 working codes, all 13 classes with Stamp prices, game passes, bosses and a first-run guide, every fact checked twice. Start here!"
+    d = "Road to Area 51 wiki: 8 working codes, all 13 classes with Stamp prices, game passes, bosses and a first-run guide, every fact checked twice. Start here."
     _check(t, d, HUB)
     og = A + "official-thumb-5.webp"
     ld = [
@@ -424,15 +424,15 @@ def write_pages(page, write, BASE, ORG, PERSON):
     paths.append(HUB)
     specs = [
         (CLASSES, "Road to Area 51 Classes: Prices, Perks & Picks",
-         "All 13 Road to Area 51 classes with Stamp prices and perks, which to buy first with your free code Stamps, and how to unlock Grey. Plan your upgrades now!",
+         "All 13 Road to Area 51 classes with Stamp prices and perks, which to buy first with your free code Stamps, and how to unlock Grey. Plan your upgrades now.",
          classes_body(), "Classes", A + "official-thumb-1.webp", "Official Road to Area 51 artwork looking out of a truck cab at a giant spider-like creature",
          "Road to Area 51 classes", [(r[0], "") for r in CLASS_ROWS], classes_faq()),
         (PASSES, "Road to Area 51 Game Passes: Prices & What They Do",
-         "Every Road to Area 51 game pass with its Robux price and effect, from the 79 Robux Big Backpack to VIP, plus which ones are worth buying. Compare them now!",
+         "Every Road to Area 51 game pass with its Robux price and effect, from the 79 Robux Big Backpack to VIP, plus which ones are worth buying. Compare them now.",
          passes_body(), "Game passes", A + "official-thumb-4.webp", "Official Road to Area 51 artwork of a cartoon green alien peeking over a fence",
          "Road to Area 51 game passes", [(r[0], "") for r in PASS_ROWS], passes_faq()),
         (BOSSES, "Road to Area 51 Bosses & Giants: Overseer Guide",
-         "Road to Area 51 bosses explained: the five giants, the Ironback's weak spot, the Overseer final boss and what guides still disagree on. Read the guide now!",
+         "Road to Area 51 bosses explained: the five giants, the Ironback's weak spot, the Overseer final boss and what guides still disagree on. Read the guide now.",
          bosses_body(), "Bosses", A + "official-thumb-2.webp", "Official Road to Area 51 artwork of a huge smiling giant towering over a truck in a storm",
          "Road to Area 51 giants and bosses", [(g, "") for g in GIANTS] + [("The Ironback", ""), ("The Overseer", "")], bosses_faq()),
     ]

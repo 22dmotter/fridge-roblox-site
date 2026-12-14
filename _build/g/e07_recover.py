@@ -2,7 +2,7 @@ G = dict(
 slug="recover-roblox-account",
 title="Roblox Account Recovery (2026): Hacked or Locked Out?",
 h1="Roblox Account Recovery: How to Get a Hacked or Lost Account Back",
-desc="Roblox account recovery in 2026: reset your password, secure a hacked account, contact Roblox Support the right way and avoid recovery scams. Start here!",
+desc="Roblox account recovery in 2026: reset your password, secure a hacked account, contact Roblox Support the right way and avoid recovery scams. Start here.",
 cat="Guides", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="roblox account recovery",
 kw_secondary=["roblox account hacked","how to recover roblox account without email","roblox forgot password","roblox 2-step verification","roblox support account recovery"],

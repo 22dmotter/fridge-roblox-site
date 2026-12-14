@@ -2,7 +2,7 @@ G = dict(
 slug="roblox-avatar-ideas",
 title="Roblox Avatar Ideas 2026: 15 Outfits to Try",
 h1="Roblox Avatar Ideas: 15 Outfit Styles for 2026 (Free and Cheap)",
-desc="Roblox avatar ideas for 2026: 15 outfit styles from free and budget builds to emo, Y2K and slender looks, plus how to save outfits. Get inspired now!",
+desc="Roblox avatar ideas for 2026: 15 outfit styles from free and budget builds to emo, Y2K and slender looks, plus how to save outfits. Get inspired now.",
 cat="Tips", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="roblox avatar ideas",
 kw_secondary=["roblox outfit ideas","cheap roblox avatar ideas","free roblox avatar","roblox avatar styles 2026","roblox outfits"],

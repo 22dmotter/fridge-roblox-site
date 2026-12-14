@@ -2,7 +2,7 @@ G = dict(
 slug="how-to-change-roblox-username",
 title="How to Change Your Roblox Username (1,000 Robux)",
 h1="How to Change Your Roblox Username: Cost, Steps and Rules",
-desc="How to change your Roblox username: official PC and mobile steps, the 1,000 Robux cost, name rules, old-name history and free display names. Learn how!",
+desc="How to change your Roblox username: official PC and mobile steps, the 1,000 Robux cost, name rules, old-name history and free display names. Learn how.",
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="change your roblox username",
 kw_secondary=["how to change roblox username","roblox username change cost","roblox display name","roblox username rules","1000 robux username"],

@@ -2,7 +2,7 @@ G = dict(
 slug="steal-an-egg-candy-corn",
 title="Steal an Egg Candy Corn: Fastest Farming Method",
 h1="How to Get TONS of Candy Corn FAST in Steal an Egg",
-desc="Farm Steal an Egg Candy Corn fast: best monsters to hunt, egg returns, Blood Moon 2x and the Halloween Dimension Egg odds. Get your event pets quicker today!",
+desc="Farm Steal an Egg Candy Corn fast: best monsters to hunt, egg returns, Blood Moon 2x and the Halloween Dimension Egg odds. Get your event pets quicker today.",
 cat="Events", game="Steal an Egg", date="2026-10-20",
 videos=[("VvEToNfPnjc","This Method Gets You TONS of Candy Corn FAST in Steal an Egg!")],
 kw_primary="steal an egg candy corn",

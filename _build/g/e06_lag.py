@@ -2,7 +2,7 @@ G = dict(
 slug="fix-roblox-lag",
 title="How to Fix Roblox Lag (2026): Best Settings & Fixes",
 h1="How to Fix Roblox Lag in 2026: Best Settings and Fixes",
-desc="How to fix Roblox lag in 2026: find network, graphics or system lag, use the best Roblox settings, update drivers and close background apps. Fix it now!",
+desc="How to fix Roblox lag in 2026: find network, graphics or system lag, use the best Roblox settings, update drivers and close background apps. Fix it now.",
 cat="Tips", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="how to fix roblox lag",
 kw_secondary=["roblox lag fix","best roblox settings for fps","why is roblox so laggy","roblox high ping fix","roblox graphics settings"],

@@ -2,7 +2,7 @@ G = dict(
 slug="delete-roblox-account",
 title="How to Delete Your Roblox Account Permanently (2026)",
 h1="How to Delete a Roblox Account Permanently (2026 Official Steps)",
-desc="How to delete your Roblox account permanently in 2026: the official steps, deactivating instead, what happens to Robux, and deleting without a login. See how!",
+desc="How to delete your Roblox account permanently in 2026: the official steps, deactivating instead, what happens to Robux, and deleting without a login. See how.",
 cat="Guides", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="how to delete a roblox account",
 kw_secondary=["delete roblox account","deactivate roblox account","roblox account deletion","roblox right to be forgotten","how to delete roblox account without logging in"],

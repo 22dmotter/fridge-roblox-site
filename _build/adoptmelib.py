@@ -350,7 +350,7 @@ def pet_desc(p):
                  f"How to get the {nm} in Adopt Me."]
     tails = [" Release date, price, Neon look and FAQs.", " Release, price, Neon glow and FAQs.", " Price, Neon look and FAQs.", " Release date, price, Neon look, aging tips and FAQs.",
              " Its release date, price, Neon look, aging tips and FAQs.", " Its release date, price, Neon and Mega Neon look, aging tips, trading advice and FAQs."]
-    ctas = [" Read the full guide now!", " Read the full guide!", " Read the guide!", " Read it now!", " Read on!", " See it!"]
+    ctas = [" Read the full guide now!", " Read the full guide!", " Read the guide!", " Read it now!", " Read the guide.", " See it!"]
     return fit(heads, tails, ctas, nm)
 
 
@@ -935,26 +935,26 @@ def hub_body():
 def specs():
     ps = PL(); es = EL()
     return [
-        (PETS, "Adopt Me Pets List (2026): Rarity & How to Get", f"The Adopt Me pets list: {len(ps)} popular pets with rarity, origin, price, release date and whether you can still get each one, plus a page per pet. See the list!", "Pets list", pets_body, [(p["n"], p["path"]) for p in ps], pets_faq(), "pets", True),
-        (EGGS, "Adopt Me Eggs (2026): Every Egg, Odds & Pets", f"Every Adopt Me egg we could check twice: {len(es)} current and retired eggs with prices, hatch odds per rarity and the pets inside each one. Pick your next egg now!", "Eggs", eggs_body, [e["n"] for e in es], eggs_faq(), "eggs", False),
-        (NEON, "Adopt Me Neon Pets & Mega Neon Guide (2026)", "How to make Neon and Mega Neon pets in Adopt Me: the Neon Cave, how many pets you need, Neon age names, Fly and Ride, and popular pets' glow colours. Start now!", "Neon & Mega Neon", neon_body, ["Make a Neon", "Make a Mega Neon", "Neon ages", "Fly and Ride", "Glow colours"], neon_faq(), "dragons", False),
-        (AGES, "Adopt Me Pet Ages: Aging Guide & Tricks", "Adopt Me pet ages explained: all six ages and their Neon names, the trick each age unlocks, how rarity changes the grind and Friendship Levels. Read on!", "Pet ages", ages_body, AGES_N, ages_faq(), "starters", False),
-        (POT, "Adopt Me Potions: Ride, Fly & Age-Up Guide", "Every Adopt Me potion worth knowing: Ride and Fly Potion prices, how many tasks each age potion skips and Sky Castle potions for Bucks. Read the guide!", "Potions", pot_body, [x[0] for x in POTS_AGE + POTS_SKY], pot_faq(), "magic", False),
-        (TRADE, "Adopt Me Trading Guide: License, Limits & Safety", "How trading works in Adopt Me: sending trades, the 18-item limit, the Trade License test, unfair-trade warnings, the Trading Hub and safety. Trade smarter!", "Trading", trade_body, ["Send a trade", "Item limit", "Trade License", "Unfair warning", "Trading Hub", "Safety"], trade_faq(), "legends", False),
-        (BUCKS, "Adopt Me Bucks Guide: How to Earn Money Fast", "How to earn Bucks in Adopt Me without Robux: what every pet need pays, Task Board rewards, jobs, daily Stars and what to buy first. Start earning now!", "Bucks", bucks_body, [x[0] for x in NEEDS], bucks_faq(), "eggs", False),
-        (XMAS, "Adopt Me Christmas Update 2026: Pets & Items", "Adopt Me Christmas update 2026 week 1, Mistletoe Mimics: the four new pets, every item and price, how to earn Gingerbread and what to buy first. See it all!", "Christmas 2026", xmas_body, [x[0] for x in XITEMS], xmas_faq(), "xmas", False),
-        (GUIDE, "Adopt Me Beginner Guide: How to Play & Start", "New to Adopt Me? Your first hour step by step: hatch your first pet, earn Bucks, buy eggs, make a Neon, trade safely and build a routine. Start now!", "Beginner guide", guide_body, ["Hatch your first pet", "Earn Bucks", "Buy eggs", "Grow and Neon", "Trade safely", "Daily routine"], guide_faq(), "starters", False),
-        (FAQP, "Adopt Me FAQ: Pets, Eggs, Neons, Trading & More", "Quick answers to the most asked Adopt Me questions: pets, rarities, eggs, Neons, aging, potions, trading, Bucks, codes and Christmas 2026. Get your answers!", "FAQ", faqp_body, [q for q, _ in faq_all()], faq_all(), "legends", False),
+        (PETS, "Adopt Me Pets List (2026): Rarity & How to Get", f"The Adopt Me pets list: {len(ps)} popular pets with rarity, origin, price, release date and whether you can still get each one, plus a page per pet. See the list.", "Pets list", pets_body, [(p["n"], p["path"]) for p in ps], pets_faq(), "pets", True),
+        (EGGS, "Adopt Me Eggs (2026): Every Egg, Odds & Pets", f"Every Adopt Me egg we could check twice: {len(es)} current and retired eggs with prices, hatch odds per rarity and the pets inside each one. Pick your next egg now.", "Eggs", eggs_body, [e["n"] for e in es], eggs_faq(), "eggs", False),
+        (NEON, "Adopt Me Neon Pets & Mega Neon Guide (2026)", "How to make Neon and Mega Neon pets in Adopt Me: the Neon Cave, how many pets you need, Neon age names, Fly and Ride, and popular pets' glow colours. Start now.", "Neon & Mega Neon", neon_body, ["Make a Neon", "Make a Mega Neon", "Neon ages", "Fly and Ride", "Glow colours"], neon_faq(), "dragons", False),
+        (AGES, "Adopt Me Pet Ages: Aging Guide & Tricks", "Adopt Me pet ages explained: all six ages and their Neon names, the trick each age unlocks, how rarity changes the grind and Friendship Levels. Read the guide.", "Pet ages", ages_body, AGES_N, ages_faq(), "starters", False),
+        (POT, "Adopt Me Potions: Ride, Fly & Age-Up Guide", "Every Adopt Me potion worth knowing: Ride and Fly Potion prices, how many tasks each age potion skips and Sky Castle potions for Bucks. Read the guide.", "Potions", pot_body, [x[0] for x in POTS_AGE + POTS_SKY], pot_faq(), "magic", False),
+        (TRADE, "Adopt Me Trading Guide: License, Limits & Safety", "How trading works in Adopt Me: sending trades, the 18-item limit, the Trade License test, unfair-trade warnings, the Trading Hub and safety. Trade smarter.", "Trading", trade_body, ["Send a trade", "Item limit", "Trade License", "Unfair warning", "Trading Hub", "Safety"], trade_faq(), "legends", False),
+        (BUCKS, "Adopt Me Bucks Guide: How to Earn Money Fast", "How to earn Bucks in Adopt Me without Robux: what every pet need pays, Task Board rewards, jobs, daily Stars and what to buy first. Start earning now.", "Bucks", bucks_body, [x[0] for x in NEEDS], bucks_faq(), "eggs", False),
+        (XMAS, "Adopt Me Christmas Update 2026: Pets & Items", "Adopt Me Christmas update 2026 week 1, Mistletoe Mimics: the four new pets, every item and price, how to earn Gingerbread and what to buy first. See it all.", "Christmas 2026", xmas_body, [x[0] for x in XITEMS], xmas_faq(), "xmas", False),
+        (GUIDE, "Adopt Me Beginner Guide: How to Play & Start", "New to Adopt Me? Your first hour step by step: hatch your first pet, earn Bucks, buy eggs, make a Neon, trade safely and build a routine. Start now.", "Beginner guide", guide_body, ["Hatch your first pet", "Earn Bucks", "Buy eggs", "Grow and Neon", "Trade safely", "Daily routine"], guide_faq(), "starters", False),
+        (FAQP, "Adopt Me FAQ: Pets, Eggs, Neons, Trading & More", "Quick answers to the most asked Adopt Me questions: pets, rarities, eggs, Neons, aging, potions, trading, Bucks, codes and Christmas 2026. Get your answers.", "FAQ", faqp_body, [q for q, _ in faq_all()], faq_all(), "legends", False),
     ]
 
 
 CSS = r"""
-.am-art img{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--rarity) 22%,transparent),transparent 70%)}
+.am-art img{background:rgba(255,255,255,.03)}
 .am-noimg{width:200px;height:200px;margin:0 auto;border:2px dashed var(--line);border-radius:14px}
 .amth img{object-fit:contain}
 .am-tiers{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
 .am-tiers li{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.am-tchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);text-decoration:none;font-weight:700;font-size:.85rem}
+.am-tchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);text-decoration:none;font-weight:600;font-size:.85rem}
 .am-tchip:hover{border-color:var(--acc)}
 .am-tchip .sfa-th{width:32px;height:32px}.am-tchip .sfa-th img{width:32px;height:32px}
 .am-eggs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:12px 0 18px}
@@ -993,7 +993,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
     crumbs = [("Home", "index.html"), ("Games", "games.html"), ("Adopt Me Wiki", HUB)]
     paths, report = [], {}
     t = "Adopt Me Wiki: Pets, Eggs, Neons & Guides (2026)"
-    desc = "The Adopt Me game wiki in our own words: 40 pets with pictures, every egg and its odds, Neons, ages, potions, trading, Bucks and Christmas 2026. Start here!"
+    desc = "The Adopt Me game wiki in our own words: 40 pets with pictures, every egg and its odds, Neons, ages, potions, trading, Bucks and Christmas 2026. Start here."
     _check(t, desc, HUB)
     body = hub_body(); wc = _words(body)
     og = HERO["pets"]

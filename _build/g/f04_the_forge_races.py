@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-races-guide", order=4, kw="the forge races",
  title="The Forge Races Tier List: Every Race and Trait (2026)",
  h1="The Forge Races: What Every Race Does (Golem, Minotaur, Dwarf and More)",
- desc="The Forge races explained: all 22 races with rarity, odds and traits, what Golem, Minotaur, Dwarf and Dragonborn do, and the best race for you. See the list!",
+ desc="The Forge races explained: all 22 races with rarity, odds and traits, what Golem, Minotaur, Dwarf and Dragonborn do, and the best race for you. See the list.",
  kw2=["the forge best race","the forge race tier list","what does golem race do the forge","the forge dragonborn race","the forge dwarf race"],
  related=["the-forge-race-reroll-guide","the-forge-archangel-race","the-forge-codes","the-forge-combat-guide"],
  ids=["o-mCcnQmQaU","FcUyWrCwvnQ","ghT3h798G9g","616FN9MYWCI","RvOTvRg8Ycw","HNZB2RzaNo4"],

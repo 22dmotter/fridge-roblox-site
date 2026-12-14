@@ -2,14 +2,14 @@ G = dict(
 slug="steal-an-egg-win-races",
 title="How to Win Races in Steal an Egg – Race Event Tips",
 h1="How to Win EVERY Race in Steal an Egg: Easy Race Tips",
-desc="How to win races in Steal an Egg: when the race portal opens, every race item explained, boost pad tips, trophy rewards and racer unlocks. Take first place now!",
+desc="How to win races in Steal an Egg: when the race portal opens, every race item explained, boost pad tips, trophy rewards and racer unlocks. Take first place now.",
 cat="Tips", game="Steal an Egg", date="2026-10-13",
 videos=[("kDdNVaI3eoY","How to WIN EVERY RACE in Steal an Egg! | Easy Tips")],
 kw_primary="steal an egg race",
 kw_secondary=["how to win races in steal an egg","steal an egg race event","steal an egg race time","steal an egg race items","steal an egg racing tips"],
 related=["steal-an-egg-speed-guide","steal-an-egg-codes","roblox-hollow-event-guide","steal-an-egg-candy-corn"],
 body="""
-<p class="lead">The <strong>Steal an Egg race</strong> event turned the egg-stealing game into a kart racer, and winning first place is the only way to unlock the best racer pets. This guide covers how to win races in Steal an Egg: when the race portal opens, how to drive clean laps, what every item does, and how to use them like a pro. These are the tips Fridge uses in his "win every race" video.</p>
+<p class="lead">The <strong>Steal an Egg race</strong> event turned the egg-stealing game into a kart racer, and winning first place is the only way to unlock the best racer pets. Below: when the race portal opens, how to drive clean laps, what every item does, and how to use them. These are the tips Fridge uses in his "win every race" video.</p>
 
 <div class="callout"><strong>Event status:</strong> The racing event launched with the October 10 mount update and was a limited-time event that ran into the Halloween update. Races also came back as a quest during the Roblox Hollow event ("win three races"). If races return in a future update, every tip here still applies. Check the in-game event menu for the current schedule.</div>
 

@@ -2,7 +2,7 @@ G = dict(
 slug="how-to-upload-audio-to-roblox",
 title="How to Upload Audio Files to Roblox (2026 Guide)",
 h1="How to Upload Audio Files to Roblox in 2026",
-desc="How to upload audio files to Roblox in 2026 from Create: Development Items, upload the file, wait for processing, and copy the asset ID. Watch now!",
+desc="How to upload audio files to Roblox in 2026 from Create: Development Items, upload the file, wait for processing, and copy the asset ID. Watch now.",
 cat="Guides", game="Roblox", date="2026-11-14",
 videos=[("GDnizk_JTk0","How to Upload Audio Files to Roblox (2026) | Easy Step-by-Step Guide","2026-11-14")],
 cover="assets/thumbs/how-to-upload-audio-to-roblox.webp",

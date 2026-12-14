@@ -4,7 +4,7 @@ G = dict(
 slug="murder-mystery-2-codes",
 title='MM2 Codes (December 2026): Murder Mystery 2 Codes',
 h1='MM2 Codes (December 2026): Are There Any Working Murder Mystery 2 Codes?',
-desc='Murder Mystery 2 codes for December 2026: no MM2 code works right now. See every expired code, how to redeem future codes and free event rewards. Read on!',
+desc='Murder Mystery 2 codes for December 2026: no MM2 code works right now. See every expired code, how to redeem future codes and free event rewards. Read the guide.',
 cat="Codes", game="Murder Mystery 2", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="murder mystery 2 codes",
 kw_secondary=["mm2 codes","mm2 codes 2026","murder mystery 2 codes december 2026","mm2 godly codes","how to redeem mm2 codes"],

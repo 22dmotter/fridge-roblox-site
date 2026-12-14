@@ -2,7 +2,7 @@ G = dict(
 slug="check-roblox-account-status",
 title="How to Check Your Roblox Account Status (2026)",
 h1="How to Check Your Roblox Account Status and Violations (2026)",
-desc='Check your Roblox account status in 2026: open Account Status or Violations & Appeals, read your standing and appeal a ban within 30 days. Check yours now!',
+desc='Check your Roblox account status in 2026: open Account Status or Violations & Appeals, read your standing and appeal a ban within 30 days. Check yours now.',
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="roblox account status",
 kw_secondary=["how to check account status roblox","roblox safety dashboard","roblox violations and appeals","how to appeal a roblox ban","roblox account standing"],

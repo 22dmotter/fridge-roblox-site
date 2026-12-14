@@ -2,7 +2,7 @@ G = dict(
 slug="catalog-avatar-creator-codes",
 title='Catalog Avatar Creator Codes (December 2026)',
 h1='Catalog Avatar Creator Codes (December 2026): None Confirmed + Free Items',
-desc='Catalog Avatar Creator codes for December 2026: no code works and DAPPER has now expired. See how /redeem works and the free 0-Robux items. Check them now!',
+desc='Catalog Avatar Creator codes for December 2026: no code works and DAPPER has now expired. See how /redeem works and the free 0-Robux items. Check them now.',
 cat="Codes", game="Catalog Avatar Creator", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="catalog avatar creator codes",
 kw_secondary=["cac codes","catalog avatar creator dapper code","catalog avatar creator redeem","catalog avatar creator free items","catalog avatar creator codes 2026"],

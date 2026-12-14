@@ -4,7 +4,7 @@ G = dict(
 slug="blox-fruits-codes",
 title='Blox Fruits Codes (December 2026) – 24 Working Codes',
 h1='Blox Fruits Codes (December 2026): All 24 Working Codes',
-desc='Blox Fruits codes for December 2026: 24 working codes for 2x EXP, stat resets and Beli, checked across trackers, plus expired codes and redeem steps. Claim now!',
+desc='Blox Fruits codes for December 2026: 24 working codes for 2x EXP, stat resets and Beli, checked across trackers, plus expired codes and redeem steps. Claim now.',
 cat="Codes", game="Blox Fruits", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="blox fruits codes",
 kw_secondary=["blox fruits codes 2026","blox fruits codes reset stats","blox fruits codes 2x exp","how to redeem blox fruits codes","blox fruits halloween code"],

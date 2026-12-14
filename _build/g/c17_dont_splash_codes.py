@@ -2,7 +2,7 @@ G = dict(
 slug="dont-splash-codes",
 title='DONT SPLASH Codes (December 2026): 2 Working',
 h1='DONT SPLASH Codes (December 2026): PIT and Bathhouse',
-desc='DONT SPLASH codes for December 2026: 2 working codes, PIT and Bathhouse, for 100 Coins each. See how to redeem them and why ILOVEWATER fails. Claim them now!',
+desc='DONT SPLASH codes for December 2026: 2 working codes, PIT and Bathhouse, for 100 Coins each. See how to redeem them and why ILOVEWATER fails. Claim them now.',
 cat="Codes", game="DONT SPLASH", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="dont splash codes",
 kw_secondary=["dont splash roblox codes","dont splash codes 2026","bathhouse code dont splash","ilovewater code","how to redeem dont splash codes"],

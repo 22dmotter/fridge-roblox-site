@@ -905,8 +905,9 @@ BAIT_RARITY_ORDER = ["Trash", "Common", "Uncommon", "Unusual", "Rare", "Legendar
 def _rc(color):
     c = color or "inherit"
     if c.startswith("linear-gradient"):
-        return f"background:{c};-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:800"
-    return f"color:{c};font-weight:800"
+        m = re.search(r"#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)", c)   # unslop: no gradient text, use the first color stop
+        return f"color:{m.group(0) if m else 'inherit'};font-weight:600"
+    return f"color:{c};font-weight:600"
 
 
 def _bait_guide(baits):
@@ -1060,7 +1061,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
 
     # rods list
     t = "Fisch Rods List (2026): Stats, Passives & How to Get"
-    d = f"All {len(rods)} obtainable Fisch rods with Lure, Luck, Control, Resilience, max weight, passives and how to get each, checked with two sources. See the list!"
+    d = f"All {len(rods)} obtainable Fisch rods with Lure, Luck, Control, Resilience, max weight, passives and how to get each, checked with two sources. See the list."
     _check_seo(t, d, RODS_LIST)
     item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": "Fisch fishing rods", "numberOfItems": len(rods),
                  "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["name"], "url": BASE + x["slug"] + ".html"}
@@ -1079,7 +1080,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
 
     # best rods
     t = "Best Fisch Rods (2026): Rod Progression Tier List"
-    d = "The best rods in Fisch for 2026 in progression order, from the free Magma Rod to the Olympian Godbreaker, with costs and two-source stats. See the list!"
+    d = "The best rods in Fisch for 2026 in progression order, from the free Magma Rod to the Olympian Godbreaker, with costs and two-source stats. See the list."
     _check_seo(t, d, BEST)
     by = {x["name"]: x for x in rods}
     best_items = [by[n] for n in PATH if n in by]
@@ -1119,7 +1120,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
     baits = load_baits()
     if baits:
         t = "Fisch Bait List (2026): All Bait Stats & Where to Get"
-        d = f"All {len(baits)} Fisch baits by rarity with Preferred Luck, Universal Luck, Lure and Resilience, plus where to get each, checked with two sources. See the list!"
+        d = f"All {len(baits)} Fisch baits by rarity with Preferred Luck, Universal Luck, Lure and Resilience, plus where to get each, checked with two sources. See the list."
         _check_seo(t, d, BAIT_LIST)
         write(BAIT_LIST, page(BAIT_LIST, t, d, hub_crumb + [("Bait", BAIT_LIST)], bait_list_body(baits), active=HUB, og_type="website",
                               ld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": t, "description": d, "url": BASE + BAIT_LIST,

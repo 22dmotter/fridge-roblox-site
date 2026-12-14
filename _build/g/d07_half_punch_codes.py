@@ -2,7 +2,7 @@ G = dict(
 slug="half-punch-codes",
 title="Half Punch Codes (December 2026): None Yet",
 h1="Half Punch Codes (December 2026): Are There Any?",
-desc="Half Punch has no confirmed codes and no redeem box as of December 12, 2026. See what we checked, where a code would appear and how to avoid fakes. Check back!",
+desc="Half Punch has no confirmed codes and no redeem box as of December 12, 2026. See what we checked, where a code would appear and how to avoid fakes. Check back.",
 cat="Codes", game="Half Punch", date="2026-12-04", modified="2026-12-12", videos=[],
 kw_primary="half punch codes",
 kw_secondary=["half punch codes 2026","half punch roblox codes","half punch redeem codes","half punch codes december 2026","half punch free coins"],

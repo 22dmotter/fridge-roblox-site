@@ -2,7 +2,7 @@ G = dict(
 slug="scrooms-beginners-guide",
 title="Scrooms Guide: How to Play Scrooms (Beginner's Guide)",
 h1="How to Play Scrooms: Full Beginner's Guide (Roblox)",
-desc="New to Scrooms? This Scrooms guide covers the first catch, selling to Julian, the Tamer's Guitar, Halden's statue quest and the Ocarina step by step. Start now!",
+desc="New to Scrooms? This Scrooms guide covers the first catch, selling to Julian, the Tamer's Guitar, Halden's statue quest and the Ocarina step by step. Start now.",
 cat="Guides", game="Scrooms", date="2026-10-20",
 videos=[("77eMzqLl-C0","How to Play Scrooms! Full Beginner's Guide (Roblox)")],
 kw_primary="scrooms guide",

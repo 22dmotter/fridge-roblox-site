@@ -395,7 +395,7 @@ def weapon_desc(w):
     else:
         heads = [f"The {nm} in RIVALS: a {w['type']} {w['cat'].lower()} that costs {cost_txt(w)}."]
         tails = [" Stats, how to unlock it, tips and loadout partners.", " Stats, how to unlock, tips and loadout partners.", " Stats, unlock steps, tips and loadout partners.", " Full stats, how to unlock it, best uses, tips and loadout partners.", " Full stats, how to unlock it, best uses, tips, loadout partners and FAQs."]
-    ctas = [" Read the full guide now!", " Read the full guide!", " Read the guide!", " Read it now!", " Learn it!", " Read on!"]
+    ctas = [" Read the full guide now!", " Read the full guide!", " Read the guide!", " Read it now!", " Learn it!", " Read the guide."]
     best = None
     for h in heads:
         for tl in tails:
@@ -987,21 +987,21 @@ def hub_body():
 def specs():
     ws = W(); ms = D()["maps"]["maps"]
     return [
-        (WPN, "RIVALS Weapons List (2026): Costs & Unlocks", f"All {len(ws)} RIVALS weapons in one sortable table: slot, type, Key cost, unlock route and damage, with a page and picture for each one. Find your weapon!", "Weapons", weapons_body, [(w["n"], w["path"]) for w in ws], weapons_faq(), "crossroads", True),
-        (TIER, "RIVALS Tier List (2026): Best Weapons by Slot", "Our RIVALS weapon tier list for every slot, S to C, with a reason for each pick and four loadouts to try. Clearly labelled as our opinion. See the picks!", "Tier list", tier_body, [x for s in SLOTS for _, l in TIERS[s] for x in l], tier_faq(), "onyx", False),
-        (MAPS, "RIVALS Maps (2026): Every Map, Difficulty & Ranked", f"All {len(ms)} regular and Big RIVALS maps with pictures, difficulty, who built them and which are in Ranked, plus map tips and Jump Shard spots. Learn the maps!", "Maps", maps_body, [m["n"] for m in ms], maps_faq(), "docks", True),
-        (MODES, "RIVALS Game Modes: Duels, Ranked & Rotating", "Every RIVALS game mode explained: duels, Ranked, Free For All, Team Deathmatch, Gun Game, all rotating modes and event specials. Find your mode!", "Game modes", modes_body, [x[0] for x in MODES_STD + MODES_ROT + MODES_EV], modes_faq(), "station", False),
-        (RANK, "RIVALS Ranked Guide: Ranks, ELO & Requirements", "How RIVALS Ranked works: unlock requirements, all 8 ranks with ELO, bans, ELO Shields, decay, penalties and season rewards, plus climbing tips. Start climbing!", "Ranked", rank_body, [r[0] for r in RANKS], rank_faq(), "onyx", False),
-        (COS, "RIVALS Skins, Wraps, Charms & Finishers Guide", "How RIVALS skins, wraps, charms, finishers and emotes work, what they cost in Keys, Skin Tickets or Robux and how to get them free. Plan your cosmetics now!", "Skins & cosmetics", cos_body, ["Skins", "Wraps", "Charms", "Finishers", "Emotes"], cos_faq(), "splash", False),
-        (KEYS, "RIVALS Keys Guide: Currency, Bundles & Cases", "How to earn Keys in RIVALS for free, every currency explained, Key bundle prices per Robux and what each case, box, pack and crate costs. Spend smarter now!", "Keys & currency", keys_body, [c[1] for c in CURR], keys_faq(), "bridge", False),
-        (CTRL, "RIVALS Controls & Best Settings (PC & Mobile)", "Default RIVALS controls for PC with controller and mobile notes, how to slide and slide jump, plus the settings worth changing for better aim. Set up now!", "Controls", ctrl_body, [a for a, _ in CTRL_PC], ctrl_faq(), "construction", False),
-        (GUIDE, "RIVALS Beginner Guide: How to Play & Win", "New to RIVALS? How matches work, your free loadout, what to buy first, how to earn Keys and the habits that win more duels, step by step. Start winning now!", "Beginner guide", guide_body, ["How a match works", "Free loadout", "First hour", "What to buy", "Habits", "Keys"], guide_faq(), "arena", False),
-        (FAQP, "RIVALS FAQ: Weapons, Keys, Ranked & More", "Quick answers to the most asked RIVALS questions: weapons, Keys, codes, Ranked, the Jump Pad, cosmetics, platforms and controls, each with a link. Get answers!", "FAQ", faqp_body, [q for q, _ in faq_all()], faq_all(), "crossroads", False),
+        (WPN, "RIVALS Weapons List (2026): Costs & Unlocks", f"All {len(ws)} RIVALS weapons in one sortable table: slot, type, Key cost, unlock route and damage, with a page and picture for each one. Find your weapon.", "Weapons", weapons_body, [(w["n"], w["path"]) for w in ws], weapons_faq(), "crossroads", True),
+        (TIER, "RIVALS Tier List (2026): Best Weapons by Slot", "Our RIVALS weapon tier list for every slot, S to C, with a reason for each pick and four loadouts to try. Clearly labelled as our opinion. See the picks.", "Tier list", tier_body, [x for s in SLOTS for _, l in TIERS[s] for x in l], tier_faq(), "onyx", False),
+        (MAPS, "RIVALS Maps (2026): Every Map, Difficulty & Ranked", f"All {len(ms)} regular and Big RIVALS maps with pictures, difficulty, who built them and which are in Ranked, plus map tips and Jump Shard spots. Learn the maps.", "Maps", maps_body, [m["n"] for m in ms], maps_faq(), "docks", True),
+        (MODES, "RIVALS Game Modes: Duels, Ranked & Rotating", "Every RIVALS game mode explained: duels, Ranked, Free For All, Team Deathmatch, Gun Game, all rotating modes and event specials. Find your mode.", "Game modes", modes_body, [x[0] for x in MODES_STD + MODES_ROT + MODES_EV], modes_faq(), "station", False),
+        (RANK, "RIVALS Ranked Guide: Ranks, ELO & Requirements", "How RIVALS Ranked works: unlock requirements, all 8 ranks with ELO, bans, ELO Shields, decay, penalties and season rewards, plus climbing tips. Start climbing.", "Ranked", rank_body, [r[0] for r in RANKS], rank_faq(), "onyx", False),
+        (COS, "RIVALS Skins, Wraps, Charms & Finishers Guide", "How RIVALS skins, wraps, charms, finishers and emotes work, what they cost in Keys, Skin Tickets or Robux and how to get them free. Plan your cosmetics now.", "Skins & cosmetics", cos_body, ["Skins", "Wraps", "Charms", "Finishers", "Emotes"], cos_faq(), "splash", False),
+        (KEYS, "RIVALS Keys Guide: Currency, Bundles & Cases", "How to earn Keys in RIVALS for free, every currency explained, Key bundle prices per Robux and what each case, box, pack and crate costs. Spend smarter now.", "Keys & currency", keys_body, [c[1] for c in CURR], keys_faq(), "bridge", False),
+        (CTRL, "RIVALS Controls & Best Settings (PC & Mobile)", "Default RIVALS controls for PC with controller and mobile notes, how to slide and slide jump, plus the settings worth changing for better aim. Set up now.", "Controls", ctrl_body, [a for a, _ in CTRL_PC], ctrl_faq(), "construction", False),
+        (GUIDE, "RIVALS Beginner Guide: How to Play & Win", "New to RIVALS? How matches work, your free loadout, what to buy first, how to earn Keys and the habits that win more duels, step by step. Start winning now.", "Beginner guide", guide_body, ["How a match works", "Free loadout", "First hour", "What to buy", "Habits", "Keys"], guide_faq(), "arena", False),
+        (FAQP, "RIVALS FAQ: Weapons, Keys, Ranked & More", "Quick answers to the most asked RIVALS questions: weapons, Keys, codes, Ranked, the Jump Pad, cosmetics, platforms and controls, each with a link. Get answers.", "FAQ", faqp_body, [q for q, _ in faq_all()], faq_all(), "crossroads", False),
     ]
 
 
 CSS = r"""
-.rv-art img{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--rarity) 22%,transparent),transparent 70%)}
+.rv-art img{background:rgba(255,255,255,.03)}
 .rv-noimg{width:200px;height:200px;margin:0 auto;border:2px dashed var(--line);border-radius:14px}
 .rvth img{object-fit:contain}
 .rv-mapth{width:96px!important;height:54px!important;border-radius:6px;overflow:hidden}
@@ -1013,9 +1013,9 @@ CSS = r"""
 .rv-mapcard figcaption strong{color:var(--txt,inherit)}
 .rv-tiers{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px}
 .rv-tier{display:flex;align-items:stretch;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.rv-tl{flex:0 0 52px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.4rem;background:var(--tc);color:#111}
+.rv-tl{flex:0 0 52px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.4rem;background:var(--tc);color:#111}
 .rv-tw{list-style:none;margin:0;padding:8px;display:flex;flex-wrap:wrap;gap:8px}
-.rv-tchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);text-decoration:none;font-weight:700;font-size:.85rem}
+.rv-tchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);text-decoration:none;font-weight:600;font-size:.85rem}
 .rv-tchip:hover{border-color:var(--acc)}
 .rv-tchip .sfa-th{width:32px;height:32px}
 .rv-tchip .sfa-th img{width:32px;height:32px}
@@ -1047,7 +1047,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
     crumbs = [("Home", "index.html"), ("Games", "games.html"), ("RIVALS Wiki", HUB)]
     paths, report = [], {}
     t = "RIVALS Wiki: Weapons, Tier List, Maps & Guides"
-    desc = "The full RIVALS wiki in our own words: every weapon with stats and pictures, a tier list, maps, modes, Ranked, Keys and controls, all fact-checked. Start here!"
+    desc = "The full RIVALS wiki in our own words: every weapon with stats and pictures, a tier list, maps, modes, Ranked, Keys and controls, all fact-checked. Start here."
     _check(t, desc, HUB)
     body = hub_body(); wc = _words(body)
     og = HERO["arena"]

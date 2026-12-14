@@ -2,7 +2,7 @@ G = dict(
 slug="one-block-horrors-but-gun-guide",
 title="One Block Horrors But Gun Guide: Night 1, Controls & Tips",
 h1="One Block Horrors But Gun Beginner Guide: Night 1, Controls and Tips",
-desc="One Block Horrors But Gun beginner guide: controls, how to survive Night 1, avoiding the void, what to buy first and how to earn diamonds. Learn the basics now!",
+desc="One Block Horrors But Gun beginner guide: controls, how to survive Night 1, avoiding the void, what to buy first and how to earn diamonds. Learn the basics now.",
 cat="Guides", game="One Block Horrors But Gun", date="2026-12-04", videos=[],
 kw_primary="one block horrors but gun",
 kw_secondary=["one block horrors but gun guide","one block horrors but gun beginner guide","one block horrors but gun controls","one block horrors but gun tips","one block horrors but gun night 1","one block horrors but gun codes"],
@@ -26,7 +26,7 @@ howto=("How to survive Night 1 in One Block Horrors But Gun", [
     ("Fight from the middle", "Hold the night from the center of your platform with the void in front of you, and survive about three minutes to reach dawn.", "night"),
 ]),
 body="""
-<p class="lead"><strong>One Block Horrors But Gun</strong> is a Roblox survival shooter from Sillymine Studios, released on November 17, 2026. You start on a floating island made of one block that regrows each time you break it, gather loot and weapons from it during a very short day, then hold your platform against monsters at night. This guide covers what a new player needs: how a match starts, the controls, a plan for Night 1, how to avoid the void, and what to spend your first diamonds and Robux on.</p>
+<p class="lead"><strong>One Block Horrors But Gun</strong> is a Roblox survival shooter from Sillymine Studios, released on November 17, 2026. You start on a floating island made of one block that regrows each time you break it, gather loot and weapons from it during a very short day, then hold your platform against monsters at night. A new player needs to know how a match starts, the controls, a plan for Night 1, how to avoid the void, and what to spend first diamonds and Robux on.</p>
 <p>Want the full lists? See the <a href="roblox-one-block-horrors-but-gun.html">One Block Horrors But Gun wiki</a>, with pages for <a href="one-block-horrors-but-gun-guns.html">guns</a>, <a href="one-block-horrors-but-gun-classes.html">classes</a>, <a href="one-block-horrors-but-gun-passes.html">passes and shop prices</a> and <a href="one-block-horrors-but-gun-monsters.html">monsters and badges</a>.</p>
 
 <h2 id="start">How to Start a Match</h2>

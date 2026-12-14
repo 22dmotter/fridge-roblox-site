@@ -2,7 +2,7 @@ G = dict(
 slug="steal-a-brainrot-codes",
 title='Steal a Brainrot Codes (December 2026) – 1 Working',
 h1='Steal a Brainrot Codes (December 2026): 1 Working Code',
-desc='Steal a Brainrot codes for December 2026: BLINGBLINGBLING is the one working code, with a stock warning, expired codes and redeem steps. Check it now!',
+desc='Steal a Brainrot codes for December 2026: BLINGBLINGBLING is the one working code, with a stock warning, expired codes and redeem steps. Check it now.',
 cat="Codes", game="Steal a Brainrot", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="steal a brainrot codes",
 kw_secondary=["steal a brainrot codes 2026","bestbrainrotever code","la vacca saturno saturnita code","how to redeem steal a brainrot codes","steal a brainrot free brainrot"],

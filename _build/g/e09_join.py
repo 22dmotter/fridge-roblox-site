@@ -2,7 +2,7 @@ G = dict(
 slug="join-someone-roblox-without-friends",
 title="How to Join Someone on Roblox Without Being Friends 2026",
 h1="How to Join Someone on Roblox Without Being Friends (2026)",
-desc="How to join someone on Roblox without being friends in 2026: the Join button on their profile, the privacy setting behind it, and private server links. Try it!",
+desc="How to join someone on Roblox without being friends in 2026: the Join button on their profile, the privacy setting behind it, and private server links. Try it.",
 cat="Guides", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="how to join someone on roblox without being friends",
 kw_secondary=["join someone on roblox without friending","roblox who can join me","roblox private server link","roblox join game greyed out","roblox show current experience"],

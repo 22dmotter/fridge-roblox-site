@@ -2,7 +2,7 @@ G = dict(
 slug="roblox-parental-controls-guide",
 title="Roblox Parental Controls Guide (2026): Full Setup",
 h1="Roblox Parental Controls in 2026: How to Set Them Up Step by Step",
-desc='Roblox parental controls in 2026: link a parent account, set content maturity, chat, spending limits, screen time and visibility step by step. Set them up now!',
+desc='Roblox parental controls in 2026: link a parent account, set content maturity, chat, spending limits, screen time and visibility step by step. Set them up now.',
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="roblox parental controls",
 kw_secondary=["how to set up parental controls on roblox","roblox parent account","roblox spending limit","roblox screen time limit","roblox parental controls not working"],

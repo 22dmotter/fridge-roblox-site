@@ -2,7 +2,7 @@ G = dict(
 slug="scrooms-statue-locations",
 title="Scrooms Statues: All 5 Statue Locations & Halden Guide",
 h1="All Scrooms Statue Locations (and How to Find Halden)",
-desc="Find all 5 Scrooms statues fast with this landmark checklist, plus where Halden is and how to turn in The Next Step for the Ocarina. Finish it in minutes!",
+desc="Find all 5 Scrooms statues fast with this landmark checklist, plus where Halden is and how to turn in The Next Step for the Ocarina. Finish it in minutes.",
 cat="Guides", game="Scrooms", date="2026-10-13",
 videos=[("EfNHlGPNoVI","How to Find ALL Statues in Scrooms | Every Location!"),("zg03XZs3LtI","How To FIND HALDEN in SCROOMS! (Fast & Easy)")],
 kw_primary="scrooms statues",

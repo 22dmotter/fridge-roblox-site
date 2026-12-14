@@ -125,7 +125,7 @@ ART["monkey-escape-sunken-shards"] = dict(h2="Where I Found Every Hidden Gem", w
 ART["fisch-macro"] = dict(h2="How I Set Up My Fisch Macro", watch="oY9ruH_KAlI", parts=[
  ("Starting from a fresh account", [
   ("I set this up on a brand-new account, level 2 with almost nothing, to show it works from a fresh start. Search for ExoPanda, open its site, click Get ExoPanda and download the version for your computer. I am on a Mac, so I dragged it into my Applications folder.", [("oY9ruH_KAlI", "0:00")]),
-  ("The app is more than just a fisher. It also has a recorder, support for multiple accounts, an auto clicker and options for other games, Scrooms included. On a Mac it will ask to control your computer through accessibility features, so tick the box in System Settings or the macro cannot click for you.", [("oY9ruH_KAlI", "1:01")]),
+  ("The app also has a recorder, support for multiple accounts, an auto clicker and options for other games, Scrooms included. On a Mac it will ask to control your computer through accessibility features, so tick the box in System Settings or the macro cannot click for you.", [("oY9ruH_KAlI", "1:01")]),
  ]),
  ("Getting a key and running it", [
   ("To get a key, click Manage Key, watch one short ad and generate it. The key lasts 24 hours. That was way easier than a lot of other macros I have tried.", [("oY9ruH_KAlI", "1:34")]),

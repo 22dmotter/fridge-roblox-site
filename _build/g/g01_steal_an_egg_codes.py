@@ -2,7 +2,7 @@ G = dict(
 slug="steal-an-egg-codes",
 title='Steal an Egg Codes (December 2026) – All Working Codes',
 h1='Steal an Egg Codes (December 2026): Every Working Code + Free Speed',
-desc='Steal an Egg codes for December 2026, checked Dec 12: no working codes yet, the reported code box, and 3 free ways to get Speed and pets. See the check now!',
+desc='Steal an Egg codes for December 2026, checked Dec 12: no working codes yet, the reported code box, and 3 free ways to get Speed and pets. See the check now.',
 cat="Codes", game="Steal an Egg", date="2026-11-11", modified="2026-12-12",
 videos=[("iqPQE1lD18s","How to Gain TONS of Speed FAST in Steal an Egg!")],
 kw_primary="steal an egg codes",

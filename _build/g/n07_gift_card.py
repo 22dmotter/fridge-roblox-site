@@ -2,7 +2,7 @@ G = dict(
 slug="roblox-gift-card-guide",
 title="Where to Buy Roblox Gift Cards (2026 Buyer's Guide)",
 h1="Roblox Gift Card Guide: Where to Buy, Which to Pick and Scams to Avoid",
-desc="Where to buy Roblox gift cards in 2026: official retailers, digital vs physical, Party Packs, 25% bonus Robux, the free monthly item and scams. Read now!",
+desc="Where to buy Roblox gift cards in 2026: official retailers, digital vs physical, Party Packs, 25% bonus Robux, the free monthly item and scams. Read now.",
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="where to buy roblox gift cards",
 kw_secondary=["roblox gift card guide","roblox gift card value","roblox party pack","roblox gift card scams","roblox credit vs robux code"],
@@ -11,7 +11,7 @@ chapters=[("0:00","Intro","where"),("0:10","Where to buy","where"),("0:20","Whic
 howto=("How to buy a Roblox gift card safely",[("Pick an official seller","Buy from roblox.com/giftcards or a listed retailer like Target, Walmart or Amazon.","where"),("Choose the card type","Pick a physical card, digital card, Party Pack or Mini Pack.","types"),("Check the packaging","Make sure physical cards are sealed and the PIN area isn't scratched.","scams"),("Keep the receipt","Hold onto the receipt until the card is redeemed.","scams")]),
 sources=[("Roblox Gift Cards (official page and FAQ)","https://www.roblox.com/giftcards"),("Roblox Support: Gift Cards section","https://en.help.roblox.com/hc/en-us/sections/115001354646-Gift-Cards"),("FTC: Gift card scams","https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams")],
 body="""
-<p class="lead">This guide covers <strong>where to buy Roblox gift cards</strong>, which type to pick and how to get the most value, using Roblox's official gift card FAQ. Already have a card? Use our step-by-step guide to <a href="redeem-roblox-gift-card.html">redeem a Roblox gift card</a>. This page is about buying, value and scams. <strong>Last checked <time datetime="2026-11-11">November 11, 2026</time>.</strong></p>
+<p class="lead"><strong>Where to buy Roblox gift cards</strong>, which type to pick and how to get the most value, based on Roblox's official gift card FAQ. Already have a card? Use our step-by-step guide to <a href="redeem-roblox-gift-card.html">redeem a Roblox gift card</a>. This page is about buying, value and scams. <strong>Last checked <time datetime="2026-11-11">November 11, 2026</time>.</strong></p>
 {CHAPTERS}
 {SHORT_PLACEHOLDER}
 

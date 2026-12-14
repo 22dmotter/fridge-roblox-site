@@ -11,7 +11,7 @@ slug="100-miles-down-the-river-codes", game="100 Miles Down the River", short="1
 icon_slug="100-miles-down-the-river", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-08",
 title="100 Miles Down the River Codes (December 2026)",
 h1="100 Miles Down the River Codes (December 2026): 4 Working Codes",
-desc="100 Miles Down the River codes, checked December 12, 2026: 4 working codes for an otter pet, Embers and Candy Canes, plus redeem steps. Claim them now!",
+desc="100 Miles Down the River codes, checked December 12, 2026: 4 working codes for an otter pet, Embers and Candy Canes, plus redeem steps. Claim them now.",
 kw="100 miles down the river codes",
 kw2=["100 miles down the river codes december 2026","100 miles down the river roblox codes","starlight otter code","river100 code","how to redeem 100 miles down the river codes"],
 related=["99-nights-in-the-forest-codes","fisch-codes","fish-it-codes","dont-splash-codes"],

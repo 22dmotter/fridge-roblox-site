@@ -2,11 +2,11 @@ import forgelib as F
 G = F.make(slug="the-forge-archangel-race", order=5, kw="archangel race",
  title="How to Get Archangel Race in The Forge (Odds & Traits)",
  h1="How to Get the Archangel Race in The Forge: Odds, Traits and Free Rolls",
- desc="How to get the Archangel race in The Forge: the 0.1% Relic odds, every trait, how many rerolls you need and rolling it with free codes. Read the guide!",
+ desc="How to get the Archangel race in The Forge: the 0.1% Relic odds, every trait, how many rerolls you need and rolling it with free codes. Read the guide.",
  kw2=["the forge archangel","archangel the forge roblox","the forge relic race","how to get archangel for free the forge","the forge kitsune race"],
  related=["the-forge-race-reroll-guide","the-forge-races-guide","the-forge-codes","the-forge-combat-guide"],
  ids=["CLd2VbIK8M0","Lz10mlEkm_0"],
- lead="The ArchAngel is the race everyone wants in The Forge. This guide covers how to get the <strong>Archangel race</strong>, what it does, and what the odds mean for your rerolls. It pairs Fridge's \"Archangel for free\" video with his Short on its traits.",
+ lead="The ArchAngel is the race everyone wants in The Forge. Below: how to get the <strong>Archangel race</strong>, what it does, and what the odds mean for your rerolls. It pairs Fridge's \"Archangel for free\" video with his Short on its traits.",
  heading="Watch Fridge's Archangel Videos",
  sections=[
  ("how","How to Get the Archangel Race","""<p>There's no quest or shop for Archangel. It's a <strong>Relic</strong> race you can only get by <strong>rerolling</strong> at the Wizard's Tower or in the Race Menu, according to the Forge Wiki. \"For free\" means rolling with free rerolls from codes instead of buying them with Robux:</p>

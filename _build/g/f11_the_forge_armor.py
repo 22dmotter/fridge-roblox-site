@@ -7,7 +7,7 @@ _ORE_TABLE = W._ore_table(_ORE_ROWS, f"Every ore used in the armor recipes above
 G = F.make(slug="the-forge-armor-guide", order=11, kw="best armor in the forge",
  title="Best Armor in The Forge: Recipes and Ore Amounts (2026)",
  h1="Best Armor in The Forge: How to Forge More Armor Types and the Best Recipes",
- desc="The best armor in The Forge: how armor forging works, every set's health bonus, how to unlock heavier types, and top ore recipes per island. See the recipes!",
+ desc="The best armor in The Forge: how armor forging works, every set's health bonus, how to unlock heavier types, and top ore recipes per island. See the recipes.",
  kw2=["the forge armor recipe","the forge best armor recipe","how to craft armor the forge","the forge armor types","the forge heavy armor"],
  related=["the-forge-forging-guide","the-forge-volcanic-depths","the-forge-goblin-lord-quest","the-forge-raven-cave"],
  ids=["pAX3KHmMLFo","c7q21lhGiZ4"],

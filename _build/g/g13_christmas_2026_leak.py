@@ -2,7 +2,7 @@ G = dict(
 slug="roblox-christmas-event-2026-leak",
 title="Roblox Christmas Event 2026: Dates, Games & Winter Leaks",
 h1="Roblox Christmas Event 2026: What's Official and What's Still a Leak",
-desc="As of December 6, 2026, Roblox has no platform-wide Christmas event. See confirmed game dates, the Slippers leak, and how to join. Check the full list!",
+desc="As of December 6, 2026, Roblox has no platform-wide Christmas event. See confirmed game dates, the Slippers leak, and how to join. Check the full list.",
 cat="Events", game="Roblox", date="2026-11-11", modified="2026-12-06", videos=[],
 ld_type="NewsArticle",
 cover="assets/thumbs/roblox-christmas-event-2026-leak.webp",

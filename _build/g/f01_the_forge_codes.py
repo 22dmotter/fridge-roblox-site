@@ -4,7 +4,7 @@ IDS = ["vpcSr14Ax40","JxlCNX5P0aE","EAEddhHFG20","IVSLEN99o2w","2PkmzmYdGus","Et
 G = make(slug="the-forge-codes", game="The Forge", short="The Forge", kw="the forge codes",
  title="The Forge Codes (December 2026) – 6 Working",
  h1="The Forge Codes (December 2026): Free Rerolls and Mold Codes That Work",
- desc="The Forge codes for December 2026: 6 working codes worth 80 to 85 free race rerolls plus molds and scrolls, and how to redeem them in the Mailbox. Claim now!",
+ desc="The Forge codes for December 2026: 6 working codes worth 80 to 85 free race rerolls plus molds and scrolls, and how to redeem them in the Mailbox. Claim now.",
  kw2=["the forge codes 2026","the forge reroll codes","the forge codes not expired","how to redeem codes in the forge","the forge free rerolls"],
  related=["the-forge-race-reroll-guide","the-forge-races-guide","the-forge-archangel-race","roblox-codes-november-2026"],
  place_url=F.PLACE, universe=7671049560, rd_slug="the-forge",

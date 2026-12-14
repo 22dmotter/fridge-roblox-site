@@ -2,7 +2,7 @@ G = dict(
 slug="bloxstrap-guide",
 title="Bloxstrap (2026): Is It Safe? How to Install and Use It",
 h1="How to Install and Use Bloxstrap in 2026 (Current Status + Safety)",
-desc="How to install Bloxstrap in 2026: what still works after Roblox's Fast Flag allowlist, why its FPS unlocker is gone, and safe download sources. Check now!",
+desc="How to install Bloxstrap in 2026: what still works after Roblox's Fast Flag allowlist, why its FPS unlocker is gone, and safe download sources. Check now.",
 cat="Guides", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="how to install bloxstrap",
 kw_secondary=["bloxstrap","bloxstrap github","bloxstrap fast flags","is bloxstrap safe","bloxstrap 2026"],

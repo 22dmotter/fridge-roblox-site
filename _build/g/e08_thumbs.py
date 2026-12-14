@@ -2,7 +2,7 @@ G = dict(
 slug="make-roblox-thumbnails",
 title="How to Make Roblox Thumbnails for Free (2026 Guide)",
 h1="How to Make Roblox Thumbnails for Free (YouTube and Game Icons)",
-desc="How to make Roblox thumbnails for free in 2026 with Roblox Studio and Photopea: official sizes for YouTube and Roblox games plus design tips. Start today!",
+desc="How to make Roblox thumbnails for free in 2026 with Roblox Studio and Photopea: official sizes for YouTube and Roblox games plus design tips. Start today.",
 cat="Guides", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="how to make roblox thumbnails",
 kw_secondary=["roblox thumbnail size","roblox youtube thumbnail","photopea roblox thumbnail","roblox game thumbnail","roblox gfx free"],
@@ -13,7 +13,7 @@ sources=[("Roblox Creator Hub: Thumbnails","https://create.roblox.com/docs/produ
  ("Photopea (free browser image editor)","https://www.photopea.com/"),
  ("Roblox Creator Hub: Roblox Studio","https://create.roblox.com/docs/studio")],
 body="""
-<p class="lead">Want to know <strong>how to make Roblox thumbnails</strong> without paying for software? You only need two free tools: <strong>Roblox Studio</strong> to pose your avatar and take clean screenshots, and <strong>Photopea</strong>, a free browser-based editor, to add text and effects. This guide covers YouTube video thumbnails and Roblox game thumbnails and icons, with the official sizes.</p>
+<p class="lead">Want to know <strong>how to make Roblox thumbnails</strong> without paying for software? You only need two free tools: <strong>Roblox Studio</strong> to pose your avatar and take clean screenshots, and <strong>Photopea</strong>, a free browser-based editor, to add text and effects. The official sizes are listed for YouTube video thumbnails and for Roblox game thumbnails and icons.</p>
 <div class="callout"><strong>Fair-use reminder:</strong> Use your own avatar, your own builds or screenshots from games you're allowed to show. Don't copy other creators' thumbnail art, and don't make misleading thumbnails (like fake codes or fake "free Robux"), which can break YouTube and Roblox rules.</div>
 
 <h2 id="sizes">Official Thumbnail Sizes</h2>

@@ -2,7 +2,7 @@ G = dict(
 slug="equip-multiple-accessories-roblox",
 title="How to Equip Multiple Accessories on Roblox (2026)",
 h1="How to Equip Multiple Accessories on Roblox with Asset IDs (2026)",
-desc="How to equip multiple accessories on Roblox in 2026: use the Avatar Editor's Advanced menu and Asset IDs to stack up to 10 items, plus fixes. Try it now!",
+desc="How to equip multiple accessories on Roblox in 2026: use the Avatar Editor's Advanced menu and Asset IDs to stack up to 10 items, plus fixes. Try it now.",
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="how to equip multiple accessories on roblox",
 kw_secondary=["roblox multiple hats","roblox asset id accessories","how to wear multiple hair on roblox","roblox avatar editor advanced","how to equip multiple accessories on roblox mobile"],

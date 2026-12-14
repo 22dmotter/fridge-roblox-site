@@ -2,7 +2,7 @@ G = dict(
 slug="sols-rng-ado-event-guide",
 title="Sol's RNG Ado Event Guide: All 5 Auras & Odds",
 h1="Sol's RNG x Ado Event Guide: Ado's TAKEOVER Auras, Odds and Miracle Roses",
-desc="Sol's RNG x Ado guide: odds for all 5 Ado auras, Miracle Rose odds, Fan Point prices, Concert Tickets and how to spend them before the event ends. Read it!",
+desc="Sol's RNG x Ado guide: odds for all 5 Ado auras, Miracle Rose odds, Fan Point prices, Concert Tickets and how to spend them before the event ends. Read it.",
 cat="Events", game="Sol's RNG", date="2026-12-03", videos=[],
 kw_primary="sol's rng x ado",
 kw_secondary=["sol's rng ado event","sols rng ado auras","ado's takeover","usseewa aura","miracle rose sol's rng","ado fan points"],
@@ -17,7 +17,7 @@ sources=[
     ("Gamezebo: How to get Ado's Fan Points in Sols RNG","https://www.gamezebo.com/walkthroughs/how-to-get-ados-fan-points-in-sols-rng/"),
 ],
 body="""
-<p class="lead"><strong>Sol's RNG x Ado</strong> is the collaboration between Sol's RNG and the Japanese singer Ado. In game it's called <strong>Ado's TAKEOVER</strong>. It started on November 28, 2026 and is still running. It adds five Event-tier auras, one for each of five Ado songs, and none of them care about your Luck stat. This guide covers the odds for every Ado aura, what Miracle Roses and Concert Tickets do, how to spend Ado's Fan Points, and a plan for collecting all five before the event ends.</p>
+<p class="lead"><strong>Sol's RNG x Ado</strong> is the collaboration between Sol's RNG and the Japanese singer Ado. In game it's called <strong>Ado's TAKEOVER</strong>. It started on November 28, 2026 and is still running. It adds five Event-tier auras, one for each of five Ado songs, and none of them care about your Luck stat. Below are the odds for every Ado aura, what Miracle Roses and Concert Tickets do, how to spend Ado's Fan Points, and a plan for collecting all five before the event ends.</p>
 <p>Grab the two free event codes first. <code>AdominAbuse</code> gives 3 Miracle Roses and <code>AdosTAKEOVER</code> gives a TAKEOVER Package I voucher. Redeem steps are on our <a href="sols-rng-codes.html">Sol's RNG codes page</a>.</p>
 
 <h2 id="dates">When the Ado Event Runs</h2>

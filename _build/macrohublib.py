@@ -1,4 +1,4 @@
-"""Macro landing page (tag-macro.html) and the shared '#1 Recommended: ExoPanda' feature block.
+"""Macro landing page (tag-macro.html) and the shared 'Recommended by Fridge: ExoPanda' feature block.
 Only verified facts: vendor statements are attributed to ExoPanda; nothing here is a Fridge safety guarantee.
 Images are published by exopanda.com, credited 'Image: exopanda.com'. The CTA URL, rel and disclosure come from macrolib."""
 import html as _html
@@ -17,14 +17,13 @@ BANNER_ALT = "ExoPanda's Fisch banner: a panda standing in snow in Roblox Fisch"
 
 CSS = r"""
 /* ===== Macro landing + #1 pick feature block (mx-) ===== */
-.mx-feat{position:relative;background:linear-gradient(135deg,#15222e 0,#101821 60%);border:1px solid rgba(255,176,32,.38);border-radius:18px;box-shadow:var(--sh);padding:22px;margin:0;display:grid;gap:22px;grid-template-columns:1fr;overflow:hidden}
-.mx-feat:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),transparent)}
-.mx-badge{display:inline-flex;align-items:center;margin:0 0 12px;border-radius:999px;padding:6px 13px 6px 11px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.14),0 6px 16px rgba(0,0,0,.22)}
-.mx-badge-txt{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1;background-image:linear-gradient(90deg,#ff2b8a,#ff6a00,#c99200,#4cc000,#00b8d4,#2f6fff,#8a3dff,#ff2b8a);background-size:200% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:mx-rainbow 5s linear infinite}
-@keyframes mx-rainbow{to{background-position:-200% 50%}}
+.mx-feat{position:relative;background:rgba(255,255,255,.03);border:1px solid rgba(255,176,32,.38);border-radius:18px;box-shadow:var(--sh);padding:22px;margin:0;display:grid;gap:22px;grid-template-columns:1fr;overflow:hidden}
+.mx-feat:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:rgba(255,255,255,.03)}
+.mx-badge{display:inline-flex;align-items:center;margin:0 0 12px;border-radius:8px;padding:5px 10px;background:var(--bg2);border:1px solid var(--line)}
+.mx-badge-txt{font-size:.8rem;font-weight:600;letter-spacing:0;line-height:1;color:var(--txt)}
 .mx-id{display:flex;align-items:center;gap:14px;margin:0 0 10px}
 .mx-id img{width:64px;height:64px;border-radius:16px;background:#fff;object-fit:contain;padding:4px;box-shadow:var(--sh);flex:none}
-.mx-feat h2,.mx-feat h3.mx-t{margin:0;font-size:clamp(1.35rem,3.6vw,1.8rem);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.mx-feat h2,.mx-feat h3.mx-t{margin:0;font-size:clamp(1.35rem,3.6vw,1.8rem);line-height:1.15;letter-spacing:-.02em;font-weight:600}
 .mx-feat p{margin:0 0 12px;color:#cbd8e3}
 .mx-feat .mx-sub{color:var(--mut);font-size:.9rem;margin:2px 0 0}
 .mx-checks{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
@@ -57,7 +56,7 @@ CSS = r"""
 .mx-quotes{display:grid;gap:12px;grid-template-columns:1fr;margin:0}
 .mx-q{margin:0;background:var(--card);border:1px solid var(--hl);border-left:3px solid var(--acc);border-radius:12px;padding:14px 16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px}
 .mx-q blockquote{margin:0;color:#e6eef5;font-size:.98rem;line-height:1.5;quotes:"\201C" "\201D"}
-.mx-q blockquote:before{content:open-quote;color:var(--acc);font-weight:800}.mx-q blockquote:after{content:close-quote;color:var(--acc);font-weight:800}
+.mx-q blockquote:before{content:open-quote;color:var(--acc);font-weight:600}.mx-q blockquote:after{content:close-quote;color:var(--acc);font-weight:600}
 .mx-q figcaption{font-size:.8rem;color:var(--mut)}
 .mx-q figcaption b{color:#cbd8e3}
 @media(min-width:900px){.mx-quotes{grid-template-columns:repeat(2,1fr)}}
@@ -67,7 +66,7 @@ CSS = r"""
 .mx-cmp table{min-width:760px}
 .mx-cmp tr.is-top td{background:rgba(255,176,32,.08)}
 .mx-cmp tr.is-top td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
-.mx-pill{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--acc);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.mx-pill{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:0;color:var(--ink);background:var(--acc);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 /* macro landing hero + mascot */
 body.mxp .hh:before{background-image:url(exopanda/exopanda-fisch-banner.webp);background-position:center 30%;opacity:.38}
 body.mxp .hh{padding-bottom:40px}
@@ -83,16 +82,15 @@ body.mxp .hh-in{max-width:720px}
   .hh-mascot-art{width:260px;height:303px}
 }
 @media(prefers-reduced-motion:reduce){
-  .mx-badge-txt{animation:none;background-position:20% 50%}
   .hh-mascot-art{animation:none;filter:drop-shadow(0 14px 16px rgba(0,0,0,.42))}
 }
 .mx-faq details{background:var(--card);border:1px solid var(--hl);border-radius:12px;padding:0 16px;margin:0 0 10px}
-.mx-faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none}
+.mx-faq summary{cursor:pointer;font-weight:600;padding:13px 0;list-style:none}
 .mx-faq summary::-webkit-details-marker{display:none}
-.mx-faq summary:after{content:"+";float:right;color:var(--acc);font-weight:800}
+.mx-faq summary:after{content:"+";float:right;color:var(--acc);font-weight:600}
 .mx-faq details[open] summary:after{content:"\2212"}
 .mx-faq details p{margin:0 0 14px;color:#cbd8e3}
-.mx-sub-h{font-size:1.02rem;margin:22px 0 12px;color:#cbd8e3;font-weight:700}
+.mx-sub-h{font-size:1.02rem;margin:22px 0 12px;color:#cbd8e3;font-weight:600}
 """
 
 GUIDE_BTN = ("Read the full ExoPanda Fisch guide", "fisch-exopanda-macro.html")
@@ -105,13 +103,13 @@ def cta_buttons(label="Get ExoPanda (official site)", guide=True, safe=False, gu
             f'<p class="mx-disc">{ML.EXO_CTA_DISCLOSURE}</p>')
 
 def feature_html(heading_tag="h2", hid="top-pick", sec_attrs="", compact=False, guide_btn=None):
-    """The '#1 Recommended: ExoPanda' block. Used on tag-macro.html and best-roblox-macros.html."""
+    """The 'Recommended by Fridge: ExoPanda' block. Used on tag-macro.html and best-roblox-macros.html."""
     fig2 = "" if compact else (
         f'<figure class="mx-fig small"><img src="{BANNER_IMG}" alt="{_html.escape(BANNER_ALT)}" loading="lazy" width="480" height="270">'
         f'<figcaption>ExoPanda\'s Fisch banner, one of its game guides. Image: exopanda.com</figcaption></figure>')
     return f"""<section class="mx-feat" id="{hid}" {sec_attrs} aria-labelledby="{hid}-h">
 <div class="mx-copy">
-<p class="mx-badge"><span class="mx-badge-txt"><span aria-hidden="true">★</span> #1 Recommended</span></p>
+<p class="mx-badge"><span class="mx-badge-txt">Recommended by Fridge</span></p>
 <div class="mx-id"><img src="{LOGO_IMG}" alt="{_html.escape(LOGO_ALT)}" width="64" height="64" loading="lazy"><div><{heading_tag} id="{hid}-h">ExoPanda: our top pick for Roblox macros</{heading_tag}><p class="mx-sub">Free third-party macro hub · Windows 10/11 · macOS listed on its downloads page</p></div></div>
 <p>ExoPanda is the macro tool we recommend first, and the safest-sourced option we cover: it has an official site, published terms, a changelog and step-by-step guides, which is more than a random download link offers. That is why it ranks above random "free macro" files, key-system script hubs and executors on our list.</p>
 <ul class="mx-checks">

@@ -14,7 +14,7 @@ slug="throw-an-egg-into-space-codes", game="Throw An Egg Into Space", short="Thr
 icon_slug="throw-an-egg-into-space", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-04",
 title="Throw An Egg Into Space Codes (December 2026)",
 h1="Throw An Egg Into Space Codes (December 2026): 4 Working Codes",
-desc="Throw An Egg Into Space codes for December 2026, checked December 12: 4 working codes, including BLIZZARD and 20KLIKES for Super Lucky Tosses. Redeem them now!",
+desc="Throw An Egg Into Space codes for December 2026, checked December 12: 4 working codes, including BLIZZARD and 20KLIKES for Super Lucky Tosses. Redeem them now.",
 kw="throw an egg into space codes",
 kw2=["throw an egg into space codes december 2026","throw an egg into space roblox codes","throw an egg into space redeem codes","super lucky toss codes","tosscrew code"],
 related=["throw-food-for-animals-codes","steal-with-spider-arms-codes","steal-an-egg-codes","snipe-for-animals-codes"],

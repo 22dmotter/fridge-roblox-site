@@ -2,7 +2,7 @@ G = dict(
 slug="how-to-join-a-roblox-group",
 title="How to Join a Roblox Group (Now Called Communities)",
 h1="How to Join a Roblox Group: Joining Communities in 2026",
-desc="How to join a Roblox group in 2026, now called Communities: find one, join or request, meet verification rules, leave and create your own. Read now!",
+desc="How to join a Roblox group in 2026, now called Communities: find one, join or request, meet verification rules, leave and create your own. Read now.",
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="join a roblox group",
 kw_secondary=["how to join a roblox group","roblox communities","join a roblox community","roblox group limit","create a roblox community"],

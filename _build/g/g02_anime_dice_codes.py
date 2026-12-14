@@ -30,7 +30,7 @@ G = dict(
 slug="anime-dice-codes",
 title='Anime Dice Codes (December 2026) – 27 Working',
 h1='Anime Dice Codes (December 2026): All Working Codes for Free Rerolls',
-desc='All 27 working Anime Dice codes for December 2026, re-checked Dec 12: BIOMES, UPDATE12 and LEAFTOWER for free Rerolls, Gems and Spins, plus tips. Redeem now!',
+desc='All 27 working Anime Dice codes for December 2026, re-checked Dec 12: BIOMES, UPDATE12 and LEAFTOWER for free Rerolls, Gems and Spins, plus tips. Redeem now.',
 cat="Codes", game="Anime Dice", date="2026-10-21", modified="2026-12-12",
 videos=[("nKPYNRuDQP4","ALL WORKING Codes in Anime Dice! (2026) FREE Rerolls")],
 kw_primary="anime dice codes",

@@ -2,7 +2,7 @@ G = dict(
 slug="rivals-codes",
 title='RIVALS Codes (December 2026) – Free Keys & Wraps',
 h1='RIVALS Codes (December 2026): All Working Codes for Free Keys',
-desc='RIVALS codes for December 2026, checked December 12: 6 working codes for 10 Keys and a Community Wrap, plus the follow rule and redeem steps. Grab them now!',
+desc='RIVALS codes for December 2026, checked December 12: 6 working codes for 10 Keys and a Community Wrap, plus the follow rule and redeem steps. Grab them now.',
 cat="Codes", game="RIVALS", date="2026-11-11", modified="2026-12-12", videos=[],
 code_count=6,
 kw_primary="rivals codes",

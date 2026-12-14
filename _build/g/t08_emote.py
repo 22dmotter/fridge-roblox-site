@@ -2,7 +2,7 @@ G = dict(
 slug="how-to-emote-roblox",
 title="How to Emote on Roblox (2026): PC, Mobile, Console",
 h1="How to Emote on Roblox in 2026: Emote Wheel, /e Commands and Fixes",
-desc='How to emote on Roblox in 2026: open the emote wheel, use /e dance commands, equip emotes in the Avatar Editor and fix emotes on any device. Start dancing now!',
+desc='How to emote on Roblox in 2026: open the emote wheel, use /e dance commands, equip emotes in the Avatar Editor and fix emotes on any device. Start dancing now.',
 cat="Tips", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="how to emote on roblox",
 kw_secondary=["roblox emote wheel","roblox emote commands","how to emote on roblox mobile","how to emote on roblox ps5","/e dance roblox"],

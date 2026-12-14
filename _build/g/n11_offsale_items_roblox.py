@@ -41,7 +41,7 @@ def _table():
             + "".join(rows) + '</tbody></table></div>')
 
 _BODY = """
-<p class="lead">Here is <strong>how to get off-sale Roblox items</strong>: first find out which kind you are chasing. If it is a Limited or a Limited U, you can still buy a copy from another player's listing or win one in a trade. If it is an ordinary off-sale item, only Roblox decides whether it ever comes back. This guide covers both routes, the event and promo-code items, the scams that target people hunting for rare items, and a short safety checklist.</p>
+<p class="lead">Here is <strong>how to get off-sale Roblox items</strong>: first find out which kind you are chasing. If it is a Limited or a Limited U, you can still buy a copy from another player's listing or win one in a trade. If it is an ordinary off-sale item, only Roblox decides whether it ever comes back. Below are both routes, the event and promo-code items, the scams that target people hunting for rare items, and a short safety checklist.</p>
 
 <h2 id="meaning">What "off sale" means on Roblox</h2>
 <p>An off-sale item is one that Roblox or its creator is not selling right now. The quickest test is the item's details page: Roblox's help page says a faded Buy button means the item is not for sale at the moment. Anyone who already bought the item keeps it, so the supply simply stops growing.</p>
@@ -124,7 +124,7 @@ G = dict(
 slug="how-to-get-off-sale-roblox-items",
 title="How to Get Off-Sale Roblox Items (2026 Guide)",
 h1="How to Get Off-Sale Roblox Items in 2026: Resell, Trade and Avoid Scams",
-desc="Learn how to get off-sale Roblox items: buy Limiteds from resellers, trade safely, understand RAP, spot scams and see when items return. Read the guide!",
+desc="Learn how to get off-sale Roblox items: buy Limiteds from resellers, trade safely, understand RAP, spot scams and see when items return. Read the guide.",
 cat="Guides", game="Roblox", date="2026-12-12", modified="2026-12-12", videos=[],
 ld_type="Article",
 published_tz=NOW_TZ, modified_tz=NOW_TZ,

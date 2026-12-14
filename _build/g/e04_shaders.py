@@ -2,7 +2,7 @@ G = dict(
 slug="roblox-shaders",
 title="Roblox Shaders & ReShade (2026): Allowed or Bannable?",
 h1="Roblox Shaders in 2026: Do RoShade and ReShade Still Work?",
-desc="Is ReShade allowed on Roblox? Why RoShade, ReShade and Bloxshade stopped working after Hyperion, the ban risk in 2026, and safe ways to boost visuals. Read it!",
+desc="Is ReShade allowed on Roblox? Why RoShade, ReShade and Bloxshade stopped working after Hyperion, the ban risk in 2026, and safe ways to boost visuals. Read it.",
 cat="Tips", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="roblox shaders",
 kw_secondary=["roblox shaders 2026","roshade","reshade roblox","roblox shaders bloxstrap","bloxshade"],

@@ -3,7 +3,7 @@ slug="fisch-fischmas-3-update",
 ld_type=["Article","BlogPosting"],
 title="Fisch Fischmas 3 Update: New Rods, Fish & Codes",
 h1="Fisch Fischmas 3 Update: New Rods, Fish, the North Pole and Codes",
-desc="Fisch Fischmas 3 update guide: reach the North Pole, start Santa's quest, earn Peppermints, catch 47 new fish and claim the new rods and codes. Read it now!",
+desc="Fisch Fischmas 3 update guide: reach the North Pole, start Santa's quest, earn Peppermints, catch 47 new fish and claim the new rods and codes. Read it now.",
 cat="Guides", game="Fisch", date="2026-12-12", modified="2026-12-12", videos=[],
 published_tz="2026-12-12T17:30:00-05:00", modified_tz="2026-12-12T17:30:00-05:00",
 cover="assets/fisch/fischmas-3-update.webp",
@@ -40,7 +40,7 @@ howto=("How to start the Fisch Fischmas 3 event", [
     ("Spend on rods and relics", "Trade Peppermints at the event shops for limited rods and enchant relics before January 9, 2027.", "relics"),
 ]),
 body="""
-<p class="lead">The <strong>Fisch Fischmas 3 update</strong> is live. Fischmas 3, the third Christmas event in Roblox Fisch, arrived on <strong>December 12, 2026 at 12 PM ET</strong> and adds a whole snowy North Pole region, a new event currency called Peppermints, 47 fish, new rods, enchant relics, weather and two new codes. This guide walks through everything in the Fisch new update in the order you will meet it. We list a fact only when at least two separate sources agree on it, and the things that only one source reports so far are collected at the bottom so you know what still needs confirming.</p>
+<p class="lead">The <strong>Fisch Fischmas 3 update</strong> is live. Fischmas 3, the third Christmas event in Roblox Fisch, arrived on <strong>December 12, 2026 at 12 PM ET</strong> and adds a whole snowy North Pole region, a new event currency called Peppermints, 47 fish, new rods, enchant relics, weather and two new codes. We list a fact only when at least two separate sources agree on it, and the things that only one source reports so far are collected at the bottom so you know what still needs confirming.</p>
 
 <figure class="post-fig"><img src="assets/fisch/fischmas-3-update.webp" width="768" height="432" loading="eager" alt="Fisch Fischmas 3 update cover art: an angler in a Santa hat reels in a huge red Christmas present at a snowy fishing village"><figcaption>The official Fisch thumbnail for the Fischmas 3 update (Roblox game page).</figcaption></figure>
 

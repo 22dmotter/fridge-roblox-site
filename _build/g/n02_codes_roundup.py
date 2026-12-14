@@ -2,7 +2,7 @@ G = dict(
 slug="roblox-codes-november-2026",
 title='Roblox Codes December 2026: Every Game in One List',
 h1='Roblox Codes December 2026: All Working Game Codes in One Place',
-desc='Roblox codes for December 2026: copy working codes for every game we track, with last-checked dates and expired lists, updated frequently. Browse by game now!',
+desc='Roblox codes for December 2026: copy working codes for every game we track, with last-checked dates and expired lists, updated frequently. Browse by game now.',
 cat="Codes", game="Roblox", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="roblox codes",
 kw_secondary=["roblox codes december 2026","roblox game codes","roblox promo codes","working roblox codes","how to redeem roblox codes"],

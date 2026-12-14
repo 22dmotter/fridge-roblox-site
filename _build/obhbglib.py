@@ -574,7 +574,7 @@ def monsters_body():
 
 CSS = r"""
 /* ===== One Block Horrors But Gun hub ===== */
-.obh-star{color:var(--rar,#ffb020);font-weight:800;letter-spacing:2px;white-space:nowrap}
+.obh-star{color:var(--rar,#ffb020);font-weight:600;letter-spacing:2px;white-space:nowrap}
 .obh-page .sfa-th-real img{object-fit:contain}
 """
 
@@ -584,7 +584,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
     crumbs = [("Home", "index.html"), ("Games", "games.html"), (GAME_NAME, HUB)]
     paths = []
     t = "One Block Horrors But Gun Wiki: Guns, Classes & Guide"
-    d = f"One Block Horrors But Gun game wiki: {c['classes']} classes, {c['badges']} badges, {c['passes']} game passes, shop prices, Night 1 monsters, guns and a beginner guide. Start here!"
+    d = f"One Block Horrors But Gun game wiki: {c['classes']} classes, {c['badges']} badges, {c['passes']} game passes, shop prices, Night 1 monsters, guns and a beginner guide. Start here."
     _check(t, d, HUB)
     vid, vtitle, vch, vdate = VIDEO
     og = "assets/obhbg/official-thumb-gold-deagle.webp"
@@ -604,19 +604,19 @@ def write_pages(page, write, BASE, ORG, PERSON):
     paths.append(HUB)
     specs = [
         (GUNS, "One Block Horrors But Gun Guns List & Shop Prices",
-         "All One Block Horrors But Gun guns confirmed by two or more sources, with shop prices in diamonds, pass guns and what is still unknown. Compare the list!",
+         "All One Block Horrors But Gun guns confirmed by two or more sources, with shop prices in diamonds, pass guns and what is still unknown. Compare the list.",
          guns_body(), "Guns", "assets/obhbg/official-thumb-gold-deagle.webp", "Official One Block Horrors But Gun artwork of a Gold Deagle",
          "One Block Horrors But Gun guns", [(g[0], "") for g in guns_rows()], guns_faq()),
         (CLASSES, "One Block Horrors But Gun Classes: Costs & Perks",
-         "All 8 One Block Horrors But Gun classes with diamond cost, stars, starter tool and upgrade levels, plus what to buy first and how to earn diamonds. See it all!",
+         "All 8 One Block Horrors But Gun classes with diamond cost, stars, starter tool and upgrade levels, plus what to buy first and how to earn diamonds. See it all.",
          classes_body(), "Classes", "assets/obhbg/official-thumb-plank-bridge.webp", "Official One Block Horrors But Gun artwork of a plank bridge",
          "One Block Horrors But Gun classes", [(x[0], "") for x in CLASS_ROWS], classes_faq()),
         (SHOP, "One Block Horrors But Gun Passes, Mods & Diamond Prices",
-         "Every One Block Horrors But Gun game pass with Robux prices, the four diamond packs and seven shop mods, plus what is worth buying first. Check the prices!",
+         "Every One Block Horrors But Gun game pass with Robux prices, the four diamond packs and seven shop mods, plus what is worth buying first. Check the prices.",
          shop_body(), "Passes & shop", "assets/obhbg/passes-collage.webp", "Collage of the official One Block Horrors But Gun game pass icons",
          "One Block Horrors But Gun game passes", [(p[0], "") for p in PASSES], shop_faq()),
         (MONSTERS, "One Block Horrors But Gun Monsters & Badges List",
-         "The seven Night 1 monsters named in One Block Horrors But Gun, the 33-entry journal and all 10 badges with star ratings and goals. Plan your route here!",
+         "The seven Night 1 monsters named in One Block Horrors But Gun, the 33-entry journal and all 10 badges with star ratings and goals. Plan your route here.",
          monsters_body(), "Monsters & badges", "assets/obhbg/official-thumb-tall-horrors.webp", "Official One Block Horrors But Gun artwork of two tall monsters",
          "One Block Horrors But Gun badges", [(b[0], "") for b in BADGES], monsters_faq()),
     ]

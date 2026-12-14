@@ -2,7 +2,7 @@ G = dict(
 slug="how-to-afk-in-roblox",
 title="How to AFK in Roblox Safely (2026): Avoid the Kick",
 h1="How to AFK in Roblox Safely Without Getting Kicked (2026)",
-desc="How to AFK in Roblox safely in 2026: the 20-minute idle kick, legit in-game AFK options, and why macros and bots can risk your account. Stay safe today!",
+desc="How to AFK in Roblox safely in 2026: the 20-minute idle kick, legit in-game AFK options, and why macros and bots can risk your account. Stay safe today.",
 cat="Tips", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="how to afk in roblox",
 kw_secondary=["how to afk in roblox without getting kicked","roblox afk kick time","roblox afk macro","roblox 20 minute disconnect","roblox afk games"],

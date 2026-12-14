@@ -2,7 +2,7 @@ G = dict(
 slug="how-to-turn-on-voice-chat-roblox",
 title="How to Turn On Voice Chat on Roblox (2026 Guide)",
 h1="How to Turn On Voice Chat on Roblox in 2026 (PC, Mobile, Console)",
-desc="How to turn on voice chat on Roblox in 2026: the age check you need, the headphone icon, console steps and fixes when voice won't show up. Set it up now!",
+desc="How to turn on voice chat on Roblox in 2026: the age check you need, the headphone icon, console steps and fixes when voice won't show up. Set it up now.",
 cat="Guides", game="Roblox", date="2026-11-11",
 videos=[("kwEbemArLIo","How to Enable Voice Chat in Roblox | How to Get Voice Chat in Roblox (Easy Step-by-Step Guide) 🎤","2026-11-15")],
 cover="assets/thumbs/how-to-turn-on-voice-chat-roblox.webp",
@@ -12,7 +12,7 @@ kw_secondary=["roblox voice chat","roblox voice chat age check","how to turn on 
 related=["roblox-age-verification","add-trusted-friends-roblox","roblox-parental-controls-guide","how-to-appear-offline-roblox"],
 sources=[("Roblox Support: How do I turn on Voice Chat?","https://en.help.roblox.com/hc/en-us/articles/34506487801364-How-do-I-turn-on-Voice-Chat"),("Roblox Support: Parental Controls Overview","https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview"),("Fridge: How to Enable Voice Chat in Roblox (Easy Step-by-Step Guide)","https://www.youtube.com/watch?v=kwEbemArLIo")],
 body="""
-<p class="lead">Want to know <strong>how to turn on voice chat on Roblox</strong>? In 2026 it takes two things: you must be <strong>13 or older and age checked</strong>, and you need to join a game that supports voice. Voice chat is <strong>not on by default</strong>, and phone verification no longer unlocks it. This guide walks through every step on PC, mobile and console, plus what to do if the voice icon never shows up. Fridge's walkthrough from November 15, 2026 is embedded below.</p>
+<p class="lead">Want to know <strong>how to turn on voice chat on Roblox</strong>? In 2026 it takes two things: you must be <strong>13 or older and age checked</strong>, and you need to join a game that supports voice. Voice chat is <strong>not on by default</strong>, and phone verification no longer unlocks it. Every step is below for PC, mobile and console, plus what to do if the voice icon never shows up. Fridge's walkthrough from November 15, 2026 is embedded below.</p>
 {VIDEO0}
 
 <h2 id="video">Watch: How to Enable Voice Chat in Roblox</h2>

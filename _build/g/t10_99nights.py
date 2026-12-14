@@ -2,7 +2,7 @@ G = dict(
 slug="99-nights-in-the-forest-guide",
 title="99 Nights in the Forest Guide: Beginner Tips (2026)",
 h1="99 Nights in the Forest Beginner Guide: Survive Your First Nights",
-desc='99 Nights in the Forest guide for beginners: fuel the campfire, stun the Deer, trade with the Pelt Trader, upgrade your bench and survive. Read it now!',
+desc='99 Nights in the Forest guide for beginners: fuel the campfire, stun the Deer, trade with the Pelt Trader, upgrade your bench and survive. Read it now.',
 cat="Tips", game="99 Nights in the Forest", date="2026-11-11", videos=[],
 kw_primary="99 nights in the forest guide",
 kw_secondary=["99 nights in the forest tips","99 nights in the forest for beginners","99 nights in the forest solo","99 nights in the forest deer","99 nights in the forest crafting bench"],
@@ -78,7 +78,7 @@ body="""
 <li>Stay inside the firelight once night falls.</li>
 </ol>
 <h2 id="wiki">Go Deeper: The 99 Nights Game Wiki</h2>
-<p>This guide covers the basics. For full lists, see our <a href="roblox-99-nights-in-the-forest.html">99 Nights in the Forest game wiki</a>: every <a href="99-nights-in-the-forest-classes.html">class</a>, <a href="99-nights-in-the-forest-crafting.html">crafting recipe</a> and <a href="99-nights-in-the-forest-mobs.html">mob</a>, the <a href="99-nights-in-the-forest-missing-kids.html">missing kids</a>, and a full <a href="99-nights-in-the-forest-night-by-night.html">night-by-night plan</a>.</p>
+<p>For full lists, see our <a href="roblox-99-nights-in-the-forest.html">99 Nights in the Forest game wiki</a>: every <a href="99-nights-in-the-forest-classes.html">class</a>, <a href="99-nights-in-the-forest-crafting.html">crafting recipe</a> and <a href="99-nights-in-the-forest-mobs.html">mob</a>, the <a href="99-nights-in-the-forest-missing-kids.html">missing kids</a>, and a full <a href="99-nights-in-the-forest-night-by-night.html">night-by-night plan</a>.</p>
 """,
 faq=[
 ("How do you survive the first night in 99 Nights in the Forest?","Chop trees right away, keep the campfire fueled, stay in its light after dark and use a flashlight to stun the Deer instead of fighting it."),

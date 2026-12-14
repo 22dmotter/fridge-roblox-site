@@ -2,7 +2,7 @@ G = dict(
 slug="99-nights-in-the-forest-codes",
 title='99 Nights in the Forest Codes (December 2026)',
 h1='99 Nights in the Forest Codes (December 2026): Free Diamonds',
-desc='99 Nights in the Forest codes for December 2026: 3 working codes for free Diamonds and Flames, expired codes and how to redeem them in the lobby. Claim now!',
+desc='99 Nights in the Forest codes for December 2026: 3 working codes for free Diamonds and Flames, expired codes and how to redeem them in the lobby. Claim now.',
 cat="Codes", game="99 Nights in the Forest", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="99 nights in the forest codes",
 kw_secondary=["99 nights in the forest codes 2026","99 nights codes diamonds","yay fishing code","how to redeem 99 nights in the forest codes","99 nights in the forest codes for gems"],

@@ -13,7 +13,7 @@ slug="anime-champions-x-codes", game="Anime Champions X", short="Anime Champions
 icon_slug="anime-champions-x", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-04",
 title="Anime Champions X Codes (December 2026)",
 h1="Anime Champions X Codes (December 2026): 5 Working Codes",
-desc="Anime Champions X codes for December 2026, checked December 12: 5 working codes, including two new holiday codes with 10,000 Gems each. Redeem them today!",
+desc="Anime Champions X codes for December 2026, checked December 12: 5 working codes, including two new holiday codes with 10,000 Gems each. Redeem them today.",
 kw="anime champions x codes",
 kw2=["anime champions x codes december 2026","anime champions x roblox codes","acx codes","anime champions x redeem codes","anime champions x gems code"],
 related=["anime-crusaders-x-codes","anime-vanguards-codes","anime-adventures-codes","attack-on-titan-revolution-codes"],

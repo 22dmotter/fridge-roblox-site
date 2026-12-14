@@ -2,7 +2,7 @@ G = dict(
 slug="the-strongest-battlegrounds-codes",
 title='The Strongest Battlegrounds Codes (December 2026)',
 h1='The Strongest Battlegrounds Codes (December 2026): No Reward Codes',
-desc='The Strongest Battlegrounds codes for December 2026: TSB has no reward codes. See the kill sound IDs people mean, the 199 Robux pass and cape IDs. Read it!',
+desc='The Strongest Battlegrounds codes for December 2026: TSB has no reward codes. See the kill sound IDs people mean, the 199 Robux pass and cape IDs. Read it.',
 cat="Codes", game="The Strongest Battlegrounds", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="the strongest battlegrounds codes",
 kw_secondary=["tsb codes","tsb kill sound codes","strongest battlegrounds sound ids","strongest battlegrounds halloween","strongest battlegrounds cape codes"],

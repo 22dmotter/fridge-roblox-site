@@ -65,7 +65,7 @@ def inline_toc(h2s):
     if len(h2s) < 3:
         return ""
     lis = "".join(f'<li><a href="#{i}">{plain(t)}</a></li>' for i, t in h2s)
-    return f'<details class="toc-inline"><summary>In this guide ({len(h2s) + 1} sections)</summary><ol>{lis}<li><a href="#faq">FAQ</a></li></ol></details>'
+    return f'<details class="toc-inline"><summary>Contents ({len(h2s) + 1} sections)</summary><ol>{lis}<li><a href="#faq">FAQ</a></li></ol></details>'
 
 def insert_after_lead(body, block):
     m = re.search(r'<p class="lead">.*?</p>', body, flags=re.S)
@@ -97,7 +97,7 @@ CSS_EXTRA = r"""
 .takeaways{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--r);padding:14px 18px;margin:18px 0}
 .takeaways .kt-h{font-size:1.05rem;margin:0 0 8px;color:var(--acc)}.takeaways ul{margin:0;padding-left:20px}.takeaways li{margin:4px 0}
 .toc-inline{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:10px 16px;margin:16px 0}
-.toc-inline summary{cursor:pointer;font-weight:800}.toc-inline ol{margin:10px 0 4px;padding-left:22px}.toc-inline a{color:var(--mut);text-decoration:none}.toc-inline a:hover{color:var(--acc)}
+.toc-inline summary{cursor:pointer;font-weight:600}.toc-inline ol{margin:10px 0 4px;padding-left:22px}.toc-inline a{color:var(--mut);text-decoration:none}.toc-inline a:hover{color:var(--acc)}
 .author-box{display:flex;gap:16px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:28px 0}
 .author-box img{flex:0 0 64px;border-radius:14px}.author-box .author-h{font-size:1.05rem;margin:0 0 6px}.author-box p{margin:0 0 6px}
 .rt{white-space:nowrap}

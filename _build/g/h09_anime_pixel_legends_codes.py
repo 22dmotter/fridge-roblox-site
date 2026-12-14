@@ -13,7 +13,7 @@ slug="anime-pixel-legends-codes", game="Anime Pixel Legends", short="Anime Pixel
 icon_slug="anime-pixel-legends", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-08",
 title="Anime Pixel Legends Codes (December 2026): 6 Working",
 h1="Anime Pixel Legends Codes (December 2026): 6 Working Codes",
-desc="6 working Anime Pixel Legends codes for December 2026, checked Dec 12: 1.5 million Gems, Ore and Crest Tokens, level rules and redeem steps. Claim them now!",
+desc="6 working Anime Pixel Legends codes for December 2026, checked Dec 12: 1.5 million Gems, Ore and Crest Tokens, level rules and redeem steps. Claim them now.",
 kw="anime pixel legends codes",
 kw2=["anime pixel legends codes december 2026","anime pixel legends roblox codes","310kccu code anime pixel legends","anime pixel legends gems codes","how to redeem anime pixel legends codes"],
 related=["anime-crusaders-x-codes","anime-dice-codes","anime-champions-x-codes","anime-adventures-codes"],

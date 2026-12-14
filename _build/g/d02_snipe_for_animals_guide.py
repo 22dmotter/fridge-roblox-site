@@ -2,7 +2,7 @@ G = dict(
 slug="snipe-for-animals-guide",
 title="Snipe For Animals Guide: Range, Dummies & Guns",
 h1="Snipe For Animals Beginner Guide: Range, Dummies, Guns and Zones",
-desc="Snipe For Animals beginner guide: Range needed for every zone, dummy costs and Range per shot, the gun price list and the fastest upgrade order. Start sniping!",
+desc="Snipe For Animals beginner guide: Range needed for every zone, dummy costs and Range per shot, the gun price list and the fastest upgrade order. Start sniping.",
 cat="Guides", game="Snipe For Animals", date="2026-12-03", videos=[],
 kw_primary="snipe for animals",
 kw_secondary=["snipe for animals guide","snipe for animals beginner guide","snipe for animals range","snipe for animals dummy","snipe for animals guns","snipe for animals zones"],
@@ -25,7 +25,7 @@ howto=("How to progress in Snipe For Animals", [
     ("Push into new zones", "Cross each Range threshold to reach Savanna, Jungle, Desert, Snow and Swamp.", "zones"),
 ]),
 body="""
-<p class="lead"><strong>Snipe For Animals</strong> is the Roblox tycoon where you shoot animals from as far away as your Range allows, keep them in a pen that pays you every second, and spend that cash on better rifles and training dummies. Marde Studios released it on November 14, 2026, and by December 3 it was the number one game on Roblox's Top Trending chart with about 104,000 players online. This guide walks you from your first Chicken to the Snow biome, with the exact Range goals, dummy prices and gun prices that two or more sources agree on.</p>
+<p class="lead"><strong>Snipe For Animals</strong> is the Roblox tycoon where you shoot animals from as far away as your Range allows, keep them in a pen that pays you every second, and spend that cash on better rifles and training dummies. Marde Studios released it on November 14, 2026, and by December 3 it was the number one game on Roblox's Top Trending chart with about 104,000 players online. The Range goals, dummy prices and gun prices below, from your first Chicken to the Snow biome, are the ones that two or more sources agree on.</p>
 <p>Looking for every rarity, animal and gun? See the <a href="roblox-snipe-for-animals.html">Snipe For Animals wiki</a>. Want free boosts first? Grab the working codes on our <a href="snipe-for-animals-codes.html">Snipe For Animals codes page</a> before you start, and save the 2x Training code for Step 3.</p>
 
 <h2 id="loop">How Snipe For Animals Works</h2>

@@ -2,7 +2,7 @@ G = dict(
 slug="half-punch-guide",
 title="Half Punch Guide: Grabs, Controls & First Fights",
 h1="Half Punch Beginner Guide: Grabs, Controls and Your First Fights",
-desc="Half Punch beginner guide: unlock grabbing for free, learn the core controls, win your first fights, avoid the common mistakes and spend coins well. Start here!",
+desc="Half Punch beginner guide: unlock grabbing for free, learn the core controls, win your first fights, avoid the common mistakes and spend coins well. Start here.",
 cat="Guides", game="Half Punch", date="2026-12-04", videos=[],
 kw_primary="half punch guide",
 kw_secondary=["half punch beginner guide","half punch tips","half punch how to grab","half punch controls","half punch roblox guide","half punch how to unlock grab","half punch tips and tricks"],

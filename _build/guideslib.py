@@ -7,7 +7,7 @@ import re
 
 SLUG = "guides.html"
 TITLE = "Roblox Guides, Codes & Walkthroughs (2026) | Fridge"
-DESC = "Every Fridge Roblox guide in one place: The Forge, Fisch and trending game walkthroughs, two-source codes pages, events and tips. Search or browse a section!"
+DESC = "Every Fridge Roblox guide in one place: The Forge, Fisch and trending game walkthroughs, two-source codes pages, events and tips. Search or browse a section."
 H1 = "Roblox Guides, Codes and Walkthroughs"
 MIN_GAME_CHIP = 2            # a game gets its own filter chip once it has this many pages (any game is still searchable)
 TOPIC_CHIPS = [("Codes", "Codes"), ("Guides", "Walkthroughs"), ("Tips", "Tips"), ("Events", "Events"), ("Macro", "Macros")]
@@ -16,12 +16,12 @@ CSS = r"""
 /* ===== Guides library (body.cxp on guides.html) ===== */
 .cx-chip{font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
 .cx-chip[aria-pressed=true]{color:#fff;border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc);background:#1a2634}
-.gh-label{margin:36px 0 -22px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.gh-label{margin:36px 0 -22px;font-size:.78rem;font-weight:600;letter-spacing:0;color:var(--acc)}
 .gh-status{margin:18px 0 -26px;min-height:1.2em;font-size:.86rem;color:var(--mut)}
 .gh-status:empty{margin-bottom:-26px}
 .gh-h{display:flex;align-items:center;gap:12px;min-width:0}
 .gh-h h2 small{font-size:.8rem;font-weight:600;color:var(--mut);margin-left:6px;letter-spacing:0}
-.gh-hub{font-size:.84rem;font-weight:700;color:#cbd8e3;text-decoration:none;white-space:nowrap}
+.gh-hub{font-size:.84rem;font-weight:600;color:#cbd8e3;text-decoration:none;white-space:nowrap}
 .gh-hub:hover{color:var(--acc)}
 .gh-tools{display:flex;align-items:baseline;gap:16px;flex:none}
 .gh-use{display:grid;gap:12px;grid-template-columns:1fr;margin:0;padding:0;list-style:none}

@@ -623,7 +623,7 @@ def food_body():
     rows = []
     for x in fo:
         h = x["h"]
-        hs = "🍴" * int(h) if h else "—"
+        hs = str(int(h)) if h else "—"
         rows.append(f'<tr id="{slug(x["n"])}" data-grp="{esc(x["grp"])}" data-name="{esc(x["n"].lower())}" data-h="{h if h else -1}">'
                     f'<th scope="row"><span class="sfa-nm">{thumb(x["n"], x["i"], col[x["grp"]])}<span>{esc(x["n"])}</span></span></th>'
                     f'<td><span class="sfa-rar" style="--rar:{col[x["grp"]]}"><i></i>{esc(short(x["grp"], 4))}</span></td>'
@@ -640,7 +640,7 @@ def food_body():
             f"Hunger values are shown for {agreed} foods where Bloxodes and the Fandom wiki give the same number of hunger icons.")
     inner = f"""<p class="lead">{lead}</p>
 <h2 id="table-h">All Food</h2>
-<p>Pick a group, search a name or sort by hunger. One fork icon is the smallest refill; the most filling dishes show four or more. A dash means the sources disagree on the amount. Event-only foods are kept in the list so you know what they are when an event returns.</p>
+<p>Pick a group, search a name or sort by hunger. The number is the hunger icons a dish restores: 1 is the smallest refill, and the most filling dishes show four or more. A dash means the sources disagree on the amount. Event-only foods are kept in the list so you know what they are when an event returns.</p>
 {bar}
 {tb}
 <h2 id="cook-h">Cooking: Campfire, Crock Pot and Chef</h2>
@@ -1301,21 +1301,21 @@ def specs():
     d = D(); c = counts(); prod = {p["Name"]: p["PriceInRobux"] for p in d["products"]}
     ev = [e for e in d["events"] if e.get("bx") or e.get("fd")]
     return [
-        (CLS, "99 Nights Classes (2026): All Classes & Perks", f"All {c['classes']} 99 Nights in the Forest classes with Diamond prices, starting gear, perks for all three levels and how to level each one. Find your class!", "Classes", classes_body, [x["n"] for x in d["classes"]], classes_faq(d["classes"]), "fort", True, None),
-        (WPN, "99 Nights Weapons (2026): Damage & How to Get", f"Every 99 Nights in the Forest weapon two sources agree on: {c['weapons']} melee, ranged and alien weapons with damage, ammo and where to find them. Gear up now!", "Weapons", weapons_body, [x["n"] for x in d["weapons"]], weapons_faq(d["weapons"]), "fort", True, None),
-        (ITM, "99 Nights Items (2026): Tools, Armor & Materials", f"Every 99 Nights in the Forest tool, armor piece and material: {c['items']} items with what each does and where to find it, searchable and filterable. Find your item!", "Items", items_body, [x["n"] for x in d["tools"] + d["armor"] + d["materials"]], items_faq(d), "campfire", True, None),
-        (CRF, "99 Nights Crafting (2026): All Recipes & Bench", f"All {c['crafting']} 99 Nights in the Forest crafting recipes by bench tier with Wood, Scrap and gem costs, plus the full bench upgrade path. Plan your build now!", "Crafting", crafting_body, [x["n"] for x in d["crafting"]], crafting_faq(), "fort", True, None),
-        (FIRE, "99 Nights Campfire Guide: Levels, Fuel & Flames", "How the 99 Nights in the Forest campfire works: all six levels, what happens when it dies, the best fuel to burn and every flame you can add. Keep it burning!", "Campfire", campfire_body, [x["n"] for x in d["flames"]], fire_faq(), "campfire", False, None),
+        (CLS, "99 Nights Classes (2026): All Classes & Perks", f"All {c['classes']} 99 Nights in the Forest classes with Diamond prices, starting gear, perks for all three levels and how to level each one. Find your class.", "Classes", classes_body, [x["n"] for x in d["classes"]], classes_faq(d["classes"]), "fort", True, None),
+        (WPN, "99 Nights Weapons (2026): Damage & How to Get", f"Every 99 Nights in the Forest weapon two sources agree on: {c['weapons']} melee, ranged and alien weapons with damage, ammo and where to find them. Gear up now.", "Weapons", weapons_body, [x["n"] for x in d["weapons"]], weapons_faq(d["weapons"]), "fort", True, None),
+        (ITM, "99 Nights Items (2026): Tools, Armor & Materials", f"Every 99 Nights in the Forest tool, armor piece and material: {c['items']} items with what each does and where to find it, searchable and filterable. Find your item.", "Items", items_body, [x["n"] for x in d["tools"] + d["armor"] + d["materials"]], items_faq(d), "campfire", True, None),
+        (CRF, "99 Nights Crafting (2026): All Recipes & Bench", f"All {c['crafting']} 99 Nights in the Forest crafting recipes by bench tier with Wood, Scrap and gem costs, plus the full bench upgrade path. Plan your build now.", "Crafting", crafting_body, [x["n"] for x in d["crafting"]], crafting_faq(), "fort", True, None),
+        (FIRE, "99 Nights Campfire Guide: Levels, Fuel & Flames", "How the 99 Nights in the Forest campfire works: all six levels, what happens when it dies, the best fuel to burn and every flame you can add. Keep it burning.", "Campfire", campfire_body, [x["n"] for x in d["flames"]], fire_faq(), "campfire", False, None),
         (FOOD, "99 Nights Food (2026): Hunger, Cooking & Stews", f"Every 99 Nights in the Forest food: {c['food']} items with hunger restored, how to cook and season meat, Crock Pot stews and farming seeds. Never go hungry again!", "Food", food_body, [x["n"] for x in d["food"]], food_faq(), "campfire", True, None),
-        (MOBS, "99 Nights Mobs & Bosses (2026): Deer, Owl & More", f"All {c['mobs']} creatures in 99 Nights in the Forest: the Deer, Owl, Ram, Bat and Cat, cultists, bosses, animals and every tameable pet. Know your enemy!", "Mobs", mobs_body, [x["n"] for x in d["entities"]], mobs_faq(), "night", True, None),
-        (KIDS, "99 Nights Missing Kids: All 4 Locations & Keys", "Where to find all four missing kids in 99 Nights in the Forest: which key opens each cave, what guards it, when it shows up and why rescues help. Save them!", "Missing kids", kids_body, ["Dino Kid", "Kraken Kid", "Squid Kid", "Koala Kid"], kids_faq(), "night", False, None),
-        (MAP, "99 Nights Map (2026): Biomes, Places & Chests", f"The 99 Nights in the Forest map: every biome, {c['locs']} locations with loot, {c['chests']} chest types and all cavern blessings, filterable by biome. Explore smarter!", "Map", map_body, [x["n"] for x in d["locations"]], map_faq(), "night", True, None),
-        (DIA, "99 Nights Diamonds: Free Gems, Shop & Prices", "How to get free Diamonds in 99 Nights in the Forest, what to spend them on, and every Robux product and game pass with official prices. Spend your gems wisely!", "Diamonds & shop", diamonds_body, [p["Name"] for p in d["products"]], dia_faq(prod), "campfire", False, None),
-        (BDG, "99 Nights Badges (2026): All Badges & How to Get", f"All {c['badges']} 99 Nights in the Forest badges with official icons, how to earn each one, total and daily earn counts and difficulty, sorted by rarity. Collect them!", "Badges", badges_body, [badge_name(b["n"]) for b in d["badges"]], badges_faq(d["badges"]), "fort", True, None),
-        (UPD, "99 Nights Updates & Events: Full Timeline", f"Every 99 Nights in the Forest update and event since July 2025: {c['updates']} entries with official art and dates, plus what is coming next. See what changed!", "Updates", updates_body, [_et(e["t"]) for e in ev], updates_faq(ev), "night", True, None),
-        (NIGHT, "99 Nights Night-by-Night Survival Guide", "A full 99 Nights in the Forest run plan: what to do on Day 1, the free first night, the Pelt Trader, the Night 4 raid, kids, beds and Day 99. Survive them all!", "Night by night", night_body, [p for p in ("Day 1", "Night 1", "Day 2", "Days 3-4", "Night 4", "Day 5+", "Days 6-20", "Day 20+", "Day 99+")], night_faq(), "night", False, "night"),
-        (SOLO, "99 Nights Solo vs Team Guide: Classes & Roles", "How to play 99 Nights in the Forest solo or in a team: the best classes for each, a five-player role split, revives, raids and rescues. Pick your strategy now!", "Solo vs team", solo_body, ["Solo", "Team"], solo_faq(), "fort", False, "solo"),
-        (FAQP, "99 Nights in the Forest FAQ: Quick Answers", "Quick answers to the most asked 99 Nights in the Forest questions: the Deer, classes, campfire, missing kids, Diamonds, badges and Hard Mode. Get answers now!", "FAQ", faq_body, [q for q, _ in faq_all()], faq_all(), "campfire", False, None),
+        (MOBS, "99 Nights Mobs & Bosses (2026): Deer, Owl & More", f"All {c['mobs']} creatures in 99 Nights in the Forest: the Deer, Owl, Ram, Bat and Cat, cultists, bosses, animals and every tameable pet. Know your enemy.", "Mobs", mobs_body, [x["n"] for x in d["entities"]], mobs_faq(), "night", True, None),
+        (KIDS, "99 Nights Missing Kids: All 4 Locations & Keys", "Where to find all four missing kids in 99 Nights in the Forest: which key opens each cave, what guards it, when it shows up and why rescues help. Save them.", "Missing kids", kids_body, ["Dino Kid", "Kraken Kid", "Squid Kid", "Koala Kid"], kids_faq(), "night", False, None),
+        (MAP, "99 Nights Map (2026): Biomes, Places & Chests", f"The 99 Nights in the Forest map: every biome, {c['locs']} locations with loot, {c['chests']} chest types and all cavern blessings, filterable by biome. Explore smarter.", "Map", map_body, [x["n"] for x in d["locations"]], map_faq(), "night", True, None),
+        (DIA, "99 Nights Diamonds: Free Gems, Shop & Prices", "How to get free Diamonds in 99 Nights in the Forest, what to spend them on, and every Robux product and game pass with official prices. Spend your gems wisely.", "Diamonds & shop", diamonds_body, [p["Name"] for p in d["products"]], dia_faq(prod), "campfire", False, None),
+        (BDG, "99 Nights Badges (2026): All Badges & How to Get", f"All {c['badges']} 99 Nights in the Forest badges with official icons, how to earn each one, total and daily earn counts and difficulty, sorted by rarity. Collect them.", "Badges", badges_body, [badge_name(b["n"]) for b in d["badges"]], badges_faq(d["badges"]), "fort", True, None),
+        (UPD, "99 Nights Updates & Events: Full Timeline", f"Every 99 Nights in the Forest update and event since July 2025: {c['updates']} entries with official art and dates, plus what is coming next. See what changed.", "Updates", updates_body, [_et(e["t"]) for e in ev], updates_faq(ev), "night", True, None),
+        (NIGHT, "99 Nights Night-by-Night Survival Guide", "A full 99 Nights in the Forest run plan: what to do on Day 1, the free first night, the Pelt Trader, the Night 4 raid, kids, beds and Day 99. Survive them all.", "Night by night", night_body, [p for p in ("Day 1", "Night 1", "Day 2", "Days 3-4", "Night 4", "Day 5+", "Days 6-20", "Day 20+", "Day 99+")], night_faq(), "night", False, "night"),
+        (SOLO, "99 Nights Solo vs Team Guide: Classes & Roles", "How to play 99 Nights in the Forest solo or in a team: the best classes for each, a five-player role split, revives, raids and rescues. Pick your strategy now.", "Solo vs team", solo_body, ["Solo", "Team"], solo_faq(), "fort", False, "solo"),
+        (FAQP, "99 Nights in the Forest FAQ: Quick Answers", "Quick answers to the most asked 99 Nights in the Forest questions: the Deer, classes, campfire, missing kids, Diamonds, badges and Hard Mode. Get answers now.", "FAQ", faq_body, [q for q, _ in faq_all()], faq_all(), "campfire", False, None),
     ]
 
 
@@ -1326,7 +1326,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
     paths, report = [], {}
     # hub
     t = "99 Nights in the Forest Wiki: Classes, Items & Guides"
-    desc = "The full 99 Nights in the Forest wiki: every class, weapon, recipe, mob, badge and update, plus night-by-night and solo guides, all fact-checked. Start here!"
+    desc = "The full 99 Nights in the Forest wiki: every class, weapon, recipe, mob, badge and update, plus night-by-night and solo guides, all fact-checked. Start here."
     _check(t, desc, HUB)
     body = hub_body(); wc = _words(body)
     og = HERO["campfire"]

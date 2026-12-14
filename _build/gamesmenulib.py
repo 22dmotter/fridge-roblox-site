@@ -84,9 +84,9 @@ CSS = r"""
 .gm-bar{display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:2;margin:0 -12px 2px;padding:12px;background:var(--card);border-bottom:1px solid var(--hl)}
 .gm-filter{flex:1;min-width:0;height:38px;border-radius:10px;border:1px solid var(--hl2);background:rgba(255,255,255,.05);color:var(--txt);font:inherit;font-size:.9rem;padding:0 12px}
 .gm-filter:focus-visible{outline:2px solid var(--acc2);outline-offset:1px}
-nav.main a.gm-all{flex:none;margin-left:auto;padding:7px 10px;border-radius:9px;color:var(--acc);font-weight:700;font-size:.86rem;white-space:nowrap}
+nav.main a.gm-all{flex:none;margin-left:auto;padding:7px 10px;border-radius:9px;color:var(--acc);font-weight:600;font-size:.86rem;white-space:nowrap}
 nav.main a.gm-all:hover{color:#fff;background:var(--hl2);box-shadow:none}
-.gm-h{margin:14px 4px 6px;font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.gm-h{margin:14px 4px 6px;font-size:.7rem;font-weight:600;letter-spacing:0;color:var(--mut)}
 nav.main .gm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:2px}
 nav.main .gm-list li{min-width:0}
 nav.main a.gm-i{display:flex;white-space:normal;align-items:center;gap:10px;min-height:46px;padding:5px 8px;border-radius:10px;color:var(--txt);font-weight:600;font-size:.9rem;line-height:1.25;box-shadow:none}
@@ -95,7 +95,7 @@ nav.main a.gm-i:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
 nav.main a.gm-i[aria-current=page]{background:var(--hl);box-shadow:inset 3px 0 0 var(--acc)}
 .gm-ic{flex:none;display:block;width:36px;height:36px;border-radius:10px;overflow:hidden;background:#0e1620;border:1px solid var(--hl)}
 .gm-ic img{display:block;width:100%;height:100%;object-fit:cover}
-.gm-ph{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.68rem;color:var(--ink);background:linear-gradient(135deg,var(--ph,var(--acc)),var(--accd))}
+.gm-ph{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.68rem;color:var(--ink);background:var(--ph,var(--acc))}
 .gm-n{min-width:0;overflow-wrap:anywhere}
 .gm-empty{margin:14px 4px 2px;color:var(--mut);font-size:.9rem}
 @media(min-width:560px){nav.main .gm-list{grid-template-columns:repeat(2,1fr)}}

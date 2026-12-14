@@ -2,7 +2,7 @@ G = dict(
 slug="scrooms-level-up-fast",
 title="How to Level Up Fast in Scrooms – Best XP Method (2026)",
 h1="How to Level Up FAST in Scrooms: The Best XP Method",
-desc="Level up fast in Scrooms with the best XP method: where XP comes from, the catch routine, the 1.5x pass and quests worth 2,025 XP. Climb levels faster today!",
+desc="Level up fast in Scrooms with the best XP method: where XP comes from, the catch routine, the 1.5x pass and quests worth 2,025 XP. Climb levels faster today.",
 cat="Tips", game="Scrooms", date="2026-10-13",
 videos=[("uRHKZNOa7jA","How to Level Up FAST in Scrooms! | Best XP Method")],
 kw_primary="level up fast in scrooms",

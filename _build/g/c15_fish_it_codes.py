@@ -2,7 +2,7 @@ G = dict(
 slug="fish-it-codes",
 title='Fish It Codes (December 2026) – Working Codes List',
 h1='Fish It Codes (December 2026): Free Potions, Lantern and Spin',
-desc='5 working Fish It codes for December 2026, checked Dec 12: Mutation II Potions, a Kerupuk Lantern and a Birthday Spin, plus the level 10 rule. Claim them now!',
+desc='5 working Fish It codes for December 2026, checked Dec 12: Mutation II Potions, a Kerupuk Lantern and a Birthday Spin, plus the level 10 rule. Claim them now.',
 cat="Codes", game="Fish It!", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="fish it codes",
 kw_secondary=["fish it codes 2026","fish it roblox codes","elemental26 code","how to redeem fish it codes","fish it mutation potion code"],

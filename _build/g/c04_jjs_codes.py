@@ -2,7 +2,7 @@ G = dict(
 slug="jujutsu-shenanigans-codes",
 title='Jujutsu Shenanigans Codes (December 2026) – 2 Working',
 h1='Jujutsu Shenanigans Codes (December 2026): Free Emotes',
-desc='Jujutsu Shenanigans codes for December 2026: 2 working codes for $100, the RIA2026 emote and the Woven Insight emote, plus redeem steps. Claim them now!',
+desc='Jujutsu Shenanigans codes for December 2026: 2 working codes for $100, the RIA2026 emote and the Woven Insight emote, plus redeem steps. Claim them now.',
 cat="Codes", game="Jujutsu Shenanigans", date="2026-11-11", modified="2026-12-12", videos=[],
 code_count=2,
 kw_primary="jujutsu shenanigans codes",

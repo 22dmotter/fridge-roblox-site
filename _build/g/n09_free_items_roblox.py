@@ -2,7 +2,7 @@ G = dict(
 slug="how-to-get-free-items-roblox",
 title="How to Get Free Items on Roblox (December 2026)",
 h1="How to Get Free Items on Roblox: Every Real Way (December 2026)",
-desc="How to get free items on Roblox: use the Marketplace Free filter, claim free Roblox-made items, find free UGC limiteds and skip scams. Start free today!",
+desc="How to get free items on Roblox: use the Marketplace Free filter, claim free Roblox-made items, find free UGC limiteds and skip scams. Start free today.",
 cat="Guides", game="Roblox", date="2026-12-10", modified="2026-12-12", videos=[],
 ld_type="Article",
 published_tz="2026-12-10T23:30:00-05:00", modified_tz="2026-12-12T09:20:00-05:00",
@@ -25,7 +25,7 @@ sources=[
 ("Roblox Prime Gaming Rewards (MobileMatters)","https://mobilematters.gg/roblox/roblox-prime-gaming-reward-codes"),
 ],
 body="""
-<p class="lead">Here is <strong>how to get free items on Roblox</strong>: open the Marketplace, set the price filter's maximum to 0, and every result is free. Beyond that, there are free Roblox-made bodies, hair and emotes, limited free items handed out inside games, the odd promo code, and a lot of scams to skip. This guide covers each real option, and links to our page for every free item we checked on December 10, 2026.</p>
+<p class="lead">Here is <strong>how to get free items on Roblox</strong>: open the Marketplace, set the price filter's maximum to 0, and every result is free. Beyond that, there are free Roblox-made bodies, hair and emotes, limited free items handed out inside games, the odd promo code, and a lot of scams to skip. Each real option is covered below, with a link to our page for every free item we checked on December 10, 2026.</p>
 
 <h2 id="filter">Use the Marketplace Free filter (PC and mobile)</h2>
 <p>Roblox's own help pages say the Marketplace lets you narrow a category or a search with filters for Sales Type, Creator, Price, Sorts and Unavailable Items. The Price filter is the one that matters here. Two independent guides, The Spike and Golrox, both describe setting the highest price to 0 so only free items remain.</p>

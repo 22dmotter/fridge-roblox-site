@@ -15,7 +15,7 @@ slug="stand-out-codes", game="STAND OUT", short="Stand Out", dev="Studio Umbra: 
 icon_slug="stand-out", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-08",
 title="Stand Out Codes (December 2026): 7 Working Codes",
 h1="Stand Out Codes (December 2026): 7 Working Codes for Free Arrows",
-desc="7 working Stand Out codes for December 2026, checked Dec 12: 300KLIKESWOW, WEATHERREPORT and more for free Arrows and Dalas, plus redeem steps. Claim them now!",
+desc="7 working Stand Out codes for December 2026, checked Dec 12: 300KLIKESWOW, WEATHERREPORT and more for free Arrows and Dalas, plus redeem steps. Claim them now.",
 kw="stand out codes",
 kw2=["stand out codes december 2026","stand out roblox codes","300klikeswow code","stand out free arrows codes","how to redeem stand out codes"],
 related=["jujutsu-shenanigans-codes","the-strongest-battlegrounds-codes","king-legacy-codes","blox-fruits-codes"],

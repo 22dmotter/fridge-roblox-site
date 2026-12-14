@@ -2,7 +2,7 @@ G = dict(
 slug="steal-an-egg-speed-guide",
 title="How to Get Speed in Steal an Egg Fast (Best Method)",
 h1="How to Gain TONS of Speed FAST in Steal an Egg",
-desc="How to get speed in Steal an Egg fast: treadmill upgrades, the trail multiplier table, biome speed gates and the night-cycle trick. Outrun every guardian today!",
+desc="How to get speed in Steal an Egg fast: treadmill upgrades, the trail multiplier table, biome speed gates and the night-cycle trick. Outrun every guardian today.",
 cat="Tips", game="Steal an Egg", date="2026-10-21",
 videos=[("iqPQE1lD18s","How to Gain TONS of Speed FAST in Steal an Egg! | Best Speed Method")],
 kw_primary="how to get speed in steal an egg",

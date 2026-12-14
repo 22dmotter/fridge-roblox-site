@@ -1001,14 +1001,14 @@ def write_pages(page, write, BASE, ORG, PERSON):
     crumbs = [("Home", "index.html"), ("Games", "games.html"), ("Fisch", HUB)]
     og = "assets/fisch/hub-hero.webp"
     specs = [
-        (FISH, "Fisch Fish List (2026): All Fish by Location", f"Every Fisch fish two sources agree on: {n(c['fish'])} catches by location, rarity, bait, weather, time and season, with filters and search. Find your next catch!", "Fish", fish_body(), [f["n"] for f in d["fish"]], fish_faq(), True),
-        (LOCS, "Fisch Locations (2026): Islands, Seas & Fish", f"Fisch locations guide: {c['loc']} islands, caves and deep-sea zones with their fish counts, regular NPCs, rods and seas, checked against two sources. Plan your trip!", "Locations", locations_body(), [x["n"] for x in loc_info()], loc_faq(), False),
-        (MUTS, f"Fisch Mutations (2026): All {c['mut']} Multipliers", f"Every Fisch mutation with a two-source multiplier: {c['mut']} listed by value, type and source, plus how appraisal works and how to raise sell value. Check your catch!", "Mutations", mutations_body(), [m["n"] for m in d["mut"]], mut_faq(), True),
-        (ENCH, "Fisch Enchantments (2026): Effects by Relic Set", f"All {c['ench']} Fisch enchantments with their effects by relic set, plus how the Keepers Altar works, what to enchant first and what to skip. Pick your next relic!", "Enchantments", enchant_body(), [e["n"] for e in d["ench"]], ench_faq(), True),
-        (TOTS, "Fisch Totems (2026): Effects, Prices & Where to Buy", f"All {c['tot']} obtainable Fisch totems with what each does, which kind it is and the price both sources agree on, plus when a totem is worth using. See the list!", "Totems", totems_body(), [t["n"] for t in d["tot"]], tot_faq(), True),
-        (NPCS, "Fisch NPCs (2026): Locations & Quest Givers", f"Directory of {c['npc']} Fisch NPCs by location, with {c['quest']} quest givers, where the wiki and a second source agree. Search or filter to find who to visit!", "NPCs", npcs_body(), [x["n"] for x in d["npc"]], npc_faq(), True),
-        (CRAFT, "Fisch Rod Crafting Recipes (2026): All Materials", f"Every crafted Fisch rod in one table: {len(FC_.C)} recipes with level, C$ cost and materials, plus where the Ancient Archives anvil is and how to open it. See all!", "Crafting", crafting_body(rods), [k for k in FC_.names()], craft_faq(), True),
-        (EVTS, "Fisch Events (2026): Timeline, Dates & Totems", f"Dated timeline of {c['ev']} Fisch events with start and end days two sources agree on, plus the totems that start weather and hunts. See what you missed!", "Events", events_body(), [e["wn"] for e in d["ev"]], ev_faq(), False),
+        (FISH, "Fisch Fish List (2026): All Fish by Location", f"Every Fisch fish two sources agree on: {n(c['fish'])} catches by location, rarity, bait, weather, time and season, with filters and search. Find your next catch.", "Fish", fish_body(), [f["n"] for f in d["fish"]], fish_faq(), True),
+        (LOCS, "Fisch Locations (2026): Islands, Seas & Fish", f"Fisch locations guide: {c['loc']} islands, caves and deep-sea zones with their fish counts, regular NPCs, rods and seas, checked against two sources. Plan your trip.", "Locations", locations_body(), [x["n"] for x in loc_info()], loc_faq(), False),
+        (MUTS, f"Fisch Mutations (2026): All {c['mut']} Multipliers", f"Every Fisch mutation with a two-source multiplier: {c['mut']} listed by value, type and source, plus how appraisal works and how to raise sell value. Check your catch.", "Mutations", mutations_body(), [m["n"] for m in d["mut"]], mut_faq(), True),
+        (ENCH, "Fisch Enchantments (2026): Effects by Relic Set", f"All {c['ench']} Fisch enchantments with their effects by relic set, plus how the Keepers Altar works, what to enchant first and what to skip. Pick your next relic.", "Enchantments", enchant_body(), [e["n"] for e in d["ench"]], ench_faq(), True),
+        (TOTS, "Fisch Totems (2026): Effects, Prices & Where to Buy", f"All {c['tot']} obtainable Fisch totems with what each does, which kind it is and the price both sources agree on, plus when a totem is worth using. See the list.", "Totems", totems_body(), [t["n"] for t in d["tot"]], tot_faq(), True),
+        (NPCS, "Fisch NPCs (2026): Locations & Quest Givers", f"Directory of {c['npc']} Fisch NPCs by location, with {c['quest']} quest givers, where the wiki and a second source agree. Search or filter to find who to visit.", "NPCs", npcs_body(), [x["n"] for x in d["npc"]], npc_faq(), True),
+        (CRAFT, "Fisch Rod Crafting Recipes (2026): All Materials", f"Every crafted Fisch rod in one table: {len(FC_.C)} recipes with level, C$ cost and materials, plus where the Ancient Archives anvil is and how to open it. See all.", "Crafting", crafting_body(rods), [k for k in FC_.names()], craft_faq(), True),
+        (EVTS, "Fisch Events (2026): Timeline, Dates & Totems", f"Dated timeline of {c['ev']} Fisch events with start and end days two sources agree on, plus the totems that start weather and hunts. See what you missed.", "Events", events_body(), [e["wn"] for e in d["ev"]], ev_faq(), False),
     ]
     paths = []; report = {}
     for path, t, desc, crumb, body, items, faq, filt in specs:
@@ -1040,7 +1040,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
         print("fisch2", path, "T", len(t), "D", len(desc), "prose words", wc)
     # upgraded rods page
     t = "Fisch Rods List (2026): Stats, Passives and How to Get"
-    desc = f"Fisch rods list: {len(rods)} year-round rods plus {len(EVENT_RODS)} limited Fischmas 3 rods, with stats, passives and how to get each one, filterable and sortable. Compare them now!"
+    desc = f"Fisch rods list: {len(rods)} year-round rods plus {len(EVENT_RODS)} limited Fischmas 3 rods, with stats, passives and how to get each one, filterable and sortable. Compare them now."
     _check(t, desc, RODS)
     body = rods_body(rods)
     wc = _words(body)

@@ -38,7 +38,7 @@ G = dict(
 slug="roblox-promo-codes",
 title="Roblox Promo Codes (December 2026): 1 Working Code",
 h1="Roblox Promo Codes (December 2026): Working, Expired and Disputed",
-desc="Roblox promo codes for December 2026: SPIDERCOLA is the only working code from Roblox itself, for the Spider Cola shoulder pet. See expired codes. Copy it!",
+desc="Roblox promo codes for December 2026: SPIDERCOLA is the only working code from Roblox itself, for the Spider Cola shoulder pet. See expired codes. Copy it.",
 cat="Codes", game="Roblox", date="2026-12-08", modified="2026-12-12", videos=[],
 ld_type="Article",
 kw_primary="roblox promo codes",

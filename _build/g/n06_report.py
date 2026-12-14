@@ -2,7 +2,7 @@ G = dict(
 slug="how-to-report-a-player-on-roblox",
 title="How to Report a Player on Roblox (2026 Step-by-Step)",
 h1="How to Report a Player on Roblox: Official Steps for Games, Chat and Profiles",
-desc="How to report a player on Roblox with the official Report Abuse steps for games, app chat and mobile, plus reporting games, items and blocking. Learn how!",
+desc="How to report a player on Roblox with the official Report Abuse steps for games, app chat and mobile, plus reporting games, items and blocking. Learn how.",
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="report a player on roblox",
 kw_secondary=["how to report a player on roblox","roblox report abuse","report someone on roblox","report a roblox game","block a user on roblox"],

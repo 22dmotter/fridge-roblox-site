@@ -478,7 +478,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
     paths = []
 
     list_title = "The Forge Ores: Stats, Locations and Traits"
-    list_desc = "Confirmed stats for 114 ores in The Forge across Worlds 1-3, Goblin Cave, The Peak, Raven Cave, Bamboo Forest, and the Holy Tree. Open the list!"
+    list_desc = "Confirmed stats for 114 ores in The Forge across Worlds 1-3, Goblin Cave, The Peak, Raven Cave, Bamboo Forest, and the Holy Tree. Open the list."
     _check_seo(list_title, list_desc, "the-forge-ores.html")
     list_path = "the-forge-ores.html"
     list_crumbs = [

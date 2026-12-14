@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-afk-farming", order=7, kw="afk in the forge",
  title="How to AFK in The Forge (No Macro) and Farm Ores",
  h1="How to AFK in The Forge and Farm Ores Without a Macro",
- desc="How to AFK in The Forge without macros: what AFK farming can do, Roblox's 20-minute idle kick, Island 3 Divine ore spots and safe setup tips. Farm smarter!",
+ desc="How to AFK in The Forge without macros: what AFK farming can do, Roblox's 20-minute idle kick, Island 3 Divine ore spots and safe setup tips. Farm smarter.",
  kw2=["the forge afk farm","the forge afk spot","the forge divine ores","the forge afk island 3","the forge no macro"],
  related=["the-forge-money-guide","the-forge-island-3-guide","how-to-afk-in-roblox","the-forge-runes-guide"],
  ids=["DNsOSapwP7E","UjNICTvPy2c","ySem2HZbYTs"],

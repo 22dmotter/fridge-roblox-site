@@ -2,14 +2,14 @@ G = dict(
 slug="roblox-hollow-event-guide",
 title="Roblox Hollow Event 2026 – Full Guide, Games & Leaks",
 h1="Roblox Hollow Event 2026: Full Guide, Confirmed Games & Leaks",
-desc="The Roblox Hollow event 2026 explained: dates, all 9 monsters, maze rewards, partner game quests, tickets, badges and which leaks were real. Read the recap!",
+desc="The Roblox Hollow event 2026 explained: dates, all 9 monsters, maze rewards, partner game quests, tickets, badges and which leaks were real. Read the recap.",
 cat="Events", game="The Hollow", date="2026-10-21",
 videos=[("uIiyYqexR-Y","ALL NEW Roblox Hollow Event Leaks + How to Get EARLY ACCESS to The Hollow!"),("-kLoHWAF5mg","ALL Confirmed Games in the Roblox Hollow Event! (Halloween 2026)")],
 kw_primary="roblox hollow event",
 kw_secondary=["the hollow roblox event 2026","the hollow roblox games","roblox hollow event leaks","the hollow roblox items","roblox halloween event 2026"],
 related=["steal-an-egg-win-races","steal-an-egg-candy-corn","anime-dice-codes","monkey-escape-sunken-shards"],
 body="""
-<p class="lead">The <strong>Roblox Hollow event</strong> was Roblox's platform-wide Halloween survival event for 2026. Players entered a shared hub called the Hollow, survived a new maze and monster every night, and completed quests in dozens of partner games for badges, tickets and free UGC. This guide covers everything: dates, all nine monsters, the maze rewards, partner game quests, how tickets worked, and which of the pre-event leaks turned out to be real.</p>
+<p class="lead">The <strong>Roblox Hollow event</strong> was Roblox's platform-wide Halloween survival event for 2026. Players entered a shared hub called the Hollow, survived a new maze and monster every night, and completed quests in dozens of partner games for badges, tickets and free UGC. Below are the dates, all nine monsters, the maze rewards, partner game quests, how tickets worked, and which of the pre-event leaks turned out to be real.</p>
 
 <div class="callout"><strong>Event status:</strong> The Hollow ran from <strong>October 22, 2026</strong> (2 p.m. PT) and rewards could be collected until <strong>noon PT on November 2, 2026</strong>. The event is now over. This page stays up as a full recap and will be updated if Roblox brings the Hollow back next Halloween.</div>
 

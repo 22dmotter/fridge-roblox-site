@@ -2,7 +2,7 @@ G = dict(
 slug="brookhaven-codes",
 title='Brookhaven Codes (December 2026) – Do Any Exist?',
 h1='Brookhaven Codes (December 2026): Promo Codes and Music Explained',
-desc='Brookhaven codes for December 2026: Brookhaven RP has no promo codes or code box. See how music works now, why old IDs fail and how to avoid scams. Read it!',
+desc='Brookhaven codes for December 2026: Brookhaven RP has no promo codes or code box. See how music works now, why old IDs fail and how to avoid scams. Read it.',
 cat="Codes", game="Brookhaven RP", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="brookhaven codes",
 kw_secondary=["brookhaven codes 2026","brookhaven music codes","brookhaven rp codes","brookhaven id codes","brookhaven music unlocked"],

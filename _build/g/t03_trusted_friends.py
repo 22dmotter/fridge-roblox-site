@@ -2,7 +2,7 @@ G = dict(
 slug="add-trusted-friends-roblox",
 title="How to Add Trusted Friends on Roblox (2026 Step-by-Step)",
 h1="How to Add Trusted Friends on Roblox in 2026 (QR, Contacts, Link)",
-desc='How to add Trusted Friends on Roblox in 2026: the age check, QR code, contacts and invite-link methods by age, parent approval and removal. Learn how now!',
+desc='How to add Trusted Friends on Roblox in 2026: the age check, QR code, contacts and invite-link methods by age, parent approval and removal. Learn how now.',
 cat="Guides", game="Roblox", date="2026-11-11", videos=[],
 kw_primary="how to add trusted friends on roblox",
 kw_secondary=["roblox trusted friends","how to add trusted friends on roblox without qr code","roblox trusted friends qr code","roblox trusted friends link","how to add trusted friends on roblox pc"],

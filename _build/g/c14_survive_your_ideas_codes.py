@@ -2,7 +2,7 @@ G = dict(
 slug="survive-your-ideas-codes",
 title='Survive Your Ideas Codes (December 2026) – 5 Working',
 h1='Survive Your Ideas Codes (December 2026): Free Lucky Spins',
-desc='Survive Your Ideas codes for December 2026: 5 working codes for free Lucky Spins, Corn and a Legendary Big Like item, plus disputed codes. Claim them now!',
+desc='Survive Your Ideas codes for December 2026: 5 working codes for free Lucky Spins, Corn and a Legendary Big Like item, plus disputed codes. Claim them now.',
 cat="Codes", game="Survive Your Ideas", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="survive your ideas codes",
 kw_secondary=["survive your ideas codes 2026","survive your ideas lucky spins","big5 code survive your ideas","how to redeem survive your ideas codes","survive your ideas roblox"],

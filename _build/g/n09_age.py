@@ -2,7 +2,7 @@ G = dict(
 slug="roblox-age-verification",
 title="How to Verify Your Age on Roblox (2026 Guide)",
 h1="How to Verify Your Age on Roblox in 2026",
-desc="How to verify your age on Roblox with a selfie or ID, plus 2026 age groups, chat unlocks and how to fix a wrong estimate. Watch the guide now!",
+desc="How to verify your age on Roblox with a selfie or ID, plus 2026 age groups, chat unlocks and how to fix a wrong estimate. Watch the guide now.",
 cat="Guides", game="Roblox", date="2026-11-12",
 videos=[("v1XNwzV_DYw","How to Verify Your Age on Roblox (Fast Full Guide)","2026-11-12")],
 cover="assets/thumbs/roblox-age-verification.webp",

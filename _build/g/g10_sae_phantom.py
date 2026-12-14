@@ -2,14 +2,14 @@ G = dict(
 slug="steal-an-egg-phantom-express-ticket",
 title="Steal an Egg Phantom Express Ticket & Echo's Lost Items",
 h1="Phantom Express Ticket in Steal an Egg: All 4 Lost Echo Dog Items",
-desc="Get the Phantom Express Ticket in Steal an Egg: all 4 Lost Echo Dog item locations, the Haunted Rod, the sea-mine run and train times. Board the train now!",
+desc="Get the Phantom Express Ticket in Steal an Egg: all 4 Lost Echo Dog item locations, the Haunted Rod, the sea-mine run and train times. Board the train now.",
 cat="Events", game="Steal an Egg", date="2026-10-20",
 videos=[("SYxWhwKmJWY","How to GET & USE the Phantom Express Ticket in Steal an Egg!"),("quBEcisA388","ALL 4 Lost Echo Dog Item Locations in Steal an Egg!")],
 kw_primary="steal an egg phantom express ticket",
 kw_secondary=["echoes lost items steal an egg","lost echo dog items","steal an egg phantom express","where is the ghost dog in steal an egg","steal an egg halloween quest"],
 related=["steal-an-egg-candy-corn","steal-an-egg-speed-guide","scrooms-statue-locations","roblox-hollow-event-guide"],
 body="""
-<p class="lead">The <strong>Steal an Egg Phantom Express Ticket</strong> lets you ride the haunted train to a ghost town where you collect Souls for the Spectral Mutation. To get it, you need to finish Echo's Memories, the Lost Echo Dog quest, by finding four lost items, then beat a fishing challenge. This guide covers every item location, the Haunted Rod, the underwater sea-mine run, and how to use the ticket once you have it.</p>
+<p class="lead">The <strong>Steal an Egg Phantom Express Ticket</strong> lets you ride the haunted train to a ghost town where you collect Souls for the Spectral Mutation. To get it, you need to finish Echo's Memories, the Lost Echo Dog quest, by finding four lost items, then beat a fishing challenge. Below are every item location, the Haunted Rod, the underwater sea-mine run, and how to use the ticket once you have it.</p>
 
 <div class="callout"><strong>Event status:</strong> This quest is part of the Halloween Dimension (Update 9), which Roblox listed for October 17–24, 2026. If the Halloween portal is still open in your server, follow along. If not, keep this page handy in case the dimension returns.</div>
 

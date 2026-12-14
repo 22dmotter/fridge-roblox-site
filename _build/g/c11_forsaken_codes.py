@@ -2,7 +2,7 @@ G = dict(
 slug="forsaken-codes",
 title='Forsaken Codes (December 2026): Does It Have Codes?',
 h1='Forsaken Codes (December 2026): No Code System Yet',
-desc='Forsaken codes for December 2026: the game has no codes or redeem box yet. See what we checked, the planned code system and fake codes to avoid. Read on!',
+desc='Forsaken codes for December 2026: the game has no codes or redeem box yet. See what we checked, the planned code system and fake codes to avoid. Read the guide.',
 cat="Codes", game="Forsaken", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="forsaken codes",
 kw_secondary=["forsaken roblox codes","forsaken codes 2026","how to redeem forsaken codes","forsaken code system","forsaken free skins"],

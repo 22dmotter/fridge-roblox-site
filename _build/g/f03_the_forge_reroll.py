@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-race-reroll-guide", order=3, kw="reroll race in the forge",
  title="How to Reroll Race in The Forge (Free Rerolls 2026)",
  h1="How to Reroll Your Race in The Forge (and Get Free Rerolls)",
- desc="How to reroll your race in The Forge: Wizard's Tower spots on each island, the Race Menu, odds per rarity and 45 free rerolls from codes. Start rolling!",
+ desc="How to reroll your race in The Forge: Wizard's Tower spots on each island, the Race Menu, odds per rarity and 45 free rerolls from codes. Start rolling.",
  kw2=["the forge reroll race","the forge free rerolls","the forge wizard tower","the forge race menu","how to get rerolls in the forge"],
  related=["the-forge-codes","the-forge-races-guide","the-forge-archangel-race","the-forge-beginners-guide"],
  ids=["spukO-e4X3I","so5h2Z_odXI","ap6TlIsKHWE","APELI3KKolk","gmYPCLg-q9U","ol9sMpzbyMc","8Rx3uOjRhJU","Fxsnep5Hwho","z2SYTq_Ka0U"],

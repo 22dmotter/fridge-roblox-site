@@ -101,6 +101,13 @@ import experiencelib as XP
 for _g in guides:
     if XP.has(_g["slug"]):   # guides that gained a "From Fridge's Playthrough" section in this pass
         _g["modified"] = max(_g.get("modified") or "", XP.UPDATED); _g["modified_tz"] = XP.UPDATED_TS
+# Pages whose intro or body wording was rewritten in the December 13, 2026 plain-copy pass (filler "This guide covers..." lines removed)
+UNSLOP_PAGES = {"snipe-for-animals-guide","one-block-horrors-but-gun-guide","sols-rng-ado-event-guide","run-multiple-roblox-accounts","make-roblox-thumbnails",
+                "the-forge-archangel-race","fisch-fischmas-3-update","steal-an-egg-win-races","steal-an-egg-phantom-express-ticket","roblox-hollow-event-guide",
+                "how-to-level-up-fast-in-roblox","roblox-gift-card-guide","how-to-get-free-items-roblox","how-to-get-off-sale-roblox-items","how-to-turn-on-voice-chat-roblox","99-nights-in-the-forest-guide"}
+for _g in guides:
+    if _g["slug"] in UNSLOP_PAGES:
+        _g["modified"] = max(_g.get("modified") or "", "2026-12-13"); _g["modified_tz"] = "2026-12-13T22:30:00-05:00"
 def g_mod(g): return max(g.get("modified") or MODIFIED_OVERRIDES.get(g["slug"]) or TODAY, g["date"])
 SITE_MOD = max([TODAY] + [g_mod(g) for g in guides])
 
@@ -147,7 +154,7 @@ CSS = r"""
 .short-ph strong{color:var(--txt)}.short-ic{width:56px;height:56px;border-radius:14px;background:#FF0000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
 .shorts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin:18px 0}.shorts-grid .short-slot{margin:0;max-width:none}
 .short-slot iframe{aspect-ratio:9/16;width:100%;height:auto;border:0;border-radius:18px}.short-slot figcaption{text-align:center;margin-top:6px}
-figure.shot{margin:20px 0;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}figure.shot img{width:100%;height:auto;display:block;background:#000}figure.shot figcaption{padding:10px 14px;font-size:.85rem;color:var(--mut);line-height:1.45}figure.shot figcaption a{font-weight:700}
+figure.shot{margin:20px 0;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}figure.shot img{width:100%;height:auto;display:block;background:#000}figure.shot figcaption{padding:10px 14px;font-size:.85rem;color:var(--mut);line-height:1.45}figure.shot figcaption a{font-weight:600}
 :root{--bg:#0a0f14;--bg2:#101821;--card:#131d28;--line:#1f2e3d;--txt:#e6eef5;--mut:#9fb3c4;--acc:#ffb020;--acc2:#ffc966;--accd:#e8890c;--acc3:#f5a623;--ink:#1a1000;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--r:14px;--max:1160px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
@@ -156,7 +163,7 @@ a{color:var(--acc)}a:hover{color:var(--accd)}img{max-width:100%;height:auto;disp
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--acc);color:#000;padding:8px;z-index:9}
 header.top{position:sticky;top:0;z-index:5;background:rgba(10,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);font-weight:800;font-size:1.25rem;letter-spacing:.3px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);font-weight:600;font-size:1.25rem;letter-spacing:.3px}
 .brand img{width:34px;height:34px;border-radius:8px;flex:none}.brand span b{color:var(--acc)}
 nav.main{order:3;width:100%;overflow-x:auto}nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav.main a{display:block;padding:6px 12px;border-radius:999px;color:var(--mut);text-decoration:none;font-weight:600;white-space:nowrap}
@@ -167,12 +174,12 @@ form.hs{margin-left:auto;display:flex}form.hs input{width:140px;background:var(-
 form.hs input:focus{outline:2px solid var(--acc);border-color:transparent}
 .crumbs{font-size:.85rem;color:var(--mut);margin:18px 0 8px}.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
 .crumbs li+li:before{content:"›";margin-right:6px;color:var(--line)}.crumbs a{color:var(--mut)}
-.hero{padding:44px 0 28px;background:radial-gradient(1200px 400px at 10% -10%,rgba(255,176,32,.16),transparent),radial-gradient(800px 300px at 90% 0,rgba(232,137,12,.14),transparent)}
+.hero{padding:44px 0 28px;background:rgba(255,255,255,.03)}
 .hero h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.1;margin:.2em 0}.hero h1 b{color:var(--acc)}
 .hero p{color:var(--mut);font-size:1.1rem;max-width:640px}
-.btn{display:inline-block;padding:11px 20px;border-radius:999px;background:var(--acc);color:var(--ink);font-weight:800;text-decoration:none;margin:6px 8px 0 0}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;background:var(--acc);color:var(--ink);font-weight:600;text-decoration:none;margin:6px 8px 0 0}
 .btn:hover{background:var(--accd);color:var(--ink)}.btn.ghost:hover{background:rgba(255,176,32,.12);color:var(--acc2);border-color:var(--acc2)}.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-.yt-sub{background:transparent;color:#FF4D4D!important;font-weight:800;text-decoration:none;border-radius:999px;border:2px solid #FF0000;transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.yt-sub{background:transparent;color:#FF4D4D!important;font-weight:600;text-decoration:none;border-radius:999px;border:2px solid #FF0000;transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
 a.yt-sub:not(.btn){display:inline-block;padding:2px 12px;margin:2px 0;line-height:1.4}
 .btn.yt-sub{background:transparent;color:#FF4D4D!important;border:2px solid #FF0000;font-size:1.2rem;padding:10px 22px}
 .yt-sub:hover,.yt-sub:focus-visible,.yt-sub:active,
@@ -180,7 +187,7 @@ a.btn.yt-sub:hover,a.btn.yt-sub:focus-visible,a.btn.yt-sub:active{
 background:#FF0000;color:#fff!important;border-color:#FF0000}
 .yt-sub:focus-visible,a.btn.yt-sub:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #FF0000}
 h1,h2,h3{line-height:1.25}h2{font-size:1.5rem;margin:1.8em 0 .6em}h3{font-size:1.15rem;margin:1.4em 0 .4em}
-.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.sec-h a{font-weight:700;text-decoration:none}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.sec-h a{font-weight:600;text-decoration:none}
 .grid{display:grid;gap:18px;grid-template-columns:1fr}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-3px);border-color:var(--accd)}
@@ -190,19 +197,19 @@ h1,h2,h3{line-height:1.25}h2{font-size:1.5rem;margin:1.8em 0 .6em}h3{font-size:1
 [hidden]{display:none!important}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .card p{margin:0;color:var(--mut);font-size:.93rem}.meta{font-size:.8rem;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tag{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:3px 9px;border-radius:999px;background:rgba(255,176,32,.12);color:var(--acc);text-decoration:none;border:1px solid rgba(255,176,32,.35)}
-.more{margin-top:auto;font-weight:700;text-decoration:none;font-size:.9rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:0;padding:3px 9px;border-radius:999px;background:rgba(255,176,32,.12);color:var(--acc);text-decoration:none;border:1px solid rgba(255,176,32,.35)}
+.more{margin-top:auto;font-weight:600;text-decoration:none;font-size:.9rem}
 .cats{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
-.cats a{display:block;padding:18px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--txt);font-weight:800}
+.cats a{display:block;padding:18px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--txt);font-weight:600}
 .cats a small{display:block;color:var(--mut);font-weight:500;margin-top:4px}.cats a:hover{border-color:var(--acc)}
 .intro{display:grid;gap:20px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:36px 0}
 .layout{display:grid;gap:28px;grid-template-columns:1fr}
 article.post{min-width:0}article.post h1{font-size:clamp(1.7rem,5vw,2.5rem);margin:.2em 0 .3em}
 .post .lead{font-size:1.1rem;color:#cfe0ec}.post p,.post li{max-width:72ch}
 .post ol.steps{counter-reset:s;list-style:none;padding:0}.post ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 50px;margin:8px 0;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
-.post ol.steps>li:before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--ink);font-weight:800;text-align:center;line-height:26px;font-size:.85rem}
+.post ol.steps>li:before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--ink);font-weight:600;text-align:center;line-height:26px;font-size:.85rem}
 .callout{border-left:4px solid var(--acc);background:rgba(255,176,32,.08);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
-.chapters{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:18px 0}.chapters h2{margin:0 0 4px;font-size:1.2rem}.chapters ol{margin:8px 0 0;padding-left:22px}.chapters .ts{display:inline-block;min-width:3.2em;font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700}.am-note{scroll-margin-top:210px;border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.am-note h3{display:flex;align-items:center;gap:8px;margin:0 0 4px}.xp,#route{scroll-margin-top:84px}.xp{margin:28px 0}.xp h3{margin:20px 0 6px;font-size:1.15rem}.xp-watch{font-size:.92rem;margin-top:14px}.xp-watch a{color:var(--muted);text-decoration:underline}
+.chapters{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:18px 0}.chapters h2{margin:0 0 4px;font-size:1.2rem}.chapters ol{margin:8px 0 0;padding-left:22px}.chapters .ts{display:inline-block;min-width:3.2em;font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600}.am-note{scroll-margin-top:210px;border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.am-note h3{display:flex;align-items:center;gap:8px;margin:0 0 4px}.xp,#route{scroll-margin-top:84px}.xp{margin:28px 0}.xp h3{margin:20px 0 6px;font-size:1.15rem}.xp-watch{font-size:.92rem;margin-top:14px}.xp-watch a{color:var(--muted);text-decoration:underline}
 .callout.warn{border-left-color:#ff6b3d;background:rgba(255,107,61,.10)}.callout.warn strong:first-child{color:#ff9a75}.side-box ul{margin:0;padding-left:20px}
 .table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px}
 .table-wrap,nav.main,.sfa-chips{scrollbar-width:thin;scrollbar-color:#5a6670 transparent}
@@ -211,7 +218,7 @@ article.post{min-width:0}article.post h1{font-size:clamp(1.7rem,5vw,2.5rem);marg
 .table-wrap::-webkit-scrollbar-thumb,nav.main::-webkit-scrollbar-thumb,.sfa-chips::-webkit-scrollbar-thumb{background:#5a6670;border-radius:6px}
 table{border-collapse:collapse;width:100%;font-size:.95rem}caption{text-align:left;padding:10px 12px;color:var(--mut);font-size:.85rem;caption-side:top}
 th,td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--bg2);color:var(--acc2)}
-code{background:#2a1d06;color:var(--acc2);padding:2px 7px;border-radius:6px;font-size:.92em;user-select:all}code.code-on,.code-on{color:var(--ok);background:rgba(74,222,128,.12)}code.code-off,.code-off{color:var(--bad);background:rgba(248,113,113,.12)}code.code-maybe,.code-maybe{color:var(--warn);background:rgba(251,191,36,.12)}.status-on{color:var(--ok);font-weight:700}.status-off{color:var(--bad);font-weight:700}.status-maybe{color:var(--warn);font-weight:700}kbd{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.85em}
+code{background:#2a1d06;color:var(--acc2);padding:2px 7px;border-radius:6px;font-size:.92em;user-select:all}code.code-on,.code-on{color:var(--ok);background:rgba(74,222,128,.12)}code.code-off,.code-off{color:var(--bad);background:rgba(248,113,113,.12)}code.code-maybe,.code-maybe{color:var(--warn);background:rgba(251,191,36,.12)}.status-on{color:var(--ok);font-weight:600}.status-off{color:var(--bad);font-weight:600}.status-maybe{color:var(--warn);font-weight:600}kbd{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.85em}
 .small{font-size:.85rem;color:var(--mut)}
 .updated{display:inline-block;font-size:.85rem;color:var(--mut);margin-bottom:6px}.updated strong{color:var(--acc)}
 .yt{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line);margin:14px 0}
@@ -222,11 +229,11 @@ code{background:#2a1d06;color:var(--acc2);padding:2px 7px;border-radius:6px;font
 .toc,.side-box{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
 .toc ol{margin:0;padding-left:20px}.toc a{color:var(--mut);text-decoration:none}.toc a:hover{color:var(--acc)}
 .faq details{background:var(--bg2);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:12px 16px}
-.faq summary{cursor:pointer;font-weight:700}.faq details p{margin:.6em 0 0;color:#cfe0ec}
+.faq summary{cursor:pointer;font-weight:600}.faq details p{margin:.6em 0 0;color:#cfe0ec}
 .related{margin:40px 0}.searchbox{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
 .searchbox input{flex:1;min-width:220px;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:12px 18px;font:inherit}
 .searchbox input:focus{outline:2px solid var(--acc);border-color:transparent}
-.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{background:var(--bg2);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{background:var(--bg2);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--acc);color:var(--ink);border-color:var(--acc)}
 .empty{display:none;color:var(--mut)}
 footer.site{margin-top:60px;border-top:1px solid var(--line);background:var(--bg2);padding:30px 0;color:var(--mut);font-size:.9rem}
@@ -253,8 +260,8 @@ nav.main .nav-dd-btn:focus-visible,nav.main a.nav-dd-link:focus-visible{outline:
 .game-icon-art{display:block;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .15s,border-color .15s}
 .game-icon-meta{display:block;font-size:.72rem;color:var(--mut);font-weight:600}
 .game-icon-art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.game-icon-ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--ph,var(--acc)),var(--accd));color:var(--ink);font-weight:800;font-size:clamp(1.1rem,3.4vw,1.55rem);letter-spacing:.04em}
-.game-icon-name{font-weight:700;font-size:.82rem;line-height:1.25;max-width:100%;hyphens:auto}
+.game-icon-ph{display:flex;align-items:center;justify-content:center;background:var(--ph,var(--acc));color:var(--ink);font-weight:600;font-size:clamp(1.1rem,3.4vw,1.55rem);letter-spacing:.04em}
+.game-icon-name{font-weight:600;font-size:.82rem;line-height:1.25;max-width:100%;hyphens:auto}
 @media(min-width:640px){.game-icons{grid-template-columns:repeat(5,1fr);gap:18px 14px}.game-icon-name{font-size:.85rem}}
 @media(min-width:900px){.game-icons{grid-template-columns:repeat(6,1fr)}}
 @media(min-width:1100px){.game-icons{grid-template-columns:repeat(8,1fr)}}
@@ -289,9 +296,9 @@ nav.main .nav-dd{position:relative}
 .wiki-page h2[id]{scroll-margin-top:11rem}
 @media(min-width:900px){.wiki-page h2[id]{scroll-margin-top:6rem}}
 .wiki-world-nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
-.wiki-world-jump{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;padding:10px 20px;border-radius:999px;background:var(--acc);color:var(--ink);font-weight:800;text-decoration:none;line-height:1.2}
+.wiki-world-jump{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;padding:10px 20px;border-radius:999px;background:var(--acc);color:var(--ink);font-weight:600;text-decoration:none;line-height:1.2}
 .wiki-world-jump:hover,.wiki-world-jump:focus-visible{background:var(--accd);color:var(--ink)}
-.wiki-kicker{margin:0 0 6px;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
+.wiki-kicker{margin:0 0 6px;font-size:.8rem;font-weight:600;letter-spacing:0;color:var(--acc)}
 .wiki-kicker a{color:var(--acc);text-decoration:none}
 .wiki-item{display:flex;flex-direction:column;gap:24px}
 .wiki-head{order:0}
@@ -301,12 +308,12 @@ nav.main .nav-dd{position:relative}
 .wiki-art img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .wiki-art figcaption{padding:3px 10px 0;font-size:.58rem;line-height:1.25;color:var(--mut);text-align:center}
 .wiki-ibox-body{padding:4px 12px 8px}
-.wiki-ibox-kicker{margin:0;font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
-.wiki-ibox-name{margin:1px 0 4px;font-size:1.05rem;font-weight:800}
+.wiki-ibox-kicker{margin:0;font-size:.65rem;font-weight:600;letter-spacing:0;color:var(--mut)}
+.wiki-ibox-name{margin:1px 0 4px;font-size:1.05rem;font-weight:600}
 .wiki-infobox dl{margin:0}
 .wiki-infobox dl div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:6px 0;border-top:1px solid var(--line);align-items:start}
-.wiki-infobox dt{margin:0;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);white-space:nowrap;padding-top:.12em}
-.wiki-infobox dd{margin:0;font-size:.88rem;font-weight:700;text-align:right;line-height:1.3;overflow-wrap:anywhere}
+.wiki-infobox dt{margin:0;font-size:.7rem;font-weight:600;letter-spacing:0;color:var(--mut);white-space:nowrap;padding-top:.12em}
+.wiki-infobox dd{margin:0;font-size:.88rem;font-weight:600;text-align:right;line-height:1.3;overflow-wrap:anywhere}
 .wiki-icons{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px;margin:8px 0 24px}
 .wiki-icons-lg{margin-bottom:8px}
 .wiki-icon{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--txt);text-align:center;min-width:0}
@@ -314,7 +321,7 @@ nav.main .nav-dd{position:relative}
 .wiki-icon-art{display:block;width:100%;max-width:140px;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--card);border:2px solid var(--line)}
 .wiki-icon:hover .wiki-icon-art:not([class*="rarity-"]),.wiki-icon:focus-visible .wiki-icon-art:not([class*="rarity-"]){border-color:var(--acc)}
 .wiki-icon-art img{width:100%;height:100%;object-fit:cover}
-.wiki-icon-name{font-weight:700;font-size:.88rem;line-height:1.25}
+.wiki-icon-name{font-weight:600;font-size:.88rem;line-height:1.25}
 .wiki-icon-sub{font-size:.75rem;color:var(--mut)}
 /* Rarity colors: Common/Uncommon/Rare/Epic sampled from in-game labels (most frequent solid glyph pixels). Higher tiers from official Forge Wiki .ep-tag-rarity-* CSS on item pages. */
 .rarity-common{--rarity:#757575;--rarity-glow:rgba(117,117,117,.45)}
@@ -325,20 +332,20 @@ nav.main .nav-dd{position:relative}
 .rarity-mythic,.rarity-mythical{--rarity:#ff8888;--rarity-glow:rgba(255,136,136,.4)}
 .rarity-relic{--rarity:#ffee44;--rarity-glow:rgba(255,238,68,.4)}
 .rarity-exotic,.rarity-divine{--rarity:#ddaaff;--rarity-glow:rgba(221,170,255,.4)}
-span.rarity{font-weight:700;color:var(--rarity)}
+span.rarity{font-weight:600;color:var(--rarity)}
 .wiki-icon-art[class*="rarity-"]{border-color:var(--rarity);box-shadow:0 0 12px var(--rarity-glow)}
 .wiki-icon:hover .wiki-icon-art[class*="rarity-"],.wiki-icon:focus-visible .wiki-icon-art[class*="rarity-"]{box-shadow:0 0 18px var(--rarity-glow)}
 .wiki-art[class*="rarity-"] img{box-shadow:0 0 0 2px var(--rarity),0 0 22px var(--rarity-glow)}
 .wiki-credit{margin-top:12px}
-.wiki-sort th button{all:unset;cursor:pointer;font:inherit;font-weight:700;color:inherit;display:inline-flex;align-items:center;gap:4px}
+.wiki-sort th button{all:unset;cursor:pointer;font:inherit;font-weight:600;color:inherit;display:inline-flex;align-items:center;gap:4px}
 .wiki-sort th button:after{content:"↕";font-size:.7em;color:var(--mut)}
 .wiki-sort th button[aria-sort=ascending]:after{content:"↑";color:var(--acc)}
 .wiki-sort th button[aria-sort=descending]:after{content:"↓";color:var(--acc)}
 .wiki-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 28px}
-.wiki-cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 12px;min-height:96px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--txt);text-align:center;font-weight:800}
+.wiki-cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 12px;min-height:96px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--txt);text-align:center;font-weight:600}
 a.wiki-cat:hover,a.wiki-cat:focus-visible{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
-.wiki-cat.is-soon{opacity:.55;cursor:default;font-weight:700}
-.wiki-cat small{display:block;font-weight:600;color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.wiki-cat.is-soon{opacity:.55;cursor:default;font-weight:600}
+.wiki-cat small{display:block;font-weight:600;color:var(--mut);font-size:.72rem;letter-spacing:0}
 @media(min-width:640px){
 .wiki-icons{grid-template-columns:repeat(4,1fr)}
 .wiki-icons-lg{grid-template-columns:repeat(5,1fr)}
@@ -367,7 +374,7 @@ import itempageslib as IPL
 import itemshublib as IH
 import macrohublib as MH
 CSS += TL.CSS_EXTRA
-CSS += ".os-dis{color:#fbbf24;font-weight:700}"
+CSS += ".os-dis{color:#fbbf24;font-weight:600}"
 CSS += HL.CSS
 CSS += CBL.CSS
 CSS += GL.CSS
@@ -395,7 +402,7 @@ import adoptmelib
 CSS += adoptmelib.CSS
 import area51lib
 CSS += area51lib.CSS
-CSS += ".fq-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0;padding:0}.fq-facts div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.fq-facts dt{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}.fq-facts dd{margin:2px 0 0;font-weight:700}.fq-figs{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 4px;align-items:flex-start}.fq-fig{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:160px}.fq-fig.fq-wide{max-width:480px;flex:1 1 280px}.fq-fig img{width:100%;height:auto}.fq-fig figcaption{font-size:.8rem;color:var(--mut);padding:6px 8px}.fq-link{font-size:.82rem;font-weight:700;white-space:nowrap}.fq-links{columns:2 240px;padding-left:18px}.fq-links li{break-inside:avoid;margin:2px 0}.fq-links.fq-inline{columns:auto;display:block;padding:0;margin:4px 0 0;list-style:none}.fq-links.fq-inline li{display:inline;margin:0}.fq-links.fq-inline li:not(:last-child):after{content:' · ';color:var(--mut)}.fq-links.fq-inline .small{display:none}#rods-table td .fq-link{display:inline-block;margin-top:2px}"
+CSS += ".fq-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0;padding:0}.fq-facts div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.fq-facts dt{font-size:.75rem;color:var(--mut);letter-spacing:0}.fq-facts dd{margin:2px 0 0;font-weight:600}.fq-figs{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 4px;align-items:flex-start}.fq-fig{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:160px}.fq-fig.fq-wide{max-width:480px;flex:1 1 280px}.fq-fig img{width:100%;height:auto}.fq-fig figcaption{font-size:.8rem;color:var(--mut);padding:6px 8px}.fq-link{font-size:.82rem;font-weight:600;white-space:nowrap}.fq-links{columns:2 240px;padding-left:18px}.fq-links li{break-inside:avoid;margin:2px 0}.fq-links.fq-inline{columns:auto;display:block;padding:0;margin:4px 0 0;list-style:none}.fq-links.fq-inline li{display:inline;margin:0}.fq-links.fq-inline li:not(:last-child):after{content:' · ';color:var(--mut)}.fq-links.fq-inline .small{display:none}#rods-table td .fq-link{display:inline-block;margin-top:2px}"
 CSS += "#craft-table .sfa-th{width:56px;height:56px;flex:none}#craft-table .sfa-nm{display:flex;min-width:0;flex-wrap:nowrap;align-items:center}#craft-table .sfa-nm a{min-width:0;white-space:normal}#craft-table th[scope=row]{white-space:normal}"
 def minify_css(c):
     c = re.sub(r"/\*.*?\*/", "", c, flags=re.S); c = re.sub(r"\s+", " ", c)
@@ -941,11 +948,11 @@ TRENDING = HL.TRENDING_CARDS + HL.TRENDING_MORE   # shared with the guides hub "
 
 # ---------- tag pages ----------
 TAGMETA = {
- "Codes": ("Roblox Codes by Game: Every Codes Page | Fridge", "Browse every Roblox codes page on Fridge by game, from Anime Dice and Huzz Valley to Blox Fruits. Each code is checked against two sources. Pick a game now!"),
- "Guides": ("Roblox Game Guides & Walkthroughs | Fridge", "Step-by-step Roblox guides from Fridge: how to play Scrooms, every Scrooms statue, and all 9 Monkey Escape shards. Pick a walkthrough and start now!"),
- "Events": ("Roblox Event Guides 2026 – Hollow & Christmas Leak | Fridge", "Roblox event guides for 2026: the Slippers Christmas leak, the Hollow recap, and Steal an Egg Halloween Dimension guides. See what is confirmed!"),
- "Tips": ("Roblox Tips: Speed, XP & Racing Tricks | Fridge", "Quick Roblox tips from Fridge: how to get speed in Steal an Egg, level up fast in Scrooms, and win every race. Use these tricks to progress faster today!"),
- "Macro": ("Roblox Macro Guides: Top Pick and Every Page | Fridge", "Our #1 Roblox macro pick, ExoPanda, plus every Fridge macro guide: Fisch setup, Fisch rules, auto clickers and download checks. Browse the guides now!"),
+ "Codes": ("Roblox Codes by Game: Every Codes Page | Fridge", "Browse every Roblox codes page on Fridge by game, from Anime Dice and Huzz Valley to Blox Fruits. Each code is checked against two sources. Pick a game now."),
+ "Guides": ("Roblox Game Guides & Walkthroughs | Fridge", "Step-by-step Roblox guides from Fridge: how to play Scrooms, every Scrooms statue, and all 9 Monkey Escape shards. Pick a walkthrough and start now."),
+ "Events": ("Roblox Event Guides 2026 – Hollow & Christmas Leak | Fridge", "Roblox event guides for 2026: the Slippers Christmas leak, the Hollow recap, and Steal an Egg Halloween Dimension guides. See what is confirmed."),
+ "Tips": ("Roblox Tips: Speed, XP & Racing Tricks | Fridge", "Quick Roblox tips from Fridge: how to get speed in Steal an Egg, level up fast in Scrooms, and win every race. Use these tricks to progress faster today."),
+ "Macro": ("Roblox Macro Guides: Top Pick and Every Page | Fridge", "Our #1 Roblox macro pick, ExoPanda, plus every Fridge macro guide: Fisch setup, Fisch rules, auto clickers and download checks. Browse the guides now."),
 }
 for k,(p,n,intro) in CATS.items():
     if k in ("Codes", "Macro", "Guides"):
@@ -975,7 +982,7 @@ write("tag-the-forge.html", f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Forge Guides moved | Fridge</title>
-<meta name="description" content="This old Forge tag page moved to the Roblox Guides category, where every Forge walkthrough, quest guide and ore page is listed. Follow the link and browse them!">
+<meta name="description" content="This old Forge tag page moved to the Roblox Guides category, where every Forge walkthrough, quest guide and ore page is listed. Follow the link and browse them.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="{BASE}guides.html">
 <meta http-equiv="refresh" content="0;url=guides.html">
@@ -1201,7 +1208,7 @@ idx_ld.append({"@context":"https://schema.org","@type":"ItemList","name":"Popula
 idx_ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in HL.HOME_FAQ]})
 _idx_title = "Roblox Guides, Codes & Game Wikis | Fridge"
-_idx_desc = "Working Roblox codes, game wikis and step-by-step guides from the Fridge YouTube channel. Every code is checked against two sources. Explore the latest now!"
+_idx_desc = "Working Roblox codes, game wikis and step-by-step guides from the Fridge YouTube channel. Every code is checked against two sources. Explore the latest now."
 assert len(_idx_title) < 60 and 140 <= len(_idx_desc) <= 160, (len(_idx_title), len(_idx_desc))
 write("index.html", (lambda h: h.replace("<body>", '<body class="home">', 1))(page("index.html", _idx_title, _idx_desc,
  [("Home","index.html")], idx_body, active="index.html", ld=idx_ld)))
@@ -1367,7 +1374,7 @@ write(_mp, (lambda h: h.replace("<body>", '<body class="home cxp mxp">', 1))(pag
     _mp, _mt, _md, [("Home","index.html"),(_mn,_mp)], _mb, active=_mp, ld=_mld)))
 
 # ---------- Games placeholder hubs ----------
-_forge_hub_desc = "Roblox The Forge wiki: a two-source ores list with 114 ores, a codes page, and walkthroughs for forging, races, pickaxes and money. Open the wiki now!"
+_forge_hub_desc = "Roblox The Forge wiki: a two-source ores list with 114 ores, a codes page, and walkthroughs for forging, races, pickaxes and money. Open the wiki now."
 _forge_cards = []
 for _slug in ("the-forge-codes", "the-forge-beginners-guide", "the-forge-forging-guide", "the-forge-races-guide"):
     if _slug not in BY:
@@ -1449,7 +1456,7 @@ _A51_PATHS, _A51_CHECKED = area51lib.write_pages(page, write, BASE, ORG, PERSON)
 _FISCH_CHECKED_HUMAN = "November 16, 2026"  # hub sources (Roblox API, wiki nav); rod data uses fischwikilib.CHECKED_HUMAN
 _fisch_title = "Roblox Fisch Wiki: Rods, Fish, Bait & Codes"
 _F2C = fischwiki2lib.counts()
-_fisch_desc = f"Roblox Fisch wiki: {len(fischwikilib.load_rods())} rods, {_F2C['fish']:,} fish, {_F2C['mut']} mutations, {_F2C['loc']} locations, {_F2C['ench']} enchantments, totems, NPCs, bait and codes. Open the Fisch wiki now!"
+_fisch_desc = f"Roblox Fisch wiki: {len(fischwikilib.load_rods())} rods, {_F2C['fish']:,} fish, {_F2C['mut']} mutations, {_F2C['loc']} locations, {_F2C['ench']} enchantments, totems, NPCs, bait and codes. Open the Fisch wiki now."
 if not (140 <= len(_fisch_desc) <= 160) or len(_fisch_title) > 60:
     raise SystemExit(f"Fisch hub SEO T {len(_fisch_title)} D {len(_fisch_desc)}")
 _fisch_icon = BASE + _file_ver("assets/game-icons/fisch.webp")
@@ -1543,25 +1550,25 @@ def _about_videos_html():
 ab_ld_name = "About Roblox Guides and Fridge"
 write_legal("about.html",
     "About Roblox Guides and Fridge | Official Site",
-    "Meet Roblox Guides and Fridge (@Fridgetherealone): who runs the site, how we verify codes with a two-source rule, and how often pages are updated. Read it!",
+    "Meet Roblox Guides and Fridge (@Fridgetherealone): who runs the site, how we verify codes with a two-source rule, and how often pages are updated. Read it.",
     "About", about_body(_about_videos_html()), page_type="AboutPage")
 write_legal("privacy-policy.html",
     "Privacy Policy | Roblox Guides",
-    "How Roblox Guides handles logs, YouTube embeds, cookies and ads, including Google AdSense disclosures, COPPA, GDPR and CCPA rights. Read the policy!",
+    "How Roblox Guides handles logs, YouTube embeds, cookies and ads, including Google AdSense disclosures, COPPA, GDPR and CCPA rights. Read the policy.",
     "Privacy Policy", privacy_body())
 write_legal("terms.html",
     "Terms of Use | Roblox Guides",
-    "Terms of Use for Roblox Guides: informational content, editorial rules, third-party links, ads, and unofficial-tool disclaimers. Read the terms today!",
+    "Terms of Use for Roblox Guides: informational content, editorial rules, third-party links, ads, and unofficial-tool disclaimers. Read the terms today.",
     "Terms of Use", terms_body())
 write_legal("disclaimer.html",
     "Disclaimer | Roblox Guides (Not Affiliated with Roblox)",
-    "Roblox Guides is an independent fan site, not affiliated with Roblox. How codes are checked, the risks of macros, ads and external links. Read it first!",
+    "Roblox Guides is an independent fan site, not affiliated with Roblox. How codes are checked, the risks of macros, ads and external links. Read it first.",
     "Disclaimer", disclaimer_body())
 write_legal("contact.html",
     "Contact Roblox Guides | Fridge on YouTube",
-    "Contact Roblox Guides by email for corrections, expired codes, privacy requests or feedback, or reach Fridge on YouTube. The address is on this page!",
+    "Contact Roblox Guides by email for corrections, expired codes, privacy requests or feedback, or reach Fridge on YouTube. The address is on this page.",
     "Contact", contact_body())
-_ed_desc = "How Roblox Guides researches codes and guides: a two-source rule, dated rechecks, and how to send a correction. Read the editorial policy now!"
+_ed_desc = "How Roblox Guides researches codes and guides: a two-source rule, dated rechecks, and how to send a correction. Read the editorial policy now."
 write_legal("editorial-policy.html",
     "Editorial Policy | Roblox Guides",
     _ed_desc,
@@ -1614,7 +1621,7 @@ with open(os.path.join(os.path.dirname(__file__), "substance-report.json"), "w")
 
 write_legal("site-updates.html",
     "Site Updates and Changelog | Roblox Guides",
-    "See what changed on Roblox Guides: new game wikis, codes rechecks, new item guides and clean-up work, each with its date. Check the latest updates!",
+    "See what changed on Roblox Guides: new game wikis, codes rechecks, new item guides and clean-up work, each with its date. Check the latest updates.",
     "Site updates", legalpages.updates_body(len(GATED)))
 
 # ---------- sitemap / robots ----------

@@ -2,7 +2,7 @@ G = dict(
 slug="unlock-fps-roblox",
 title="How to Unlock FPS in Roblox (2026): Official 240 FPS",
 h1="How to Unlock FPS in Roblox in 2026 (Official Max Frame Rate)",
-desc="How to unlock FPS in Roblox in 2026 with the official Maximum Frame Rate setting (up to 240 FPS), and why old FPS unlockers stopped working. Try it now!",
+desc="How to unlock FPS in Roblox in 2026 with the official Maximum Frame Rate setting (up to 240 FPS), and why old FPS unlockers stopped working. Try it now.",
 cat="Tips", game="Roblox", date="2026-11-10", videos=[],
 kw_primary="how to unlock fps in roblox",
 kw_secondary=["roblox fps unlocker 2026","roblox maximum frame rate","roblox 240 fps","bloxstrap fps unlocker","roblox fps cap"],

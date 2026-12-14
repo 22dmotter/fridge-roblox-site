@@ -13,7 +13,7 @@ slug="attack-on-titan-revolution-codes", game="Attack on Titan Revolution", shor
 icon_slug="attack-on-titan-revolution", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-04",
 title="Attack on Titan Revolution Codes (December 2026)",
 h1="Attack on Titan Revolution Codes (December 2026): 3 Working Codes",
-desc="Attack on Titan Revolution codes for December 2026, checked December 12: 3 working codes worth up to 400 Spins, Emperor Keys and potions. Redeem them now!",
+desc="Attack on Titan Revolution codes for December 2026, checked December 12: 3 working codes worth up to 400 Spins, Emperor Keys and potions. Redeem them now.",
 kw="attack on titan revolution codes",
 kw2=["aotr codes","attack on titan revolution codes december 2026","aotr codes roblox","attack on titan revolution spins code","how to redeem aotr codes"],
 related=["anime-crusaders-x-codes","anime-vanguards-codes","anime-adventures-codes","jujutsu-shenanigans-codes"],

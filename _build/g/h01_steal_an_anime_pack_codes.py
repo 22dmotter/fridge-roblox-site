@@ -37,7 +37,7 @@ G = make(
 slug="steal-an-anime-pack-codes", game="Steal an Anime Pack", short="Steal an Anime Pack", dev="Anime Tuff Games", icon_slug="steal-an-anime-pack", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-04",
 title="Steal an Anime Pack Codes (December 2026): 28 Active",
 h1="Steal an Anime Pack Codes (December 2026): All 28 Active Codes",
-desc="28 Steal an Anime Pack codes for December 2026, checked December 12: timed boosts like 20KMembers and Enyu, with notes where trackers disagree. Claim them now!",
+desc="28 Steal an Anime Pack codes for December 2026, checked December 12: timed boosts like 20KMembers and Enyu, with notes where trackers disagree. Claim them now.",
 kw="steal an anime pack codes",
 kw2=["steal an anime pack codes december 2026","steal an anime pack roblox codes","saap codes","steal an anime pack redeem codes","steal an anime pack potions"],
 related=["steal-an-egg-codes","break-and-steal-an-egg-codes","anime-dice-codes","anime-crusaders-x-codes"],

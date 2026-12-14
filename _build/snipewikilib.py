@@ -493,21 +493,21 @@ def items_body(data):
 CSS = r"""
 /* ===== Snipe For Animals hub ===== */
 .sfa-wide{width:100%;height:auto;border-radius:14px;border:1px solid var(--hl);margin:8px 0 4px}
-.sfa-rar{display:inline-flex;align-items:center;gap:7px;font-weight:700;white-space:nowrap}
+.sfa-rar{display:inline-flex;align-items:center;gap:7px;font-weight:600;white-space:nowrap}
 .sfa-rar i{width:.95em;height:.95em;border-radius:4px;background:var(--rar);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 8px var(--rar)}
 .sfa-table th[scope=row]{text-align:left}
 .sfa-filter{display:flex;flex-direction:column;gap:10px;margin:0 0 12px;z-index:3;background:rgba(10,15,20,.94);padding:10px 0;border-bottom:1px solid var(--hl)}
 .sfa-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.sfa-chip{flex:none;cursor:pointer;font:inherit;font-size:.8rem;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--hl2);background:transparent;color:#e6eef5;border-left:4px solid var(--rar,var(--acc))}
+.sfa-chip{flex:none;cursor:pointer;font:inherit;font-size:.8rem;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--hl2);background:transparent;color:#e6eef5;border-left:4px solid var(--rar,var(--acc))}
 .sfa-chip[aria-pressed=true]{background:var(--hl2);border-color:var(--rar,var(--acc))}
 .sfa-fields{display:flex;gap:8px}.sfa-fields select,.sfa-fields input{height:40px;border-radius:10px;border:1px solid var(--hl2);background:rgba(255,255,255,.04);color:var(--txt);font:inherit;padding:0 12px}
 .sfa-fields input{flex:1;min-width:0}
 .sfa-count{margin:0}
 .sfa-area{margin:26px 0 0}.sfa-area h3{margin:0 0 10px;font-size:1.15rem}.sfa-area h3 small{font-weight:600;color:var(--mut);font-size:.8rem;margin-left:6px}
 .sfa-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.sfa-tile{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--rar) 34%,#0f1720),#0f1720);border:1px solid color-mix(in srgb,var(--rar) 70%,transparent)}
+.sfa-tile{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid color-mix(in srgb,var(--rar) 70%,transparent)}
 .sfa-nm{display:inline-flex;align-items:center;gap:10px}
-.sfa-th{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;overflow:hidden;border:1px solid color-mix(in srgb,var(--rar) 75%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--rar) 55%,#0f1720),color-mix(in srgb,var(--rar) 18%,#0b1118));box-shadow:0 0 10px color-mix(in srgb,var(--rar) 30%,transparent)}
+.sfa-th{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;overflow:hidden;border:1px solid color-mix(in srgb,var(--rar) 75%,transparent);background:rgba(255,255,255,.03);box-shadow:0 0 10px color-mix(in srgb,var(--rar) 30%,transparent)}
 .sfa-th svg{width:62%;height:62%;fill:currentColor;color:color-mix(in srgb,var(--rar) 35%,#fff);opacity:.9}
 .sfa-th img{width:100%;height:100%;object-fit:cover;display:block}
 .sfa-tile{flex-direction:row!important;align-items:center;gap:10px!important}
@@ -517,7 +517,7 @@ CSS = r"""
 .sfa-store{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--hl);border-radius:12px;padding:10px}
 .sfa-store-ic{flex:0 0 56px;height:56px;border-radius:10px;background:#0e1620;display:flex;align-items:center;justify-content:center}
 .sfa-store-ic img{width:48px;height:48px;object-fit:contain}
-.sfa-store b{display:block;font-size:.95rem}.sfa-store small{color:var(--acc);font-weight:700}.sfa-store em{display:block;font-style:normal;font-size:.84rem;color:#b3c4d2}
+.sfa-store b{display:block;font-size:.95rem}.sfa-store small{color:var(--acc);font-weight:600}.sfa-store em{display:block;font-style:normal;font-size:.84rem;color:#b3c4d2}
 @media(min-width:640px){.sfa-tiles{grid-template-columns:repeat(4,1fr)}.sfa-store-list{grid-template-columns:repeat(2,1fr)}.sfa-filter{flex-direction:row;flex-wrap:wrap;align-items:center}.sfa-chips{flex:1 1 100%}}
 @media(min-width:900px){.sfa-filter{position:sticky;top:118px}}
 """
@@ -539,7 +539,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
     paths = []
 
     t = "Snipe For Animals Wiki: Rarities, Animals & Guns"
-    d = f"Snipe For Animals wiki: all {c['rarities'] - 1} rarities with in-game colours, {c['named']} confirmed animals, {c['guns']} guns, training dummies, Robux store items and events. Start here!"
+    d = f"Snipe For Animals wiki: all {c['rarities'] - 1} rarities with in-game colours, {c['named']} confirmed animals, {c['guns']} guns, training dummies, Robux store items and events. Start here."
     _check(t, d, HUB)
     vid, vtitle, vch, vdate = VIDEO
     og = "assets/snipe/official-thumb-cloud-dragon.webp"
@@ -559,15 +559,15 @@ def write_pages(page, write, BASE, ORG, PERSON):
 
     specs = [
         (ANIMALS, "Snipe For Animals Animals List: All Rarities (2026)",
-         f"Every confirmed Snipe For Animals animal: {c['named']} names by area with rarity colours from Common to Eternal, filterable by rarity. See the full list!",
+         f"Every confirmed Snipe For Animals animal: {c['named']} names by area with rarity colours from Common to Eternal, filterable by rarity. See the full list.",
          animals_body(data), "Animals", "assets/snipe/official-thumb-shadow-dragon.webp", "Official Snipe For Animals artwork of a crowned shadow dragon",
          "Snipe For Animals animals", [(a["name"], ar["area"]) for ar in data["areas"] for a in ar["animals"]], animals_faq(data), True),
         (GUNS, "Snipe For Animals Guns List: Prices, Rarity & Dice",
-         f"All {len(GUN_ROWS)} Snipe For Animals guns in shop order with rarity, cash price and dice count, from the free Sidekick to the Cosmic Abductor. Compare now!",
+         f"All {len(GUN_ROWS)} Snipe For Animals guns in shop order with rarity, cash price and dice count, from the free Sidekick to the Cosmic Abductor. Compare now.",
          guns_body(data), "Guns", "assets/snipe/official-thumb-rifle.webp", "Official Snipe For Animals artwork of a sniper rifle",
          "Snipe For Animals guns", [(g[0], g[1]) for g in GUN_ROWS], guns_faq(), False),
         (ITEMS, "Snipe For Animals Dummies, Items & Store List",
-         f"Snipe For Animals items: {len(DUMMIES)} training dummies with prices and Range per shot, sizes, mutations, Robux store items and all 8 badges. Plan your upgrades!",
+         f"Snipe For Animals items: {len(DUMMIES)} training dummies with prices and Range per shot, sizes, mutations, Robux store items and all 8 badges. Plan your upgrades.",
          items_body(data), "Dummies & items", "assets/snipe/official-thumb-scope-phoenix.webp", "Official Snipe For Animals artwork through a scope at a phoenix",
          "Snipe For Animals training dummies", [(x[0], "") for x in DUMMIES], items_faq(), False),
     ]

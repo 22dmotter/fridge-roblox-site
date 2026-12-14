@@ -2,7 +2,7 @@ G = dict(
 slug="break-and-steal-an-egg-codes",
 title='Break and Steal an Egg Codes (December 2026)',
 h1='Break and Steal an Egg Codes (December 2026): Free Rewards',
-desc='Break and Steal an Egg codes for December 2026: no codes exist yet. Get the free Sabertooth Egg and +10K Speed instead, and see how it differs. Learn how!',
+desc='Break and Steal an Egg codes for December 2026: no codes exist yet. Get the free Sabertooth Egg and +10K Speed instead, and see how it differs. Learn how.',
 cat="Codes", game="Break and Steal an Egg", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="break and steal an egg codes",
 kw_secondary=["break and steal an egg codes 2026","break and steal an egg free sabertooth","break and steal an egg free speed","break and steal an egg roblox","break and steal an egg community rewards"],

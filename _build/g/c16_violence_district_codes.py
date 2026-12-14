@@ -2,7 +2,7 @@ G = dict(
 slug="violence-district-codes",
 title='Violence District Codes (December 2026): No Codes',
 h1='Violence District Codes (December 2026): Does It Have Codes?',
-desc='Violence District codes for December 2026: the game has no codes or redeem box. See what we checked, which fake codes to ignore and how to earn Screws. Read on!',
+desc='Violence District codes for December 2026: the game has no codes or redeem box. See what we checked, which fake codes to ignore and how to earn Screws. Read it.',
 cat="Codes", game="Violence District", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="violence district codes",
 kw_secondary=["violence district roblox codes","violence district screws","violence district codes 2026","how to redeem violence district codes","violence district butcher"],

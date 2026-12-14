@@ -2,7 +2,7 @@ G = dict(
 slug="monkey-escape-sunken-shards",
 title="+1 Speed Monkey Escape Shards: All 9 Sunken Shards",
 h1="All 9 Sunken Shard Locations in +1 Speed Monkey Escape",
-desc="Find all 9 Sunken Shards in +1 Speed Monkey Escape, from the lobby to Stage 9, and unlock the free x2 Speed Treadmill. Use our map checklist and get it today!",
+desc="Find all 9 Sunken Shards in +1 Speed Monkey Escape, from the lobby to Stage 9, and unlock the free x2 Speed Treadmill. Use our map checklist and get it today.",
 cat="Guides", game="+1 Speed Monkey Escape", date="2026-08-08",
 videos=[("usv5tJ8so_g","WHERE TO FIND ALL 9 SUNKEN SHARDS in +1 Speed Monkey Escape!")],
 kw_primary="monkey escape shards",

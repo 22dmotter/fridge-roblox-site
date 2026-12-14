@@ -11,7 +11,7 @@ slug="toilet-tower-defense-codes", game="Toilet Tower Defense", short="Toilet To
 icon_slug="toilet-tower-defense", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-04",
 title="Toilet Tower Defense Codes (December 2026)",
 h1="Toilet Tower Defense Codes (December 2026): 1 Working Code",
-desc="Toilet Tower Defense codes for December 2026, checked December 12: REBALANCE works for a free 2x Luck Boost. See the redeem steps and expired codes. Try it now!",
+desc="Toilet Tower Defense codes for December 2026, checked December 12: REBALANCE works for a free 2x Luck Boost. See the redeem steps and expired codes. Try it now.",
 kw="toilet tower defense codes",
 kw2=["toilet tower defense codes december 2026","toilet tower defense roblox codes","ttd codes","rebalance code toilet tower defense","toilet tower defense luck boost code"],
 related=["anime-adventures-codes","anime-vanguards-codes","blade-ball-codes","the-strongest-battlegrounds-codes"],

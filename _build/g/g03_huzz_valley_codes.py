@@ -2,7 +2,7 @@ G = dict(
 slug="huzz-valley-codes",
 title='Huzz Valley Codes (December 2026) – 11 Working Codes',
 h1='Huzz Valley Codes (December 2026): All Working Codes for Free Spins',
-desc='Working Huzz Valley (Huss Valley) codes for December 2026: free Wheel Spins, Gems, boosts and an Emote Crate. See how to redeem them and claim rewards now!',
+desc='Working Huzz Valley (Huss Valley) codes for December 2026: free Wheel Spins, Gems, boosts and an Emote Crate. See how to redeem them and claim rewards now.',
 cat="Codes", game="Huzz Valley", date="2026-10-21", modified="2026-12-12",
 videos=[("aQiNgABeUtg","ALL WORKING Codes in Huzz Valley! (2026) FREE Spins")],
 kw_primary="huzz valley codes",
