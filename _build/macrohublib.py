@@ -1,4 +1,4 @@
-"""Macro landing page (tag-macro.html) and the shared 'Recommended by Fridge: ExoPanda' feature block.
+"""Macro landing page (tag-macro.html) and the shared '#1 Recommended: ExoPanda' feature block.
 Only verified facts: vendor statements are attributed to ExoPanda; nothing here is a Fridge safety guarantee.
 Images are published by exopanda.com, credited 'Image: exopanda.com'. The CTA URL, rel and disclosure come from macrolib."""
 import html as _html
@@ -19,8 +19,9 @@ CSS = r"""
 /* ===== Macro landing + #1 pick feature block (mx-) ===== */
 .mx-feat{position:relative;background:rgba(255,255,255,.03);border:1px solid rgba(255,176,32,.38);border-radius:18px;box-shadow:var(--sh);padding:22px;margin:0;display:grid;gap:22px;grid-template-columns:1fr;overflow:hidden}
 .mx-feat:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:rgba(255,255,255,.03)}
-.mx-badge{display:inline-flex;align-items:center;margin:0 0 12px;border-radius:8px;padding:5px 10px;background:var(--bg2);border:1px solid var(--line)}
-.mx-badge-txt{font-size:.8rem;font-weight:600;letter-spacing:0;line-height:1;color:var(--txt)}
+.mx-badge{display:inline-flex;align-items:center;margin:0 0 12px;border-radius:999px;padding:6px 13px 6px 11px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.14),0 6px 16px rgba(0,0,0,.22)}
+.mx-badge-txt{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1;background-image:linear-gradient(90deg,#ff2b8a,#ff6a00,#c99200,#4cc000,#00b8d4,#2f6fff,#8a3dff,#ff2b8a);background-size:200% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:mx-rainbow 5s linear infinite}
+@keyframes mx-rainbow{to{background-position:-200% 50%}}
 .mx-id{display:flex;align-items:center;gap:14px;margin:0 0 10px}
 .mx-id img{width:64px;height:64px;border-radius:16px;background:#fff;object-fit:contain;padding:4px;box-shadow:var(--sh);flex:none}
 .mx-feat h2,.mx-feat h3.mx-t{margin:0;font-size:clamp(1.35rem,3.6vw,1.8rem);line-height:1.15;letter-spacing:-.02em;font-weight:600}
@@ -82,6 +83,7 @@ body.mxp .hh-in{max-width:720px}
   .hh-mascot-art{width:260px;height:303px}
 }
 @media(prefers-reduced-motion:reduce){
+  .mx-badge-txt{animation:none;background-position:20% 50%}
   .hh-mascot-art{animation:none;filter:drop-shadow(0 14px 16px rgba(0,0,0,.42))}
 }
 .mx-faq details{background:var(--card);border:1px solid var(--hl);border-radius:12px;padding:0 16px;margin:0 0 10px}
@@ -103,13 +105,13 @@ def cta_buttons(label="Get ExoPanda (official site)", guide=True, safe=False, gu
             f'<p class="mx-disc">{ML.EXO_CTA_DISCLOSURE}</p>')
 
 def feature_html(heading_tag="h2", hid="top-pick", sec_attrs="", compact=False, guide_btn=None):
-    """The 'Recommended by Fridge: ExoPanda' block. Used on tag-macro.html and best-roblox-macros.html."""
+    """The '#1 Recommended: ExoPanda' block. Used on tag-macro.html and best-roblox-macros.html."""
     fig2 = "" if compact else (
         f'<figure class="mx-fig small"><img src="{BANNER_IMG}" alt="{_html.escape(BANNER_ALT)}" loading="lazy" width="480" height="270">'
         f'<figcaption>ExoPanda\'s Fisch banner, one of its game guides. Image: exopanda.com</figcaption></figure>')
     return f"""<section class="mx-feat" id="{hid}" {sec_attrs} aria-labelledby="{hid}-h">
 <div class="mx-copy">
-<p class="mx-badge"><span class="mx-badge-txt">Recommended by Fridge</span></p>
+<p class="mx-badge"><span class="mx-badge-txt"><span aria-hidden="true">★</span> #1 Recommended</span></p>
 <div class="mx-id"><img src="{LOGO_IMG}" alt="{_html.escape(LOGO_ALT)}" width="64" height="64" loading="lazy"><div><{heading_tag} id="{hid}-h">ExoPanda: our top pick for Roblox macros</{heading_tag}><p class="mx-sub">Free third-party macro hub · Windows 10/11 · macOS listed on its downloads page</p></div></div>
 <p>ExoPanda is the macro tool we recommend first, and the safest-sourced option we cover: it has an official site, published terms, a changelog and step-by-step guides, which is more than a random download link offers. That is why it ranks above random "free macro" files, key-system script hubs and executors on our list.</p>
 <ul class="mx-checks">
