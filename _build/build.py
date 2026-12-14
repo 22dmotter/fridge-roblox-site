@@ -581,6 +581,8 @@ def _asset_ver():
 
 # AdSense program policy: no ads on non-content pages; Publisher Policies: no ads on dead-end (error) screens.
 NO_ADS_PAGES = {"404.html", "privacy-policy.html", "terms.html", "disclaimer.html", "contact.html"}
+# Daniel, Dec 14, 2026: keep the macro guides and the ExoPanda #1 badge, but load no AdSense on these macro pages.
+NO_ADS_PAGES |= {s + ".html" for s in ("tag-macro", "best-roblox-macros", "fisch-exopanda-macro", "is-exopanda-safe", "fisch-macro", "bee-swarm-simulator-macro", "grow-a-garden-macro", "roblox-auto-clicker", "roblox-macros-windows-mac", "what-is-a-roblox-macro", "is-macroing-allowed-in-fisch")}
 ADSENSE_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6703417075646187" crossorigin="anonymous"></script>'
 
 def head(title, desc, path, og_type="website", image=None, image_alt=None, extra_ld=None, prefix="", robots="index,follow,max-image-preview:large"):
