@@ -10,8 +10,7 @@ related=["bloxstrap-guide","how-to-afk-in-roblox","recover-roblox-account","fix-
 sources=[("Roblox Support: Account Switching","https://en.help.roblox.com/hc/en-us/articles/21037888001044-Account-Switching"),
  ("Roblox Support: Error Code 264","https://en.help.roblox.com/hc/en-us/articles/36665660855700-Error-Code-264-Same-account-launched-experience-from-different-devices"),
  ("Roblox DevForum: An Update on Automated Action Against Modified Clients","https://devforum.roblox.com/t/an-update-on-automated-action-against-modified-clients/3640609"),
- ("Roblox Support: Anti-cheat Messages","https://en.help.roblox.com/hc/en-us/articles/24275616578708-Anti-cheat-Messages"),
- ("Roblox Account Manager (original GitHub repo, archived)","https://github.com/ic3w0lf22/Roblox-Account-Manager")],
+ ("Roblox Support: Anti-cheat Messages","https://en.help.roblox.com/hc/en-us/articles/24275616578708-Anti-cheat-Messages")],
 body="""
 <div class="callout warn"><strong>Read this first (ToS and ban risk):</strong> Before you learn how to run multiple Roblox accounts at once, know that Roblox does <strong>not</strong> officially support running several Roblox Player clients on one computer. Having more than one account is fine, but tools that bypass the client's limits, modify the Roblox app, or automate play can break Roblox's Terms of Use and Community Standards and can lead to warnings, bans or termination, including action against your other accounts. Individual games can also ban alt accounts under their own rules. Everything below is ordered from safest to riskiest, and you use third-party tools at your own risk.</div>
 
@@ -53,7 +52,7 @@ body="""
 <h3>Roblox Account Manager</h3>
 <p>Fridge does not recommend unofficial multi-instance software, does not host it, and does not provide setup steps for it. The best-known name that comes up in searches is <strong>Roblox Account Manager</strong>. If you research it, these are facts about the project, not an endorsement:</p>
 <ul>
-<li>The <strong>original repository</strong> is <a href="https://github.com/ic3w0lf22/Roblox-Account-Manager" rel="noopener" target="_blank">github.com/ic3w0lf22/Roblox-Account-Manager</a>. As of November 2026 it's <strong>archived</strong> (read-only), and its last release dates to 2024, so it's no longer maintained.</li>
+<li>The <strong>original repository</strong> is on GitHub. As of November 2026 it's <strong>archived</strong> (read-only), and its last release dates to 2024, so it's no longer maintained. We do not link to it, because it is a tool that runs extra Roblox clients outside what Roblox supports.</li>
 <li>Its own README says its Multi Roblox option is <strong>off by default</strong> because a Roblox anti-cheat developer said using multiple clients "may be considered as malicious behavior."</li>
 <li>The README also warns: <strong>never generate an "rbx-player link" for anyone</strong>, because it can let them use your account.</li>
 <li>Copies and "continued" forks exist. Fridge hasn't verified them, and fake downloads are a common way to steal accounts. Never download from YouTube descriptions, Discord DMs or file-hosting sites.</li>

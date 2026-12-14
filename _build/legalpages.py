@@ -7,8 +7,10 @@ ABOUTADS = "https://www.aboutads.info"
 YOC = "https://www.youronlinechoices.eu/"
 EFFECTIVE = "November 12, 2026"
 EFFECTIVE_ISO = "2026-11-12"
-PRIVACY_UPDATED = "December 7, 2026"
-PRIVACY_UPDATED_ISO = "2026-12-07"
+PRIVACY_UPDATED = "December 13, 2026"
+PRIVACY_UPDATED_ISO = "2026-12-13"
+PRIVACY_UPDATED_TS = "2026-12-13T23:30:00-05:00"
+GCOOKIES = "https://policies.google.com/technologies/cookies"
 TRUST_UPDATED = "December 12, 2026"
 TRUST_UPDATED_ISO = "2026-12-12"
 TRUST_UPDATED_TS = "2026-12-12T23:55:00-05:00"
@@ -47,6 +49,8 @@ def privacy_body():
 <p>Google's use of advertising cookies enables it and its partners to serve ads to your users based on their visit to this and/or other sites on the Internet.</p>
 <p>Users may opt out of personalized advertising by visiting <a href="{ADS}" rel="noopener" target="_blank">Google Ads Settings</a>. You can also opt out of some third-party vendors’ use of cookies for personalized advertising at <a href="{ABOUTADS}" rel="noopener" target="_blank">www.aboutads.info</a> (including the DAA consumer opt-out) and, for many companies in Europe, at <a href="{YOC}" rel="noopener" target="_blank">www.youronlinechoices.eu</a>.</p>
 <p>To understand how Google uses data when you use sites or apps that use Google services, please read <a href="{PARTNER}" rel="noopener" target="_blank">How Google uses information from sites or apps that use our services</a>. Google may use cookies, web beacons, IP addresses and other identifiers to serve and measure ads, limit how often you see an ad, detect fraud and abuse, and — depending on your settings and, where required, your consent — personalize ads.</p>
+<p>Google can also let other ad technology companies serve ads through AdSense. When that happens, those companies may set or read their own cookies. Many of them can be opted out of at <a href="{ABOUTADS}" rel="noopener" target="_blank">www.aboutads.info</a> or <a href="{YOC}" rel="noopener" target="_blank">www.youronlinechoices.eu</a>, and Google explains the cookies it uses on its <a href="{GCOOKIES}" rel="noopener" target="_blank">How Google uses cookies</a> page.</p>
+<p>The AdSense script is not loaded on this Privacy Policy, the Terms of Use, the Disclaimer, the Contact page or the error page, because those pages are not content pages.</p>
 <p>We do not control the cookies that Google or other ad vendors set once ads are enabled. Those companies act as independent controllers or processors of the information they collect, according to their own policies.</p>
 
 <h2 id="cookies">Cookies and similar technologies</h2>
@@ -58,7 +62,7 @@ def privacy_body():
 <li><strong>Advertising cookies</strong> if and when Google AdSense or other ad vendors run on the site, as described in the advertising section.</li>
 </ul>
 <p>You can usually delete or block cookies in your browser settings. Blocking cookies may affect embeds or, later, how ads are shown (for example, you may still see ads that are less relevant). Browser “Do Not Track” signals are not consistently honored across the industry; this site does not currently respond to DNT as a separate control.</p>
-<p><strong>EEA, United Kingdom and Switzerland:</strong> Google’s EU User Consent Policy requires publishers to obtain legally valid consent, where required, for cookies or local storage and for the collection, sharing and use of personal data for ads personalization, and to use a Google-certified consent management platform (CMP) that works with the IAB Transparency and Consent Framework when serving personalized ads to users in those regions. We have not built an unofficial or “fake” cookie banner, because that would not meet Google’s requirements. After AdSense approval, the operator intends to enable Google’s own Privacy &amp; messaging tools (or another Google-certified CMP) for GDPR and, as applicable, US state messages. Until that CMP is live and ads are served, we are not asking you to consent to advertising cookies through a banner on this site.</p>
+<p><strong>EEA, United Kingdom and Switzerland:</strong> Google’s EU User Consent Policy asks publishers to get valid consent, where the law requires it, before cookies or local storage are used and before personal data is collected, shared or used to personalize ads. Visitors in those regions should be asked through a Google-certified consent management platform (CMP). Until that consent message is switched on, every page tells Google’s tags to start with storage turned off for visitors in the EEA, the UK and Switzerland (Google Consent Mode, with ad_storage, ad_user_data, ad_personalization and analytics_storage set to “denied”). In that state Google Analytics does not set its cookies for those visitors, and ads that Google shows there are not personalized. We do not use a homemade cookie banner, because it would not meet Google’s requirements.</p>
 
 <h2 id="children">Children’s privacy (COPPA)</h2>
 <p>Roblox Guides publishes general-audience information about a popular game platform. The site is <strong>not directed to children under 13</strong>, and we do not knowingly collect personal information from children under 13. We do not ask visitors for a date of birth, and we do not operate accounts, comments or profiles on this website.</p>
@@ -283,6 +287,7 @@ def editorial_body():
 
 
 UPDATES = [
+ ("2026-12-13", "Privacy and ad placement check against Google\u2019s publisher policies", "Every page now starts Google\u2019s tags with cookies off for visitors in the EEA, the UK and Switzerland until a certified consent message is in place, and the Privacy Policy says so. The AdSense script no longer loads on the Privacy Policy, Terms of Use, Disclaimer, Contact or error pages. One Forge description no longer ends with \u201cGet rich.\u201d"),
  ("2026-12-13", "Fridge's own playthrough notes on 19 guides", "Nineteen guides for Scrooms, Steal an Egg, Anime Dice, the Hollow event, Huzz Valley, Speed Monkey Escape, the Fisch macro and The Forge now include Fridge's own experience, written as short articles in his voice. It comes only from what Fridge says and shows in his own videos, each with a link to watch the full playthrough. The Forge hub got Fridge's recommended route and a FAQ, and the ores list got a FAQ too."),
  ("2026-12-13", "Pet and weapon pages merged", "The 40 single Adopt Me pet pages and 55 single RIVALS weapon pages were folded into the Adopt Me pets list and the RIVALS weapons page. Every pet and weapon keeps its own notes section there, and the old addresses redirect to it."),
  ("2026-12-12", "Quality pass across the site", "Pages that were mostly shared template text, such as many single pet, weapon and item entries, are still open to readers but are no longer offered to search engines until they get more original writing ({noindexed} pages in this pass). The older free items guide was merged into the newer one, a broken link on The Forge Prismatic Pickaxe page was fixed, and the long author and footer text repeated on every page was cut down."),

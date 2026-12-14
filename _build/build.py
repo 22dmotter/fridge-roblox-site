@@ -108,6 +108,11 @@ UNSLOP_PAGES = {"snipe-for-animals-guide","one-block-horrors-but-gun-guide","sol
 for _g in guides:
     if _g["slug"] in UNSLOP_PAGES:
         _g["modified"] = max(_g.get("modified") or "", "2026-12-13"); _g["modified_tz"] = "2026-12-13T22:30:00-05:00"
+# Pages edited in the December 13, 2026 Google publisher-policy pass (link to an unofficial multi-client tool removed)
+POLICY_PAGES = {"run-multiple-roblox-accounts"}
+for _g in guides:
+    if _g["slug"] in POLICY_PAGES:
+        _g["modified"] = max(_g.get("modified") or "", "2026-12-13"); _g["modified_tz"] = "2026-12-13T23:30:00-05:00"
 def g_mod(g): return max(g.get("modified") or MODIFIED_OVERRIDES.get(g["slug"]) or TODAY, g["date"])
 SITE_MOD = max([TODAY] + [g_mod(g) for g in guides])
 
@@ -574,6 +579,10 @@ def _asset_ver():
     import hashlib
     return hashlib.md5((minify_css(CSS)+JS+CBL.JS).encode()).hexdigest()[:8]
 
+# AdSense program policy: no ads on non-content pages; Publisher Policies: no ads on dead-end (error) screens.
+NO_ADS_PAGES = {"404.html", "privacy-policy.html", "terms.html", "disclaimer.html", "contact.html"}
+ADSENSE_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6703417075646187" crossorigin="anonymous"></script>'
+
 def head(title, desc, path, og_type="website", image=None, image_alt=None, extra_ld=None, prefix="", robots="index,follow,max-image-preview:large"):
     url = BASE + ("" if path=="index.html" else path)
     image = image or BASE + "assets/og-default.png"
@@ -582,6 +591,11 @@ def head(title, desc, path, og_type="website", image=None, image_alt=None, extra
     return f"""<!doctype html>
 <html lang="en">
 <head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('consent', 'default', {{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']}});
+</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54BMLPB9"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -615,7 +629,7 @@ def head(title, desc, path, og_type="website", image=None, image_alt=None, extra
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="{prefix}assets/style.min.css?v={_asset_ver()}">
 <script src="{prefix}assets/site.js?v={_asset_ver()}" defer></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6703417075646187" crossorigin="anonymous"></script>
+{"" if path in NO_ADS_PAGES else ADSENSE_TAG}
 {lds}
 </head>
 <body>
@@ -1533,7 +1547,7 @@ from legalpages import privacy_body, terms_body, contact_body, about_body, discl
 import legalpages
 
 def write_legal(path, title, desc, crumb, body, page_type="WebPage"):
-    ld = [{"@context":"https://schema.org","@type":page_type,"name":title.split("|")[0].strip(),"url":BASE+path,"dateModified":legalpages.TRUST_UPDATED_TS,"publisher":ORG,"author":PERSON}]
+    ld = [{"@context":"https://schema.org","@type":page_type,"name":title.split("|")[0].strip(),"url":BASE+path,"dateModified":(legalpages.PRIVACY_UPDATED_TS if path=="privacy-policy.html" else legalpages.TRUST_UPDATED_TS),"publisher":ORG,"author":PERSON}]
     if path == "about.html":
         ld[0]["mainEntity"] = {**PERSON,
                                "description":"Independent YouTube creator since August 2025. Grew from 0 to 30,000+ subscribers on the Fridge channel and runs Roblox Guides.",
@@ -1549,7 +1563,7 @@ def _about_videos_html():
 
 ab_ld_name = "About Roblox Guides and Fridge"
 write_legal("about.html",
-    "About Roblox Guides and Fridge | Official Site",
+    "About Roblox Guides and Fridge | Independent Fan Site",
     "Meet Roblox Guides and Fridge (@Fridgetherealone): who runs the site, how we verify codes with a two-source rule, and how often pages are updated. Read it.",
     "About", about_body(_about_videos_html()), page_type="AboutPage")
 write_legal("privacy-policy.html",

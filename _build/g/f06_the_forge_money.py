@@ -2,7 +2,7 @@ import forgelib as F
 G = F.make(slug="the-forge-money-guide", order=6, kw="make money in the forge",
  title="How to Make Money in The Forge Fast (Best Methods 2026)",
  h1="How to Make Money in The Forge Fast: Every Method Fridge Uses",
- desc="How to make money in The Forge fast: forge and sell heavy armor, farm essences, repeatable quests, luck potions and what changed with the Lucky Block. Get rich.",
+ desc="How to make money in The Forge fast: forge and sell heavy armor, farm essences, repeatable quests, luck potions and what changed with the Lucky Block. Read it.",
  kw2=["the forge money farm","the forge best money method","how to get gold in the forge","the forge lucky block","the forge luck potion"],
  related=["the-forge-afk-farming","the-forge-volcanic-depths","the-forge-armor-guide","the-forge-beginners-guide"],
  ids=["fZRDv2Abft4","0YxnKk82Www","PesUc0X078M","a3v3gVyqPJg","GzxcwL_oGFc","OK7XEgJ-OUc","s-5dKhoN3UM","wKyOjlkV4J0","LtQHud8t7kw","8NPUHeTqCqI"],
