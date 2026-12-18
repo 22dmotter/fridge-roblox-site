@@ -33,7 +33,7 @@ BY_KEY_PATH = {i["slug"]: i for i in ITEMS}
 CSS = r"""
 /* ===== Roblox item pages + item cards (ip-) ===== */
 .ip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
-.ip-card{--kc:var(--acc);--kg:rgba(255,176,32,.2);position:relative;display:flex;flex-direction:column;background:rgba(255,255,255,.03);border:1px solid var(--hl2);border-radius:16px;overflow:hidden;box-shadow:var(--sh);transition:border-color .18s,transform .18s,box-shadow .18s}
+.ip-card{container-type:inline-size;--kc:var(--acc);--kg:rgba(255,176,32,.2);position:relative;display:flex;flex-direction:column;background:rgba(255,255,255,.03);border:1px solid var(--hl2);border-radius:16px;overflow:hidden;box-shadow:var(--sh);transition:border-color .18s,transform .18s,box-shadow .18s}
 .ip-k-free{--kc:#4ade80;--kg:rgba(74,222,128,.2)}.ip-k-paid{--kc:#ffc966;--kg:rgba(255,201,102,.2)}.ip-k-limited,.ip-k-offsale{--kc:#c4b5fd;--kg:rgba(167,139,250,.24)}
 .ip-card:hover,.ip-card:focus-within{border-color:var(--kc);transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.42),0 0 0 1px var(--kc)}
 .ip-card:active{transform:translateY(-1px)}
@@ -66,11 +66,11 @@ CSS = r"""
 .ip-ltd{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.45)}
 .ip-event{background:rgba(125,211,252,.1);color:#7dd3fc;border:1px solid rgba(125,211,252,.55)}
 /* Event items (Giftsplosion 2026): set apart from regular Free items (Daniel, December 18, 2026) */
-.ip-badge.ip-event{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:6px;background:#7dd3fc;color:#08263a;border:1px solid #7dd3fc;font-weight:700;font-size:.78rem;letter-spacing:.01em;line-height:1.35;max-width:100%}
-.ip-badge.ip-event:before{content:"";width:7px;height:7px;border-radius:1px;background:#08263a;transform:rotate(45deg);flex:none}
-.hh-kicker .ip-badge.ip-event{font-size:.8rem;vertical-align:1px}
-.ip-ev-chip{position:absolute;right:10px;top:10px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 8px;border-radius:6px;font-size:.68rem;font-weight:700;letter-spacing:.01em;line-height:1.35;background:#7dd3fc;color:#08263a;border:1px solid #bae6fd}
-.ip-ev-chip:before{content:"";width:6px;height:6px;border-radius:1px;background:#08263a;transform:rotate(45deg);flex:none}
+.ip-badge.ip-event{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(125,211,252,.55);font-weight:600;font-size:.92rem;line-height:inherit;letter-spacing:-.005em;white-space:nowrap}
+.ip-ev-s{display:none}
+@container (max-width:200px){.ip-badge.ip-event .ip-ev-l{display:none}.ip-badge.ip-event .ip-ev-s{display:inline}}
+.hh-kicker .ip-badge.ip-event{padding:3px 12px;font-size:.8rem;vertical-align:1px}
+.ip-ev-chip{position:absolute;right:10px;top:10px;z-index:1;display:inline-block;padding:3px 10px;border-radius:999px;font-size:.68rem;font-weight:600;letter-spacing:0;line-height:normal;background:rgba(8,38,58,.88);color:#7dd3fc;border:1px solid rgba(125,211,252,.7)}
 .ip-card.ip-ev,.ip-grid .ip-card.ip-ev,.ip-sec-free .ip-card.ip-ev{border-color:rgba(125,211,252,.6);background:rgba(125,211,252,.055);box-shadow:var(--sh),inset 0 3px 0 #7dd3fc}
 .ip-card.ip-ev:hover,.ip-card.ip-ev:focus-within{border-color:#7dd3fc;box-shadow:0 14px 30px rgba(0,0,0,.42),0 0 0 1px #7dd3fc,inset 0 3px 0 #7dd3fc}
 .ip-card.ip-ev .ip-b{border-top-color:rgba(125,211,252,.22)}
@@ -80,7 +80,6 @@ CSS = r"""
 .ip-ev-note b{color:#e6f6ff}
 .ip-ev-note a{color:#7dd3fc;font-weight:600}
 .ip-box.ip-box-ev{border-color:rgba(125,211,252,.5);box-shadow:var(--sh),inset 0 3px 0 #7dd3fc}
-@media(max-width:520px){.ip-card .ip-badge.ip-event,.ix-mini .ip-badge.ip-event{white-space:normal}}
 .ip-groups{display:grid;gap:22px}
 .ip-groups h3.ip-gh{margin:0 0 10px;font-size:.82rem;font-weight:600;letter-spacing:0;color:var(--mut)}
 .ip-checked{margin:12px 0 0;font-size:.85rem;color:var(--mut)}
@@ -128,11 +127,16 @@ def badge_html(it):
     return f'<span class="ip-badge {cls}">{esc(it["badge"])}</span>'
 
 
-def event_badge(it):
+def event_badge(it, label=None):
     """Visible Event marker for items earned in a Roblox event (Daniel, December 18, 2026)."""
     if not it.get("event"):
         return ""
-    return f'<span class="ip-badge ip-event" title="{esc(it["event"])} event item">Event · {esc(it["event"])}</span>'
+    if label:
+        return f'<span class="ip-badge ip-event" title="{esc(it["event"])} event item">{label}</span>'
+    # Cards: "Giftsplosion"; very narrow cards (phones) show "Event" via a container query.
+    short = esc(it["event"]).replace(" 2026", "")
+    return (f'<span class="ip-badge ip-event" title="{esc(it["event"])} event item">'
+            f'<span class="ip-ev-l">{short}</span><span class="ip-ev-s">Event</span></span>')
 
 
 def event_chip(it):
@@ -273,7 +277,7 @@ def body(it, byline_html):
                 '<p class="sx-also" style="margin-top:18px">Back to <a href="roblox-items.html">all Roblox items</a> · <a href="how-to-get-free-items-roblox.html">how to get free items on Roblox</a> · <a href="roblox-promo-codes.html">Roblox promo codes</a></p>')
     kicker = {"free": "Free Roblox item", "paid": "Roblox Marketplace item", "limited": "Roblox Limited", "offsale": "Off-sale Roblox item"}[it["kind"]]
     hero = (f'<section class="hh" id="top"><div class="wrap">{{CRUMBS}}<div class="hh-in" style="max-width:760px">'
-            f'<p class="hh-kicker">{event_badge(it) + " " if it.get("event") else ""}{esc(kicker)} · {esc("RAP " + rbx(it["rap"]) if it["kind"] == "limited" else ("Last price " + it["last_price"] if it["kind"] == "offsale" else it["price_label"]))}</p><h1>{esc(it["h1"])}</h1>'
+            f'<p class="hh-kicker">{event_badge(it, esc(it["event"]) + " Event") + " " if it.get("event") else ""}{esc(kicker)} · {esc("RAP " + rbx(it["rap"]) if it["kind"] == "limited" else ("Last price " + it["last_price"] if it["kind"] == "offsale" else it["price_label"]))}</p><h1>{esc(it["h1"])}</h1>'
             f'<p class="hh-lede">{esc(it["lede"])}</p><p class="hh-meta">{byline_html}</p></div></div></section>')
     main = f'<div class="wrap it"><div class="ip-wrap">{box}<div class="ip-main">{event_note(it)}{about}{price}{explain}{steps}{tips}{faq}{srcs}</div></div>{more}</div>'
     return hero + main
