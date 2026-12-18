@@ -112,6 +112,9 @@ body.cxp .it .sx:first-child{margin-top:34px}
 .ix-strip li{flex:0 0 138px;scroll-snap-align:start}
 .ix-mini{display:flex;flex-direction:column;gap:7px;height:100%;padding:8px 8px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(74,222,128,.3);text-decoration:none;color:#fff;transition:border-color .16s,transform .16s}
 .ix-mini:hover{border-color:#4ade80;transform:translateY(-2px)}
+.ix-mini.ix-ev{border-color:rgba(125,211,252,.6);background:rgba(125,211,252,.06);box-shadow:inset 0 3px 0 #7dd3fc}
+.ix-mini.ix-ev:hover{border-color:#7dd3fc}
+.ix-mini .ip-badge.ip-event{align-self:flex-start;font-size:.7rem;padding:2px 8px 2px 7px}
 .ix-mi{display:block;aspect-ratio:1;border-radius:10px;background:rgba(255,255,255,.03);overflow:hidden}
 .ix-mi img{display:block;width:100%;height:100%;object-fit:contain;padding:8%}
 .ix-mini b{font-size:.88rem;line-height:1.25;font-weight:600;padding:0 4px;overflow-wrap:anywhere}
@@ -278,7 +281,7 @@ def body(byline_html):
 <p class="hh-meta">{byline_html}</p>
 </div>{_showcase()}</div></section>"""
     newest = sorted([i for i in IPL.ITEMS if i["kind"] == "free"], key=lambda i: IH._ts(i["pub"]), reverse=True)[:8]
-    mini = "".join(f'<li><a class="ix-mini" href="{i["slug"]}"><span class="ix-mi"><img src="{i["img"]}" width="96" height="96" alt="{esc(i["img_alt"])}" loading="lazy" decoding="async"></span>'
+    mini = "".join(f'<li><a class="ix-mini{" ix-ev" if i.get("event") else ""}" href="{i["slug"]}"><span class="ix-mi"><img src="{i["img"]}" width="96" height="96" alt="{esc(i["img_alt"])}" loading="lazy" decoding="async"></span>'
                    f'<b>{esc(i["name"])}</b><span class="ip-badge ip-free">Free</span>{IPL.event_badge(i)}</a></li>' for i in newest)
     strip = sec_plain("ix-new", "Newest free items",
         f'<ul class="ix-strip">{mini}</ul>', f'<a class="sx-top" href="{SLUG}?status=free#items">See all {grp["free"]} free items <span aria-hidden="true">\u2192</span></a>')
