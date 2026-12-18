@@ -131,6 +131,28 @@ dd.addEventListener('keydown',function(e){
 })();
 
 (function(){
+var dd=document.querySelector('.nav-events');if(!dd)return;
+var btn=dd.querySelector('.nav-dd-btn'),panel=dd.querySelector('.ev-panel');
+var mq=window.matchMedia?window.matchMedia('(min-width:900px) and (hover:hover)'):{matches:false},t;
+function set(o){btn.setAttribute('aria-expanded',o?'true':'false');dd.classList.toggle('is-open',o);}
+function items(){return [].slice.call(panel.querySelectorAll('a'));}
+btn.addEventListener('click',function(e){e.stopPropagation();var o=btn.getAttribute('aria-expanded')==='true';set(!o);if(!o&&e.detail===0){var a=items()[0];if(a)a.focus();}});
+dd.addEventListener('mouseenter',function(){if(mq.matches){clearTimeout(t);set(true);}});
+dd.addEventListener('mouseleave',function(){if(mq.matches){t=setTimeout(function(){if(!dd.contains(document.activeElement)||document.activeElement===btn)set(false);},180);}});
+document.addEventListener('click',function(e){if(!dd.contains(e.target))set(false);});
+dd.addEventListener('focusout',function(e){if(e.relatedTarget&&!dd.contains(e.relatedTarget))set(false);});
+dd.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){if(btn.getAttribute('aria-expanded')==='true'){set(false);btn.focus();e.stopPropagation();}return;}
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+ var seq=items(),i=seq.indexOf(document.activeElement);
+ if(btn.getAttribute('aria-expanded')!=='true'){if(e.target===btn&&e.key==='ArrowDown'){set(true);e.preventDefault();if(seq[0])seq[0].focus();}return;}
+ if(i<0&&document.activeElement!==btn)return;
+ e.preventDefault();var n=document.activeElement===btn?0:i+(e.key==='ArrowDown'?1:-1);
+ if(n<0)n=0;if(n>=seq.length)n=seq.length-1;seq[n].focus();
+});
+})();
+
+(function(){
 function wikiFitInfobox(){
   var box=document.querySelector(".wiki-infobox");
   if(!box) return;
@@ -208,4 +230,16 @@ document.querySelectorAll(".hub-subnav-wrap").forEach(bindSubnav);
     }
   },{threshold:0.35});
   io.observe(el.closest(".hr-board")||el);
+})();
+
+(function(){
+var box=document.querySelector('.gs-filter');if(!box)return;
+var h=document.getElementById('game-items');if(!h)return;
+var tbl=null,n=h.nextElementSibling;while(n&&!tbl){if(n.matches&&n.matches('.tw'))tbl=n;else if(n.querySelector)tbl=n.querySelector('.tw');n=n.nextElementSibling;}
+if(!tbl)return;
+var rows=[].slice.call(tbl.querySelectorAll('tbody tr[data-gs]')),inp=box.querySelector('input'),out=box.querySelector('.gs-filter-n');
+box.hidden=false;
+function run(){var q=inp.value.trim().toLowerCase(),c=0;rows.forEach(function(r){var ok=!q||r.getAttribute('data-gs').indexOf(q)>-1;r.hidden=!ok;if(ok)c++;});
+out.textContent=q?(c?c+' of '+rows.length+' featured games match':'No featured game or item matches that name.'):'';}
+inp.addEventListener('input',run);
 })();

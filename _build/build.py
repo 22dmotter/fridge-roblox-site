@@ -390,7 +390,9 @@ CSS += IH.CSS
 CSS += MH.CSS
 import hubkit as HK
 import gamesmenulib as GM
+import eventsnavlib as EVN
 CSS += GM.CSS
+CSS += EVN.CSS
 CSS += HK.CSS
 import snipewikilib
 CSS += snipewikilib.CSS
@@ -512,6 +514,7 @@ tables.forEach(function(table){
 
 JS += "\n" + TL.JS_EXTRA
 JS += "\n" + GM.JS
+JS += "\n" + EVN.JS
 
 JS += r"""
 (function(){
@@ -568,12 +571,14 @@ LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="
 
 def nav(active, prefix=""):
     before = [("index.html","Home"),("guides.html","Guides"),("tag-codes.html","Codes"),("roblox-items.html","Items")]
-    after = [("tag-events.html","Events"),("tag-tips.html","Tips"),("tag-macro.html","Macro"),("about.html","About")]
+    after = [("tag-tips.html","Tips"),("tag-macro.html","Macro"),("about.html","About")]
     def item(h,t):
         return f'<li><a href="{h}"{" aria-current=\"page\"" if h==active else ""}>{t}</a></li>'
     # The Games dropdown is rendered from the game catalog at write() time (gamesmenulib.fill).
     games = f"<!--GM:{prefix}|{active}-->"
-    return "".join(item(h,t) for h,t in before) + games + "".join(item(h,t) for h,t in after)
+    # The Events dropdown (Daniel, Dec 18, 2026) is filled by eventsnavlib.fill in write().
+    events = f"<!--EV:{prefix}|{active}-->"
+    return "".join(item(h,t) for h,t in before) + games + events + "".join(item(h,t) for h,t in after)
 
 def _asset_ver():
     import hashlib
@@ -801,6 +806,7 @@ def write(path, s):
         s = _MERGED_RE.sub(lambda m: mu.get(m.group(1), m.group(1)), s)
         s = re.sub(r'(https://[a-z.]+/)((?:adopt-me|rivals)-[a-z0-9-]+\.html)', lambda m: m.group(1) + mu.get(m.group(2), m.group(2)), s)
     if path.endswith(".html"):
+        s = EVN.fill(s)   # Events nav dropdown (eventsnavlib.py)
         if path not in WRITTEN: WRITTEN.append(path)
         if "_all_games" in globals():
             s = GM.fill(s, _all_games, GAME_HUB_NAMES, esc, OUT)
@@ -971,8 +977,8 @@ TAGMETA = {
  "Macro": ("Roblox Macro Guides: Top Pick and Every Page | Fridge", "Our #1 Roblox macro pick, ExoPanda, plus every Fridge macro guide: Fisch setup, Fisch rules, auto clickers and download checks. Browse the guides now."),
 }
 for k,(p,n,intro) in CATS.items():
-    if k in ("Codes", "Macro", "Guides"):
-        continue   # Codes and Macro are written after the game catalog exists; Guides is guides.html (guides library block)
+    if k in ("Codes", "Macro", "Guides", "Events"):
+        continue   # Events is the Roblox Events hub written by eventshublib.py below   # Codes and Macro are written after the game catalog exists; Guides is guides.html (guides library block)
     gs = [g for g in guides if g["cat"]==k]
     t, d = TAGMETA[k]
     ld = [{"@context":"https://schema.org","@type":"CollectionPage","name":n,"description":d,"url":BASE+p,"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+g["slug"]+".html","name":g["h1"]} for i,g in enumerate(gs)]}}]
@@ -990,6 +996,16 @@ for k,(p,n,intro) in CATS.items():
 <p style="margin-top:28px">More categories: {others} · <a href="guides.html">All guides</a></p>
 </div>"""
     write(p, page(p, t, d, [("Home","index.html"),(n,p)], b, active=p, ld=ld))
+
+# ---------- Roblox Events hub (eventshublib.py; Daniel, December 18, 2026) ----------
+import eventshublib as EH
+CSS += EH.CSS
+CSS += EH.GIFT_CSS
+JS += "\n" + EH.GIFT_JS
+_eh_p = CATS["Events"][0]
+write(_eh_p, page(_eh_p, EH.TITLE, EH.DESC, [("Home","index.html"),(EH.H1,_eh_p)], EH.body(esc), active=_eh_p, ld=EH.ld(BASE),
+                 image=BASE+"assets/thumbs/roblox-giftsplosion-2026.webp",
+                 image_alt="Official Roblox Giftsplosion 2026 artwork showing avatars and a white cat peeking over a festive green striped ledge beneath the Giftsplosion logo."))
 
 # Lightweight redirect so old /tag-the-forge.html links do not 404. Excluded from the sitemap.
 write("tag-the-forge.html", f"""<!doctype html>
@@ -1200,7 +1216,7 @@ _all_games = _build_game_catalog()
 for _pp in _GM_PENDING:
     _fp = os.path.join(OUT, _pp)
     with open(_fp) as _f: _t = _f.read()
-    with open(_fp, "w") as _f: _f.write(GM.fill(_t, _all_games, GAME_HUB_NAMES, esc, OUT))
+    with open(_fp, "w") as _f: _f.write(EVN.fill(GM.fill(_t, _all_games, GAME_HUB_NAMES, esc, OUT)))
 _GM_PENDING.clear()
 # ---------- index (homepage layout lives in homelib.py) ----------
 _home_counts = dict(CODE_COUNTS)

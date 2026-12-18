@@ -6,7 +6,7 @@ title="Roblox Giftsplosion 2026: All Items & How to Get Them",
 h1="Roblox Giftsplosion 2026: All Free Items and How to Get Every One",
 desc="Get all 33+ free Roblox Giftsplosion 2026 items: all 29 featured game rewards, 4 hub lampshades, daily gift wrapping, and unwrap times. Read our full guide.",
 cat="Events", game="Roblox", date="2026-12-17", modified="2026-12-18",
-published_tz="2026-12-17T10:30:00-05:00", modified_tz="2026-12-18T11:35:00-05:00",
+published_tz="2026-12-17T10:30:00-05:00", modified_tz="2026-12-18T12:30:00-05:00",
 videos=[],
 ld_type="BlogPosting", blog=True,
 cover="assets/thumbs/roblox-giftsplosion-2026.webp",
@@ -32,6 +32,22 @@ sources=[
 body="""
 <p class="lead"><strong>Roblox Giftsplosion 2026</strong> is officially live from <strong>December 17 through December 31, 2026</strong>, bringing back one of Roblox's oldest holiday traditions with <strong>29 featured game items</strong>, <strong>4 hub lampshades</strong>, and <strong>daily mystery gifts</strong> you wrap at Roblox HQ. Every single reward costs 0 Robux, and we have added dedicated item pages for all 32 catalog-listed rewards inside our <a href="roblox-items.html">Roblox Items hub</a>.</p>
 
+<aside class="gs-snap" aria-label="Roblox Giftsplosion 2026 quick facts">
+<dl class="gs-facts">
+<div><dt>Status</dt><dd><span class="gs-live"><span class="gs-dot" aria-hidden="true"></span>Live now</span></dd></div>
+<div><dt>Dates</dt><dd>Dec 17–31, 2026</dd></div>
+<div><dt>Free rewards</dt><dd>33 named items</dd></div>
+<div><dt>Unwrapping Days</dt><dd>3</dd></div>
+</dl>
+<nav class="gs-jump" aria-label="Jump to a Giftsplosion section">
+<a class="gs-jump-cta" href="roblox-items.html?status=event">Browse all 32 Event Items</a>
+<a href="#unwrapping-schedule">Unwrapping Schedule</a>
+<a href="#hub-lampshades">Hub Lampshades</a>
+<a href="#game-quests">All 29 Game Quests</a>
+<a href="#faq">FAQ</a>
+</nav>
+</aside>
+
 <figure style="margin:18px 0">
 <img src="assets/events/roblox-giftsplosion-2026-hub.webp" width="1280" height="720" alt="Snowy Roblox HQ plaza inside the official Roblox Giftsplosion 2026 hub" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--line)">
 <figcaption style="font-size:.86rem;color:var(--mut);margin-top:6px">The snowy Roblox HQ hub for Giftsplosion 2026, where daily gift wrapping, partner portals, and hub lampshade launches take place.</figcaption>
@@ -46,7 +62,7 @@ body="""
 </ul>
 <p>You can browse every new event accessory in our <a href="roblox-items-accessories.html">Roblox Accessories</a> and <a href="roblox-items-hats.html">Roblox Hats</a> directories, or pair this event with active freebies from our <a href="how-to-get-free-items-roblox.html">free Roblox items guide</a> and <a href="roblox-promo-codes.html">Roblox promo codes list</a>.</p>
 
-<h2>Wrapping Your Daily Present Inside Roblox HQ</h2>
+<h2 id="daily-wrapping">Wrapping Your Daily Present Inside Roblox HQ</h2>
 <p>Your daily gift loop takes only two minutes and does not require finishing any partner game:</p>
 <ol>
 <li><strong>Enter Roblox HQ:</strong> Spawn outside HQ, greet the Frazzled Admin giraffe, head inside the lobby, and ride the elevator up to the wrapping floor.</li>
@@ -56,8 +72,14 @@ body="""
 <li><strong>Choose your return gift:</strong> Head outside to the Gift Stack, inspect three wrapped presents (you can refresh the selection), and confirm the one you want to keep in your pile until the next Unwrapping Day.</li>
 </ol>
 
-<h2>Giftsplosion 2026 Unwrapping Days Schedule</h2>
+<h2 id="unwrapping-schedule">Giftsplosion 2026 Unwrapping Days Schedule</h2>
 <p>Daily gifts stay sealed in your pile until everyone opens them together during 15-minute community unwrapping windows. Attempting to open a box early simply displays a countdown timer.</p>
+<div class="gs-tl" role="list" aria-label="Giftsplosion 2026 unwrapping timeline">
+<div class="gs-tl-i gs-tl-start" role="listitem"><span class="gs-tl-n">Start</span><strong>Daily wrapping opens</strong><span class="gs-tl-d">December 17, 2026</span><span class="gs-tl-t">Wrap one mystery gift per day at Roblox HQ</span></div>
+<div class="gs-tl-i" role="listitem"><span class="gs-tl-n">Day 1</span><strong>Unwrapping Day 1</strong><span class="gs-tl-d">December 22, 2026</span><span class="gs-tl-t">12:00 AM ET · Dec 21, 9:00 PM PT</span></div>
+<div class="gs-tl-i" role="listitem"><span class="gs-tl-n">Day 2</span><strong>Unwrapping Day 2</strong><span class="gs-tl-d">December 26, 2026</span><span class="gs-tl-t">8:00 PM ET · 5:00 PM PT</span></div>
+<div class="gs-tl-i" role="listitem"><span class="gs-tl-n">Finale</span><strong>Unwrapping Finale</strong><span class="gs-tl-d">December 31, 2026</span><span class="gs-tl-t">12:00 PM ET · 9:00 AM PT</span></div>
+</div>
 <div class="tw"><table>
 <thead><tr><th>Unwrapping Window</th><th>Eastern Time (ET)</th><th>Pacific Time (PT)</th><th>UTC</th></tr></thead>
 <tbody>
@@ -67,44 +89,87 @@ body="""
 </tbody></table></div>
 <p><em>Tip for East Coast players:</em> Unwrapping Day 1 hits right at midnight ET as December 21 turns into December 22, and the Finale lands at noon ET on New Year's Eve—so wrap your December 31 gift in the morning to make sure it opens with the final wave.</p>
 
-<h2>All 29 Featured Game Items in Roblox Giftsplosion 2026</h2>
+<h2 id="game-items">All 29 Featured Game Items in Roblox Giftsplosion 2026</h2>
 <p>Every partner experience below grants a free event badge. Once the badge pops on your screen, return to the Giftsplosion hub, walk up to that game's pedestal behind Roblox HQ, and press <strong>Claim</strong>. Click any item name below to open its full catalog ID and step-by-step guide page.</p>
+<section class="gs-show" aria-labelledby="gs-show-h">
+<h3 id="gs-show-h" class="gs-show-h">Featured Giftsplosion rewards at a glance</h3>
+<p class="gs-show-p">Tap any reward to open its item page with the catalog ID and full quest steps.</p>
+<ul class="gs-rw-list">
+<li class="gs-rw"><a href="roblox-item-plus-1-keyboard-glasses.html"><img src="assets/items/roblox-item-plus-1-keyboard-glasses.webp" alt="Plus 1 Keyboard Glasses, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Plus 1 Keyboard Glasses</span><span class="gs-rw-g">+1 Speed Keyboard Escape</span></a></li>
+<li class="gs-rw"><a href="roblox-item-snow-dog-shoulder-pal.html"><img src="assets/items/roblox-item-snow-dog-shoulder-pal.webp" alt="Snow Dog Shoulder Pal, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Snow Dog Shoulder Pal</span><span class="gs-rw-g">Adopt Me!</span></a></li>
+<li class="gs-rw"><a href="roblox-item-bmo-shoulder-pal.html"><img src="assets/items/roblox-item-bmo-shoulder-pal.webp" alt="BMO Shoulder Pal, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">BMO Shoulder Pal</span><span class="gs-rw-g">Adventure Time RPG</span></a></li>
+<li class="gs-rw"><a href="roblox-item-ratthew-plush-pal.html"><img src="assets/items/roblox-item-ratthew-plush-pal.webp" alt="Ratthew Plush Pal, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Ratthew Plush Pal</span><span class="gs-rw-g">Animal Hospital</span></a></li>
+<li class="gs-rw"><a href="roblox-item-framed-knockout.html"><img src="assets/items/roblox-item-framed-knockout.webp" alt="Framed Knockout, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Framed Knockout</span><span class="gs-rw-g">Ball VS Ball</span></a></li>
+<li class="gs-rw"><a href="roblox-item-gum-machine-backpack.html"><img src="assets/items/roblox-item-gum-machine-backpack.webp" alt="Gum Machine Backpack, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Gum Machine Backpack</span><span class="gs-rw-g">Bubble Gum Simulator INFINITY</span></a></li>
+<li class="gs-rw"><a href="roblox-item-baked-treats.html"><img src="assets/items/roblox-item-baked-treats.webp" alt="Baked Treats, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Baked Treats</span><span class="gs-rw-g">Build a Bakery</span></a></li>
+<li class="gs-rw"><a href="roblox-item-8-bit-caramel-candy.html"><img src="assets/items/roblox-item-8-bit-caramel-candy.webp" alt="8-Bit Caramel Candy, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">8-Bit Caramel Candy</span><span class="gs-rw-g">Caramel</span></a></li>
+<li class="gs-rw"><a href="roblox-item-mereen-shoulder-plush.html"><img src="assets/items/roblox-item-mereen-shoulder-plush.webp" alt="Mereen Shoulder Plush, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Mereen Shoulder Plush</span><span class="gs-rw-g">Dragon Adventures</span></a></li>
+<li class="gs-rw"><a href="roblox-item-lana-shoulder-doll.html"><img src="assets/items/roblox-item-lana-shoulder-doll.webp" alt="Lana Shoulder Doll, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Lana Shoulder Doll</span><span class="gs-rw-g">Dress To Impress</span></a></li>
+<li class="gs-rw"><a href="roblox-item-giant-garden-carrot.html"><img src="assets/items/roblox-item-giant-garden-carrot.webp" alt="Giant Garden Carrot, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Giant Garden Carrot</span><span class="gs-rw-g">Grow a Garden</span></a></li>
+<li class="gs-rw"><a href="roblox-item-huss-festive-dagger.html"><img src="assets/items/roblox-item-huss-festive-dagger.webp" alt="Huss Festive Dagger, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Huss Festive Dagger</span><span class="gs-rw-g">Huss Valley</span></a></li>
+<li class="gs-rw"><a href="roblox-item-soccer-head.html"><img src="assets/items/roblox-item-soccer-head.webp" alt="Soccer Head, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Soccer Head</span><span class="gs-rw-g">Illegal Soccer</span></a></li>
+<li class="gs-rw"><a href="roblox-item-ink-nation-flag.html"><img src="assets/items/roblox-item-ink-nation-flag.webp" alt="Ink Nation Flag, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Ink Nation Flag</span><span class="gs-rw-g">Ink Game</span></a></li>
+<li class="gs-rw"><a href="roblox-item-kpop-platinum-vinyl-backbling.html"><img src="assets/items/roblox-item-kpop-platinum-vinyl-backbling.webp" alt="KPop Platinum Vinyl Backbling, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">KPop Platinum Vinyl Backbling</span><span class="gs-rw-g">KPop Demon Hunters</span></a></li>
+<li class="gs-rw"><a href="roblox-item-reindeer-sword.html"><img src="assets/items/roblox-item-reindeer-sword.webp" alt="Reindeer Sword, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Reindeer Sword</span><span class="gs-rw-g">Murderers VS Sheriffs</span></a></li>
+<li class="gs-rw"><a href="roblox-item-nba-champions-belt.html"><img src="assets/items/roblox-item-nba-champions-belt.webp" alt="NBA Champions Belt, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">NBA Champions Belt</span><span class="gs-rw-g">NBA Champions Basketball</span></a></li>
+<li class="gs-rw"><a href="roblox-item-huge-present-cat-shoulder-pal.html"><img src="assets/items/roblox-item-huge-present-cat-shoulder-pal.webp" alt="Huge Present Cat Shoulder Pal, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Huge Present Cat Shoulder Pal</span><span class="gs-rw-g">Pet Simulator 99!</span></a></li>
+<li class="gs-rw"><a href="roblox-item-sleepy-reindeer-pup.html"><img src="assets/items/roblox-item-sleepy-reindeer-pup.webp" alt="Sleepy Reindeer Pup, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Sleepy Reindeer Pup</span><span class="gs-rw-g">Pet Store Tycoon</span></a></li>
+<li class="gs-rw"><a href="roblox-item-candy-cane-pixel-blade.html"><img src="assets/items/roblox-item-candy-cane-pixel-blade.webp" alt="Candy Cane Pixel Blade, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Candy Cane Pixel Blade</span><span class="gs-rw-g">Pixel Blade</span></a></li>
+<li class="gs-rw"><a href="roblox-item-cookie-gun-backbling.html"><img src="assets/items/roblox-item-cookie-gun-backbling.webp" alt="Cookie Gun Backbling, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Cookie Gun Backbling</span><span class="gs-rw-g">RIVALS</span></a></li>
+<li class="gs-rw"><a href="roblox-item-runaway-bag-o-cash.html"><img src="assets/items/roblox-item-runaway-bag-o-cash.webp" alt="RUNAWAY Bag-o-Cash, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">RUNAWAY Bag-o-Cash</span><span class="gs-rw-g">RUNAWAYS</span></a></li>
+<li class="gs-rw"><a href="roblox-item-skellys-mask.html"><img src="assets/items/roblox-item-skellys-mask.webp" alt="Skelly&#x27;s Mask, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Skelly&#x27;s Mask</span><span class="gs-rw-g">Sail Me!</span></a></li>
+<li class="gs-rw"><a href="roblox-item-festively-wrapped-sniper.html"><img src="assets/items/roblox-item-festively-wrapped-sniper.webp" alt="Festively Wrapped Sniper, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Festively Wrapped Sniper</span><span class="gs-rw-g">SNIPER DUELS</span></a></li>
+<li class="gs-rw"><a href="roblox-item-holiday-brainrot.html"><img src="assets/items/roblox-item-holiday-brainrot.webp" alt="Holiday Brainrot, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Holiday Brainrot</span><span class="gs-rw-g">Steal a Brainrot</span></a></li>
+<li class="gs-rw"><a href="roblox-item-t-rex-shoulder.html"><img src="assets/items/roblox-item-t-rex-shoulder.webp" alt="T-Rex Shoulder, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">T-Rex Shoulder</span><span class="gs-rw-g">Steal an Egg</span></a></li>
+<li class="gs-rw"><a href="roblox-item-basic-pet-egg.html"><img src="assets/items/roblox-item-basic-pet-egg.webp" alt="Basic Pet Egg, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Basic Pet Egg</span><span class="gs-rw-g">Tap Simulator REBORN</span></a></li>
+<li class="gs-rw"><a href="roblox-item-untitled-boxing-gloves.html"><img src="assets/items/roblox-item-untitled-boxing-gloves.webp" alt="Untitled Boxing Gloves, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Untitled Boxing Gloves</span><span class="gs-rw-g">untitled boxing game</span></a></li>
+<li class="gs-rw gs-rw-lamp"><a href="roblox-item-red-polka-dot-lampshade.html"><img src="assets/items/roblox-item-red-polka-dot-lampshade.webp" alt="Red Polka Dot Lampshade, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Red Polka Dot Lampshade</span><span class="gs-rw-g">Hub · Roblox Plus subscribers</span></a></li>
+<li class="gs-rw gs-rw-lamp"><a href="roblox-item-star-checkered-lampshade.html"><img src="assets/items/roblox-item-star-checkered-lampshade.webp" alt="Star Checkered Lampshade, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Star Checkered Lampshade</span><span class="gs-rw-g">Hub · Roblox Video Stars</span></a></li>
+<li class="gs-rw gs-rw-lamp"><a href="roblox-item-midnight-constellation-lampshade.html"><img src="assets/items/roblox-item-midnight-constellation-lampshade.webp" alt="Midnight Constellation Lampshade, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Midnight Constellation Lampshade</span><span class="gs-rw-g">Hub · Event developers</span></a></li>
+<li class="gs-rw gs-rw-lamp"><a href="roblox-item-blue-ripple-lampshade.html"><img src="assets/items/roblox-item-blue-ripple-lampshade.webp" alt="Blue Ripple Lampshade, a free Roblox Giftsplosion 2026 item" width="420" height="420" loading="lazy" decoding="async"><span class="gs-rw-n">Blue Ripple Lampshade</span><span class="gs-rw-g">Hub · Roblox admins</span></a></li>
+</ul>
+</section>
+<div class="gs-filter" hidden>
+<label for="gs-q">Find a game or item</label>
+<input id="gs-q" type="search" placeholder="Type a game or item name" autocomplete="off">
+<p class="gs-filter-n" aria-live="polite"></p>
+</div>
 <div class="tw"><table>
-<thead><tr><th>Featured Game</th><th>Free Avatar Item</th><th>Slot</th><th>Quick Quest Summary</th></tr></thead>
+<thead><tr data-gs="featured game free avatar item slot quick quest summary"><th>Featured Game</th><th>Free Avatar Item</th><th>Slot</th><th>Quick Quest Summary</th></tr></thead>
 <tbody>
-<tr><td>+1 Speed Keyboard Escape</td><td><a href="roblox-item-plus-1-keyboard-glasses.html">Plus 1 Keyboard Glasses</a></td><td>Face</td><td>Talk to Builderman, decorate the tree, find cottage gifts, hit 3 win buttons, recycle an item in the fireplace</td></tr>
-<tr><td><a href="adopt-me-wiki.html">Adopt Me!</a></td><td><a href="roblox-item-snow-dog-shoulder-pal.html">Snow Dog Shoulder Pal</a></td><td>Shoulder</td><td>Collect 10,000 Gingerbread from holiday minigames and activities</td></tr>
-<tr><td>Adventure Time RPG</td><td><a href="roblox-item-bmo-shoulder-pal.html">BMO Shoulder Pal</a></td><td>Shoulder</td><td>Find 3 hidden Presents of Ooo across adventure stages</td></tr>
-<tr><td>Animal Hospital</td><td><a href="roblox-item-ratthew-plush-pal.html">Ratthew Plush Pal</a></td><td>Shoulder</td><td>Join the Giftsplosion shift, throw snowballs at penguins, beat the Penguin Boss, finish shift</td></tr>
-<tr><td>Ball VS Ball</td><td><a href="roblox-item-framed-knockout.html">Framed Knockout</a></td><td>Shoulder</td><td>Win matches during the holiday event (1 to 3 wins per live tracker)</td></tr>
-<tr><td>Bubble Gum Simulator INFINITY</td><td><a href="roblox-item-gum-machine-backpack.html">Gum Machine Backpack</a></td><td>Back</td><td>Talk to the Christmas Robot, gather and deliver 20 presents, collect Golden Gifts in the clouds</td></tr>
-<tr><td>Build a Bakery</td><td><a href="roblox-item-baked-treats.html">Baked Treats</a></td><td>Shoulder</td><td>Unlock recipes, talk to Holly in the event spot, bake and wrap 10 holiday items</td></tr>
-<tr><td>Caramel</td><td><a href="roblox-item-8-bit-caramel-candy.html">8-Bit Caramel Candy</a></td><td>Back</td><td>Help Captain Walnut at The Secret Workshop, wrap 4 gifts, deliver all 4 by sleigh</td></tr>
-<tr><td>Dragon Adventures</td><td><a href="roblox-item-mereen-shoulder-plush.html">Mereen Shoulder Plush</a></td><td>Shoulder</td><td>Play Winter Wonderland minigames, top the tree, claim the reward</td></tr>
-<tr><td>Dress To Impress</td><td><a href="roblox-item-lana-shoulder-doll.html">Lana Shoulder Doll</a></td><td>Shoulder</td><td>Complete the Winter Quest (present sorting, train obby, and Reindeer Racing)</td></tr>
-<tr><td>Grow a Garden</td><td><a href="roblox-item-giant-garden-carrot.html">Giant Garden Carrot</a></td><td>Back</td><td>Finish Ginger's Quest: submit 30 kg of festive crops and gather map ornaments</td></tr>
-<tr><td>Huss Valley</td><td><a href="roblox-item-huss-festive-dagger.html">Huss Festive Dagger</a></td><td>Waist</td><td>Toss 5 presents with Santa on the sleigh and revive 3 downed players</td></tr>
-<tr><td>Illegal Soccer</td><td><a href="roblox-item-soccer-head.html">Soccer Head</a></td><td>Hat</td><td>Hit other players 5 times with items/abilities and gift a player in the lobby</td></tr>
-<tr><td>Ink Game</td><td><a href="roblox-item-ink-nation-flag.html">Ink Nation Flag</a></td><td>Back</td><td>Collect 3 Christmas ornaments along the left and right edges during Red Light, Green Light</td></tr>
-<tr><td>KPop Demon Hunters</td><td><a href="roblox-item-kpop-platinum-vinyl-backbling.html">KPop Platinum Vinyl Backbling</a></td><td>Back</td><td>Finish all 3 Gift Rush quests: find 15 gifts, defeat 15 demons, deliver to 15 fans</td></tr>
-<tr><td>Murderers VS Sheriffs</td><td><a href="roblox-item-reindeer-sword.html">Reindeer Sword</a></td><td>Back</td><td>Complete Builderman's Lost Gifts quest by collecting 50 scattered gifts in matches</td></tr>
-<tr><td>NBA Champions Basketball</td><td><a href="roblox-item-nba-champions-belt.html">NBA Champions Belt</a></td><td>Shoulder</td><td>Reach 50 combined team points across matches</td></tr>
-<tr><td>Pet Simulator 99!</td><td><a href="roblox-item-huge-present-cat-shoulder-pal.html">Huge Present Cat Shoulder Pal</a></td><td>Shoulder</td><td>Roll 100 winter pets, grab one event upgrade, save 45,000 tokens for Peppermint Factory, and place a pet at a station</td></tr>
-<tr><td>Pet Store Tycoon</td><td><a href="roblox-item-sleepy-reindeer-pup.html">Sleepy Reindeer Pup</a></td><td>Hat</td><td>Read pet mailbox letters with the Arctic Fox, craft and wrap matching toys, deliver them</td></tr>
-<tr><td>Pixel Blade</td><td><a href="roblox-item-candy-cane-pixel-blade.html">Candy Cane Pixel Blade</a></td><td>Back</td><td>Clear Frost Invasion: defend the Frozen Village, defeat 30 invaders, survive to Wave 5</td></tr>
-<tr><td><a href="rivals-wiki.html">RIVALS</a></td><td><a href="roblox-item-cookie-gun-backbling.html">Cookie Gun Backbling</a></td><td>Back</td><td>Complete the holiday duel tasks (eliminations plus 1 duel win)</td></tr>
-<tr><td>RUNAWAYS</td><td><a href="roblox-item-runaway-bag-o-cash.html">RUNAWAY Bag-o-Cash</a></td><td>Shoulder</td><td>Enter XMAS Event Mode, gather 10 gifts, upgrade gear, defeat the 3rd boss</td></tr>
-<tr><td>Sail Me!</td><td><a href="roblox-item-skellys-mask.html">Skelly's Mask</a></td><td>Hat</td><td>Talk to Santa, fire 15 gifts onto rival ships (or finish with 7 or fewer gifts on deck), return to Santa</td></tr>
-<tr><td>SNIPER DUELS</td><td><a href="roblox-item-festively-wrapped-sniper.html">Festively Wrapped Sniper</a></td><td>Back</td><td>Complete the Christmas event stages and Santa encounter on any difficulty</td></tr>
-<tr><td>Steal a Brainrot</td><td><a href="roblox-item-holiday-brainrot.html">Holiday Brainrot</a></td><td>Hat</td><td>Combine four Brainrots inside the holiday fuse station, let the timer complete, then check in with Sammy</td></tr>
-<tr><td><a href="steal-an-egg-codes.html">Steal an Egg</a></td><td><a href="roblox-item-t-rex-shoulder.html">T-Rex Shoulder</a></td><td>Shoulder</td><td>Win 3 Christmas races against bots</td></tr>
-<tr><td>Storage Hunters: Open World</td><td>Gavel Trophy <em>(catalog ID pending)</em></td><td>Accessory</td><td>Talk to Jingle / the elf, win 7 admin gift storage auctions, return all 7 items</td></tr>
-<tr><td>Tap Simulator REBORN</td><td><a href="roblox-item-basic-pet-egg.html">Basic Pet Egg</a></td><td>Hat</td><td>Hatch 5 elf eggs, rebirth 5 times, paint and wrap eggs in Santa Greg's Workshop</td></tr>
-<tr><td>untitled boxing game</td><td><a href="roblox-item-untitled-boxing-gloves.html">Untitled Boxing Gloves</a></td><td>Neck</td><td>Score 5 knockdowns in Quick Play boxing matches</td></tr>
+<tr data-gs="+1 speed keyboard escape plus 1 keyboard glasses face talk to builderman, decorate the tree, find cottage gifts, hit 3 win buttons, recycle an item in the fireplace"><td>+1 Speed Keyboard Escape</td><td><a href="roblox-item-plus-1-keyboard-glasses.html">Plus 1 Keyboard Glasses</a></td><td>Face</td><td>Talk to Builderman, decorate the tree, find cottage gifts, hit 3 win buttons, recycle an item in the fireplace</td></tr>
+<tr data-gs="adopt me! snow dog shoulder pal shoulder collect 10,000 gingerbread from holiday minigames and activities"><td><a href="adopt-me-wiki.html">Adopt Me!</a></td><td><a href="roblox-item-snow-dog-shoulder-pal.html">Snow Dog Shoulder Pal</a></td><td>Shoulder</td><td>Collect 10,000 Gingerbread from holiday minigames and activities</td></tr>
+<tr data-gs="adventure time rpg bmo shoulder pal shoulder find 3 hidden presents of ooo across adventure stages"><td>Adventure Time RPG</td><td><a href="roblox-item-bmo-shoulder-pal.html">BMO Shoulder Pal</a></td><td>Shoulder</td><td>Find 3 hidden Presents of Ooo across adventure stages</td></tr>
+<tr data-gs="animal hospital ratthew plush pal shoulder join the giftsplosion shift, throw snowballs at penguins, beat the penguin boss, finish shift"><td>Animal Hospital</td><td><a href="roblox-item-ratthew-plush-pal.html">Ratthew Plush Pal</a></td><td>Shoulder</td><td>Join the Giftsplosion shift, throw snowballs at penguins, beat the Penguin Boss, finish shift</td></tr>
+<tr data-gs="ball vs ball framed knockout shoulder win matches during the holiday event (1 to 3 wins per live tracker)"><td>Ball VS Ball</td><td><a href="roblox-item-framed-knockout.html">Framed Knockout</a></td><td>Shoulder</td><td>Win matches during the holiday event (1 to 3 wins per live tracker)</td></tr>
+<tr data-gs="bubble gum simulator infinity gum machine backpack back talk to the christmas robot, gather and deliver 20 presents, collect golden gifts in the clouds"><td>Bubble Gum Simulator INFINITY</td><td><a href="roblox-item-gum-machine-backpack.html">Gum Machine Backpack</a></td><td>Back</td><td>Talk to the Christmas Robot, gather and deliver 20 presents, collect Golden Gifts in the clouds</td></tr>
+<tr data-gs="build a bakery baked treats shoulder unlock recipes, talk to holly in the event spot, bake and wrap 10 holiday items"><td>Build a Bakery</td><td><a href="roblox-item-baked-treats.html">Baked Treats</a></td><td>Shoulder</td><td>Unlock recipes, talk to Holly in the event spot, bake and wrap 10 holiday items</td></tr>
+<tr data-gs="caramel 8-bit caramel candy back help captain walnut at the secret workshop, wrap 4 gifts, deliver all 4 by sleigh"><td>Caramel</td><td><a href="roblox-item-8-bit-caramel-candy.html">8-Bit Caramel Candy</a></td><td>Back</td><td>Help Captain Walnut at The Secret Workshop, wrap 4 gifts, deliver all 4 by sleigh</td></tr>
+<tr data-gs="dragon adventures mereen shoulder plush shoulder play winter wonderland minigames, top the tree, claim the reward"><td>Dragon Adventures</td><td><a href="roblox-item-mereen-shoulder-plush.html">Mereen Shoulder Plush</a></td><td>Shoulder</td><td>Play Winter Wonderland minigames, top the tree, claim the reward</td></tr>
+<tr data-gs="dress to impress lana shoulder doll shoulder complete the winter quest (present sorting, train obby, and reindeer racing)"><td>Dress To Impress</td><td><a href="roblox-item-lana-shoulder-doll.html">Lana Shoulder Doll</a></td><td>Shoulder</td><td>Complete the Winter Quest (present sorting, train obby, and Reindeer Racing)</td></tr>
+<tr data-gs="grow a garden giant garden carrot back finish ginger&#x27;s quest: submit 30 kg of festive crops and gather map ornaments"><td>Grow a Garden</td><td><a href="roblox-item-giant-garden-carrot.html">Giant Garden Carrot</a></td><td>Back</td><td>Finish Ginger's Quest: submit 30 kg of festive crops and gather map ornaments</td></tr>
+<tr data-gs="huss valley huss festive dagger waist toss 5 presents with santa on the sleigh and revive 3 downed players"><td>Huss Valley</td><td><a href="roblox-item-huss-festive-dagger.html">Huss Festive Dagger</a></td><td>Waist</td><td>Toss 5 presents with Santa on the sleigh and revive 3 downed players</td></tr>
+<tr data-gs="illegal soccer soccer head hat hit other players 5 times with items/abilities and gift a player in the lobby"><td>Illegal Soccer</td><td><a href="roblox-item-soccer-head.html">Soccer Head</a></td><td>Hat</td><td>Hit other players 5 times with items/abilities and gift a player in the lobby</td></tr>
+<tr data-gs="ink game ink nation flag back collect 3 christmas ornaments along the left and right edges during red light, green light"><td>Ink Game</td><td><a href="roblox-item-ink-nation-flag.html">Ink Nation Flag</a></td><td>Back</td><td>Collect 3 Christmas ornaments along the left and right edges during Red Light, Green Light</td></tr>
+<tr data-gs="kpop demon hunters kpop platinum vinyl backbling back finish all 3 gift rush quests: find 15 gifts, defeat 15 demons, deliver to 15 fans"><td>KPop Demon Hunters</td><td><a href="roblox-item-kpop-platinum-vinyl-backbling.html">KPop Platinum Vinyl Backbling</a></td><td>Back</td><td>Finish all 3 Gift Rush quests: find 15 gifts, defeat 15 demons, deliver to 15 fans</td></tr>
+<tr data-gs="murderers vs sheriffs reindeer sword back complete builderman&#x27;s lost gifts quest by collecting 50 scattered gifts in matches"><td>Murderers VS Sheriffs</td><td><a href="roblox-item-reindeer-sword.html">Reindeer Sword</a></td><td>Back</td><td>Complete Builderman's Lost Gifts quest by collecting 50 scattered gifts in matches</td></tr>
+<tr data-gs="nba champions basketball nba champions belt shoulder reach 50 combined team points across matches"><td>NBA Champions Basketball</td><td><a href="roblox-item-nba-champions-belt.html">NBA Champions Belt</a></td><td>Shoulder</td><td>Reach 50 combined team points across matches</td></tr>
+<tr data-gs="pet simulator 99! huge present cat shoulder pal shoulder roll 100 winter pets, grab one event upgrade, save 45,000 tokens for peppermint factory, and place a pet at a station"><td>Pet Simulator 99!</td><td><a href="roblox-item-huge-present-cat-shoulder-pal.html">Huge Present Cat Shoulder Pal</a></td><td>Shoulder</td><td>Roll 100 winter pets, grab one event upgrade, save 45,000 tokens for Peppermint Factory, and place a pet at a station</td></tr>
+<tr data-gs="pet store tycoon sleepy reindeer pup hat read pet mailbox letters with the arctic fox, craft and wrap matching toys, deliver them"><td>Pet Store Tycoon</td><td><a href="roblox-item-sleepy-reindeer-pup.html">Sleepy Reindeer Pup</a></td><td>Hat</td><td>Read pet mailbox letters with the Arctic Fox, craft and wrap matching toys, deliver them</td></tr>
+<tr data-gs="pixel blade candy cane pixel blade back clear frost invasion: defend the frozen village, defeat 30 invaders, survive to wave 5"><td>Pixel Blade</td><td><a href="roblox-item-candy-cane-pixel-blade.html">Candy Cane Pixel Blade</a></td><td>Back</td><td>Clear Frost Invasion: defend the Frozen Village, defeat 30 invaders, survive to Wave 5</td></tr>
+<tr data-gs="rivals cookie gun backbling back complete the holiday duel tasks (eliminations plus 1 duel win)"><td><a href="rivals-wiki.html">RIVALS</a></td><td><a href="roblox-item-cookie-gun-backbling.html">Cookie Gun Backbling</a></td><td>Back</td><td>Complete the holiday duel tasks (eliminations plus 1 duel win)</td></tr>
+<tr data-gs="runaways runaway bag-o-cash shoulder enter xmas event mode, gather 10 gifts, upgrade gear, defeat the 3rd boss"><td>RUNAWAYS</td><td><a href="roblox-item-runaway-bag-o-cash.html">RUNAWAY Bag-o-Cash</a></td><td>Shoulder</td><td>Enter XMAS Event Mode, gather 10 gifts, upgrade gear, defeat the 3rd boss</td></tr>
+<tr data-gs="sail me! skelly&#x27;s mask hat talk to santa, fire 15 gifts onto rival ships (or finish with 7 or fewer gifts on deck), return to santa"><td>Sail Me!</td><td><a href="roblox-item-skellys-mask.html">Skelly's Mask</a></td><td>Hat</td><td>Talk to Santa, fire 15 gifts onto rival ships (or finish with 7 or fewer gifts on deck), return to Santa</td></tr>
+<tr data-gs="sniper duels festively wrapped sniper back complete the christmas event stages and santa encounter on any difficulty"><td>SNIPER DUELS</td><td><a href="roblox-item-festively-wrapped-sniper.html">Festively Wrapped Sniper</a></td><td>Back</td><td>Complete the Christmas event stages and Santa encounter on any difficulty</td></tr>
+<tr data-gs="steal a brainrot holiday brainrot hat combine four brainrots inside the holiday fuse station, let the timer complete, then check in with sammy"><td>Steal a Brainrot</td><td><a href="roblox-item-holiday-brainrot.html">Holiday Brainrot</a></td><td>Hat</td><td>Combine four Brainrots inside the holiday fuse station, let the timer complete, then check in with Sammy</td></tr>
+<tr data-gs="steal an egg t-rex shoulder shoulder win 3 christmas races against bots"><td><a href="steal-an-egg-codes.html">Steal an Egg</a></td><td><a href="roblox-item-t-rex-shoulder.html">T-Rex Shoulder</a></td><td>Shoulder</td><td>Win 3 Christmas races against bots</td></tr>
+<tr data-gs="storage hunters: open world gavel trophy (catalog id pending) accessory talk to jingle / the elf, win 7 admin gift storage auctions, return all 7 items"><td>Storage Hunters: Open World</td><td>Gavel Trophy <em>(catalog ID pending)</em></td><td>Accessory</td><td>Talk to Jingle / the elf, win 7 admin gift storage auctions, return all 7 items</td></tr>
+<tr data-gs="tap simulator reborn basic pet egg hat hatch 5 elf eggs, rebirth 5 times, paint and wrap eggs in santa greg&#x27;s workshop"><td>Tap Simulator REBORN</td><td><a href="roblox-item-basic-pet-egg.html">Basic Pet Egg</a></td><td>Hat</td><td>Hatch 5 elf eggs, rebirth 5 times, paint and wrap eggs in Santa Greg's Workshop</td></tr>
+<tr data-gs="untitled boxing game untitled boxing gloves neck score 5 knockdowns in quick play boxing matches"><td>untitled boxing game</td><td><a href="roblox-item-untitled-boxing-gloves.html">Untitled Boxing Gloves</a></td><td>Neck</td><td>Score 5 knockdowns in Quick Play boxing matches</td></tr>
 </tbody></table></div>
 <p><em>Note on naming:</em> Roblox's official catalog lists the Steal a Brainrot prize as <strong>Holiday Brainrot</strong> (early community guides also called it "Frog Nogg"), and lists the Adopt Me! prize as <strong>Snow Dog Shoulder Pal</strong>. Storage Hunters: Open World's <strong>Gavel Trophy</strong> is live in-game, and we will add its individual item page as soon as its official Roblox catalog ID is publicly indexed.</p>
 
-<h2>Step-by-Step How to Get Every Featured Game Item</h2>
+<h2 id="game-quests">Step-by-Step How to Get Every Featured Game Item</h2>
 <p>If you are grinding all 29 pedestals, start with the fastest badges first (Steal an Egg, Illegal Soccer, Ink Game, NBA Champions Basketball, and untitled boxing game) and kick off the 30-minute Steal a Brainrot fuse timer early so it ticks while you clear other games.</p>
 
 <h3>Fast Quests (Under 10 Minutes)</h3>
@@ -148,7 +213,7 @@ body="""
 <li><strong>Tap Simulator REBORN (<a href="roblox-item-basic-pet-egg.html">Basic Pet Egg</a>):</strong> Enter Christmas World, open five elf eggs, rebirth five times, then visit Santa Greg's Workshop to hatch, paint, and pack gift boxes.</li>
 </ul>
 
-<h2>How to Get All 4 Giftsplosion Lampshades in the Hub</h2>
+<h2 id="hub-lampshades">How to Get All 4 Giftsplosion Lampshades in the Hub</h2>
 <p>Four glowing lampshade hats are launched directly inside the Giftsplosion hub. You earn each one simply by standing in the same hub server when an eligible player fires their launcher and walking over to pick up the lampshade that lands near you.</p>
 <div class="tw"><table>
 <thead><tr><th>Lampshade Hat</th><th>Who Launches It</th><th>How Easy Is It to Catch?</th></tr></thead>
