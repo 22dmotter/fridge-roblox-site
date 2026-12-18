@@ -116,6 +116,35 @@
    "published": "2026-12-12T12:00:00-05:00"
   },
   {
+   "id": "accessory",
+   "slug": "roblox-items-accessories.html",
+   "label": "Accessories",
+   "singular": "accessory",
+   "kicker": "Roblox items · Accessories",
+   "title": "Roblox Accessories: Free Event Back, Shoulder & Waist Items",
+   "description": "Browse Roblox shoulder, back, neck and waist accessories, including free Giftsplosion 2026 event rewards, with catalog IDs and claim steps. Explore now.",
+   "h1": "Roblox Accessories: Free Event Rewards and How to Get Them",
+   "intro": [
+    "Avatar accessories go far beyond hats and hair. Shoulder pals, backpacks, back swords, waist daggers, and neck pieces are some of the easiest ways to give a Roblox avatar personality without spending Robux. Every accessory listed below has its own dedicated guide page with the official Roblox catalog ID, the creator name, current availability, and step-by-step claim instructions.",
+    "Many of the newest free accessories come straight from official Roblox seasonal events like Giftsplosion 2026. Instead of buying them from the Marketplace, you earn an event badge inside a participating experience and then walk up to that game's pedestal in the event hub to unlock the item on your account for 0 Robux. Once claimed, it stays in your Roblox inventory permanently just like any standard catalog purchase, and you can equip it in the Roblox Avatar editor under Accessories.",
+    "Roblox separates non-hat accessories into distinct equipment slots: Shoulder accessories (like Snow Dog Shoulder Pal, BMO Shoulder Pal, Lana Shoulder Doll, and T-Rex Shoulder), Back accessories (like Gum Machine Backpack, Cookie Gun Backbling, Giant Garden Carrot, and Reindeer Sword), Neck accessories (like Untitled Boxing Gloves), and Waist accessories (like Huss Festive Dagger). Because each slot has its own attachment point, you can mix a shoulder companion, a back item, and a waist accessory on the same outfit without them replacing one another.",
+    "Use the search bar, price status filters, and sort dropdown below to find free event rewards or browse the newest additions first. Because seasonal event accessories are only claimable while their event runs, check the status badge on each card and grab time-limited rewards before their closing date. We update this directory whenever Roblox launches new official free accessories or major event drops."
+   ],
+   "sources": [
+    {
+     "title": "The Marketplace (Roblox Support)",
+     "url": "https://en.help.roblox.com/hc/en-us/articles/203313300-The-Marketplace",
+     "used_for": "accessory categories and avatar equipment slots"
+    },
+    {
+     "title": "Roblox Giftsplosion hub (Roblox Presents)",
+     "url": "https://www.roblox.com/games/132335197074703/giftsplosion",
+     "used_for": "Giftsplosion 2026 free event accessory rewards"
+    }
+   ],
+   "published": "2026-12-18T11:30:00-05:00"
+  },
+  {
    "id": "hair",
    "slug": "roblox-items-hair.html",
    "label": "Hair",

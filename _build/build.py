@@ -1735,5 +1735,9 @@ write("site.webmanifest", '{"name":"Roblox Guides","short_name":"Roblox Guides",
 write(".nojekyll", "")
 json.dump(report, open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"seo-report.json"),"w"), indent=1)
 for r in report: print(r["slug"], "T",r["title_len"], "D",r["desc_len"], "W",r["words"], "kw",r["occ"], r["density"], "first100",r["kw_first100"], "links",r["body_links"])
+# ---------- guides -> blog pass (schema BlogPosting + Blog UI labels; Daniel, December 17, 2026) ----------
+import bloglib as BL
+print("blog pass:", BL.apply(OUT))
+
 from validate_jsonld import validate_site
 validate_site(OUT, BASE)
