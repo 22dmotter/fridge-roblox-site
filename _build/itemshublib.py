@@ -78,9 +78,9 @@ def index_json():
             "u": it["slug"], "n": it["name"], "c": it["category"], "g": GROUP_OF[it["kind"]],
             "t": it["type_label"], "b": it["badge"],
             "k": {"free": "ip-free", "paid": "ip-paid", "limited": "ip-ltd", "offsale": "ip-ltd"}[it["kind"]],
-            "s": it["kind"], "d": 1 if it.get("value_disputed") else 0,
+            "s": it["kind"], "e": 1 if it.get("event") else 0, "d": 1 if it.get("value_disputed") else 0,
             "i": it["img"], "p": D.sort_value(it), "r": it.get("rap"), "a": it["pub"], "o": pos[id(it)],
-            "q": " ".join([it["name"], it["type_label"], cat["label"], cat["singular"], it["creator"], it["key"].replace("-", " ")]).lower(),
+            "q": " ".join([it["name"], it["type_label"], cat["label"], cat["singular"], it["creator"], it["key"].replace("-", " "), "event " + it["event"] if it.get("event") else ""]).lower(),
         })
     return _json.dumps({"v": 2, "items": rows}, ensure_ascii=False, separators=(",", ":"))
 
@@ -104,10 +104,10 @@ var ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
 var CH={free:'Free',paid:'On sale',limited:'Limited',offsale:'Off sale'};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return ESC[c];});}
 function norm(s){s=String(s).toLowerCase();return s.normalize?s.normalize('NFD').replace(/[\u0300-\u036f]/g,''):s;}
-function card(it){return '<li class="ip-card ip-k-'+it.s+'"><span class="ip-img"><img src="'+esc(it.i)+'" width="420" height="420" alt="'+esc(it.n)+' Roblox item thumbnail" loading="lazy" decoding="async"><span class="ip-chip">'+CH[it.s]+'</span></span><div class="ip-b"><p class="ip-t">'+esc(it.t)+'</p><h3><a href="'+esc(it.u)+'">'+esc(it.n)+'</a></h3><div class="ip-pr"><span class="ip-badge '+it.k+'">'+esc(it.b)+'</span>'+(it.d?'<span class="ip-dis">Value disputed</span>':'')+'</div><span class="ip-go">How to get it \u2192</span></div></li>';}
+function card(it){return '<li class="ip-card ip-k-'+it.s+'"><span class="ip-img"><img src="'+esc(it.i)+'" width="420" height="420" alt="'+esc(it.n)+' Roblox item thumbnail" loading="lazy" decoding="async"><span class="ip-chip">'+CH[it.s]+'</span></span><div class="ip-b"><p class="ip-t">'+esc(it.t)+'</p><h3><a href="'+esc(it.u)+'">'+esc(it.n)+'</a></h3><div class="ip-pr"><span class="ip-badge '+it.k+'">'+esc(it.b)+'</span>'+(it.e?'<span class="ip-badge ip-event">Event</span>':'')+(it.d?'<span class="ip-dis">Value disputed</span>':'')+'</div><span class="ip-go">How to get it \u2192</span></div></li>';}
 function ok(it,skip){
  if(skip!=='q'&&st.q){var w=norm(st.q).split(/\s+/);for(var i=0;i<w.length;i++){if(w[i]&&it.q.indexOf(w[i])<0)return false;}}
- if(skip!=='status'&&st.status!=='all'&&it.g!==st.status)return false;
+ if(skip!=='status'&&st.status!=='all'&&(st.status==='event'?!it.e:it.g!==st.status))return false;
  if(skip!=='cat'&&st.cat!=='all'&&it.c!==st.cat)return false;return true;}
 function nl(x,y,d){if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return d*(x-y);}
 var SORT={'new':function(a,b){return a.a<b.a?1:a.a>b.a?-1:a.o-b.o;},
@@ -123,7 +123,7 @@ function render(){
  countEl.textContent=list.length?(n<list.length?'Showing '+n+' of '+list.length+' items':'Showing all '+list.length+(list.length===1?' item':' items')):'No items match these filters';
  if(foundEl){foundEl.hidden=!st.q;foundEl.querySelector('.ih-fn').textContent=list.length+(list.length===1?' match':' matches');}
  empty.hidden=list.length>0;more.hidden=n>=list.length;more.textContent='Load more ('+(list.length-n)+' left)';
- sBtns.forEach(function(b){var s=b.getAttribute('data-status'),c=all.filter(function(it){return ok(it,'status')&&(s==='all'||it.g===s);}).length;
+ sBtns.forEach(function(b){var s=b.getAttribute('data-status'),c=all.filter(function(it){return ok(it,'status')&&(s==='all'||(s==='event'?it.e:it.g===s));}).length;
   b.querySelector('.ih-n').textContent=c;b.setAttribute('aria-pressed',s===st.status?'true':'false');});
  if(mode==='hub')cLinks.forEach(function(a){var c=a.getAttribute('data-cat'),k=all.filter(function(it){return ok(it,'cat')&&(c==='all'||it.c===c);}).length;
   a.querySelector('.ih-n').textContent=k;if(c===st.cat){a.classList.add('is-on');a.setAttribute('aria-current','true');}else{a.classList.remove('is-on');a.removeAttribute('aria-current');}});
@@ -136,7 +136,7 @@ fetch(root.getAttribute('data-index'),{credentials:'same-origin'}).then(function
  all=d.items.map(function(it){it.q=norm(it.q);return it;});
  if(lock!=='all')all=all.filter(function(it){return it.c===lock;});
  var p=new URLSearchParams(location.search);
- if(p.get('q'))st.q=p.get('q');if(['free','paid','offsale'].indexOf(p.get('status'))>=0)st.status=p.get('status');
+ if(p.get('q'))st.q=p.get('q');if(['free','paid','offsale','event'].indexOf(p.get('status'))>=0)st.status=p.get('status');
  if(mode==='hub'&&p.get('cat')&&cLinks.some(function(a){return a.getAttribute('data-cat')===p.get('cat');}))st.cat=p.get('cat');
  if(SORT[p.get('sort')])st.sort=p.get('sort');
  qEls.forEach(function(e){e.value=st.q;});sortEl.value=st.sort;reveal();offs();if(pager)pager.hidden=true;render();
@@ -176,10 +176,11 @@ CSS = r"""
 .ih-search input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--hl2);color:var(--txt);border-radius:999px;padding:12px 18px;font:inherit;font-size:16px}
 .ih-search input:focus{outline:2px solid var(--acc);border-color:transparent}
 .ih-bar{position:sticky;top:var(--ih-top,0px);z-index:4;margin:2px -6px 0;padding:6px 6px 8px;background:rgba(255,255,255,.03)}
-.ih-status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:#131d28;border:1px solid var(--hl2);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ih-status{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;background:#131d28;border:1px solid var(--hl2);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .ih-status button{--dc:var(--acc);display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:6px 2px;border:0;border-radius:10px;background:transparent;color:#cbd8e3;font:inherit;font-weight:600;font-size:.8rem;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .ih-status button:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--dc)}
 .ih-status button.s-free{--dc:#4ade80}.ih-status button.s-paid{--dc:#ffc966}.ih-status button.s-off{--dc:#c4b5fd}
+.ih-status button.s-event{--dc:#7dd3fc}
 .ih-status button .ih-n{font-size:.7rem;font-weight:600;color:var(--mut)}
 .ih-status button:hover{background:rgba(255,255,255,.06)}
 .ih-status button[aria-pressed=true]{background:var(--dc);color:var(--ink)}
@@ -241,7 +242,8 @@ def _bar(scope_items, with_search):
     cnt = {g: sum(1 for i in scope_items if GROUP_OF[i["kind"]] == g) for g in ("free", "paid", "offsale")}
     btn = (f'<button type="button" data-status="all" aria-pressed="true">All <span class="ih-n">{len(scope_items)}</span></button>'
            + "".join(f'<button type="button" class="s-{cls}" data-status="{g}" aria-pressed="false">{lbl} <span class="ih-n">{cnt[g]}</span></button>'
-                     for g, lbl, cls in (("free", "Free", "free"), ("paid", "Paid", "paid"), ("offsale", "Off sale", "off"))))
+                     for g, lbl, cls in (("free", "Free", "free"), ("paid", "Paid", "paid"), ("offsale", "Off sale", "off")))
+           + f'<button type="button" class="s-event" data-status="event" aria-pressed="false">Event <span class="ih-n">{sum(1 for i in scope_items if i.get("event"))}</span></button>')
     opts = "".join(f'<option value="{v}">{esc(t)}</option>' for v, t in SORTS)
     search = ('<form class="ih-search" role="search" action="#items" onsubmit="return false" data-js hidden>'
               '<label class="skip" for="ih-q">Search items</label>'

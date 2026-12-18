@@ -124,6 +124,7 @@ def to_render(x):
         "pub": x["added"], "checked_iso": x["last_verified"], "checked_human": human(x["last_verified"]), "mod_tz": x["modified"],
         "price_robux": x.get("price_robux"), "last_price_robux": x.get("last_price_robux"),
         "released": x.get("released"), "offsale_date": x.get("offsale_date"),
+        "event": x.get("event"),
         "slug": f"roblox-item-{x['slug']}.html", "img": x["image"], "img_alt": f"{x['name']} Roblox item thumbnail",
     }
     for k in ("rap", "value", "value_label", "value_text", "value_note", "explain"):

@@ -64,6 +64,7 @@ CSS = r"""
 .ip-free{background:rgba(74,222,128,.14);color:var(--ok);border:1px solid rgba(74,222,128,.4)}
 .ip-paid{background:rgba(255,176,32,.12);color:var(--acc2);border:1px solid rgba(255,176,32,.4)}
 .ip-ltd{background:rgba(167,139,250,.14);color:#c4b5fd;border:1px solid rgba(167,139,250,.45)}
+.ip-event{background:rgba(125,211,252,.1);color:#7dd3fc;border:1px solid rgba(125,211,252,.55)}
 .ip-groups{display:grid;gap:22px}
 .ip-groups h3.ip-gh{margin:0 0 10px;font-size:.82rem;font-weight:600;letter-spacing:0;color:var(--mut)}
 .ip-checked{margin:12px 0 0;font-size:.85rem;color:var(--mut)}
@@ -111,6 +112,13 @@ def badge_html(it):
     return f'<span class="ip-badge {cls}">{esc(it["badge"])}</span>'
 
 
+def event_badge(it):
+    """Visible Event marker for items earned in a Roblox event (Daniel, December 18, 2026)."""
+    if not it.get("event"):
+        return ""
+    return f'<span class="ip-badge ip-event" title="{esc(it["event"])} event item">Event</span>'
+
+
 _KIND_LABEL = {"free": "Free", "paid": "On sale", "limited": "Limited", "offsale": "Off sale"}
 
 
@@ -119,7 +127,7 @@ def card(it, prefix=""):
     return (f'<li class="ip-card ip-k-{it["kind"]}"><span class="ip-img"><img src="{prefix}{it["img"]}" width="420" height="420" alt="{esc(it["img_alt"])}" loading="lazy" decoding="async">'
             f'<span class="ip-chip">{_KIND_LABEL[it["kind"]]}</span></span>'
             f'<div class="ip-b"><p class="ip-t">{esc(it["type_label"])}</p><h3><a href="{prefix}{it["slug"]}">{esc(it["name"])}</a></h3>'
-            f'<div class="ip-pr">{badge_html(it)}{dis}</div><span class="ip-go">How to get it \u2192</span></div></li>')
+            f'<div class="ip-pr">{badge_html(it)}{event_badge(it)}{dis}</div><span class="ip-go">How to get it \u2192</span></div></li>')
 
 
 SECTIONS = [
@@ -231,7 +239,7 @@ def body(it, byline_html):
                 '<p class="sx-also" style="margin-top:18px">Back to <a href="roblox-items.html">all Roblox items</a> · <a href="how-to-get-free-items-roblox.html">how to get free items on Roblox</a> · <a href="roblox-promo-codes.html">Roblox promo codes</a></p>')
     kicker = {"free": "Free Roblox item", "paid": "Roblox Marketplace item", "limited": "Roblox Limited", "offsale": "Off-sale Roblox item"}[it["kind"]]
     hero = (f'<section class="hh" id="top"><div class="wrap">{{CRUMBS}}<div class="hh-in" style="max-width:760px">'
-            f'<p class="hh-kicker">{esc(kicker)} · {esc("RAP " + rbx(it["rap"]) if it["kind"] == "limited" else ("Last price " + it["last_price"] if it["kind"] == "offsale" else it["price_label"]))}</p><h1>{esc(it["h1"])}</h1>'
+            f'<p class="hh-kicker">{event_badge(it) + " " if it.get("event") else ""}{esc(kicker)} · {esc("RAP " + rbx(it["rap"]) if it["kind"] == "limited" else ("Last price " + it["last_price"] if it["kind"] == "offsale" else it["price_label"]))}</p><h1>{esc(it["h1"])}</h1>'
             f'<p class="hh-lede">{esc(it["lede"])}</p><p class="hh-meta">{byline_html}</p></div></div></section>')
     main = f'<div class="wrap it"><div class="ip-wrap">{box}<div class="ip-main">{about}{price}{explain}{steps}{tips}{faq}{srcs}</div></div>{more}</div>'
     return hero + main

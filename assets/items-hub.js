@@ -13,10 +13,10 @@ var ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
 var CH={free:'Free',paid:'On sale',limited:'Limited',offsale:'Off sale'};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return ESC[c];});}
 function norm(s){s=String(s).toLowerCase();return s.normalize?s.normalize('NFD').replace(/[\u0300-\u036f]/g,''):s;}
-function card(it){return '<li class="ip-card ip-k-'+it.s+'"><span class="ip-img"><img src="'+esc(it.i)+'" width="420" height="420" alt="'+esc(it.n)+' Roblox item thumbnail" loading="lazy" decoding="async"><span class="ip-chip">'+CH[it.s]+'</span></span><div class="ip-b"><p class="ip-t">'+esc(it.t)+'</p><h3><a href="'+esc(it.u)+'">'+esc(it.n)+'</a></h3><div class="ip-pr"><span class="ip-badge '+it.k+'">'+esc(it.b)+'</span>'+(it.d?'<span class="ip-dis">Value disputed</span>':'')+'</div><span class="ip-go">How to get it \u2192</span></div></li>';}
+function card(it){return '<li class="ip-card ip-k-'+it.s+'"><span class="ip-img"><img src="'+esc(it.i)+'" width="420" height="420" alt="'+esc(it.n)+' Roblox item thumbnail" loading="lazy" decoding="async"><span class="ip-chip">'+CH[it.s]+'</span></span><div class="ip-b"><p class="ip-t">'+esc(it.t)+'</p><h3><a href="'+esc(it.u)+'">'+esc(it.n)+'</a></h3><div class="ip-pr"><span class="ip-badge '+it.k+'">'+esc(it.b)+'</span>'+(it.e?'<span class="ip-badge ip-event">Event</span>':'')+(it.d?'<span class="ip-dis">Value disputed</span>':'')+'</div><span class="ip-go">How to get it \u2192</span></div></li>';}
 function ok(it,skip){
  if(skip!=='q'&&st.q){var w=norm(st.q).split(/\s+/);for(var i=0;i<w.length;i++){if(w[i]&&it.q.indexOf(w[i])<0)return false;}}
- if(skip!=='status'&&st.status!=='all'&&it.g!==st.status)return false;
+ if(skip!=='status'&&st.status!=='all'&&(st.status==='event'?!it.e:it.g!==st.status))return false;
  if(skip!=='cat'&&st.cat!=='all'&&it.c!==st.cat)return false;return true;}
 function nl(x,y,d){if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return d*(x-y);}
 var SORT={'new':function(a,b){return a.a<b.a?1:a.a>b.a?-1:a.o-b.o;},
@@ -32,7 +32,7 @@ function render(){
  countEl.textContent=list.length?(n<list.length?'Showing '+n+' of '+list.length+' items':'Showing all '+list.length+(list.length===1?' item':' items')):'No items match these filters';
  if(foundEl){foundEl.hidden=!st.q;foundEl.querySelector('.ih-fn').textContent=list.length+(list.length===1?' match':' matches');}
  empty.hidden=list.length>0;more.hidden=n>=list.length;more.textContent='Load more ('+(list.length-n)+' left)';
- sBtns.forEach(function(b){var s=b.getAttribute('data-status'),c=all.filter(function(it){return ok(it,'status')&&(s==='all'||it.g===s);}).length;
+ sBtns.forEach(function(b){var s=b.getAttribute('data-status'),c=all.filter(function(it){return ok(it,'status')&&(s==='all'||(s==='event'?it.e:it.g===s));}).length;
   b.querySelector('.ih-n').textContent=c;b.setAttribute('aria-pressed',s===st.status?'true':'false');});
  if(mode==='hub')cLinks.forEach(function(a){var c=a.getAttribute('data-cat'),k=all.filter(function(it){return ok(it,'cat')&&(c==='all'||it.c===c);}).length;
   a.querySelector('.ih-n').textContent=k;if(c===st.cat){a.classList.add('is-on');a.setAttribute('aria-current','true');}else{a.classList.remove('is-on');a.removeAttribute('aria-current');}});
@@ -45,7 +45,7 @@ fetch(root.getAttribute('data-index'),{credentials:'same-origin'}).then(function
  all=d.items.map(function(it){it.q=norm(it.q);return it;});
  if(lock!=='all')all=all.filter(function(it){return it.c===lock;});
  var p=new URLSearchParams(location.search);
- if(p.get('q'))st.q=p.get('q');if(['free','paid','offsale'].indexOf(p.get('status'))>=0)st.status=p.get('status');
+ if(p.get('q'))st.q=p.get('q');if(['free','paid','offsale','event'].indexOf(p.get('status'))>=0)st.status=p.get('status');
  if(mode==='hub'&&p.get('cat')&&cLinks.some(function(a){return a.getAttribute('data-cat')===p.get('cat');}))st.cat=p.get('cat');
  if(SORT[p.get('sort')])st.sort=p.get('sort');
  qEls.forEach(function(e){e.value=st.q;});sortEl.value=st.sort;reveal();offs();if(pager)pager.hidden=true;render();
