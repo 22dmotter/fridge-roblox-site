@@ -843,7 +843,7 @@ def page(path, title, desc, crumbs_items, body, active=None, og_type="website", 
 # working-code counts per codes page (from each page's verified table); None = game has no code system
 CODE_COUNTS = {"steal-an-egg-codes":None,"blox-fruits-codes":24,"rivals-codes":6,"99-nights-in-the-forest-codes":3,"jujutsu-shenanigans-codes":2,
  "murder-mystery-2-codes":0,"adopt-me-codes":0,"brookhaven-codes":None,"throw-food-for-animals-codes":None,"break-and-steal-an-egg-codes":None,
- "anime-adventures-codes":9,"forsaken-codes":None,"dandys-world-codes":2,"fisch-codes":4,"survive-your-ideas-codes":5,"fish-it-codes":5,
+ "anime-adventures-codes":9,"forsaken-codes":None,"dandys-world-codes":2,"fisch-codes":3,"survive-your-ideas-codes":5,"fish-it-codes":5,
  "violence-district-codes":None,"dont-splash-codes":2,"steal-a-brainrot-codes":1,"catalog-avatar-creator-codes":0,"the-strongest-battlegrounds-codes":None,
  "anime-dice-codes":27,"huzz-valley-codes":11}
 def codes_table():
@@ -1530,6 +1530,8 @@ _fisch_body = f"""{_fisch_hero}
 {fischwikilib.wiki_cats_html()}
 <div class="sx-h"><h2 id="fischmas-3">Fischmas 3 Update (December 2026)</h2></div>
 <p>The Fisch Fischmas 3 update went live on December 12, 2026 and runs until January 9, 2027. Our <a href="fisch-fischmas-3-update.html">Fischmas 3 update guide</a> covers the trip to the North Pole, Santa's questline, Peppermints and the 47 new fish, and the <a href="fisch-fischmas-3-rods.html">new Fisch rods guide</a> compares the Nutcracker Caster, Gift Rod, Santa's Wishkeeper and Snowman Rod. These limited event rods now appear in the <a href="fisch-rods.html">Fisch rods list</a> under the Event filter.</p>
+<div class="sx-h"><h2 id="frozen-furnace">Frozen Furnace Update (December 19, 2026)</h2></div>
+<p>Fisch's next Saturday update, Frozen Furnace, arrived on December 19, 2026. Sportskeeda and RBXByte both describe it as a new cave area off the Northern Expedition: an earthquake opens an entrance on the mountainside, and players help Dr. Isbert drill through Packed Ice to reach a frozen-over volcanic chamber. Both reports say existing Northern Expedition progress is not affected. The same two sources name three new rods: Fallen Divinity, which switches between Angel and Devil modes and comes from Sno's trials; the Gemstone Rod, crafted after helping the Frost-Born Smith restore his forge; and the Rod of The Nevermoor, earned through Yorick's riddles. They also agree that Santa's Wish returns from December 24 to 26, 2026, when players of any level can wish for a rod. Stats for the three new rods are not listed here yet, because two independent sources have not published matching numbers.</p>
 <div class="grid">{_fisch_xmas_cards}</div>
 <div class="sx-h"><h2 id="rods">Fisch Rods</h2></div>
 <p>Start with the <a href="fisch-best-rods.html">best Fisch rods (2026)</a> progression list if you want to know what to buy next, or open the <a href="fisch-rods.html">full Fisch rods list</a> to sort every rod by Luck, Lure Speed, Control, Resilience and max weight. Popular rod guides: {fischwikilib.popular_links_html()}.</p>

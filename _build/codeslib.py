@@ -5,7 +5,7 @@ def _tbl(cap, head, rows):
     return f'<div class="table-wrap"><table><caption>{cap}</caption><thead><tr>{h}</tr></thead><tbody>{r}</tbody></table></div>'
 
 def make(slug, game, short, kw, title, h1, desc, kw2, related, place_url, universe, rd_slug, extra_sources,
-         players, rank_note, active, disputed, expired, redeem, req, expiry, about, tips, newcodes, links_html, faq_extra=(), checked="2026-12-03", chk_human="December 3, 2026", month="December 2026", pub="2026-11-11"):
+         players, rank_note, active, disputed, expired, redeem, req, expiry, about, tips, newcodes, links_html, faq_extra=(), checked="2026-12-03", chk_human="December 3, 2026", month="December 2026", pub="2026-11-11", custom=None, modified_tz=None, disputed_intro=None, disputed_note=None, faq_override=None):
     n=len(active)
     act_rows=[(f'<code class="code-on">{c}</code>', r, v) for c,r,v in active]
     dis_rows=[(f'<code class="code-maybe">{c}</code>', r, w) for c,r,w in disputed]
@@ -19,7 +19,7 @@ def make(slug, game, short, kw, title, h1, desc, kw2, related, place_url, univer
 {{VIDEO_PLACEHOLDER}}
 
 <h2 id="active">All Working {short} Codes ({month})</h2>
-{_tbl("Working codes – last checked {chk_human}", ["Code","Reward","Confirmed by"], act_rows)}
+{(_tbl)("Working codes – last checked {chk_human}", ["Code","Reward","Confirmed by"], act_rows)}
 <p class="small">We only list a code as working when at least two dated sources agree, or the developer posted it. Copy codes exactly, including capitals, numbers and symbols.</p>
 
 <h2 id="expiry">{short} Code Expiry Notes</h2>
@@ -30,8 +30,8 @@ def make(slug, game, short, kw, title, h1, desc, kw2, related, place_url, univer
 {f'<div class="callout"><strong>Requirement:</strong> {req}</div>' if req else ''}
 
 <h2 id="disputed">{short} Codes That May Not Work</h2>
-{_tbl("Disputed codes", ["Code","Listed reward","Why it's disputed"], dis_rows) if dis_rows else '<p>No disputed codes right now: every code we found is either confirmed or clearly expired.</p>'}
-<p>Disputed codes cost nothing to try, but don't be surprised if they fail.</p>
+{disputed_intro or (_tbl("Disputed codes", ["Code","Listed reward","Why it's disputed"], dis_rows) if dis_rows else '<p>No disputed codes right now: every code we found is either confirmed or clearly expired.</p>')}
+{disputed_note or "<p>Disputed codes cost nothing to try, but don't be surprised if they fail.</p>"}
 
 <h2 id="expired">Expired {short} Codes</h2>
 <p>These no longer work, according to Roblox Den's expired list and the other sources we checked: {', '.join(f'<code class="code-off">{c}</code>' for c in expired)}. If a code says invalid or expired, it's gone for good.</p>
@@ -58,6 +58,8 @@ def make(slug, game, short, kw, title, h1, desc, kw2, related, place_url, univer
 <p>{newcodes}</p>
 <p>{links_html} Every game we track is listed in our <a href="roblox-codes-november-2026.html">Roblox codes hub for {month}</a>.</p>
 """
+    if custom:
+        body = _apply_custom(body, custom)
     body=_tune(body, kw, short, faq_extra)
     faq=[(f"How many {short} codes are working?", f"{n} working code{'s' if n!=1 else ''} as of {chk_human}, each confirmed by at least two sources."),
          (f"What is the newest {short} code?", f"{newest} is the newest working code on our list." if newest else "There is no working code right now."),
@@ -65,9 +67,14 @@ def make(slug, game, short, kw, title, h1, desc, kw2, related, place_url, univer
          (f"Why is my {short} code not working?", "It has probably expired, was typed wrong, was already used on your account, or needs a requirement you haven't met yet.")]+list(faq_extra)
     chapters=[("0:00",f"Intro: free {short} rewards","active"),("0:15",f"All {n} working codes","active"),("0:45","When codes expire","expiry"),("1:00","How to redeem","redeem"),("1:25","Disputed codes","disputed"),("1:45","Safety warnings","safety")]
     howto=(f"How to redeem {short} codes", [(f"Step {i+1}", re.sub('<[^>]+>','',x), "redeem") for i,x in enumerate(redeem)])
-    return dict(slug=slug, title=title, h1=h1, desc=desc, cat="Codes", game=game, date=pub, modified=checked, videos=[],
+    if faq_override:
+        faq = faq_override(faq)
+    _d = dict(slug=slug, title=title, h1=h1, desc=desc, cat="Codes", game=game, date=pub, modified=checked, videos=[],
         kw_primary=kw, kw_secondary=kw2, related=related, chapters=chapters, howto=howto, sources=sources, body=body, faq=faq,
         code_count=n)
+    if modified_tz:
+        _d["modified_tz"] = modified_tz
+    return _d
 import re
 
 def _plain(t): return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",re.sub(r"<!--.*?-->"," ",t,flags=re.S)))
@@ -93,4 +100,15 @@ def _tune(body, kw, short, faq_extra):
             if i<keep: continue
             out.append(body[last:m.start()]); out.append(m.group(1)); last=m.end()
         out.append(body[last:]); return "".join(out)
+    return body
+
+def _apply_custom(body, custom):
+    """Replace whole <h2 id=...> sections (heading + content until next h2), or the lead, with page-specific prose."""
+    for key, html_ in custom.items():
+        if key == "lead":
+            body = re.sub(r'<p class="lead">.*?</p>\s*(<p class="small"><strong>Refreshed regularly:</strong>.*?</p>)?', lambda m: html_, body, count=1, flags=re.S)
+            continue
+        pat = re.compile(r'<h2 id="' + re.escape(key) + r'">.*?(?=<h2 |\Z)', re.S)
+        assert pat.search(body), key
+        body = pat.sub(lambda m: html_.strip() + "\n\n", body, count=1)
     return body

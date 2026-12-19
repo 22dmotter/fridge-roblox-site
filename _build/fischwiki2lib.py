@@ -765,7 +765,7 @@ def _clink(x):
     return (f'<br><a class="fq-link" href="{esc(x["slug"])}.html#craft" title="{esc(a)}" aria-label="{esc(a)}">Crafting guide →</a>')
 
 
-RODS_MOD, RODS_MOD_HUMAN, RODS_MOD_TZ = "2026-12-12", "December 12, 2026", "2026-12-12T17:55:00-05:00"
+RODS_MOD, RODS_MOD_HUMAN, RODS_MOD_TZ = "2026-12-19", "December 19, 2026", "2026-12-19T14:30:00-05:00"
 EVENT_GUIDE = "fisch-fischmas-3-rods.html"
 NP = "Not published yet"
 # Fischmas 3 limited rods (event runs Dec 12, 2026 to Jan 9, 2027). Only facts two or more sources agree on; everything else says "Not published yet".
@@ -777,9 +777,11 @@ EVENT_RODS = [
          lure="60%", luck="100%", control="0.1", resil="15%", kg="75,000 kg", n=dict(lure=60, luck=100, control=0.1, resil=15, kg=75000),
          passive="Bite every 8 s: +15% progress; 25% Nutty (5x)"),
     dict(name="Santa's Wishkeeper", anchor="santas-wishkeeper", img=None, how="Reward for finishing Santa's questline", loc="North Pole",
-         lure=NP, luck=NP, control=NP, resil=NP, kg=NP, n={}, passive=NP),
+         lure="125%", luck="255%", control="0.2", resil="25%", kg="No limit (∞)", n=dict(lure=125, luck=255, control=0.2, resil=25, kg=1e30),
+         passive="35% Wonderstruck (8x), 10% Miraculous (12.25x)"),
     dict(name="Snowman Rod", anchor="snowman-rod", img=None, how="Sold for Peppermints at the event shop", loc="North Pole",
-         lure=NP, luck=NP, control=NP, resil=NP, kg=NP, n={}, passive=NP, cost=NP),
+         lure="80%", luck="90%", control="0.05", resil="20%", kg="8,000 kg", n=dict(lure=80, luck=90, control=0.05, resil=20, kg=8000),
+         passive="25% chance for Snowman (6x)", cost="2,500 Peppermints"),
 ]
 EVENT_TAG = '<br><span class="small">Limited event rod · Fischmas 3 · until Jan 9, 2027</span>'
 
@@ -866,7 +868,7 @@ def rods_body(rods):
 <p>The chips show how a rod is obtained: Shop rods are bought outright, Crafted rods are made from materials, Bestiary rods unlock after finishing part of a Bestiary, Quest rods come from NPCs and Other covers levels, codes and one-off sources. The Event chip shows the four limited Fischmas 3 rods: the Gift Rod, the Nutcracker Caster, Santa's Wishkeeper and the Snowman Rod. They are only around while Fischmas 3 runs, until January 9, 2027, and each name opens its section of the <a href="{EVENT_GUIDE}">new Fisch rods guide</a>.</p>
 <p>Tap any column heading, or use the sort menu, to rank rods by stat.</p>
 {bar}
-<div class="table-wrap"><table class="wiki-sort sfa-table" id="rods-table"><caption>Fisch rods with stats and how to get each (year-round rods checked {FW.CHECKED_HUMAN}; Fischmas 3 rods added {RODS_MOD_HUMAN})</caption><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<div class="table-wrap"><table class="wiki-sort sfa-table" id="rods-table"><caption>Fisch rods with stats and how to get each (year-round rods checked {FW.CHECKED_HUMAN}; Fischmas 3 rods added December 12, 2026; Wishkeeper and Snowman Rod stats added {RODS_MOD_HUMAN})</caption><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <p><strong>Popular rod guides:</strong> {popular}</p>
 <h2 id="special-h">How to Unlock Special, Quest and Bestiary Rods</h2>
 <p>Some of the best rods are not in a shop. They come from a quest, a finished Bestiary or a crafting station. Below, every such rod has the step that unlocks it and where to go.</p>
@@ -886,7 +888,7 @@ def rods_body(rods):
 <p class="small wiki-credit" id="icon-credit">{FW.ICON_CREDIT}. Photo coverage: {len(rods)} of {len(rods)} rods have an icon. Fridge is not affiliated with Fisching or the wiki.</p>
 <h2 id="choose">How Do You Choose a Rod in Fisch?</h2>
 <p>Lure Speed decides how fast fish bite, Luck shifts catches toward rarer fish, Control widens the reeling bar, Resilience calms the fish while you reel, and max weight caps how heavy a fish you can land. Early on, a rod's passive matters more than raw stats: the Midas Rod's guaranteed mutation raises every sale. Later, pair a rod with the right <a href="{BAIT}">bait</a>, an <a href="{ENCH}">enchantment</a> and a <a href="{MUTS}">mutation</a> plan, and fish where your rod's stats shine, which the <a href="{FISH}">fish list</a> and <a href="{LOCS}">locations</a> pages show.</p>
-{left_out(["Past event rods and unobtainable rods. The current Fischmas 3 rods are listed above, but older limited rods from earlier events are not.", "Santa's Wishkeeper and Snowman Rod stats, and the Snowman Rod's price, which only one source has published so far. These cells read \"Not published yet\" until a second source agrees.", "Any stat or passive where fewer than two sources agree. These show a dash or are left off the rod page.", "Pocket Tactics numbers that disagree with every other source, which often come from before a rebalance."])}
+{left_out(["Past event rods and unobtainable rods. The current Fischmas 3 rods are listed above, but older limited rods from earlier events are not.", "Santa's Wishkeeper and Snowman Rod stats were added on December 19, 2026, once the Official Fisch Wiki and a second, independent rod guide (Beebom for the Wishkeeper, BloxB for the Snowman Rod) agreed on them. The Snowman Rod's 2,500 Peppermint price is confirmed by the wiki, Beebom and BloxB.", "Any stat or passive where fewer than two sources agree. These show a dash or are left off the rod page.", "Pocket Tactics numbers that disagree with every other source, which often come from before a rebalance."])}
 <h2 id="src-h">Sources</h2>
 <ul class="small">
 <li><a href="https://fischipedia.org/wiki/Fishing_Rods" rel="noopener" target="_blank">Official Fisch Wiki: Fishing Rods</a> and each rod's page (read {FW.CHECKED_HUMAN})</li>
