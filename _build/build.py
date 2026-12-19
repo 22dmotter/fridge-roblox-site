@@ -977,7 +977,7 @@ TAGMETA = {
  "Macro": ("Roblox Macro Guides: Top Pick and Every Page | Fridge", "Our #1 Roblox macro pick, ExoPanda, plus every Fridge macro guide: Fisch setup, Fisch rules, auto clickers and download checks. Browse the guides now."),
 }
 for k,(p,n,intro) in CATS.items():
-    if k in ("Codes", "Macro", "Guides", "Events"):
+    if k in ("Codes", "Macro", "Guides", "Events", "Tips"):
         continue   # Events is the Roblox Events hub written by eventshublib.py below   # Codes and Macro are written after the game catalog exists; Guides is guides.html (guides library block)
     gs = [g for g in guides if g["cat"]==k]
     t, d = TAGMETA[k]
@@ -1006,6 +1006,12 @@ _eh_p = CATS["Events"][0]
 write(_eh_p, page(_eh_p, EH.TITLE, EH.DESC, [("Home","index.html"),(EH.H1,_eh_p)], EH.body(esc), active=_eh_p, ld=EH.ld(BASE),
                  image=BASE+"assets/thumbs/roblox-giftsplosion-2026.webp",
                  image_alt="Official Roblox Giftsplosion 2026 artwork showing avatars and a white cat peeking over a festive green striped ledge beneath the Giftsplosion logo."))
+
+# ---------- Roblox Tips hub (tipshublib.py; noindex nav cleanup, December 19, 2026) ----------
+import tipshublib as TH
+CSS += TH.CSS
+_th_p = CATS["Tips"][0]
+write(_th_p, page(_th_p, TH.TITLE, TH.DESC, [("Home","index.html"),(TH.H1,_th_p)], TH.body(esc), active=_th_p, ld=TH.ld(BASE)))
 
 # Lightweight redirect so old /tag-the-forge.html links do not 404. Excluded from the sitemap.
 write("tag-the-forge.html", f"""<!doctype html>
@@ -1658,7 +1664,7 @@ write_legal("site-updates.html",
 
 # ---------- sitemap / robots ----------
 urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),(IL.SLUG,IL.UPDATED_ISO,"0.7","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("editorial-policy.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("site-updates.html",legalpages.TRUST_UPDATED_ISO,"0.5","weekly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
-       [(v[0],max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items() if v[0]!="guides.html"] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
+       [(v[0],TH.UPDATED_ISO if k=="Tips" else max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items() if v[0]!="guides.html"] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
        [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, fischwikilib.LASTMOD.get(p, _FISCH_CHECKED), "0.7", "weekly") for p in _FISCH_WIKI_PATHS] + \
        [(p, fischwikilib.LASTMOD.get(p, _FISCH2_CHECKED), "0.7", "weekly") for p in _FISCH2_PATHS] + \
@@ -1754,6 +1760,11 @@ for r in report: print(r["slug"], "T",r["title_len"], "D",r["desc_len"], "W",r["
 # ---------- guides -> blog pass (schema BlogPosting + Blog UI labels; Daniel, December 17, 2026) ----------
 import bloglib as BL
 print("blog pass:", BL.apply(OUT))
+
+# ---------- noindex link cleanup (noindexlinks.py; December 19, 2026) ----------
+import noindexlinks as NIL
+_nil = NIL.apply(OUT)
+print("noindex link cleanup:", {k: v for k, v in _nil.items() if k != "changed_pages"}, "pages:", len(_nil["changed_pages"]))
 
 from validate_jsonld import validate_site
 validate_site(OUT, BASE)
