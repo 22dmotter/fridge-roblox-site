@@ -739,7 +739,8 @@ def rods_faq(rods):
     by = {x["name"]: x for x in rods}
     return [
         ("What is the best rod in Fisch?", "The Official Fisch Wiki's progression guide ends with the Olympian Godbreaker and the Stellarwave Melody as the two best all-round rods, and Fisch Calculator agrees. Both are endgame goals, so see the best rods page for what to buy on the way."),
-        ("How many rods are in Fisch?", f"This list has {len(rods)} currently obtainable rods whose stats two or more sources agree on: {sum(1 for x in rods if x['group'] == 'shop')} shop rods, {nc} crafted, {nb} from Bestiaries, {nq} from quests and {sum(1 for x in rods if x['group'] == 'other')} from levels, codes and other sources. It also lists the {len(EVENT_RODS)} limited Fischmas 3 rods, which stay available until January 9, 2027; rods from past events are not included."),
+        ("How many rods are in Fisch?", f"This list has {len(rods)} currently obtainable rods whose stats two or more sources agree on: {sum(1 for x in rods if x['group'] == 'shop')} shop rods, {nc} crafted, {nb} from Bestiaries, {nq} from quests and {sum(1 for x in rods if x['group'] == 'other')} from levels, codes and other sources. It also lists the {len(EVENT_RODS)} limited Fischmas 3 rods, which stay available until January 9, 2027, plus the {len(FF_RODS)} rods from the December 19, 2026 Frozen Furnace update; rods from past events are not included."),
+        ("What new rods were added to Fisch in December 2026?", "Fischmas 3 added the Nutcracker Caster, Gift Rod, Santa's Wishkeeper, Snowman Rod, Cookie Caster, Northstar Line, Milk Rod, Krampus-Kutter and Candy Cane-Clobber. The Frozen Furnace update on December 19, 2026 added Fallen Divinity, the Gemstone Rod and the Rod of The Nevermoor. All of them are in the Event filter, and the how to get section explains each unlock."),
         ("What is the best early rod in Fisch?", "Most guides go from the Flimsy Rod to the free Magma Rod, which the Orc at Roslit Bay hands over for one Pufferfish, then the Midas Rod from the Travelling Merchant for 55,000 C$."),
         ("How do I get quest rods in Fisch?", f"Use the Quest chip or the special rod unlocks section. {nq} rods come from NPCs, and each row names who hands it out and where. Some quest rods also have a level or C$ requirement."),
         ("What are Bestiary rods?", f"{nb} rods unlock after you complete a share of a location's Bestiary, such as 40% or 50% of a bestiary, and then buy the rod at the listed location, usually with a level or C$ gate."),
@@ -765,7 +766,7 @@ def _clink(x):
     return (f'<br><a class="fq-link" href="{esc(x["slug"])}.html#craft" title="{esc(a)}" aria-label="{esc(a)}">Crafting guide →</a>')
 
 
-RODS_MOD, RODS_MOD_HUMAN, RODS_MOD_TZ = "2026-12-19", "December 19, 2026", "2026-12-19T14:30:00-05:00"
+RODS_MOD, RODS_MOD_HUMAN, RODS_MOD_TZ = "2026-12-20", "December 20, 2026", "2026-12-20T13:30:00-05:00"
 EVENT_GUIDE = "fisch-fischmas-3-rods.html"
 NP = "Not published yet"
 # Fischmas 3 limited rods (event runs Dec 12, 2026 to Jan 9, 2027). Only facts two or more sources agree on; everything else says "Not published yet".
@@ -782,14 +783,45 @@ EVENT_RODS = [
     dict(name="Snowman Rod", anchor="snowman-rod", img=None, how="Sold for Peppermints at the event shop", loc="North Pole",
          lure="80%", luck="90%", control="0.05", resil="20%", kg="8,000 kg", n=dict(lure=80, luck=90, control=0.05, resil=20, kg=8000),
          passive="25% chance for Snowman (6x)", cost="2,500 Peppermints"),
+    # Added December 20, 2026: other Fischmas 3 rods (version 2.14 lists seven rods; these five were missing from this list).
+    dict(name="Cookie Caster", anchor="cookie-caster", img="assets/fisch/rods/cookie-caster.webp", how="Sold for Peppermints next to the Merchant in Winter Village", loc="Winter Village",
+         lure="25%", luck="55%", control="0.1", resil="9%", kg="200 kg", n=dict(lure=25, luck=55, control=0.1, resil=9, kg=200),
+         passive="25% chance for Cookie (5x); double chance for Sugar and Molasses Cookies", cost="500 Peppermints", new=True),
+    dict(name="Northstar Line", anchor="northstar-line", img="assets/fisch/rods/northstar-line.webp", how="Sold for Peppermints near the big Christmas tree in Winter Village", loc="Winter Village",
+         lure="99%", luck="125%", control="0.05", resil="25%", kg="100,000 kg", n=dict(lure=99, luck=125, control=0.05, resil=25, kg=100000),
+         passive="25% chance for Northstar (10x); +5% Shiny and Sparkling; falling stars add progress", cost="12,000 Peppermints", new=True),
+    dict(name="Milk Rod", anchor="milk-rod", img="assets/fisch/rods/milk-rod.webp", how="Reward for Santa's Tradition quest: find all 8 milk and cookies sets", loc="Snowfall Village",
+         lure="100%", luck="125%", control="0.25", resil="10%", kg="Disputed (see note)", n=dict(lure=100, luck=125, control=0.25, resil=10),
+         passive="+30% progress at the start of the reeling minigame", cost="Quest reward", new=True),
+    dict(name="Krampus-Kutter", anchor="krampus-kutter", img="assets/fisch/rods/krampus-kutter.webp", how="Finish Santa's questline, clear the Supercomputer's Krampus Kraken step, then buy", loc="Santa's Workshop",
+         lure="90%", luck="250%", control="0.1", resil="12%", kg="No limit (∞)", n=dict(lure=90, luck=250, control=0.1, resil=12, kg=1e30),
+         passive="25% Nice (5.2x), 25% Naughty (2.5x); stats reroll every cast", cost="10,000 Peppermints", new=True),
+    dict(name="Candy Cane-Clobber", anchor="candy-cane-clobber", img="assets/fisch/rods/candy-cane-clobber.webp", how="Build the Gumdrop bridge in Gingerbread Town with all 6 Gumdrops, then buy", loc="Gingerbread Town",
+         lure="150%", luck="222%", control="0.1", resil="30%", kg="No limit (∞)", n=dict(lure=150, luck=222, control=0.1, resil=30, kg=1e30),
+         passive="25% chance for Candied (7.8x), 50% on a perfect cast; Festive Axe adds progress", cost="20,000 Peppermints", new=True),
+    # Added December 20, 2026: Frozen Furnace update (version 2.15, December 19, 2026).
+    dict(name="Fallen Divinity", anchor="fallen-divinity", img=None, how="Complete Sno's three trials at the top of Snowcap Island", loc="Snowcap Island",
+         lure="111%", luck="339%", control="0.11", resil="11%", kg="No limit (∞)", n=dict(lure=111, luck=339, control=0.11, resil=11, kg=1e30),
+         passive="Angel's Blessing and Devil's Temptation modes; Perfectly Balanced with a partner", cost="Quest reward", new=True, ff=True),
+    dict(name="Gemstone Rod", anchor="gemstone-rod", img="assets/fisch/rods/gemstone-rod.webp", how="Finish the Frost-Born Smith's three quests, then craft it (restricted until The Beauty of Geology)", loc="Frozen Furnace",
+         lure="25%", luck="108%", control="-0.1", resil="-10%", kg="No limit (∞)", n=dict(lure=25, luck=108, control=-0.1, resil=-10, kg=1e30),
+         passive="Bedazzled catches can bring up a gemstone", cost="1,500,000 C$ to craft", new=True, ff=True),
+    dict(name="Rod of The Nevermoor", anchor="rod-of-the-nevermoor", img=None, how="Solve Yorick's riddles and quests, then craft it (restricted until Shoulder the Burden)", loc="Nevermoor",
+         lure="120%", luck="280%", control="0.12", resil="-6,552,254%", kg="12,232,008 kg", n=dict(lure=120, luck=280, control=0.12, resil=-6552254, kg=12232008),
+         passive="Black Ice 50% (6x), Glacial 25% (8x), Blue Ice 15% (8x), Dry Ice 10% (10x)", cost="3,000,000 C$ to craft", new=True, ff=True),
 ]
 EVENT_TAG = '<br><span class="small">Limited event rod · Fischmas 3 · until Jan 9, 2027</span>'
+FF_TAG = '<br><span class="small">New rod · Frozen Furnace update · Dec 19, 2026</span>'
 
 
 def _event_rows():
     out = []
     for e in EVENT_RODS:
-        link = f'{EVENT_GUIDE}#{e["anchor"]}'
+        new = e.get("new")
+        link = f'#{e["anchor"]}' if new else f'{EVENT_GUIDE}#{e["anchor"]}'
+        guide = (f'<a class="fq-link" href="#{e["anchor"]}">How to get ↓</a>' if new
+                 else f'<a class="fq-link" href="{link}">Fischmas 3 rod guide →</a>')
+        tag = FF_TAG if e.get("ff") else EVENT_TAG
         if e["img"]:
             icon = f'<span class="sfa-th sfa-th-real rodth" style="--rar:{EVENT_COL}"><img src="{FW._ver(e["img"])}" alt="{esc(e["name"])} rod icon" width="48" height="48" loading="lazy" decoding="async"></span>'
         else:
@@ -798,15 +830,107 @@ def _event_rows():
         cells = "".join(f'<td data-sort="{e["n"].get(k, "")}">{esc(e[k])}</td>' for k in ("lure", "luck", "control", "resil")) + f'<td data-sort="{e["n"].get("kg", "")}">{esc(e["kg"])}</td>'
         n = e["n"]
         out.append(f'<tr data-grp="Event" data-loc="{esc(e["loc"])}" data-name="{esc(e["name"].lower())}" data-price="0" data-luck="{n.get("luck", "")}" data-lure="{n.get("lure", "")}" data-control="{n.get("control", "")}" data-resil="{n.get("resil", "")}" data-kg="{n.get("kg", "")}">'
-                   f'<th scope="row"><span class="sfa-nm">{icon}<span><a href="{link}">{esc(e["name"])}</a>{EVENT_TAG}</span></span></th>'
+                   f'<th scope="row"><span class="sfa-nm">{icon}<span><a href="{link}">{esc(e["name"])}</a>{tag}</span></span></th>'
                    f'<td><span class="sfa-rar" style="--rar:{EVENT_COL}"><i></i>Event</span></td>'
-                   f'<td data-sort="0">{esc(cost)}</td><td>{esc(e["how"])}<br><a class="fq-link" href="{link}">Fischmas 3 rod guide →</a></td><td>{esc(e["loc"])}</td>'
+                   f'<td data-sort="0">{esc(cost)}</td><td>{esc(e["how"])}<br>{guide}</td><td>{esc(e["loc"])}</td>'
                    f'{cells}<td>{esc(e["passive"])}</td></tr>')
     return "".join(out)
 
 
 def hero_dated(h):
     return h.replace(f'<time datetime="{CHECKED}">{CH}</time>', f'<time datetime="{RODS_MOD_TZ}">{RODS_MOD_HUMAN}</time>', 1)
+
+
+
+FF_RODS = [e for e in EVENT_RODS if e.get("ff")]
+NEW_RODS = [e for e in EVENT_RODS if e.get("new")]
+
+
+def new_rods_html():
+    W = "https://fischipedia.org/wiki/"
+    rows = []
+    for e in NEW_RODS:
+        rows.append(f'<tr><th scope="row"><a href="#{e["anchor"]}">{esc(e["name"])}</a></th><td>{"Frozen Furnace" if e.get("ff") else "Fischmas 3"}</td>'
+                    f'<td>{esc(e.get("cost") or "")}</td><td>{esc(e["lure"])}</td><td>{esc(e["luck"])}</td><td>{esc(e["control"])}</td><td>{esc(e["resil"])}</td><td>{esc(e["kg"])}</td></tr>')
+    tbl_ = ('<div class="table-wrap"><table class="sfa-table"><caption>New Fisch rods added to this list on December 20, 2026</caption><thead><tr>'
+            '<th scope="col">Rod</th><th scope="col">Update</th><th scope="col">Cost</th><th scope="col">Lure</th><th scope="col">Luck</th><th scope="col">Control</th><th scope="col">Resil.</th><th scope="col">Max kg</th>'
+            '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>')
+    return f"""<h2 id="new-rods">New Fisch Rods in December 2026: How to Get Each One</h2>
+<p>Two December updates brought new rods. Fischmas 3, live since December 12, 2026, added seven rods in total, and five of them were missing from this list until now. The Frozen Furnace update on December 19, 2026 added three more. Each rod below has its unlock steps, and every step and stat was checked against at least two sources on December 20, 2026.</p>
+{tbl_}
+<h3 id="fischmas-3-more">More Fischmas 3 rods</h3>
+<p>The four Fischmas 3 rods already on this list are covered in the <a href="{EVENT_GUIDE}">new Fisch rods guide</a>. These five are the rest of the event's rod list. Peppermints are the event currency.</p>
+
+<h3 id="cookie-caster">Cookie Caster</h3>
+<p>The cheapest Peppermint rod of the event. Look for it beside the Merchant in Winter Village and buy it for 500 Peppermints. Its Cookie mutation, worth 5x the sale price, lands on about a quarter of catches, and it doubles your odds of pulling up Sugar Cookies and Molasses Cookies. Sources: <a href="{W}Cookie_Caster" rel="noopener" target="_blank">Official Fisch Wiki</a>, <a href="https://beebom.com/all-fischmas-3-rods-in-fisch/" rel="noopener" target="_blank">Beebom</a> and <a href="https://www.mrguider.org/articles/fisch-tier-list/" rel="noopener" target="_blank">MrGuider</a>.</p>
+
+<h3 id="northstar-line">Northstar Line</h3>
+<p>Sold for 12,000 Peppermints. From the huge Christmas tree in the middle of Winter Village, head left toward the nearby house and the rod is there. It rolls the Northstar mutation (10x) on a quarter of catches and adds 5% to both Shiny and Sparkling odds. During the minigame, groups of shining stars drop onto the fish every few seconds; each star raises the Northstar chance a little and adds progress while the fish is inside your bar. Sources: Official Fisch Wiki, Beebom and MrGuider.</p>
+
+<h3 id="milk-rod">Milk Rod</h3>
+<ol>
+<li>Finish Santa's main questline at the North Pole first. The Tradition quest only opens after it.</li>
+<li>Start Tradition, which asks you to eat the milk and cookies that villagers left out for Santa.</li>
+<li>Find all 8 milk and cookies sets around Snowfall Village and the North Pole: on porches and steps of the houses by the big Christmas tree, on a table in the Merchant's shop, and at the lone icy house outside the village. They only appear once the quest has started.</li>
+<li>The rod unlocks on its own once the eighth set is collected.</li>
+</ol>
+<p>The Milk Rod adds 30% progress as soon as reeling begins. Its max weight is disputed: the Official Fisch Wiki, Sportskeeda and MrGuider list no limit, while Pro Game Guides and TechWiser list 8,000 kg. Sources: <a href="{W}Milk_Rod" rel="noopener" target="_blank">Official Fisch Wiki</a>, <a href="https://www.sportskeeda.com/roblox-news/fisch-milk-rod-guide-tradition-quest" rel="noopener" target="_blank">Sportskeeda</a>, <a href="https://progameguides.com/roblox/how-to-get-the-milk-rod-in-fischmas-3-all-8-milk-cookies-location-guide/" rel="noopener" target="_blank">Pro Game Guides</a> and <a href="https://techwiser.com/fisch-milk-cookies-locations-milk-rod-guide/" rel="noopener" target="_blank">TechWiser</a>.</p>
+
+<h3 id="krampus-kutter">Krampus-Kutter</h3>
+<ol>
+<li>Complete Santa's questline, including the gift chute fight where you catch the Krampus Kraken.</li>
+<li>Go back to Santa's workshop and talk to the Supercomputer.</li>
+<li>Show it the Krampus Kraken and choose to release the fish. The tube holding the rod then opens.</li>
+<li>Buy the Krampus-Kutter for 10,000 Peppermints.</li>
+</ol>
+<p>Every cast rerolls this rod's stats, a bit like the Random Rod. Each fish has a 25% chance to be Nice (5.2x) and a 25% chance to be Naughty (2.5x), and its weight can swing up or down. Sources: <a href="{W}Krampus-Kutter" rel="noopener" target="_blank">Official Fisch Wiki</a>, <a href="https://www.sportskeeda.com/roblox-news/fisch-krampus-kutter-rod-guide-santa-s-supercomputer-quest" rel="noopener" target="_blank">Sportskeeda</a> and <a href="https://progameguides.com/roblox/how-to-get-krampus-kutter-rod-in-fischmas-3/" rel="noopener" target="_blank">Pro Game Guides</a>.</p>
+
+<h3 id="candy-cane-clobber">Candy Cane-Clobber</h3>
+<ol>
+<li>Unlock Gingerbread Town through Santa's questline (the "A Small Problem" and "Some Assembly Required" steps).</li>
+<li>Fish up all six Gumdrops. Cinnamon comes from Gingerbread Town, Frosty from the North Pole, Spruce from Tinsel Timberlands, Glacier from Northstar Castle and Minty from Winter Village, each at about 1 in 400. The Marshmallow Gumdrop can turn up anywhere, at about 1 in 1,000.</li>
+<li>Return to Gingerbread Town and go to the lake at the back of town. Place the Gumdrops to form a bridge.</li>
+<li>Cross the bridge and buy the Candy Cane-Clobber for 20,000 Peppermints.</li>
+</ol>
+<p>A Festive Axe builds up while the fish stays on your bar and slams it for extra progress. After three slams the axe breaks, and collecting the pieces boosts it again. Candied (7.8x) has a 25% chance, rising to 50% on a perfect cast. Sources: <a href="{W}Candy_Cane-Clobber" rel="noopener" target="_blank">Official Fisch Wiki</a>, <a href="https://beebom.com/fisch-candy-cane-clobber-rod/" rel="noopener" target="_blank">Beebom</a> and <a href="https://progameguides.com/roblox/how-to-get-all-6-gumdrops-in-fischmas-3-candy-cane-clobber-rod/" rel="noopener" target="_blank">Pro Game Guides</a>.</p>
+
+<h3 id="frozen-furnace-rods">Frozen Furnace rods (December 19, 2026)</h3>
+<p>All three Frozen Furnace rods sit behind Dr. Isbert's first questline, which opens the Packed Ice entrance and unlocks the Drill and Inferno Gloves. The <a href="{HUB}#frozen-furnace">Fisch wiki hub</a> sums up the update.</p>
+
+<h3 id="fallen-divinity">Fallen Divinity</h3>
+<ol>
+<li>Climb to the top of Snowcap Island and talk to Sno.</li>
+<li>First trial, Halo of Divinity: land 25 Blessed or Nice fish on your own line, land 25 perfect catches of Sunken or Naughty fish, and reel in the Halo of Divinity somewhere in Above the Clouds.</li>
+<li>Second trial, the Unholy Trial: hook a Phantom Manatee on your own line, hook a Frostbite Monstrous Cusk, and present either an Albino Olympian Devil or a Darkened Krampus Kraken to Sno.</li>
+<li>Third trial, the Divine Trial: reel in 10 Shiny fish yourself, make a perfect catch of a Heavenly fish while it is daytime, and deliver a Blessed Blobfish that is also Shiny or Sparkling.</li>
+<li>Talk to Sno again to receive the rod.</li>
+</ol>
+<p>The rod has two modes. Angel's Blessing gives 2 extra fish on every other catch and can roll Blessed, Heavenly or Angelic. Devil's Temptation makes fish 50% bigger and can roll Demonic, Tormented or Sunken. If another player nearby uses the opposite mode, Perfectly Balanced turns on and boosts the rod. Sources: <a href="https://beebom.com/how-to-get-fallen-divinity-rod-in-fisch/" rel="noopener" target="_blank">Beebom</a>, <a href="https://www.sportskeeda.com/roblox-news/fisch-fallen-divinity-rod-guide" rel="noopener" target="_blank">Sportskeeda</a>, <a href="{W}Sno" rel="noopener" target="_blank">Official Fisch Wiki: Sno</a> and Of Zen and Computing.</p>
+
+<h3 id="gemstone-rod">Gemstone Rod</h3>
+<ol>
+<li>Enter the Frozen Furnace and find the Frost-Born Smith by the forge and rod crafting table.</li>
+<li>Reflame Smith's Fire: own any 2 of the Arctic, Avalanche, Summit, Crystalized, Ice Warpers, Cryolash or Challenger's rods, then bring back six specific mutated fish from the Northern Expedition.</li>
+<li>Restoring The Furnace: bring Dry Ice, a Frozen Radiant Crystal, Glacial Logs, Chilled Iron Chunks, a Snowy Glacial Fragment and a Cryogenic Crystal from Corbin in Boreal Pines.</li>
+<li>Lacking Ice-Smithing Resources: hand over the listed gems, such as Ruby, Lapis Lazuli, Amethyst, Opal, an Ashen Gem, a Radiant Crystal and Glass Diamonds. This unlocks the recipe.</li>
+<li>Craft the rod at the Frozen Furnace crafting table or the Ancient Archives for 1,500,000 C$.</li>
+<li>The Beauty of Geology: use the rod in the Frozen Furnace until its passive brings up a Tier 2 or rarer gemstone with Bedazzled (Lapis Lazuli does not count), then give it to the smith to lift the restriction.</li>
+</ol>
+<p>Sources: <a href="{W}Gemstone_Rod" rel="noopener" target="_blank">Official Fisch Wiki</a>, <a href="https://beebom.com/how-to-get-gemstone-rod-in-fisch/" rel="noopener" target="_blank">Beebom</a> and <a href="https://www.ofzenandcomputing.com/how-to-get-gemstone-rod-in-fisch/" rel="noopener" target="_blank">Of Zen and Computing</a>.</p>
+
+<h3 id="rod-of-the-nevermoor">Rod of The Nevermoor</h3>
+<ol>
+<li>Finish Dr. Isbert's research so you have the Multi-Explorer Suit, then go to Yorick in Nevermoor.</li>
+<li>Nevermoor: Dead of Night: witness a Moonlit Mirage, a Blue Moon and Absolute Darkness in The Depths, and bring back a Lunar Moonfish, a Chilled Moon Idol and a Blue Moon or Moon-Kissed Ancient Depth Serpent.</li>
+<li>Art Imitates Art: solve four literary riddles, which point to an Electric King Jellyfish, a Friend Fish, a Harmonized Angelfish and a Mourned Skull.</li>
+<li>The Light That Seeps Through: catch a Nevermoor Chunk with each of 10 different mutations in the Frozen Furnace.</li>
+<li>Orchestra of Hierarchy: solve nine more riddles, each tied to a mutated catch in a different area.</li>
+<li>Layers Beneath: fish up 3 Eternal Flames in the Scoria Reach volcano, place them on the pedestals in the Glacial Grotto, beat the Permafrost Hydra and catch it. Yorick then unlocks the recipe.</li>
+<li>Craft the rod for 3,000,000 C$. It starts restricted.</li>
+<li>Shoulder the Burden: bring Yorick 5 Nevermoor Chunks, then carry his burden, slowed, to the Heart of Ice near Heaven's Rod in the Northern Expedition. Winter Boots help with the slow movement.</li>
+</ol>
+<p>The unrestricted rod rolls four icy mutations: Black Ice (50%, 6x), Glacial (25%, 8x), Blue Ice (15%, 8x) and Dry Ice (10%, 10x). The Official Fisch Wiki calls this rod Nevermoor; guide sites use Rod of The Nevermoor. Sources: <a href="https://beebom.com/how-to-get-rod-of-the-nevermoor-in-fisch/" rel="noopener" target="_blank">Beebom</a>, <a href="https://techwiser.com/fisch-rod-of-nevermoor-riddle-answers/" rel="noopener" target="_blank">TechWiser</a>, <a href="https://www.mrguider.org/articles/fisch-yorick-questline-walkthrough-for-rod-of-nevermoor/" rel="noopener" target="_blank">MrGuider</a> and <a href="{W}Yorick" rel="noopener" target="_blank">Official Fisch Wiki: Yorick</a>.</p>
+"""
 
 
 def rods_body(rods):
@@ -856,7 +980,7 @@ def rods_body(rods):
     gal = '<div class="wiki-icons wiki-icons-lg">' + "".join(tiles) + "</div>"
     full = [x for x in rods if FW.is_full(x)]
     popular = " · ".join(f'<a href="{esc(x["slug"])}.html">{esc(x["name"])}</a>' for x in sorted(full, key=FW._sort_key))
-    lead = (f"Every rod in Roblox Fisch in one searchable table: {len(rods)} year-round rods plus the {len(EVENT_RODS)} limited Fischmas 3 rods, with cost, location, Lure Speed, Luck, Control, Resilience, max weight and confirmed passive. "
+    lead = (f"Every rod in Roblox Fisch in one searchable table: {len(rods)} year-round rods plus the {len(EVENT_RODS) - len(FF_RODS)} limited Fischmas 3 rods and the {len(FF_RODS)} rods from the December 19 Frozen Furnace update, with cost, location, Lure Speed, Luck, Control, Resilience, max weight and confirmed passive. "
             "Filter by how you get a rod, search by name, sort by any stat, and jump to the guide for each rod. Every stat was checked on "
             f"{FW.CHECKED_HUMAN} against the Official Fisch Wiki and at least one other source.")
     inner = f"""<p class="lead">{lead}</p>
@@ -865,11 +989,12 @@ def rods_body(rods):
 <p>The short version of the progression path. Each rod links to its own guide, and the best rods page explains why the order works.</p>
 {st_t}
 <h2 id="table-h">All Fisch Rods: Stats, Cost and Passives</h2>
-<p>The chips show how a rod is obtained: Shop rods are bought outright, Crafted rods are made from materials, Bestiary rods unlock after finishing part of a Bestiary, Quest rods come from NPCs and Other covers levels, codes and one-off sources. The Event chip shows the four limited Fischmas 3 rods: the Gift Rod, the Nutcracker Caster, Santa's Wishkeeper and the Snowman Rod. They are only around while Fischmas 3 runs, until January 9, 2027, and each name opens its section of the <a href="{EVENT_GUIDE}">new Fisch rods guide</a>.</p>
+<p>The chips show how a rod is obtained: Shop rods are bought outright, Crafted rods are made from materials, Bestiary rods unlock after finishing part of a Bestiary, Quest rods come from NPCs and Other covers levels, codes and one-off sources. The Event chip shows the {len(EVENT_RODS) - len(FF_RODS)} limited Fischmas 3 rods and the {len(FF_RODS)} rods added by the Frozen Furnace update on December 19, 2026. The Fischmas 3 rods are only around while the event runs, until January 9, 2027. The first four event rods link to their section of the <a href="{EVENT_GUIDE}">new Fisch rods guide</a>; the rods added on December 20 jump to the <a href="#new-rods">how to get section</a> below.</p>
 <p>Tap any column heading, or use the sort menu, to rank rods by stat.</p>
 {bar}
-<div class="table-wrap"><table class="wiki-sort sfa-table" id="rods-table"><caption>Fisch rods with stats and how to get each (year-round rods checked {FW.CHECKED_HUMAN}; Fischmas 3 rods added December 12, 2026; Wishkeeper and Snowman Rod stats added {RODS_MOD_HUMAN})</caption><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<div class="table-wrap"><table class="wiki-sort sfa-table" id="rods-table"><caption>Fisch rods with stats and how to get each (year-round rods checked {FW.CHECKED_HUMAN}; Fischmas 3 rods added December 12, 2026; Wishkeeper and Snowman Rod stats added December 19, 2026; eight more December rods added {RODS_MOD_HUMAN})</caption><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <p><strong>Popular rod guides:</strong> {popular}</p>
+{new_rods_html()}
 <h2 id="special-h">How to Unlock Special, Quest and Bestiary Rods</h2>
 <p>Some of the best rods are not in a shop. They come from a quest, a finished Bestiary or a crafting station. Below, every such rod has the step that unlocks it and where to go.</p>
 <h3 id="quest-h">Quest and NPC rods ({len(q)})</h3>
@@ -888,7 +1013,7 @@ def rods_body(rods):
 <p class="small wiki-credit" id="icon-credit">{FW.ICON_CREDIT}. Photo coverage: {len(rods)} of {len(rods)} rods have an icon. Fridge is not affiliated with Fisching or the wiki.</p>
 <h2 id="choose">How Do You Choose a Rod in Fisch?</h2>
 <p>Lure Speed decides how fast fish bite, Luck shifts catches toward rarer fish, Control widens the reeling bar, Resilience calms the fish while you reel, and max weight caps how heavy a fish you can land. Early on, a rod's passive matters more than raw stats: the Midas Rod's guaranteed mutation raises every sale. Later, pair a rod with the right <a href="{BAIT}">bait</a>, an <a href="{ENCH}">enchantment</a> and a <a href="{MUTS}">mutation</a> plan, and fish where your rod's stats shine, which the <a href="{FISH}">fish list</a> and <a href="{LOCS}">locations</a> pages show.</p>
-{left_out(["Past event rods and unobtainable rods. The current Fischmas 3 rods are listed above, but older limited rods from earlier events are not.", "Santa's Wishkeeper and Snowman Rod stats were added on December 19, 2026, once the Official Fisch Wiki and a second, independent rod guide (Beebom for the Wishkeeper, BloxB for the Snowman Rod) agreed on them. The Snowman Rod's 2,500 Peppermint price is confirmed by the wiki, Beebom and BloxB.", "Any stat or passive where fewer than two sources agree. These show a dash or are left off the rod page.", "Pocket Tactics numbers that disagree with every other source, which often come from before a rebalance."])}
+{left_out(["Past event rods and unobtainable rods. The current Fischmas 3 rods are listed above, but older limited rods from earlier events are not.", "Eight more December rods were added on December 20, 2026: five Fischmas 3 rods that version 2.14 of the game lists but this page did not show yet (Cookie Caster, Northstar Line, Milk Rod, Krampus-Kutter and Candy Cane-Clobber) and the three Frozen Furnace rods (Fallen Divinity, Gemstone Rod and Rod of The Nevermoor). Each stat and unlock step on them is backed by at least two sources.", "The Milk Rod's max weight is disputed: the Official Fisch Wiki, Sportskeeda and MrGuider say no limit, while Pro Game Guides and TechWiser say 8,000 kg, so the table marks it disputed.", "Pro Game Guides lists the Candy Cane-Clobber at 18,000 Peppermints; the Official Fisch Wiki and Beebom both say 20,000, so we show 20,000.", "Level gates that only the Official Fisch Wiki lists (Level 650 for the Krampus-Kutter, Level 500 for the Northstar Line) are left out until a second source confirms them.", "Santa's Wishkeeper and Snowman Rod stats were added on December 19, 2026, once the Official Fisch Wiki and a second, independent rod guide (Beebom for the Wishkeeper, BloxB for the Snowman Rod) agreed on them. The Snowman Rod's 2,500 Peppermint price is confirmed by the wiki, Beebom and BloxB.", "Any stat or passive where fewer than two sources agree. These show a dash or are left off the rod page.", "Pocket Tactics numbers that disagree with every other source, which often come from before a rebalance."])}
 <h2 id="src-h">Sources</h2>
 <ul class="small">
 <li><a href="https://fischipedia.org/wiki/Fishing_Rods" rel="noopener" target="_blank">Official Fisch Wiki: Fishing Rods</a> and each rod's page (read {FW.CHECKED_HUMAN})</li>
@@ -902,7 +1027,7 @@ def rods_body(rods):
 <section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Fisch Rods FAQ</h2>{faq_html(rods_faq(rods))}</section>"""
     mod = dict(rods=len(rods))
     stats = [(len(rods), "rods"), (len(q), "quest rods"), (len(b), "Bestiary rods"), (len(cr), "crafted rods"), (sum(1 for x in rods if x["group"] == "shop"), "shop rods")]
-    hero_h = hero("Fisch <b>Rods List</b>", f"All {len(rods)} year-round rods plus {len(EVENT_RODS)} limited Fischmas 3 rods, with two-source stats, filters, sorting, a stage-by-stage summary and how to unlock the quest, Bestiary and crafted ones.", [(BEST, "Best rods"), (BAIT, "Bait"), (FISH, "Fish"), (ENCH, "Enchantments")])
+    hero_h = hero("Fisch <b>Rods List</b>", f"All {len(rods)} year-round rods plus {len(EVENT_RODS) - len(FF_RODS)} limited Fischmas 3 rods and {len(FF_RODS)} Frozen Furnace rods, with two-source stats, filters, sorting, a stage-by-stage summary and how to unlock the quest, Bestiary and crafted ones.", [(BEST, "Best rods"), (BAIT, "Bait"), (FISH, "Fish"), (ENCH, "Enchantments")])
     hero_h = hero_dated(hero_h)
     return f'{hero_h}\n<div class="wrap hub-page sfa-page">\n{subnav(RODS)}\n{HK.stats(stats)}\n<article>\n{inner}\n</article>\n</div>'
 
@@ -1042,7 +1167,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
         print("fisch2", path, "T", len(t), "D", len(desc), "prose words", wc)
     # upgraded rods page
     t = "Fisch Rods List (2026): Stats, Passives and How to Get"
-    desc = f"Fisch rods list: {len(rods)} year-round rods plus {len(EVENT_RODS)} limited Fischmas 3 rods, with stats, passives and how to get each one, filterable and sortable. Compare them now."
+    desc = f"Fisch rods list: {len(rods)} year-round rods, {len(EVENT_RODS) - len(FF_RODS)} Fischmas 3 rods and {len(FF_RODS)} Frozen Furnace rods, with stats and how to get each new rod. Compare them now."
     _check(t, desc, RODS)
     body = rods_body(rods)
     wc = _words(body)
