@@ -62,7 +62,7 @@ nav.main a.ev-live{border-left:3px solid #7dd3fc;border-radius:6px 10px 10px 6px
 nav.main a.ev-all{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:8px 10px;border-top:1px solid var(--hl);border-radius:0 0 10px 10px;color:var(--acc);font-weight:600;font-size:.86rem;white-space:normal}
 nav.main a.ev-all:hover{color:#fff;background:var(--hl2);box-shadow:none}
 @media(min-width:900px){
-.ev-panel{left:auto;right:0;top:calc(100% + 4px);width:290px;padding-top:8px}
+.ev-panel{left:0;right:auto;top:calc(100% + 4px);width:min(290px,calc(100vw - 32px));padding-top:8px}
 }
 """
 

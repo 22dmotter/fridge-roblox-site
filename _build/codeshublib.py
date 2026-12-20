@@ -236,7 +236,9 @@ body.cxh main .sx{margin-top:28px}
 }
 @media(max-width:759px){
 body.cxp{--hh:0px}
-body.cxp header.top{position:static}
+/* relative (not static) keeps the phone header in normal flow but lets its z-index:5 apply, so the open
+   Games/Events dropdown panels paint above the hero (.ix-hero .wrap is position:relative;z-index:1) */
+body.cxp header.top{position:relative}
 .cx-bar{--cxs:56px}.cx-find{padding-top:8px;padding-bottom:0}
 .cg-code{grid-template-columns:minmax(0,1fr);gap:4px}
 .cx-code code{font-size:.82rem}

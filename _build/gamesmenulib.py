@@ -101,9 +101,11 @@ nav.main a.gm-i[aria-current=page]{background:var(--hl);box-shadow:inset 3px 0 0
 @media(min-width:560px){nav.main .gm-list{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:900px){
 header.top .bar{position:relative}
-nav.main{position:static}
-nav.main .nav-dd{position:static}
-.gm-panel{left:16px;right:16px;max-width:760px;margin:0 auto;top:calc(100% - 12px);padding-top:14px}
+/* Dec 20, 2026: each dropdown panel is anchored to its own <li> (position:relative), left edge lined up with
+   its trigger button. The Games mega menu used to make .nav-dd position:static and centre itself on the header
+   bar, which also pushed the Events panel (right:0) to the right edge of the header. */
+nav.main .nav-dd{position:relative}
+.gm-panel{left:0;right:auto;width:min(760px,calc(100vw - 32px));max-width:none;margin:0;top:calc(100% + 4px);padding-top:8px}
 nav.main .gm-list{grid-template-columns:repeat(3,1fr)}
 }
 """

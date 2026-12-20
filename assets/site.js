@@ -153,6 +153,21 @@ dd.addEventListener('keydown',function(e){
 })();
 
 (function(){
+var dds=[].slice.call(document.querySelectorAll('.nav-dd'));if(!dds.length)return;
+var desk=window.matchMedia?window.matchMedia('(min-width:900px)'):{matches:true};
+function place(dd){var p=dd.querySelector('.gm-panel,.ev-panel');if(!p)return;p.style.left='';
+ if(!desk.matches||!dd.classList.contains('is-open'))return;
+ var vw=document.documentElement.clientWidth,m=16,r=p.getBoundingClientRect(),dx=0;
+ if(r.right>vw-m)dx=(vw-m)-r.right;
+ if(r.left+dx<m)dx=m-r.left;
+ if(dx)p.style.left=Math.round(dx)+'px';}
+function all(){dds.forEach(place);}
+if(window.MutationObserver)dds.forEach(function(dd){new MutationObserver(function(){place(dd);}).observe(dd,{attributes:true,attributeFilter:['class']});});
+dds.forEach(function(dd){dd.addEventListener('click',function(){setTimeout(function(){place(dd);},0);});dd.addEventListener('mouseenter',function(){setTimeout(function(){place(dd);},0);});});
+window.addEventListener('resize',all);
+})();
+
+(function(){
 function wikiFitInfobox(){
   var box=document.querySelector(".wiki-infobox");
   if(!box) return;
