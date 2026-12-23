@@ -97,6 +97,7 @@ body="""
 </tbody></table></div>
 <p><strong>Free Robux codes don't exist.</strong> Roblox says so, and no promo code has ever given Robux. Sites that ask you to log in, fill in surveys or download a "generator" to get Robux are scams. If you want Robux, the legitimate routes are buying it, a gift card, or earning it as a creator. Our <a href="redeem-roblox-gift-card.html">Roblox gift card guide</a> covers the gift card side.</p>
 <p>The Island of Move and Mansion of Wonder codes are real Roblox codes, but they are entered inside those experiences. Lists also disagree on whether they still work, so we keep them off the working table here. For codes from individual games, use the <a href="roblox-codes-november-2026.html">Roblox codes hub</a>.</p>
+<div class="callout"><strong>Free items without a promo code:</strong> Promo codes are not the only way to get free avatar items this month. The <a href="roblox-giftsplosion-2026.html">Roblox Giftsplosion 2026 event</a> runs from December 17 to December 31, 2026, and every reward in it costs 0 Robux. You can browse those rewards in the <a href="roblox-items.html">Roblox Items hub</a>, and the <a href="tag-events.html">Roblox Events hub</a> shows which other holiday events are still running.</div>
 
 <h2 id="not-working">Why a Roblox Promo Code Isn't Working</h2>
 <ul>

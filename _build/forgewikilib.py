@@ -5,6 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(HERE, "forge_data.json")
 CHECKED = "2026-11-15"
 CHECKED_HUMAN = "November 15, 2026"
+ORES_LIST_MOD, ORES_LIST_MOD_HUMAN, ORES_LIST_MOD_TZ = "2026-12-23", "December 23, 2026", "2026-12-23T16:20:00-05:00"   # December 23, 2026: contextual link to The Forge codes added
 GUIDE_LABELS = {
     "the-forge-beginners-guide": "Beginner guide",
     "the-forge-pickaxe-progression": "Pickaxe progression",
@@ -383,10 +384,11 @@ def list_body(data, items):
 <header>
 <p class="wiki-kicker"><a href="roblox-the-forge.html">The Forge</a></p>
 <h1>The Forge Ores: Stats and Locations</h1>
-<p class="updated">By <a href="about.html" rel="author">Fridge</a> · Last updated: <time datetime="{CHECKED}">{CHECKED_HUMAN}</time></p>
+<p class="updated">By <a href="about.html" rel="author">Fridge</a> · Last updated: <time datetime="{ORES_LIST_MOD}">{ORES_LIST_MOD_HUMAN}</time></p>
 </header>
 <p class="lead">This list covers every ore we could confirm with two or more sources across World 1 (Stonewake's Cross), World 2 (Forgotten Kingdom), Goblin Cave, World 3 (Frostspire Expanse), The Peak, Raven Cave, Bamboo Forest, and the Holy Tree, in official Forge Wiki list order. Every stat on these pages was checked against at least two sources on {CHECKED_HUMAN}. A dash (—) means we did not find two sources that agree.</p>
 {jump_nav}
+<p>Saving up for a better pickaxe so you can mine the rarer ores below? The <a href="the-forge-codes.html">working The Forge codes</a> can give free rerolls and other rewards, and the <a href="roblox-the-forge.html">Forge wiki hub</a> collects every guide we have for the game.</p>
 <div class="callout"><strong>114 confirmed ores:</strong> This list has the full Stonewake's Cross set (14), the Forgotten Kingdom set from Cobalt through Darkryte (25), Goblin Cave (7), the Frostspire Expanse set from Grass through Prismatic Heart (16), The Peak (17), Raven Cave (8), Bamboo Forest (12), and the Holy Tree (15). Royal Boneite and Shikanite appear on the official wiki list but could not be confirmed with a second independent source, so they are not on this site yet. The same is true of later official areas (Jade Spirit Cave, Aurelia Hall, Void Cave, Tower of Hell) and the Special event ores Pumpkinite, Candy Ore, and Bismuth. For most Peak and Raven Cave ores, and for many World 3 ores, sources disagree on drop chance and sometimes multiplier, so those fields are dashes.</div>
 {''.join(sections)}
 <p class="small wiki-credit" id="icon-credit">{list_credit}</p>
@@ -494,7 +496,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
         "description": list_desc,
         "url": BASE + list_path,
         "datePublished": CHECKED,
-        "dateModified": CHECKED,
+        "dateModified": ORES_LIST_MOD_TZ,
         "publisher": ORG,
         "about": {"@type": "VideoGame", "name": "The Forge", "gamePlatform": "Roblox"},
     }, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [

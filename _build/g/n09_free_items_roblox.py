@@ -3,9 +3,9 @@ slug="how-to-get-free-items-roblox",
 title="How to Get Free Items on Roblox (December 2026)",
 h1="How to Get Free Items on Roblox: Every Real Way (December 2026)",
 desc="How to get free items on Roblox: use the Marketplace Free filter, claim free Roblox-made items, find free UGC limiteds and skip scams. Start free today.",
-cat="Guides", game="Roblox", date="2026-12-10", modified="2026-12-12", videos=[],
+cat="Guides", game="Roblox", date="2026-12-10", modified="2026-12-23", videos=[],
 ld_type="Article",
-published_tz="2026-12-10T23:30:00-05:00", modified_tz="2026-12-12T09:20:00-05:00",
+published_tz="2026-12-10T23:30:00-05:00", modified_tz="2026-12-23T16:20:00-05:00",
 kw_primary="how to get free items on roblox",
 kw_secondary=["free roblox items","free items roblox","roblox free avatar items","free ugc limiteds roblox","roblox marketplace free filter"],
 related=["roblox-promo-codes","roblox-gift-card-guide","catalog-avatar-creator-codes"],
@@ -71,6 +71,7 @@ body="""
 <h2 id="codes">Promo codes and events</h2>
 <p>Roblox-wide promo codes are rare now. As of December 10, 2026, <code>SPIDERCOLA</code> (the Spider Cola shoulder pet) is the one code that Dexerto, AndroidHire and our own research all list as working. A few other sites list more codes, and we treat those as disputed until a second reliable source backs them up. You redeem a real code on Roblox's code page while signed in on the website. Our <a href="roblox-promo-codes.html">Roblox promo codes page</a> keeps the working, disputed and expired lists up to date.</p>
 <p>Events are the other route. Roblox sometimes gives items away for holidays, special events and contests, and the rules appear on the Roblox site banner, the event page or the official blog. Rewards from an event usually have an end date, so claim them while the event is live. Codes inside individual games are a different thing and go into that game's own code box, not the Roblox redeem page. You can find those on our <a href="roblox-codes-november-2026.html">game codes page</a>.</p>
+<div class="callout"><strong>Holiday event running now:</strong> From December 17 to December 31, 2026, the <a href="roblox-giftsplosion-2026.html">Roblox Giftsplosion 2026 event</a> hands out free avatar items: daily mystery gifts, rewards from holiday quests in 29 featured games and four lampshade hats in the event hub. Each of those rewards has its own page in our <a href="roblox-items.html">Roblox Items hub</a>, and the <a href="tag-events.html">Roblox Events hub</a> lists the other holiday events that are live right now.</div>
 
 <h2 id="prime">What about Prime Gaming?</h2>
 <p>Amazon Prime Gaming used to hand out Roblox avatar items, but that program has stopped. The Spike says the option has been discontinued, and MobileMatters reports that the last reward, the Flaming Hot Chip Head, expired in early January 2024 with no sign of a return. The two sources give slightly different end dates (January 2 and January 3, 2024), but both agree it has ended. If a site claims you can still claim a Prime Gaming Roblox item today, treat it with suspicion.</p>

@@ -15,8 +15,9 @@ DESC = ("Learn how the Roblox Marketplace works, what avatar items cost in Robux
 H1 = "Roblox Items: Marketplace Prices and How to Get Them"
 SOURCES_CHECKED_HUMAN = "December 10, 2026"
 # The hub changes when an item is re-checked or added, and when the hub layout itself changes (IH.HUB_MOD_TZ).
-MODIFIED_TZ = max(IPL.LATEST_MOD_TZ, IH.HUB_MOD_TZ, key=lambda s: _dt.datetime.fromisoformat(s))   # dateModified with a timezone
-UPDATED_ISO = max(IPL.LATEST_ISO, IH.HUB_MOD_ISO)
+LINKS_MOD_TZ = "2026-12-23T16:20:00-05:00"   # December 23, 2026: Giftsplosion / Events hub link added under Newest free items
+MODIFIED_TZ = max(IPL.LATEST_MOD_TZ, IH.HUB_MOD_TZ, LINKS_MOD_TZ, key=lambda s: _dt.datetime.fromisoformat(s))   # dateModified with a timezone
+UPDATED_ISO = max(IPL.LATEST_ISO, IH.HUB_MOD_ISO, LINKS_MOD_TZ[:10])
 UPDATED_HUMAN = IH.D.human(UPDATED_ISO)
 PUBLISHED_TZ = "2026-12-09T20:36:00-05:00"
 IMAGE_ALT = "Roblox Items landing page on Roblox Guides"
@@ -286,6 +287,7 @@ def body(byline_html):
                    f'<b>{esc(i["name"])}</b><span class="ix-badges"><span class="ip-badge ip-free">Free</span>{IPL.event_badge(i, "Event")}</span></a></li>' for i in newest)
     strip = sec_plain("ix-new", "Newest free items",
         f'<ul class="ix-strip">{mini}</ul>', f'<a class="sx-top" href="{SLUG}?status=free#items">See all {grp["free"]} free items <span aria-hidden="true">\u2192</span></a>')
+    strip = strip.replace("</ul></section>", '</ul><p class="ix-spot-note">Several of these newest free items are rewards from <a href="roblox-giftsplosion-2026.html">Roblox Giftsplosion 2026</a>, the holiday event that runs until December 31, 2026. The <a href="tag-events.html">Roblox Events hub</a> keeps track of that event and the other holiday updates.', 1) + "</p></section>"
     spot = _spotlight()
     items = IH.hub_browse(1)
     helpcards = ('<div class="ix-help">'

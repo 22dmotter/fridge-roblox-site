@@ -109,6 +109,10 @@ for _g in guides:
     if _g["slug"] in UNSLOP_PAGES:
         _g["modified"] = max(_g.get("modified") or "", "2026-12-13"); _g["modified_tz"] = "2026-12-13T22:30:00-05:00"
 # Pages edited in the December 13, 2026 Google publisher-policy pass (link to an unofficial multi-client tool removed)
+# Pages whose visible prose changed in the December 23, 2026 internal linking pass (UNSLOP_PAGES above resets modified_tz, so this runs after it)
+for _g in guides:
+    if _g["slug"] == "how-to-get-free-items-roblox":
+        _g["modified"] = "2026-12-23"; _g["modified_tz"] = "2026-12-23T16:20:00-05:00"
 POLICY_PAGES = {"run-multiple-roblox-accounts"}
 for _g in guides:
     if _g["slug"] in POLICY_PAGES:
@@ -1695,7 +1699,7 @@ write_legal("site-updates.html",
 # ---------- sitemap / robots ----------
 urls = [("",max(SITE_MOD,HL.HOME_MOD),"1.0","daily"),("guides.html",SITE_MOD,"0.9","daily"),("games.html",SITE_MOD,"0.8","weekly"),(IL.SLUG,IL.UPDATED_ISO,"0.7","weekly"),("about.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("privacy-policy.html",legalpages.PRIVACY_UPDATED_ISO,"0.5","yearly"),("terms.html",legalpages.EFFECTIVE_ISO,"0.5","yearly"),("contact.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("disclaimer.html",legalpages.TRUST_UPDATED_ISO,"0.5","yearly"),("editorial-policy.html",legalpages.TRUST_UPDATED_ISO,"0.5","monthly"),("site-updates.html",legalpages.TRUST_UPDATED_ISO,"0.5","weekly"),("roblox-the-forge.html",TODAY,"0.7","weekly"),("roblox-fisch.html",_FISCH_HUB_MOD,"0.7","weekly")] + \
        [(v[0],TH.UPDATED_ISO if k=="Tips" else max([TODAY]+[g_mod(g) for g in guides if g["cat"]==k]),"0.7","weekly") for k,v in CATS.items() if v[0]!="guides.html"] + [(g["slug"]+".html",g_mod(g),"0.8","weekly") for g in guides] + \
-       [(p, _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
+       [(p, forgewikilib.ORES_LIST_MOD if p == "the-forge-ores.html" else _WIKI_CHECKED, "0.7", "weekly") for p in _WIKI_PATHS] + \
        [(p, fischwikilib.LASTMOD.get(p, _FISCH_CHECKED), "0.7", "weekly") for p in _FISCH_WIKI_PATHS] + \
        [(p, fischwikilib.LASTMOD.get(p, _FISCH2_CHECKED), "0.7", "weekly") for p in _FISCH2_PATHS] + \
        [(p, _SNIPE_CHECKED, "0.7", "weekly") for p in _SNIPE_PATHS] + \

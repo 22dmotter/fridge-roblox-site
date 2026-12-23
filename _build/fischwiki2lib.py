@@ -766,7 +766,7 @@ def _clink(x):
     return (f'<br><a class="fq-link" href="{esc(x["slug"])}.html#craft" title="{esc(a)}" aria-label="{esc(a)}">Crafting guide →</a>')
 
 
-RODS_MOD, RODS_MOD_HUMAN, RODS_MOD_TZ = "2026-12-20", "December 20, 2026", "2026-12-20T13:30:00-05:00"
+RODS_MOD, RODS_MOD_HUMAN, RODS_MOD_TZ = "2026-12-23", "December 23, 2026", "2026-12-23T16:20:00-05:00"
 EVENT_GUIDE = "fisch-fischmas-3-rods.html"
 NP = "Not published yet"
 # Fischmas 3 limited rods (event runs Dec 12, 2026 to Jan 9, 2027). Only facts two or more sources agree on; everything else says "Not published yet".
@@ -989,10 +989,10 @@ def rods_body(rods):
 <p>The short version of the progression path. Each rod links to its own guide, and the best rods page explains why the order works.</p>
 {st_t}
 <h2 id="table-h">All Fisch Rods: Stats, Cost and Passives</h2>
-<p>The chips show how a rod is obtained: Shop rods are bought outright, Crafted rods are made from materials, Bestiary rods unlock after finishing part of a Bestiary, Quest rods come from NPCs and Other covers levels, codes and one-off sources. The Event chip shows the {len(EVENT_RODS) - len(FF_RODS)} limited Fischmas 3 rods and the {len(FF_RODS)} rods added by the Frozen Furnace update on December 19, 2026. The Fischmas 3 rods are only around while the event runs, until January 9, 2027. The first four event rods link to their section of the <a href="{EVENT_GUIDE}">new Fisch rods guide</a>; the rods added on December 20 jump to the <a href="#new-rods">how to get section</a> below.</p>
+<p>The chips show how a rod is obtained: Shop rods are bought outright, Crafted rods are made from materials, Bestiary rods unlock after finishing part of a Bestiary, Quest rods come from NPCs and Other covers levels, codes and one-off sources; the codes that work right now are on the <a href="fisch-codes.html">Fisch codes page</a>. The Event chip shows the {len(EVENT_RODS) - len(FF_RODS)} limited Fischmas 3 rods and the {len(FF_RODS)} rods added by the Frozen Furnace update on December 19, 2026. The Fischmas 3 rods are only around while the event runs, until January 9, 2027. The first four event rods link to their section of the <a href="{EVENT_GUIDE}">new Fisch rods guide</a>; the rods added on December 20 jump to the <a href="#new-rods">how to get section</a> below.</p>
 <p>Tap any column heading, or use the sort menu, to rank rods by stat.</p>
 {bar}
-<div class="table-wrap"><table class="wiki-sort sfa-table" id="rods-table"><caption>Fisch rods with stats and how to get each (year-round rods checked {FW.CHECKED_HUMAN}; Fischmas 3 rods added December 12, 2026; Wishkeeper and Snowman Rod stats added December 19, 2026; eight more December rods added {RODS_MOD_HUMAN})</caption><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<div class="table-wrap"><table class="wiki-sort sfa-table" id="rods-table"><caption>Fisch rods with stats and how to get each (year-round rods checked {FW.CHECKED_HUMAN}; Fischmas 3 rods added December 12, 2026; Wishkeeper and Snowman Rod stats added December 19, 2026; eight more December rods added December 20, 2026)</caption><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <p><strong>Popular rod guides:</strong> {popular}</p>
 {new_rods_html()}
 <h2 id="special-h">How to Unlock Special, Quest and Bestiary Rods</h2>

@@ -4,9 +4,9 @@ Slug lists live here so the page can be re-curated without touching build.py."""
 import re, os, glob, json
 import codeshublib as CBL
 HOME_FAQ = []   # (question, plain-text answer) pairs; build.py turns them into FAQPage JSON-LD
-HOME_MOD = "2026-12-09"              # last time the homepage layout/content was edited (ISO, shown as Last updated)
-HOME_MOD_HUMAN = "December 9, 2026"
-HOME_MOD_TZ = "2026-12-09T21:30:00-05:00"   # same edit, with a timezone, for dateModified in JSON-LD
+HOME_MOD = "2026-12-23"              # last time the homepage layout/content was edited (ISO, shown as Last updated)
+HOME_MOD_HUMAN = "December 23, 2026"
+HOME_MOD_TZ = "2026-12-23T16:20:00-05:00"   # same edit, with a timezone, for dateModified in JSON-LD
 ITEMS_SLUG = "roblox-items.html"
 BOARD_ROWS = 6   # games listed on the hero codes board (most working codes first)
 _YT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "youtube_upload_dates.json")
@@ -707,7 +707,8 @@ def build_home(env):
            ("murder-mystery-2-codes.html", "MM2 Codes", "Do any Murder Mystery 2 codes work?"),
            ("the-forge-codes.html", "The Forge Codes", "Free rerolls and rewards"),
            ("the-forge-ores.html", "The Forge Ores", "114 ores with stats and locations"),
-           ("how-to-get-free-items-roblox.html", "Free Roblox Items", "How to get free items on Roblox")]
+           ("how-to-get-free-items-roblox.html", "Free Roblox Items", "How to get free items on Roblox"),
+           ("roblox-giftsplosion-2026.html", "Roblox Giftsplosion 2026", "Every free holiday item and how to get it")]
     top_sec = ('<section class="hr-sec" id="top-guides" aria-labelledby="top-h"><div class="hr-h"><h2 id="top-h">Top guides</h2>'
                '<a href="guides.html">All guides <span aria-hidden="true">→</span></a></div>'
                '<p class="hr-intro">The pages readers open most, all in one place.</p><ul class="hr-list hr-top">'
