@@ -886,7 +886,7 @@ def faq_all():
         ("How many items can you trade at once?", "Each player can put up to 18 items in a single trade window—expanded from 4 to 9 on November 5, 2020, and to 18 on May 5, 2023."),
         ("How do you get Bucks fast in Adopt Me?", "Stack needs across multiple pets at once—prioritizing 20-Bucks location tasks—and complete daily Task Board goals for 25 Bucks apiece plus a bonus reward."),
         ("When did the Adopt Me Christmas update 2026 come out?", "Week 1 (Mistletoe Mimics) launched around noon Eastern on Saturday, December 5, 2026, running through December 11 according to the sources we checked."),
-        ("What are the new pets in the Adopt Me Christmas update?", "Week 1 added four holiday pets: Strawberry Hatchlings (Legendary, 1,000 Robux), Clockwork Mouse (Common, 4,500 Gingerbread), Teddy Bear Friend (Uncommon, 11,000 Gingerbread), and Ezo Flying Squirrel (Ultra-Rare, 70,000 Gingerbread)."),
+        ("What are the new pets in the Adopt Me Christmas update?", "Four holiday pets arrived in Week 1. The Legendary Strawberry Hatchlings cost 1,000 Robux. For Gingerbread, you can get the Common Clockwork Mouse at 4,500, the Uncommon Teddy Bear Friend at 11,000, or the Ultra-Rare Ezo Flying Squirrel at 70,000."),
         ("Are there codes for free Bucks?", "No active Bucks codes exist right now—official Adopt Me codes rarely appear and usually award stickers or temporary boosts."),
     ]
 

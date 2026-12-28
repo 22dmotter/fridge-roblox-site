@@ -56,7 +56,7 @@ tips=["Spend the Strength from <code>HUSS</code> on the next area or the next eg
       "Join the game's Discord server. Beebom says developers drop new codes during updates and at milestones in the game-codes channel."],
 faq=[("How many Steal with Spider Arms codes are working?", "Two confirmed as of December 12, 2026: HUSS and CANDY."),
      ("What does the HUSS code give?", "100K Strength and 1 Ice Crown Egg, according to Roblox Den, Beebom, Dexerto and RobloxDatabase."),
-     ("What does the CANDY code give?", "50K Strength and 300K Cash."),
+     ("What does the CANDY code give?", "This code rewards you with 50K Strength, plus 300K Cash."),
      ("How do you redeem codes in Steal with Spider Arms?", "Complete the tutorial first. Then open Shop on the left, scroll all the way down, paste the code into the Enter code field and hit Redeem."),
      ("Are there any expired codes yet?", "No source reports one yet. Both codes were released within the last two weeks."),
      ("How can I hear about new Spider Arms codes first?", "The game's Discord server and the developer's group, usually alongside updates and milestones.")],

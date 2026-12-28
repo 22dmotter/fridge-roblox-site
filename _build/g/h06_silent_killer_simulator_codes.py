@@ -59,7 +59,7 @@ faq=[("How many Silent Killer Simulator codes are working?", "Three as of Decemb
      ("How do you redeem codes in Silent Killer Simulator?", "Hit STORE in the left-hand column, enter the code in the Enter a code field and press REDEEM."),
      ("Are there any expired codes yet?", "No source reports one yet."),
      ("Why does Military give me only 100 Cash?", "Roblox Den lists 100 Cash, while Beebom and Pocket Tactics report 1,000. The game decides what you receive."),
-     ("Who makes Silent Killer Simulator?", "RomeX Labs, a Roblox group. The game launched on November 5, 2026.")],
+     ("Who makes Silent Killer Simulator?", "The Roblox group RomeX Labs created it, and it first came out on November 5, 2026.")],
 more="More shooters and fighting games with codes: <a href=\"violence-district-codes.html\">Violence District codes</a>, <a href=\"rivals-codes.html\">Rivals codes</a> and <a href=\"forsaken-codes.html\">Forsaken codes</a>.",
 )
 

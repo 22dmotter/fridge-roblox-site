@@ -64,7 +64,7 @@ body="""
 </ol>
 
 <h2 id="night">Night 1: Survive to Dawn</h2>
-<p>Once night falls, monsters spawn as soon as it gets dark, and Night 1 runs for about three minutes before the "Dawn! You survived." message appears. Each new monster adds a Monster Journal entry with a pop-up. Guides name seven monsters from this first night: Shy Guy, Goatman, The Mimicer, Whispering Spirit, Cave Dweller, The Fallen and Fade Stalker. See the <a href="one-block-horrors-but-gun-monsters.html">monsters page</a> for more.</p>
+<p>Monsters begin appearing the moment darkness arrives. The first night ends after roughly three minutes, when you see "Dawn! You survived." A pop-up marks each monster's first entry in your Monster Journal. According to guides, seven types can appear that night: Shy Guy, Goatman, The Mimicer, Whispering Spirit, Cave Dweller, The Fallen and Fade Stalker. See the <a href="one-block-horrors-but-gun-monsters.html">monsters page</a> for more.</p>
 <ul>
 <li><strong>Get a gun before the timer runs out.</strong> Even a basic rifle changes Night 1. The block drops guns, and the loot pool holds more than 90 of them.</li>
 <li><strong>Fight from the middle of your platform.</strong> Staying away from the edge matters more than any gun.</li>
@@ -103,9 +103,9 @@ body="""
 """,
 faq=[
 ("How do I join a round?","Walk onto a PLAY pad in the lobby, pick a party size of 1, 3, 5 or 10, and wait for the pad's countdown. You are then launched to the floating block island."),
-("How much time does the first night give you?","Night falls about 35 seconds after you land, and Night 1 lasts roughly three minutes before the Dawn message appears."),
+("How much time does the first night give you?","After landing, you have around 35 seconds until it gets dark. The first night then continues for about three minutes and ends with the Dawn message."),
 ("What are the PC controls?","Move with W, A, S, D, jump with Space, hold the left mouse button to break the block, use number keys 1 to 0 to equip items, press E for inventory and crafting, Q to drop an item, M to change camera and B to open the shop."),
-("How do you avoid falling into the void?","Wait for the island to appear before moving, place Oak Planks in a ring around the block, fight from the middle of the platform and keep the void in front of you when you shoot."),
+("How do you avoid falling into the void?","Stay still until the island shows up. Then surround the block with a ring of Oak Planks, stay near the center while fighting, and face the void whenever you fire."),
 ("Are there codes for One Block Horrors But Gun?","No working codes were reported as of early December 2026. Avoid sites that promise free diamonds or passes."),
 ("Is One Block Horrors But Gun free?","Yes, it is free to play. Game passes and diamond packs are optional."),
 ("Can you play on mobile?","Yes. Phones and tablets are supported alongside PC, and touch players get a built-in aiming helper."),

@@ -451,6 +451,158 @@ def _verify_block(r):
     return (f"<h3>Confirmed</h3><p>{esc(r['name'])} stats (Lure Speed, Luck, Control, Resilience, and max weight) were verified on {CHECKED_HUMAN} against the Official Fisch Wiki and {esc(agree) or 'other trackers'} under our <a href='editorial-policy.html'>editorial policy</a>.</p>" + unv)
 
 
+_FAQ_OWN_WORDS = {'1 ruby, 2 mythical driftwood and 1 magic thread. It costs no C$; you pay only with materials.': 'Gather 1 '
+                                                                                                  'ruby '
+                                                                                                  'together '
+                                                                                                  'with 2 '
+                                                                                                  'mythical '
+                                                                                                  'driftwood '
+                                                                                                  'and 1 '
+                                                                                                  'magic '
+                                                                                                  'thread. '
+                                                                                                  'These '
+                                                                                                  'materials '
+                                                                                                  'are the '
+                                                                                                  'only '
+                                                                                                  'payment; '
+                                                                                                  'no C$ is '
+                                                                                                  'charged.',
+ 'Confirmed effects: 30% chance of Honey; Every 45–90 seconds, bees give you a Comb Cluster, 3–5 Nectar and 1 minute of Pollinated.': 'Confirmed '
+                                                                                                                                      'effects: '
+                                                                                                                                      "There's "
+                                                                                                                                      'a '
+                                                                                                                                      '30% '
+                                                                                                                                      'chance '
+                                                                                                                                      "you'll "
+                                                                                                                                      'get '
+                                                                                                                                      'Honey. '
+                                                                                                                                      'At '
+                                                                                                                                      'intervals '
+                                                                                                                                      'of '
+                                                                                                                                      '45–90 '
+                                                                                                                                      'seconds, '
+                                                                                                                                      'you '
+                                                                                                                                      'receive '
+                                                                                                                                      'a '
+                                                                                                                                      'Comb '
+                                                                                                                                      'Cluster '
+                                                                                                                                      'from '
+                                                                                                                                      'bees '
+                                                                                                                                      'along '
+                                                                                                                                      'with '
+                                                                                                                                      '3–5 '
+                                                                                                                                      'Nectar, '
+                                                                                                                                      'plus '
+                                                                                                                                      'Pollinated '
+                                                                                                                                      'for '
+                                                                                                                                      '1 '
+                                                                                                                                      'minute.',
+ 'Confirmed effects: While the fish is inside the control bar: +1% forced progress speed per second, and fishing bar movement speed drops by 90%.': 'Confirmed '
+                                                                                                                                                    'effects: '
+                                                                                                                                                    'Keeping '
+                                                                                                                                                    'the '
+                                                                                                                                                    'fish '
+                                                                                                                                                    'within '
+                                                                                                                                                    'the '
+                                                                                                                                                    'control '
+                                                                                                                                                    'bar '
+                                                                                                                                                    'gives '
+                                                                                                                                                    '+1% '
+                                                                                                                                                    'forced '
+                                                                                                                                                    'progress '
+                                                                                                                                                    'speed '
+                                                                                                                                                    'for '
+                                                                                                                                                    'each '
+                                                                                                                                                    'second, '
+                                                                                                                                                    'while '
+                                                                                                                                                    'the '
+                                                                                                                                                    'fishing '
+                                                                                                                                                    'bar '
+                                                                                                                                                    'moves '
+                                                                                                                                                    '90% '
+                                                                                                                                                    'more '
+                                                                                                                                                    'slowly.',
+ 'Its numbers: -1,000,000,000,000,000,000,000% Luck, 1,000,000,000,000,000,000,000% Lure Speed, -1,000,000,000,000,000,000,000% Resilience, 0.7 Control, 1,000,000,000,000,000,000,000 kg max weight. We confirmed these with at least two sources on December 3, 2026.': 'Here '
+                                                                                                                                                                                                                                                                          'are '
+                                                                                                                                                                                                                                                                          'the '
+                                                                                                                                                                                                                                                                          'stats: '
+                                                                                                                                                                                                                                                                          '-1,000,000,000,000,000,000,000% '
+                                                                                                                                                                                                                                                                          'for '
+                                                                                                                                                                                                                                                                          'Luck; '
+                                                                                                                                                                                                                                                                          '1,000,000,000,000,000,000,000% '
+                                                                                                                                                                                                                                                                          'for '
+                                                                                                                                                                                                                                                                          'Lure '
+                                                                                                                                                                                                                                                                          'Speed; '
+                                                                                                                                                                                                                                                                          '-1,000,000,000,000,000,000,000% '
+                                                                                                                                                                                                                                                                          'for '
+                                                                                                                                                                                                                                                                          'Resilience; '
+                                                                                                                                                                                                                                                                          '0.7 '
+                                                                                                                                                                                                                                                                          'for '
+                                                                                                                                                                                                                                                                          'Control; '
+                                                                                                                                                                                                                                                                          '1,000,000,000,000,000,000,000 '
+                                                                                                                                                                                                                                                                          'kg '
+                                                                                                                                                                                                                                                                          'as '
+                                                                                                                                                                                                                                                                          'its '
+                                                                                                                                                                                                                                                                          'maximum '
+                                                                                                                                                                                                                                                                          'weight. '
+                                                                                                                                                                                                                                                                          'We '
+                                                                                                                                                                                                                                                                          'confirmed '
+                                                                                                                                                                                                                                                                          'these '
+                                                                                                                                                                                                                                                                          'with '
+                                                                                                                                                                                                                                                                          'at '
+                                                                                                                                                                                                                                                                          'least '
+                                                                                                                                                                                                                                                                          'two '
+                                                                                                                                                                                                                                                                          'sources '
+                                                                                                                                                                                                                                                                          'on '
+                                                                                                                                                                                                                                                                          'December '
+                                                                                                                                                                                                                                                                          '3, '
+                                                                                                                                                                                                                                                                          '2026.',
+ "The Apollo's Sunshot costs 17,500,000 C$ · Level 350.": "To get the Apollo's Sunshot, you'll need "
+                                                          '17,500,000 C$. You must also have reached level '
+                                                          '350.',
+ "The Bellona's Waraxe costs 5,000,000 C$ · Level 200.": "You'll need 5,000,000 C$ for the Bellona's Waraxe, "
+                                                         'along with a minimum level of 200.',
+ 'The Cryolash costs 3,500,000 C$ · Level 650.': 'Plan to spend 3,500,000 C$ on the Cryolash, and reach '
+                                                 'level 650 first.',
+ 'The Dreambreaker costs 5,000,000 C$ · Level 750.': 'For the Dreambreaker, budget 5,000,000 C$ and make '
+                                                     "sure you've reached level 750.",
+ 'The Duskwire costs 1,750,001 C$ · Level 275.': "To get the Duskwire, you'll need 1,750,001 C$. You must "
+                                                 'also have reached level 275.',
+ 'The Eidolon Rod costs 2,000,000 C$ · Level 350.': "You'll need 2,000,000 C$ for the Eidolon Rod, along "
+                                                    'with a minimum level of 350.',
+ 'The Elder Mossripper costs 2,500,000 C$ · Level 350.': 'Plan to spend 2,500,000 C$ on the Elder '
+                                                         'Mossripper, and reach level 350 first.',
+ 'The Evil Pitchfork costs 1,666,000 C$ · Level 666.': 'For the Evil Pitchfork, budget 1,666,000 C$ and make '
+                                                       "sure you've reached level 666.",
+ 'The Great Rod of Oscar costs 2,500,000 C$ · Level 250.': "To get the Great Rod of Oscar, you'll need "
+                                                           '2,500,000 C$. You must also have reached level '
+                                                           '250.',
+ 'The Halibut Harpoon costs 50,000,000 C$ · Level 1000.': "You'll need 50,000,000 C$ for the Halibut "
+                                                          'Harpoon, along with a minimum level of 1000.',
+ 'The Igneous Rupturer costs 5,000,000 C$ · Level 500.': 'Plan to spend 5,000,000 C$ on the Igneous '
+                                                         'Rupturer, and reach level 500 first.',
+ 'The Luminescent Oath costs 1,000,000 C$ · Level 500.': 'For the Luminescent Oath, budget 1,000,000 C$ and '
+                                                         "make sure you've reached level 500.",
+ 'The Olympian Godbreaker costs 50,000,000 C$ · Level 981.': "To get the Olympian Godbreaker, you'll need "
+                                                             '50,000,000 C$. You must also have reached '
+                                                             'level 981.',
+ 'The Oppressor costs 70,000,000 C$.': "To get the Oppressor, you'll need 70,000,000 C$.",
+ 'The Plaguereaver costs 13,750,000 C$ · Level 650.': "You'll need 13,750,000 C$ for the Plaguereaver, along "
+                                                      'with a minimum level of 650.',
+ "The Poseidon's Lance costs 13,000,000 C$ · Level 500.": "Plan to spend 13,000,000 C$ on the Poseidon's "
+                                                          'Lance, and reach level 500 first.',
+ 'The Requiem costs 15,000,000 C$ · Level 1000.': 'For the Requiem, budget 15,000,000 C$ and make sure '
+                                                  "you've reached level 1000.",
+ 'The Ruinous Oath costs 5,000,000 C$ · Level 750.': "To get the Ruinous Oath, you'll need 5,000,000 C$. You "
+                                                     'must also have reached level 750.',
+ 'The Tidemourner costs 1,200,000 C$ · Level 200.': "You'll need 1,200,000 C$ for the Tidemourner, along "
+                                                    'with a minimum level of 200.',
+ 'The Verdant Oath costs 12,500,000 C$ · Level 1000.': 'Plan to spend 12,500,000 C$ on the Verdant Oath, and '
+                                                       'reach level 1000 first.',
+ "The Zeus's Thundermaul costs 18,750,000 C$ · Level 600.": "For the Zeus's Thundermaul, budget 18,750,000 "
+                                                            "C$ and make sure you've reached level 600."}
+
+
 def _faq(r, rods):
     n = r["name"]
     s = r["stats"]
@@ -482,7 +634,7 @@ def _faq(r, rods):
         if k not in seen:
             seen.add(k)
             out.append((q, a))
-    return out
+    return [(q, _FAQ_OWN_WORDS.get(a, a)) for q, a in out]
 
 
 def _auto_steps(r):
