@@ -62,5 +62,5 @@ faq=[("How many Anime Pixel Legends codes are working?", "Six as of December 12,
      ("Where is the codes button in Anime Pixel Legends?", "Tap the MORE button along the left edge, then pick Codes."),
      ("Are MAINT and Sorryreset! still working?", "No. Game Codes Today and Beebom list both as expired, and Roblox Den marks them for checking."),
      ("Who makes Anime Pixel Legends?", "FairsGames. Its Roblox page was created in November 2026.")],
-more="More anime game codes: <a href=\"anime-crusaders-x-codes.html\">Anime Crusaders X codes</a>, <a href=\"anime-dice-codes.html\">Anime Dice codes</a> and <a href=\"anime-champions-x-codes.html\">Anime Champions X codes</a>.",
+more="New to the game? Read our <a href=\"anime-pixel-legends-guide.html\">Anime Pixel Legends beginner guide</a> for teams, game modes and upgrades. More anime game codes: <a href=\"anime-crusaders-x-codes.html\">Anime Crusaders X codes</a>, <a href=\"anime-dice-codes.html\">Anime Dice codes</a> and <a href=\"anime-champions-x-codes.html\">Anime Champions X codes</a>.",
 )
