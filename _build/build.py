@@ -1753,7 +1753,7 @@ Fridge has been an independent YouTube creator since August 2025. The Fridge cha
 
 ## Newest codes pages
 
-- [Anime Pixel Legends codes]({BASE}anime-pixel-legends-codes.html): Working CCU milestone codes with level requirements.
+- [Anime Pixel Legends codes]({BASE}anime-pixel-legends-codes.html): Working codes with their level 25 requirement, checked December 28.
 - [100 Miles Down the River codes]({BASE}100-miles-down-the-river-codes.html): Working codes for the Starlight Otter pet and Embers.
 - [Stand Out codes]({BASE}stand-out-codes.html): Working codes for free Arrows and Dalas, and how to redeem on the in-game phone.
 - [Criminal Simulator codes]({BASE}criminal-simulator-codes.html): Working codes for free Cash.

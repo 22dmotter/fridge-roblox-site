@@ -1,66 +1,68 @@
 from newcodeslib import make
 
+# Refreshed December 28, 2026. Working codes confirmed by 2+ independent trackers; majority rewards used.
 _A = [
- ("310KCCU", "450,000 Gems, 100,000 Ore, 1,500 Crest Tokens (level 55 required)", "Roblox Den, Game Codes Today, Beebom"),
- ("200KCCU", "150,000 Gems, 50,000 Ore, 500 Crest Tokens (level 50 required)", "Roblox Den, Game Codes Today, Beebom"),
- ("150KCCU", "300,000 Gems, 50,000 Ore, 500 Crest Tokens (level 50 required)", "Roblox Den, Game Codes Today, Beebom"),
- ("100KCCU", "300,000 Gems, 50,000 Ore, 500 Crest Tokens (level 40 required)", "Roblox Den, Game Codes Today, Beebom"),
- ("50KCCU", "200,000 Gems, 50,000 Ore, 500 Crest Tokens (level 30 required)", "Roblox Den, Game Codes Today, Beebom"),
- ("40KCCU", "100,000 Gems, 20,000 Ore, 400 Crest Tokens (no level listed)", "Game Codes Today, Beebom (Roblox Den marks it \"check\")"),
+ ("MASKSANDREAPERS", "Gems: 100,000. Awakening Stones: 1,500. Level 25 needed.", "Roblox Den, Beebom, animepixellegends.net, game.guide"),
+ ("MERRYCHRISTMAS", "Gems: 250,000. Ore: 25,000. Crest Tokens: 2,500. Level 25 needed.", "Roblox Den, Beebom, Game Codes Today, animepixellegends.net, game.guide"),
+ ("PIXELMAS", "Gems: 50,000. Ore: 15,000. Crest Tokens: 500. Level 25 needed.", "Roblox Den, Beebom, Game Codes Today, animepixellegends.net"),
+ ("CONTRACTQUEEN", "Gems: 50,000. Crest Tokens: 500. Level 25 needed.", "Roblox Den, Beebom, Game Codes Today, game.guide"),
 ]
 G = make(
 slug="anime-pixel-legends-codes", game="Anime Pixel Legends", short="Anime Pixel Legends", dev="FairsGames",
-icon_slug="anime-pixel-legends", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-08",
-title="Anime Pixel Legends Codes (December 2026): 6 Working",
-h1="Anime Pixel Legends Codes (December 2026): 6 Working Codes",
-desc="6 working Anime Pixel Legends codes for December 2026, checked Dec 12: 1.5 million Gems, Ore and Crest Tokens, level rules and redeem steps. Claim them now.",
+icon_slug="anime-pixel-legends", checked="2026-12-28", checked_human="December 28, 2026", published="2026-12-08",
+title="Anime Pixel Legends Codes (December 2026): 4 Working",
+h1="Anime Pixel Legends Codes (December 2026): 4 Working Codes",
+desc="4 working Anime Pixel Legends codes for December 2026, checked Dec 28: MASKSANDREAPERS, MERRYCHRISTMAS, PIXELMAS and CONTRACTQUEEN, level 25. Redeem them now.",
 kw="anime pixel legends codes",
-kw2=["anime pixel legends codes december 2026","anime pixel legends roblox codes","310kccu code anime pixel legends","anime pixel legends gems codes","how to redeem anime pixel legends codes"],
-related=["anime-crusaders-x-codes","anime-dice-codes","anime-champions-x-codes","anime-adventures-codes"],
+kw2=["anime pixel legends codes december 2026","anime pixel legends roblox codes","masksandreapers code anime pixel legends","merrychristmas code anime pixel legends","how to redeem anime pixel legends codes"],
+related=["anime-pixel-legends-guide","anime-dice-codes","anime-crusaders-x-codes","anime-champions-x-codes"],
 sources=[
  ("Anime Pixel Legends on Roblox (official game page, FairsGames)", "https://www.roblox.com/games/127888232241302/"),
- ("Roblox Den: Anime Pixel Legends codes (updated December 11, 2026)","https://robloxden.com/game-codes/anime-pixel-legends"),
- ("Game Codes Today: Anime Pixel Legends codes (updated December 12, 2026)","https://gamecodestoday.com/anime-pixel-legends-codes"),
- ("Beebom: Anime Pixel Legends codes (updated December 8, 2026)","https://beebom.com/anime-pixel-legends-codes/"),
- ("CodesHub: Anime Pixel Legends codes (updated December 12, 2026)","https://getrobloxcodes.com/anime-pixel-legends-codes"),
- ("RBX Radar: Anime Pixel Legends (player count, December 8, 2026)", "https://rbxradar.com/codes/anime-pixel-legends"),
+ ("Roblox Den: Anime Pixel Legends codes (checked December 28, 2026)","https://robloxden.com/game-codes/anime-pixel-legends"),
+ ("Beebom: Anime Pixel Legends codes (updated December 27, 2026)","https://beebom.com/anime-pixel-legends-codes/"),
+ ("Game Codes Today: Anime Pixel Legends codes (checked December 28, 2026)","https://gamecodestoday.com/anime-pixel-legends-codes"),
+ ("animepixellegends.net: Anime Pixel Legends codes (tested December 28, 2026)","https://animepixellegends.net/codes/"),
+ ("game.guide: Anime Pixel Legends codes (checked December 28, 2026)","https://www.game.guide/roblox-codes/anime-pixel-legends"),
+ ("Sportskeeda breakdown of the December 26 guild changes (December 28, 2026)","https://www.sportskeeda.com/roblox-news/anime-pixel-legends-guild-rework-update-patch-notes"),
 ],
 howto=("How to redeem Anime Pixel Legends codes", [
- ("Open the game", "Launch Anime Pixel Legends on Roblox and wait for the main hero screen.", "redeem"),
- ("Press More", "Click the MORE button on the left side of the screen.", "redeem"),
+ ("Open the game", "Start Anime Pixel Legends on Roblox and let the main hero screen load.", "redeem"),
+ ("Press More", "Use the MORE button along the left edge.", "redeem"),
  ("Open Codes", "Pick Codes from the menu that pops up.", "redeem"),
- ("Redeem", "Type the code into the ENTER CODE box and press REDEEM.", "redeem"),
+ ("Redeem", "Put the code in the ENTER CODE field, then hit REDEEM.", "redeem"),
 ]),
-lead="There are <strong>6 working Anime Pixel Legends codes</strong> in December 2026, and together they are worth <strong>1.5 million Gems, 320,000 Ore and 3,900 Crest Tokens</strong>. Most of them need a minimum level, so the table shows what each one asks for. We <strong>last checked on <time datetime=\"2026-12-12\">December 12, 2026</time></strong>.",
-intro="""<p>Anime Pixel Legends is a turn-based anime RPG from FairsGames whose Roblox page was created in November 2026. You summon pixel-art heroes, build a team and push through story stages, raids, a server-wide World Boss and an Infinite Mode, with guilds, pets and an Auction House on the side. It took off fast: when we read the Roblox games API on December 8, 2026, it had about 474,000 players online and close to 22 million visits, and RBX Radar ranked it first of the games it tracks that day. The title showed <strong>UPD3</strong>.</p>
-<p>Almost every code so far is named after a concurrent-player milestone (CCU), so a new one tends to appear each time the game sets a player record.</p>""",
+lead="As of December 28, 2026, <strong>4 Anime Pixel Legends codes</strong> are working: <code>MASKSANDREAPERS</code>, <code>MERRYCHRISTMAS</code>, <code>PIXELMAS</code> and <code>CONTRACTQUEEN</code>. Together they give <strong>450,000 Gems, 40,000 Ore, 3,500 Crest Tokens and 1,500 Awakening Stones</strong>, and each one needs <strong>level 25</strong>. We <strong>last checked on <time datetime=\"2026-12-28\">December 28, 2026</time></strong>.",
+intro="""<p>Anime Pixel Legends is a turn-based anime RPG from FairsGames whose Roblox page was created in November 2026. You summon pixel-art heroes, build a team and push through story stages, raids, a server-wide World Boss and an Infinite Mode, with guilds, pets and an Auction House on the side. When we read the Roblox games API on December 28, 2026, about 820,000 people were playing and the page showed more than 446 million visits. The official description says Update 4 is live.</p>
+<p>The code list has changed a lot since mid-December. The six player-milestone (CCU) codes that worked on December 12 have stopped working, and the codes that work now came with the Contract Queen, Pixelmas and Guild Rework updates instead.</p>""",
 active=_A,
-active_note="Roblox Den (December 11), Game Codes Today (December 12) and Beebom (December 8) all have fresh lists. CodesHub still lists an older set of codes that the other three mark as expired, so we did not use it to confirm anything. ",
+active_note="Roblox Den (checked December 28), Beebom (updated December 27) and animepixellegends.net (tested December 28) list all four as active. Game Codes Today (December 28) lists MERRYCHRISTMAS, PIXELMAS and CONTRACTQUEEN but does not include MASKSANDREAPERS, which the other trackers and the developer's Guild Rework changelog quoted by Sportskeeda do list. ",
 best="""<h2 id="best">Which Codes to Redeem First</h2>
-<p>Only <code>40KCCU</code> has no level requirement in any list we read, so a brand-new account can claim that one straight away. After that, the order is set by your level: <code>50KCCU</code> opens at level 30, <code>100KCCU</code> at level 40, <code>150KCCU</code> and <code>200KCCU</code> at level 50, and <code>310KCCU</code> at level 55. If a code says you cannot use it yet, it has not expired; you just need more levels.</p>
-<p>Gems pay for summons, so they are the reward you will notice most. Game Codes Today describes Ore as an upgrade material for your team and Crest Tokens as rolls for the crest system that adds hero bonuses. Hold the Gems until you can do a full batch of summons rather than spending them one pull at a time.</p>""",
-redeem_steps_html="""<li>Launch <strong>Anime Pixel Legends</strong> on Roblox and wait until you reach the main hero screen.</li>
-<li>Click the <strong>MORE</strong> button on the left side of the screen. Roblox Den, Game Codes Today, Beebom and CodesHub all describe the same button.</li>
+<p>All four working codes ask for level 25, so the order does not depend on your level. If you want the biggest Gem payout first, start with <code>MERRYCHRISTMAS</code>, which gives 250,000 Gems. <code>MASKSANDREAPERS</code> is the newest and the only one of the four that gives Awakening Stones, the material that replaced Mythic medals in the December 26 Guild Rework update.</p>
+<p>Gems pay for summons, so they are the reward you will notice most. Ore goes into gear, and Crest Tokens pay for crest rolls that add bonus stats to a hero. If a code says you cannot use it yet, check your level before assuming it has expired.</p>
+<p>Two reward details differ between lists. game.guide gives <code>PIXELMAS</code> 50,000 Ore, while Roblox Den, Beebom, Game Codes Today and animepixellegends.net all say 15,000 Ore, so we use 15,000. animepixellegends.net adds 15,000 Ore to <code>CONTRACTQUEEN</code>, but the other trackers list only Gems and Crest Tokens.</p>""",
+redeem_steps_html="""<li>Start <strong>Anime Pixel Legends</strong> on Roblox and let the main hero screen load.</li>
+<li>Use the <strong>MORE</strong> button along the left edge. Roblox Den, Beebom and Game Codes Today all point to the same button.</li>
 <li>Choose <strong>Codes</strong>.</li>
-<li>Type the code into the <strong>ENTER CODE</strong> box in capitals and press <strong>REDEEM</strong>.</li>""",
-redeem_note="""<div class="callout"><strong>Level locked?</strong> Five of the six codes need a minimum level (30 to 55). The game tells you when you are below it, and the code still works once you level up, as long as it has not expired by then.</div>""",
-unverified="Roblox Den also lists <code>RAIDS</code> (50,000 Gems and 300 Crest Tokens), <code>60kCCU</code> (100,000 Gems, 30,000 Ore and 150 Crest Tokens, level 15) and the variants <code>60KCCU!</code> and <code>50KCCU!</code>, but it marks most of them \"check\" and no other tracker we read lists any of them, so we left them out.",
-expired=["20KCCU", "MAINT", "Sorryreset!", "THANKYOUCCU!", "JUSTICEFORCRYUX!", "UPDATE3!", "SORRY4BUGS", "THANKS1K", "QOLUPDATE", "THANKYOU1", "UPDATE2", "RELEASE", "THANK YOU", "PIXELLEGENDS"],
-expired_intro="<p>Game Codes Today and Beebom both list these as expired, and Roblox Den lists most of them as expired or \"check\". CodesHub still shows some of them as active as of December 12, but it is outvoted:",
+<li>Put the code in the <strong>ENTER CODE</strong> field, matching the capital letters, then hit <strong>REDEEM</strong>.</li>""",
+redeem_note="""<div class="callout"><strong>Level locked?</strong> All four working codes need level 25. The game tells you when you are below it, and the code still works once you level up, as long as it has not expired by then.</div>""",
+unverified="<code>150KCCU</code> is marked \"check\" by Roblox Den, while Game Codes Today, Beebom and animepixellegends.net list it as expired, so we count it as expired below. game.guide also lists <code>PIXELLEGENDS</code> and <code>310KCCU</code> as active, but Roblox Den marks both \"check\" and the other trackers list them as expired, so both stay in the expired list.",
+expired=["310KCCU", "200KCCU", "150KCCU", "100KCCU", "50KCCU", "40KCCU", "20KCCU", "MAINT", "Sorryreset!", "THANKYOUCCU!", "JUSTICEFORCRYUX!", "UPDATE3!", "SORRY4BUGS", "THANKS1K", "QOLUPDATE", "THANKYOU1", "UPDATE2", "RELEASE", "THANK YOU", "PIXELLEGENDS"],
+expired_intro="<p>The six milestone codes that were working on December 12 (310KCCU, 200KCCU, 150KCCU, 100KCCU, 50KCCU and 40KCCU) have expired, according to Game Codes Today, Beebom, Roblox Den and animepixellegends.net. game.guide still shows 310KCCU and PIXELLEGENDS as active, but it is outvoted. These codes no longer work:",
 expired_note=" Roblox Den also lists <code class=\"code-off\">30KCCU</code> as expired. If a code from another site fails, check it against this list.",
-fix=["<strong>Check your level.</strong> Most codes need level 30 to 55, and the game will refuse them until you get there.",
-     "<strong>Use capitals.</strong> Game Codes Today says to type the codes in capitals, exactly as listed.",
-     "<strong>Already claimed?</strong> Each code works once per account.",
-     "<strong>Old list?</strong> Some sites still show codes such as MAINT or THANKS1K as working. Three of the trackers we read list them as expired."],
-tips=["Claim <code>40KCCU</code> on day one, since it has no level requirement.",
+fix=["<strong>Check your level.</strong> Every code working on December 28 needs level 25, and the game will refuse them until you get there.",
+     "<strong>Match the capitals.</strong> Codes are case sensitive, so copy them exactly as listed. Roblox Den spells the Pixelmas code \"Pixelmas\", while the other trackers use PIXELMAS.",
+     "<strong>Already claimed?</strong> You can use a code only one time on each account.",
+     "<strong>Old list?</strong> Some sites still show the CCU milestone codes or older codes such as MAINT as working. The trackers we compared list them as expired."],
+tips=["Reach level 25 before trying any of the current codes.",
       "Save your Gems for a batch of summons instead of single pulls.",
-      "Watch for new CCU codes. Almost every code so far marks a player-count record, and the game is far above its last milestone code.",
+      "Watch for new codes after updates. The current codes arrived with the Contract Queen, Pixelmas and Guild Rework updates.",
       "Beebom points to the game's Discord server, where update news and new codes are posted."],
-faq=[("How many Anime Pixel Legends codes are working?", "Six as of December 12, 2026: 310KCCU, 200KCCU, 150KCCU, 100KCCU, 50KCCU and 40KCCU."),
-     ("What is the newest Anime Pixel Legends code?", "310KCCU is the latest. It pays out 450,000 Gems, 100,000 Ore and 1,500 Crest Tokens, and you have to be level 55 to use it."),
-     ("Why does an Anime Pixel Legends code say I can't use it?", "Most codes have a minimum level between 30 and 55. Level up and try again."),
+faq=[("How many Anime Pixel Legends codes are working?", "Four as of December 28, 2026: MASKSANDREAPERS, MERRYCHRISTMAS, PIXELMAS and CONTRACTQUEEN."),
+     ("What is the newest Anime Pixel Legends code?", "The latest one is MASKSANDREAPERS, which pays 100,000 Gems plus 1,500 Awakening Stones. You need to be level 25 to claim it."),
+     ("Why does an Anime Pixel Legends code say I can't use it?", "All four working codes need level 25. Level up and try again."),
      ("Where is the codes button in Anime Pixel Legends?", "Tap the MORE button along the left edge, then pick Codes."),
-     ("Are MAINT and Sorryreset! still working?", "No. Game Codes Today and Beebom list both as expired, and Roblox Den marks them for checking."),
+     ("Are the CCU codes like 310KCCU still working?", "No. Game Codes Today, Beebom, Roblox Den and animepixellegends.net list the December milestone codes as expired."),
      ("Who makes Anime Pixel Legends?", "FairsGames. Its Roblox page was created in November 2026.")],
 more="New to the game? Read our <a href=\"anime-pixel-legends-guide.html\">Anime Pixel Legends beginner guide</a> for teams, game modes and upgrades. More anime game codes: <a href=\"anime-crusaders-x-codes.html\">Anime Crusaders X codes</a>, <a href=\"anime-dice-codes.html\">Anime Dice codes</a> and <a href=\"anime-champions-x-codes.html\">Anime Champions X codes</a>.",
 )
+G["modified_tz"] = "2026-12-28T14:00:00-05:00"
