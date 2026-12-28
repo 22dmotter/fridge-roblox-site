@@ -6,8 +6,8 @@ G = F.make(slug="the-forge-goblin-cave", order=9, kw="unlock the goblin cave",
  kw2=["the forge goblin cave","the forge goblin king quest","how to unlock goblin cave the forge","the forge crystal ores","the forge goblin village"],
  related=["the-forge-goblin-lord-quest","the-forge-galaxite","the-forge-volcanic-depths","the-forge-bard-quest"],
  ids=["DvczuG8-rXA"],
- lead="The <strong>Goblin Cave</strong> is a crystal cave on the Forgotten Kingdom, locked behind the Goblin King's questline. Fridge's full tutorial shows the route. Here's how to unlock the Goblin Cave: every quest step, what it costs, and what's inside, as listed on the Forge Wiki on November 11, 2026.",
- heading="Watch Fridge's Goblin Cave Tutorial",
+ lead="The <strong>Goblin Cave</strong> is a crystal cave on the Forgotten Kingdom, locked behind the Goblin King's questline. In my tutorial I walk through all five Goblin King requests—including farming essences to pay for the pricey fifth one—and grabbing the key off his chair. Here is every quest step, what it costs, and what is inside.",
+ heading="Watch My Goblin Cave Tutorial", first_person=True,
  sections=[
  ("where","Where the Goblin King Is","""<p>From the Forgotten Kingdom spawn, don't take the path up to the Ruined Cave. Keep going <strong>down</strong> the path until you see two goblins guarding the <strong>Goblin Village</strong>. The Goblin King lives there. Pro Game Guides notes that the guards won't let <strong>Zombie</strong>-race players in, but any other race can enter.</p>"""),
  ("quests","Every Goblin King Quest","""<div class="table-wrap"><table><caption>Goblin King questline (Forge Wiki)</caption><thead><tr><th scope="col">Quest</th><th scope="col">Bring</th><th scope="col">Reward (XP)</th></tr></thead><tbody>

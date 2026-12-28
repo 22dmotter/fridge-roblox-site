@@ -228,3 +228,87 @@ HUB_ROUTE = dict(h2="How I Play The Forge", parts=[
   ("On Island 3, Sensei Moro's quests unlock each pickaxe, so money alone is not enough, and a heavy Knight chest plate there does almost nothing. My honest opinion is that The Forge is fun but leans hard on RNG. Some Island 3 ores sit around 1 in 50,000, and a single heavy chest plate can take over 40 ores with no guarantee. Go in expecting a grind, use the AFK trick and do not burn your best ore chasing one roll. My full thoughts are on the [[updates page|the-forge-updates.html]].", [("y-wxdCsdJEg", "4:17"), ("CxDkYNxtfHY", "3:46"), ("CxDkYNxtfHY", "0:33"), ("CxDkYNxtfHY", "2:45")]),
  ]),
 ])
+
+# --- Added December 28, 2026 (first-person voice & personal experience pass) ---
+_U28 = "2026-12-28"
+_U28_TS = "2026-12-28T14:15:00-05:00"
+
+ART["how-to-turn-on-voice-chat-roblox"] = dict(
+ h2="How I Turn On Voice Chat on Roblox", watch="kwEbemArLIo", updated=_U28, updated_tz=_U28_TS, parts=[
+ ("Checking age verification first", [
+  ("Whenever I set up voice chat on a Roblox account, I open roblox.com, click the gear icon in the top corner and go straight to Settings. Before touching any privacy toggles, I check Account Info to make sure my age verification has the verified checkmark next to it, because voice chat will not unlock until that is done. If you still need to clear that step, I walk through it in my [[Roblox age verification guide|roblox-age-verification.html]].", [("kwEbemArLIo", "0:09"), ("kwEbemArLIo", "0:17"), ("kwEbemArLIo", "0:27")]),
+ ]),
+ ("The two communication menus I turn on", [
+  ("Once the verified check is there, I head into Privacy and Content Restrictions, open Communication, and click Chat and Party with Friends. Inside that menu, I switch Voice Chat with Friends on and set it to all friends so nobody gets blocked out. After that, I back out one screen to Experience Chat and make sure both toggles in there are enabled as well, and that is all it takes to get voice running.", [("kwEbemArLIo", "0:37"), ("kwEbemArLIo", "0:42"), ("kwEbemArLIo", "0:50")]),
+ ]),
+])
+
+ART["how-to-upload-audio-to-roblox"] = dict(
+ h2="How I Upload Audio Files and Grab the Asset ID", watch="GDnizk_JTk0", updated=_U28, updated_tz=_U28_TS, parts=[
+ ("Uploading through the Create dashboard", [
+  ("When I need a custom sound in Roblox, I go to the Roblox website, click Create, open Creations, and scroll all the way down to Development Items. From there I hit Upload Assets, click Browse Files, pick the audio file off my computer and confirm with Open.", [("GDnizk_JTk0", "0:12"), ("GDnizk_JTk0", "0:19"), ("GDnizk_JTk0", "0:26"), ("GDnizk_JTk0", "0:33")]),
+ ]),
+ ("Waiting for processing and copying the ID", [
+  ("As soon as the file shows up in the preview list, I click Upload One Asset and let Roblox process it. Once processing finishes, the track appears right on the page and I just copy the asset ID to drop into whatever game needs it.", [("GDnizk_JTk0", "0:36"), ("GDnizk_JTk0", "0:42")]),
+ ]),
+])
+
+ART["the-forge-armor-guide"] = dict(
+ h2="How I Craft Heavy Armor in The Forge", watch="c7q21lhGiZ4", updated=_U28, updated_tz=_U28_TS, parts=[
+ ("Always chasing the Dark Knight roll", [
+  ("Even on my alt account, where I run Topaz Dark Knight leggings and a Dark Knight chestplate, the first thing I look for at the anvil is the Dark Knight version of heavy armor. You only get a one-in-two chance to land Dark Knight and there is no way to guarantee it, but hitting that roll adds a real boost to your health and overall stats.", [("c7q21lhGiZ4", "0:24"), ("c7q21lhGiZ4", "0:37"), ("c7q21lhGiZ4", "0:56"), ("c7q21lhGiZ4", "1:07")]),
+ ]),
+ ("My 30% rule for high-tier ores", [
+  ("Whenever I forge with high-level ores like Eye Ore, Uranium, Demonite, Obsidian or Mithril, I make sure each ore makes up at least 30% of the mix so every trait actually kicks in. For example, I like running 30% Eye Ore with 35% Uranium and 35% Demonite, or an Obsidian, Mithril and Uranium split at 30% or more each. That balance is what gives you the strongest buffs across the whole piece.", [("c7q21lhGiZ4", "1:25"), ("c7q21lhGiZ4", "1:47"), ("c7q21lhGiZ4", "2:12")]),
+ ]),
+])
+
+ART["the-forge-forging-guide"] = dict(
+ h2="How I Forge My Best Katana in The Forge", watch="UR3EydGUBWo", updated=_U28, updated_tz=_U28_TS, parts=[
+ ("Stacking three of my top ores for traits", [
+  ("Forging odds in The Forge can feel brutal sometimes, so I try to stack every advantage before I melt anything. When I crafted my Fireite, Eye Ore, Uranium and Darkryte katana, I started by dropping in three of each of my best ores so every single one stayed above the 30% mark and contributed its add-on buffs.", [("UR3EydGUBWo", "0:15"), ("UR3EydGUBWo", "0:33"), ("UR3EydGUBWo", "1:24"), ("UR3EydGUBWo", "2:05")]),
+ ]),
+ ("Accepting the 63% katana roll", [
+  ("After those core ores, I add two of another high-multiplier ore to push the katana chance as high as I can. Even with a good setup, my roll still sat at a 63% chance for a katana, so there is always some risk going into the minigame. Once it came out a katana, I hammered it open—even on a laptop mouse pad—and checked the traits right away.", [("UR3EydGUBWo", "1:51"), ("UR3EydGUBWo", "2:42"), ("UR3EydGUBWo", "2:54")]),
+ ]),
+])
+
+ART["the-forge-volcanic-depths"] = dict(
+ h2="My Route Down to the Volcanic Depths", watch="SVb-UKmj5eM", updated=_U28, updated_tz=_U28_TS, parts=[
+ ("Cannon to the Ruined Cave and past the Danger sign", [
+  ("To get down to the Volcanic Depths, I teleport to World 2 through the portal, walk straight to the cannon at spawn and launch myself up to the Ruined Cave. Once I step inside, I turn my lantern on because it gets dark fast, clear any Skeleton Rogues in my way, and follow the huge Danger sign downward. Make sure you bring strong armor and a solid sword before heading down, because the enemies hit hard and it is very easy to get wiped out.", [("SVb-UKmj5eM", "0:18"), ("SVb-UKmj5eM", "0:29"), ("SVb-UKmj5eM", "0:39"), ("SVb-UKmj5eM", "1:01")]),
+ ]),
+ ("Dropping through the crevice and farming around AFKers", [
+  ("At the bottom of that path, I look for the small hole in the ground where players are usually AFK-mining the rocks that block the tunnel. If the rocks have respawned, you have to break through them—or let the AFK miners clear them—then slide straight down into the Volcanic Depths. Down there the mobs are brutal, and Volcanic Rock nodes are often crowded with AFK miners, so I stay alert while swinging.", [("SVb-UKmj5eM", "1:10"), ("SVb-UKmj5eM", "1:30"), ("SVb-UKmj5eM", "1:39")]),
+ ]),
+])
+
+ART["the-forge-island-3-guide"] = dict(
+ h2="My First Run on Island 3 (Frostspire Expanse)", watch="zjjd760Nrgk", updated=_U28, updated_tz=_U28_TS, parts=[
+ ("Why I skip the first three Island 3 pickaxes", [
+  ("The moment I teleported to Island 3, I ran up to the NPC right by spawn to grab the quest details before heading up the hill to the new mine. The enemies there hit like a truck—one mob nearly bodied me on camera—and I could not even chip a small Ice Crystal because you need at least 320 damage on your pickaxe just to break the first rocks. My biggest tip is to skip the first three Island 3 pickaxes completely and save straight for the Snow Pickaxe so you do not waste gold on tools that cannot mine the area.", [("zjjd760Nrgk", "0:16"), ("zjjd760Nrgk", "0:33"), ("zjjd760Nrgk", "0:54"), ("zjjd760Nrgk", "1:13"), ("zjjd760Nrgk", "1:23")]),
+ ]),
+ ("Starting in the spider cave by the boat", [
+  ("If your pickaxe is not ready for the upstairs boss cave yet, I recommend starting in the smaller spider cave just off to the side of the boat. I found the rocks in there way easier to break—an Arcane Pickaxe or a solid volcanic-area pickaxe gets you mining right away while you grind gold for the bigger Island 3 upgrades. Check my [[pickaxe progression guide|the-forge-pickaxe-progression.html]] for the full order I used.", [("zjjd760Nrgk", "1:42"), ("zjjd760Nrgk", "1:51"), ("zjjd760Nrgk", "2:08")]),
+ ]),
+])
+
+ART["the-forge-goblin-cave"] = dict(
+ h2="How I Unlocked the Goblin Cave", watch="DvczuG8-rXA", updated=_U28, updated_tz=_U28_TS, parts=[
+ ("Paying off the Goblin King's five requests", [
+  ("To reach the Goblin King, I take a left and run straight down the long dirt-and-rock path until the goblin camp opens up on the side. He asks for five separate missions before he will budge, and I will not lie—the fifth one, which takes five Rubies and 25,000 gold, is expensive. To afford it, I spent time farming cave mobs and selling their essences because essences bring in gold much faster than raw ore. I break down that loop in my [[The Forge money guide|the-forge-money-guide.html]].", [("DvczuG8-rXA", "0:30"), ("DvczuG8-rXA", "0:44"), ("DvczuG8-rXA", "0:54")]),
+ ]),
+ ("Grabbing the key off his chair", [
+  ("Once I turned in that fifth request, the Goblin King stood up and left his chair, and the Goblin Cave Key spawned right on the seat. I picked up the key, walked straight over to the cave gate, pressed E and opened the Goblin Cave for good.", [("DvczuG8-rXA", "1:15"), ("DvczuG8-rXA", "1:21"), ("DvczuG8-rXA", "1:30")]),
+ ]),
+])
+
+ART["the-forge-bard-quest"] = dict(
+ h2="How I Found the Lost Guitar and Unlocked the Arcane Pickaxe", watch="s62LkUlDC2c", updated=_U28, updated_tz=_U28_TS, parts=[
+ ("Dropping into the mossy secret cave", [
+  ("To finish the Bard quest fast, I look for the rock wall covered in mossy dots, walk straight into that corner and drop down into the hidden cave below. You can talk to the undead NPC down there if you want, but I grab the Lost Guitar, climb the little ladder right back to the top and run it straight back to the Bard.", [("s62LkUlDC2c", "0:25"), ("s62LkUlDC2c", "0:34"), ("s62LkUlDC2c", "0:41"), ("s62LkUlDC2c", "0:48")]),
+ ]),
+ ("Using the Unknown Key to reach the Arcane Pickaxe", [
+  ("Handing over the guitar puts the Unknown Key into the Stash tab of your backpack. From there I head back into the main cave and follow the arrows all the way to the small dungeon area in the back, clear the zombie waiting there, and use the Unknown Key on the lock. That opens the hidden room holding the Arcane Pickaxe, which is the only way to unlock it.", [("s62LkUlDC2c", "0:55"), ("s62LkUlDC2c", "1:07"), ("s62LkUlDC2c", "1:15"), ("s62LkUlDC2c", "1:27"), ("s62LkUlDC2c", "1:33")]),
+ ]),
+])

@@ -20,6 +20,9 @@ def _titles():
     return _TITLES
 
 def has(slug): return slug in ART
+def updated_for(slug):
+    a = ART.get(slug) or {}
+    return a.get("updated", UPDATED), a.get("updated_tz", UPDATED_TS)
 
 _TOK = re.compile(r"\[\[([^|\]]+)\|([^\]]+)\]\]")
 def _fmt(text):

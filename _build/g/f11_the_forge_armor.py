@@ -7,12 +7,12 @@ _ORE_TABLE = W._ore_table(_ORE_ROWS, f"Every ore used in the armor recipes above
 G = F.make(slug="the-forge-armor-guide", order=11, kw="best armor in the forge",
  title="Best Armor in The Forge: Recipes and Ore Amounts (2026)",
  h1="Best Armor in The Forge: How to Forge More Armor Types and the Best Recipes",
- desc="The best armor in The Forge: how armor forging works, every set's health bonus, how to unlock heavier types, and top ore recipes per island. See the recipes.",
+ desc="My best armor recipes in The Forge: Dark Knight rolls, every set's health bonus, heavier armor types, and top 30% ore splits per island. See the recipes.",
  kw2=["the forge armor recipe","the forge best armor recipe","how to craft armor the forge","the forge armor types","the forge heavy armor"],
  related=["the-forge-forging-guide","the-forge-volcanic-depths","the-forge-goblin-lord-quest","the-forge-raven-cave"],
  ids=["pAX3KHmMLFo","c7q21lhGiZ4"],
- lead="Fridge has a Short on forging more armor types and a full video on his best armor recipe. This guide adds the current numbers from the Forge Wiki, so you know the <strong>best armor in The Forge</strong> for whichever island you're on.",
- heading="Watch Fridge's Armor Videos",
+ lead="Surviving the later caves in The Forge comes down to crafting the <strong>best armor in The Forge</strong>. I always chase the 1-in-2 Dark Knight heavy armor roll and keep every high-tier ore at 30% or more so all its traits trigger. Here are my go-to armor recipes, every set's health bonus, and the exact ore amounts.",
+ heading="Watch My Armor Videos", first_person=True,
  sections=[
  ("how","How Armor Forging Works","""<p>Armor is forged at the Forge from ores, just like weapons. In The Forge, <strong>Defense</strong> means extra Health. The type of piece you get depends on <strong>how many ores</strong> you put in. More ore unlocks heavier types. The <strong>ores themselves</strong> decide the traits and look. Each type has a <strong>chance</strong>, the odds of getting that specific piece. Enhancing and runes can change an armor's stats a lot, according to the Forge Wiki.</p>
 <p>To <strong>forge more armor types</strong>, change how much ore you use. Like weapons, the ore count sets which types you can roll. Bigger heavy pieces need more ore: the Goblin's Crown heavy helmet, for example, needs at least 20. Quest recipes like the Goblin's Crown, or island-only sets like Samurai and Shogun, appear once you unlock them. Since version 1.05 (January 18, 2026), <strong>Lock Forge</strong> lets you guarantee a category by using enough ore. For example, the Goblin's Crown needs 35 ores to lock.</p>"""),

@@ -2,12 +2,12 @@ import forgelib as F
 G = F.make(slug="the-forge-island-3-guide", order=21, kw="the forge island 3",
  title="The Forge Island 3 Guide: Frostspire Expanse (Winter)",
  h1="The Forge Island 3 Guide: How to Complete the Frostspire Expanse (Winter Expansion)",
- desc="The Forge Island 3 guide: unlocking the Frostspire Expanse, Bjorn's and Moro's quests, the Geyser shortcut, The Peak, Golem boss times and top ores. Read the guide.",
+ desc="My Forge Island 3 guide: unlocking Frostspire Expanse, Bjorn and Moro quests, the pickaxes I skipped, The Peak, Golem boss times and top ores. Read it now.",
  kw2=["the forge island 3","the forge frostspire expanse","the forge winter expansion","how to get to island 3 the forge","the forge world 3"],
  related=["the-forge-prismatic-pickaxe","the-forge-raven-cave","the-forge-heavenly-pickaxe","the-forge-christmas-event"],
  ids=["zjjd760Nrgk","s7TJy8BU8-w"],
- lead="<strong>The Forge Island 3</strong>, the Frostspire Expanse, arrived with the Winter Expansion on December 25, 2025, as version 1.02. Fridge posted a walkthrough that day and a full guide the next. Here's how to unlock it and what to do there, checked against the Forge Wiki.",
- heading="Watch Fridge's Island 3 Videos",
+ lead="<strong>The Forge Island 3</strong>, the Frostspire Expanse, arrived with the Winter Expansion on December 25, 2025, as version 1.02. I jumped in on launch day to film a walkthrough and followed it up with a full guide the next day. Here is how I unlocked Island 3, which early pickaxes I skipped, and how to progress through the Frostspire Expanse.",
+ heading="Watch My Island 3 Videos", first_person=True,
  sections=[
  ("unlock","How to Unlock Island 3","""<ol class="steps"><li>Reach <strong>level 70</strong>. Pro Game Guides lists 70+ as the requirement.</li><li>Use the Wizard's <strong>portal</strong> to travel to the Frostspire Expanse.</li><li>Start Bjorn's questline with <em>Getting to Island 3</em>: meet <strong>Bjorn</strong>, who stands up the path to the left of the docks.</li></ol>"""),
  ("priority","Quests to Do First","""<p>The Forge Island 3 quests aren't equal. Here is the Forge Wiki's priority list for World 3:</p>

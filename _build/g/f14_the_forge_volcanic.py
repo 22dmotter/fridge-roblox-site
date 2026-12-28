@@ -6,8 +6,8 @@ G = F.make(slug="the-forge-volcanic-depths", order=14, kw="volcanic depths",
  kw2=["the forge volcanic depths","how to get to volcanic depths the forge","the forge darkryte","the forge demonite","the forge volcanic rock"],
  related=["the-forge-forging-guide","the-forge-armor-guide","the-forge-money-guide","the-forge-pickaxe-progression"],
  ids=["SVb-UKmj5eM","G3srORSAIxY"],
- lead="The <strong>Volcanic Depths</strong> is the high-level lava zone under the Forgotten Kingdom, and it's home to Darkryte and Demonite. Fridge has a video on getting there and another on farming Volcanic Rocks. Here's the route and the current drop rates.",
- heading="Watch Fridge's Volcanic Depths Videos",
+ lead="The <strong>Volcanic Depths</strong> is the high-level lava zone under the Forgotten Kingdom, and it's home to Darkryte and Demonite. I put together a route video on getting down there past the Ruined Cave Danger sign and another on farming Volcanic Rocks. Here is the exact path I take and the current drop rates.",
+ heading="Watch My Volcanic Depths Videos", first_person=True,
  sections=[
  ("route","How to Get to the Volcanic Depths","""<ol class="steps"><li>Teleport to the <strong>Forgotten Kingdom</strong> (Island 2, level 10).</li><li>Head into the <strong>Ruined Cave</strong>. The Cannon near spawn launches you to its entrance.</li><li>Inside, take the <strong>right-hand path</strong> marked by a wooden <strong>DANGER</strong> sign, into the Ashen Passage.</li><li>Keep to the right wall until you reach the orange, spiky rocks near <strong>Amber</strong>, who stands by the Magma Pickaxe.</li><li>Break the two <strong>Basalt Veins</strong> blocking a hole in the floor. Gamezebo puts them at about 2,750 HP.</li><li>Drop down the hole into the Volcanic Depths.</li></ol>
 <p class="small">This route was checked against Gamezebo and Pro Game Guides, and the area names match the Forge Wiki.</p>"""),

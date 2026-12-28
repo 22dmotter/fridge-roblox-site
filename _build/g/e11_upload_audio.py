@@ -25,14 +25,14 @@ sources=[
     ("Roblox Creator Dashboard","https://create.roblox.com/dashboard/creations"),
 ],
 body="""
-<p class="lead">Want to know <strong>how to upload audio to Roblox</strong>? In Fridge's November 14, 2026 walkthrough, you do it from <strong>Create</strong> on the Roblox website: open <strong>Creations</strong>, go to <strong>Development Items</strong>, upload the file, wait for it to process, then <strong>copy the asset ID</strong> so you can use it in a game. This guide follows that 52-second video and adds the official file rules from Roblox's Creator Hub and Support pages. <strong>Last checked <time datetime="2026-11-14">November 14, 2026</time>.</strong></p>
+<p class="lead">Want to know <strong>how to upload audio to Roblox</strong>? In my November 14, 2026 walkthrough, I upload sounds straight from <strong>Create</strong> on the Roblox website: open <strong>Creations</strong>, go to <strong>Development Items</strong>, upload the file, wait for it to process, then <strong>copy the asset ID</strong> so you can use it in a game. Below I walk through my 52-second Create dashboard method alongside the official file rules from Roblox's Creator Hub and Support pages. <strong>Last checked <time datetime="2026-11-14">November 14, 2026</time>.</strong></p>
 {VIDEO0}
 
 <h2 id="video">Watch: How to Upload Audio Files to Roblox</h2>
-<p>Fridge's video, <a href="https://www.youtube.com/watch?v=GDnizk_JTk0" rel="noopener" target="_blank">How to Upload Audio Files to Roblox (2026) | Easy Step-by-Step Guide</a>, is a 52-second Create-dashboard walkthrough. It was uploaded on November 14, 2026 at 6:55 p.m. Eastern. YouTube has not published chapter markers. The written steps below follow the video, using its auto-generated captions, plus official Roblox documentation for file limits, moderation, and how an asset ID is used in Studio.</p>
+<p>I filmed this 52-second walkthrough, <a href="https://www.youtube.com/watch?v=GDnizk_JTk0" rel="noopener" target="_blank">How to Upload Audio Files to Roblox (2026) | Easy Step-by-Step Guide</a>, on November 14, 2026 to show the exact Create dashboard clicks I use. YouTube has not published chapter markers. The written steps below follow the video, using its auto-generated captions, plus official Roblox documentation for file limits, moderation, and how an asset ID is used in Studio.</p>
 
 <h2 id="steps">How to Upload Audio on the Roblox Create Page</h2>
-<p>These are the clicks Fridge shows in the video:</p>
+<p>Here are the exact clicks I use in my video:</p>
 <ol class="steps">
 <li>Go to the <strong>Roblox website</strong> and sign in.</li>
 <li>Open <strong>Create</strong>, then open <strong>Creations</strong>.</li>

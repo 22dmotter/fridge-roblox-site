@@ -6,8 +6,8 @@ G = F.make(slug="the-forge-forging-guide", order=12, kw="forge in the forge",
  kw2=["the forge masterwork","the forge best katana","the forge perfect forge","the forge lock forge","the forge weapon recipes"],
  related=["the-forge-armor-guide","the-forge-runes-guide","the-forge-heavenly-pickaxe","the-forge-volcanic-depths"],
  ids=["SCgecwSY5yY","UR3EydGUBWo"],
- lead="Every weapon and armor piece comes from the anvil, so learning how to <strong>forge in The Forge</strong> well pays off fast. Fridge has a Short on getting a \"perfect forge every time\" and a full video on the best katana. Here's how forging works today and the current katana numbers.",
- heading="Watch Fridge's Forging Videos",
+ lead="Every weapon and armor piece comes from the anvil, so learning how to <strong>forge in The Forge</strong> well pays off fast. I filmed a Short on hitting a \"perfect forge every time\" and a full walkthrough on crafting my best katana with high-tier ores. Here is how I approach forging and the current katana numbers.",
+ heading="Watch My Forging Videos", first_person=True,
  sections=[
  ("basics","How Forging Works","""<p>According to the Forge Wiki, the <strong>number of ores</strong> you put in decides your chance at each weapon type. The <strong>ores you choose</strong> decide the item's look, traits and power. Each item's multiplier is based on the ores' multipliers, so higher-multiplier ores make stronger, more valuable gear. Every recipe page lists three amounts:</p>
 <ul><li><strong>Minimum ores:</strong> the base outcome chance.</li><li><strong>Recommended ores:</strong> the best outcome chance.</li><li><strong>Lock Forge:</strong> enough ores to <em>guarantee</em> that category. This was added in version 1.05 on January 18, 2026.</li></ul>

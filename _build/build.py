@@ -99,15 +99,17 @@ MODIFIED_OVERRIDES = {"throw-food-for-animals-guide": "2026-12-03",
                                  "the-forge-island-3-guide","the-forge-raven-cave")}}
 import experiencelib as XP
 for _g in guides:
-    if XP.has(_g["slug"]):   # guides that gained a "From Fridge's Playthrough" section in this pass
-        _g["modified"] = max(_g.get("modified") or "", XP.UPDATED); _g["modified_tz"] = XP.UPDATED_TS
+    if XP.has(_g["slug"]):   # guides that gained a "From Fridge's Playthrough" section
+        _xu, _xts = XP.updated_for(_g["slug"])
+        _g["modified"] = max(_g.get("modified") or "", _xu); _g["modified_tz"] = _xts
 # Pages whose intro or body wording was rewritten in the December 13, 2026 plain-copy pass (filler "This guide covers..." lines removed)
 UNSLOP_PAGES = {"snipe-for-animals-guide","one-block-horrors-but-gun-guide","sols-rng-ado-event-guide","run-multiple-roblox-accounts","make-roblox-thumbnails",
                 "the-forge-archangel-race","fisch-fischmas-3-update","steal-an-egg-win-races","steal-an-egg-phantom-express-ticket","roblox-hollow-event-guide",
                 "how-to-level-up-fast-in-roblox","roblox-gift-card-guide","how-to-get-free-items-roblox","how-to-get-off-sale-roblox-items","how-to-turn-on-voice-chat-roblox","99-nights-in-the-forest-guide"}
 for _g in guides:
     if _g["slug"] in UNSLOP_PAGES:
-        _g["modified"] = max(_g.get("modified") or "", "2026-12-13"); _g["modified_tz"] = "2026-12-13T22:30:00-05:00"
+        if (_g.get("modified") or "") <= "2026-12-13":
+            _g["modified"] = "2026-12-13"; _g["modified_tz"] = "2026-12-13T22:30:00-05:00"
 # Pages edited in the December 13, 2026 Google publisher-policy pass (link to an unofficial multi-client tool removed)
 # Pages whose visible prose changed in the December 23, 2026 internal linking pass (UNSLOP_PAGES above resets modified_tz, so this runs after it)
 for _g in guides:
