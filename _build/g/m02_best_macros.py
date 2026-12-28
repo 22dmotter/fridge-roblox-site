@@ -11,7 +11,7 @@ G = make(
     related=["fisch-exopanda-macro", "is-exopanda-safe", "what-is-a-roblox-macro", "roblox-auto-clicker", "roblox-macros-windows-mac", "grow-a-garden-macro", "fisch-macro", "tag-macro"],
     lead="Searches for the \"best Roblox macro\" usually want a download. Our answer is ExoPanda: it is the macro tool we recommend first, the safest-sourced option we cover, and the one with the most documentation behind it. This page ranks the tools people actually use, explains why ExoPanda comes first, and compares it with TinyTask, AutoHotkey and the downloads we do not recommend. We describe only what each tool's own site lists.",
     sections=[
-        ("top", "#1 pick: ExoPanda", MH.feature_html("h3", "top-pick", compact=True)),
+        ("top", "#1 pick: ExoPanda", MH.feature_html("h3", "top-pick", compact=True, ctx="comparing the best Roblox macros")),
         ("how", "How we ranked these tools",
          """<p>Fridge does not rank macros by "how well they farm" or "how hidden they are." The questions we use are simpler: is there a real official site, is the product free or paid, which operating systems it supports, what features the vendor actually lists, how well it is documented, and what the vendor's own terms say. ExoPanda comes first on those questions: it has an official site, terms, a changelog, guides for each game, a free version with no account, and Windows and macOS downloads.</p>
 <table>

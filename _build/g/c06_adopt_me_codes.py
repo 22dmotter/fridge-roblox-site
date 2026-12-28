@@ -1,8 +1,9 @@
 G = dict(
 slug="adopt-me-codes",
-title='Adopt Me Codes (December 2026) – Working & Expired',
-h1='Adopt Me Codes (December 2026): Any Working Codes and Free Bucks',
-desc='Adopt Me codes for December 2026: none are working right now, plus how the Safety Hub kiosk works, past official codes and free Bucks routes. Check it now.',
+robots="noindex,follow",
+title="Adopt Me Codes: Current Status, Expired List & Free Bucks",
+h1="Adopt Me Codes: Code Status, Past Codes and Free Bucks",
+desc="Adopt Me has no active promo codes right now. See how the Safety Hub kiosk works, review past official codes, and check free Bucks routes today.",
 cat="Codes", game="Adopt Me!", date="2026-11-11", modified="2026-12-12", videos=[],
 kw_primary="adopt me codes",
 kw_secondary=["adopt me codes 2026","adopt me codes december 2026","how to redeem adopt me codes","adopt me free bucks","proudfrog code"],

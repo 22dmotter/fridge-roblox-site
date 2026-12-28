@@ -447,10 +447,8 @@ def _verify_block(r):
         items.append(f"<li>{nu} passive detail{'s' if nu != 1 else ''} appear{'' if nu != 1 else 's'} only on the Official Fisch Wiki. No second source confirmed {'them' if nu != 1 else 'it'}, so {'they are' if nu != 1 else 'it is'} left out of this page.</li>")
     if r.get("recipe") and r["recipe"].get("items") and r["name"] not in ("Wisdom Rod",) and not FC.has(r["name"]):
         items.append(f"<li>Crafting recipe ({esc(', '.join(r['recipe']['items']))}) is as listed by the Official Fisch Wiki; we did not find a second source that lists the ingredient counts.</li>")
-    unv = ("<h3>Unverified or disputed</h3><ul>" + "".join(items) + "</ul>") if items else "<p>No disputed values for this rod: every source we checked that lists it agrees.</p>"
-    return (f"<h3>Confirmed</h3><p>Lure Speed, Luck, Control, Resilience and max weight were checked on {CHECKED_HUMAN} against the Official Fisch Wiki and {esc(agree) or 'other trackers'}. "
-            "A stat is shown only when the Official Fisch Wiki and at least one other source agree; otherwise it is a dash (—). "
-            "Passive effects in the passive table were matched in at least one source besides the wiki; long mechanic descriptions are summarized, not copied.</p>" + unv)
+    unv = ("<h3>Unverified or disputed</h3><ul>" + "".join(items) + "</ul>") if items else f"<p>No disputed values for the {esc(r['name'])}: every source checked for this rod lists matching numbers.</p>"
+    return (f"<h3>Confirmed</h3><p>{esc(r['name'])} stats (Lure Speed, Luck, Control, Resilience, and max weight) were verified on {CHECKED_HUMAN} against the Official Fisch Wiki and {esc(agree) or 'other trackers'} under our <a href='editorial-policy.html'>editorial policy</a>.</p>" + unv)
 
 
 def _faq(r, rods):
@@ -473,7 +471,7 @@ def _faq(r, rods):
                f"The {n} has a confirmed passive that changes how the catch plays out. The effects table on this page and the Official Fisch Wiki page linked in Sources cover the details."
         faqs.append((f"What does the {n} passive do?", g.get("passive") or auto))
     else:
-        faqs.append((f"Does the {n} have a passive?", "No confirmed passive. " + ("The Official Fisch Wiki lists ability details that we could not match in a second source, so we leave them out." if r.get("passive_unverified") else "Sources list no passive ability for it.")))
+        faqs.append((f"Does the {n} have a passive?", (f"The {n} has no two-source confirmed passive; single-source wiki ability notes are left out." if r.get("passive_unverified") else f"Sources list no passive ability for the {n}.")))
     prev, nxt, on_path = _neighbors(r, rods)
     if on_path:
         faqs.append((f"Is the {n} good in Fisch?",
@@ -575,7 +573,7 @@ def rod_body(r, rods):
             plist += (f"<p>{'The passive also has' if prow else 'This passive has'} {n_long} longer mechanic description{'s' if n_long != 1 else ''}. "
                       f'We don\'t reproduce that wording here; the <a href="{esc(r["wiki_url"])}" rel="noopener" target="_blank">Official Fisch Wiki page</a> explains {"them" if n_long != 1 else "it"} in full.</p>')
     else:
-        plist = "<p>No passive effect could be confirmed with two sources." + (" The Official Fisch Wiki lists details no second source matched, so they are left out." if r.get("passive_unverified") else " Sources list no passive ability for this rod.") + "</p>"
+        plist = (f"<p>No passive effect for the {esc(n)} was confirmed across two sources; unverified wiki notes are omitted per our <a href='editorial-policy.html'>editorial policy</a>.</p>" if r.get("passive_unverified") else f"<p>Sources do not list a passive ability for the {esc(n)}.</p>")
     passive_p = f"<p>{esc(g['passive'])}</p>" if g else ""
     who = (f'<h2 id="who">Is the {esc(n)} Good? Who It\'s For</h2><p>{esc(g["who"])}</p>' + (f'<h3>Where the {esc(n)} fits in progression</h3><p>{esc(g["fit"])}</p>' if g.get("fit") else "")) if g else ""
     tips = ('<h2 id="tips">' + esc(n) + ' Tips</h2><ul>' + "".join(f"<li>{esc(t)}</li>" for t in g["tips"]) + "</ul>") if g and g.get("tips") else ""
@@ -613,7 +611,7 @@ def rod_body(r, rods):
 <h2 id="cost">How Much Does the {esc(n)} Cost?</h2>
 <p>{cost_p}</p>
 <h2 id="stats">{stats_h}</h2>
-<p>Stats are shown only where the Official Fisch Wiki and at least one other source agree. A dash (—) means they did not.</p>
+<div class="small">Source check: <a href="editorial-policy.html">Editorial policy</a> (a dash means sources disagreed).</div>
 {_stat_table(r)}
 <h2 id="passive">What Does the {esc(n)} Passive Do?</h2>
 {passive_p}
@@ -1103,7 +1101,7 @@ def write_pages(page, write, BASE, ORG, PERSON):
         path = r["slug"] + ".html"
         t, d = rod_title(r), rod_desc(r)
         _check_seo(t, d, path)
-        indexable = prose_words(r) >= INDEX_MIN_PROSE
+        indexable = (prose_words(r) >= INDEX_MIN_PROSE) and (not FC.has(r["name"]))
         write(path, page(path, t, d, hub_crumb + [("Rods", RODS_LIST), (r["name"], path)], rod_body(r, rods), active=HUB, og_type="article",
                          image=BASE + r["img"], image_alt=(f"{r['name']} rod icon, the reward for the {FQ.qlabel(r['name'])} at {FQ.Q[r['name']]['area']} in Fisch" if FQ.has(r["name"]) else (f"{r['name']} rod icon, crafted at the Ancient Archives anvil in Fisch" if FC.has(r["name"]) else f"{r['name']} rod icon from Fisch")), ld=_rod_ld(r, rods, BASE, ORG, PERSON),
                          robots=None if indexable else "noindex,follow"))

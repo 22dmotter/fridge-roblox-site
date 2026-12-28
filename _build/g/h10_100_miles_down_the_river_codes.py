@@ -53,11 +53,14 @@ tips=["Redeem <code>STARLIGHT</code> right away. Developers can switch codes off
       "Keep your Embers until you know what the shop sells.",
       "Pocket Tactics points to the official Discord linked from the game's Roblox page, where you can also find people to raft with.",
       "Check back after updates. The game was updated again on December 8, and new codes in Roblox games usually follow updates and player milestones."],
-faq=[("How many 100 Miles Down the River codes are there?", "Four work as of December 12, 2026: STARLIGHT (Starlight Otter pet), RIVER100 (100 Embers), 1KMEMBERS (150 Embers) and CANDYCANE75 (75 Candy Canes)."),
+faq=[("How many active codes are there right now?", "Four work as of December 12, 2026: STARLIGHT (Starlight Otter pet), RIVER100 (100 Embers), 1KMEMBERS (150 Embers) and CANDYCANE75 (75 Candy Canes)."),
      ("How do I get the Starlight Otter in 100 Miles Down the River?", "Redeem the code STARLIGHT. Click Codes on the right side of the lobby screen, type it in and press REDEEM."),
      ("Where is the codes button in 100 Miles Down the River?", "Look along the right edge of the lobby screen."),
      ("Is 1KMEMBERS a real code?", "Yes. Roblox Den and Beebom both list it as active for 150 Embers. Game Codes Today, Pocket Tactics and Bloxodes had not added it when we checked."),
-     ("Have any 100 Miles Down the River codes expired?", "Not yet. None of the five trackers we read lists an expired code."),
+     ("Have any codes expired yet?", "Not yet. None of the five trackers we read lists an expired code."),
      ("Who makes 100 Miles Down the River?", "The Roblox group goin with the flow. The game's page was created on October 12, 2026.")],
 more="More survival and fishing game codes: <a href=\"99-nights-in-the-forest-codes.html\">99 Nights in the Forest codes</a>, <a href=\"fisch-codes.html\">Fisch codes</a> and <a href=\"fish-it-codes.html\">Fish It codes</a>.",
 )
+
+G["modified"] = "2026-12-28"
+G["modified_tz"] = "2026-12-28T16:45:00-05:00"

@@ -314,7 +314,8 @@ def bar_html(chips, placeholder="Search a game or a code", label="Jump to a game
 <ul class="cx-chips">{chips}</ul></div></div>"""
 
 def current_note(phrase, href):
-    return (f'<strong>How current is this?</strong> Codes here are {phrase}, and each game shows the date we last checked it. '
+    ctx = "the December codes hub" if href == "#how" else "the Roblox codes directory"
+    return (f'<strong>How current is {ctx}?</strong> Lists here are {phrase}, with each game showing its exact last-checked date. '
             f'Expired codes move to that game\'s expired list. <a href="{href}">How we check and update codes</a>')
 
 def byline_html(updated_iso, updated_human, published=None, extra=""):

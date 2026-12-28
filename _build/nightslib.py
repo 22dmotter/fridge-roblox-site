@@ -1183,12 +1183,57 @@ def general_faq():
 
 
 def faq_groups():
-    d = D()
-    prod = {p["Name"]: p["PriceInRobux"] for p in d["products"]}
-    return [("The Game", general_faq(), HUB), ("Classes", classes_faq(d["classes"])[:3], CLS), ("Survival", night_faq()[:4], NIGHT),
-            ("Campfire", fire_faq()[:3], FIRE), ("Crafting", crafting_faq()[:3], CRF), ("Mobs", mobs_faq()[:3], MOBS),
-            ("Missing Kids", kids_faq()[:3], KIDS), ("Diamonds", dia_faq(prod)[:3], DIA), ("Badges", badges_faq(d["badges"])[:3], BDG)]
-
+    return [
+        ("The Game", [
+            ("What is 99 Nights in the Forest?", "It is a survival-horror Roblox experience by Grandma's Favourite Games centered on tending a campfire, crafting tools, surviving cultist raids and the Deer, rescuing four missing kids, and reaching Day 99."),
+            ("Is 99 Nights in the Forest free?", "Yes—playing is free on Roblox, with optional Robux store offers for Diamonds, revives, and a cosmetic game pass."),
+            ("Who made 99 Nights in the Forest?", "The verified Roblox studio Grandma's Favourite Games created the experience on March 4, 2025."),
+            ("How popular is 99 Nights in the Forest?", "As of December 4, 2026, Roblox listed roughly 30.8 billion visits, 10.5 million favorites, and 148,861 concurrent players."),
+            ("Can you kill the Deer?", "No—weapons cannot harm the Deer. Flash a light to stun it briefly and stay inside the lit campfire boundary."),
+            ("Is there a Hard Mode?", "Yes—Hard Mode launched on January 24, 2026 alongside The Forest is Angry update."),
+        ], HUB),
+        ("Classes", [
+            ("How many classes does 99 Nights in the Forest have?", "Our tracker covers 49 classes total: 39 permanent Diamond-shop options, 9 seasonal event classes, and 1 retired class."),
+            ("What is the cheapest class?", "Camper and Escape Artist sit at 10 Diamonds each—handy starter picks while you save up for a dedicated role class."),
+            ("What is the most expensive class?", "Eight permanent classes share the 600-Diamond cap, whereas event classes are bought with Candy, Candy Canes, or Eggs."),
+        ], CLS),
+        ("Survival", [
+            ("Does the Deer attack on the first night?", "No—it appears near camp on Night 1 without attacking, giving you a safe window to scout and gather resources."),
+            ("When do cultists first attack?", "Cultist raids begin on Night 4 and scale up on later nights with heavier waves and crossbow cultists."),
+            ("When does the Pelt Trader come?", "The Pelt Trader first visits on Day 2 and returns every few days, requesting a bunny foot first and a wolf pelt next."),
+            ("How do you get to Day 99 faster?", "Save all four missing kids and build all four beds—each adds +1 day per night, accelerating runs up to nine days per night."),
+        ], NIGHT),
+        ("Campfire", [
+            ("How many levels does the campfire have?", "Six upgrade tiers: each level expands both your safe zone and playable map area until Level 6 uncovers the entire map."),
+            ("What happens if the campfire goes out?", "Your camp loses its safe zone and the Deer can enter freely until the fire is relit, so refuel before dusk."),
+            ("What is the best fuel?", "Use Logs for routine upkeep and hold Coal, Fuel Canisters, Oil Barrels, and Biofuel for quick level pushes or emergencies."),
+        ], FIRE),
+        ("Crafting", [
+            ("How do you upgrade the crafting bench?", "Upgrade right from the bench menu: Tier 2 needs 5 Wood and 1 Scrap, Tier 3 needs 15 Wood and 10 Scrap, Tier 4 adds 2 Cultist Gems, and Tier 5 requires a Gem of the Forest."),
+            ("How much does it cost to max the crafting bench?", "Reaching Tier 5 from Tier 1 totals 100 Wood, 81 Scrap, 2 Cultist Gems, and 1 Gem of the Forest."),
+            ("How do you get wood and scrap for crafting?", "Feed logs, chairs, and scavenged junk like bolts, radios, and old engines into the bench-side grinder—heavier junk yields extra scrap."),
+        ], CRF),
+        ("Mobs", [
+            ("Can you kill the Deer in 99 Nights in the Forest?", "No—the Deer is invincible. Stun it with a flashlight beam or retreat inside the campfire's light."),
+            ("When do the Owl, the Ram and the Cat appear?", "Starting on Day 5, one of those creatures can awaken on a given night and replace the Deer as the active hunter."),
+            ("When do cultists attack?", "Expect the opening cultist assault on Night 4, followed by larger raids featuring crossbow-armed enemies."),
+        ], MOBS),
+        ("Missing Kids", [
+            ("How many missing kids are there in 99 Nights in the Forest?", "Four kids—Dino Kid, Kraken Kid, Squid Kid, and Koala Kid—each held inside a key-locked cave."),
+            ("Where are the missing kids?", "Their caves unlock as your campfire expands the map, beginning with Dino Kid around fire level 2 and ending with Koala Kid at level 6."),
+            ("How do you open the kids' caves?", "Defeat the collared animals guarding each cave entrance to drop its matching red, blue, yellow, or grey key."),
+        ], KIDS),
+        ("Diamonds", [
+            ("How do you get free Diamonds in 99 Nights in the Forest?", "Unlock badges for the first time, finish daily quests, loot the Cultist Stronghold Diamond Chest, and redeem active codes."),
+            ("How much do Diamonds cost in Robux?", "Roblox store packs run 99 Robux for 20 Diamonds, 400 for 100, 900 for 250, and 2,500 for 700."),
+            ("What should you spend Diamonds on?", "Prioritize unlocking a class that matches your playstyle before spending Diamonds on flames or rerolls."),
+        ], DIA),
+        ("Badges", [
+            ("How many badges are in 99 Nights in the Forest?", "As of December 4, 2026, Roblox displayed 55 badges spanning Survive 10 Days through Thanksgiving 2026 event awards."),
+            ("What is the rarest badge?", "Dream Team has the fewest completions (roughly 31,030), requiring a five-player squad to hit Day 99 in under 90 minutes with zero deaths."),
+            ("Do badges give Diamonds?", "Yes—first-time badge completions award Diamonds, making badge hunting a reliable free source."),
+        ], BDG),
+    ]
 
 def faq_all():
     return [qa for _, f, _ in faq_groups() for qa in f]

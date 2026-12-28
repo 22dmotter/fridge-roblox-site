@@ -1,8 +1,9 @@
 G = dict(
 slug="half-punch-codes",
-title="Half Punch Codes (December 2026): None Yet",
-h1="Half Punch Codes (December 2026): Are There Any?",
-desc="Half Punch has no confirmed codes and no redeem box as of December 12, 2026. See what we checked, where a code would appear and how to avoid fakes. Check back.",
+robots="noindex,follow",
+title="Half Punch Codes: Current Status & Where to Check",
+h1="Half Punch Codes: Are There Any Codes Yet?",
+desc="Half Punch has no active codes and no redeem box yet. See what we checked, where an official code would appear, and how to avoid fake lists today.",
 cat="Codes", game="Half Punch", date="2026-12-04", modified="2026-12-12", videos=[],
 kw_primary="half punch codes",
 kw_secondary=["half punch codes 2026","half punch roblox codes","half punch redeem codes","half punch codes december 2026","half punch free coins"],
@@ -67,11 +68,11 @@ body="""
 <p>Until a real code system exists, there is nothing to redeem. We will not fill this page with invented strings or a made-up redeem path.</p>
 """,
 faq=[
-("Are there any Half Punch codes?","No. As of December 12, 2026, no working Half Punch codes are confirmed, and trackers including RBX Radar, Bloxstatus, BloxGG and Roblox Database list none."),
+("Are there any Half Punch codes?","No. As of December 12, 2026, no active codes are confirmed, and trackers including RBX Radar, Bloxstatus, BloxGG and Roblox Database list none."),
 ("Does Half Punch have a code box?","Not that anyone has confirmed. halfpunch.wiki says no code-entry location is confirmed, and the official Roblox description does not mention one."),
-("How do I redeem Half Punch codes?","There are no redeem steps yet, because there is no confirmed code box. When a source shows one, we will publish the real steps here."),
-("Have any Half Punch codes expired?","No. No code has ever been listed for the game, so there is no expired list."),
-("Where will new Half Punch codes be announced?","On the official Roblox game page and The Big G Studio's community. We add a code only when two independent sources confirm it."),
+("How do you redeem codes in Half Punch?","There are no redeem steps yet, because there is no confirmed code box. When a source shows one, we will publish the real steps here."),
+("Have any codes expired yet?","No. No code has ever been listed for the game, so there is no expired list."),
+("Where will future codes be announced?","On the official Roblox game page and The Big G Studio's community. We add a code only when two independent sources confirm it."),
 ("Can I get free coins in Half Punch without codes?","Yes. Win fights: every knockout and kill pays coins that you spend on upgrades."),
 ("Do codes from other punch games work in Half Punch?","No. Codes belong to the game that made them, so Punch Simulator or Punch a Friend codes will not work here."),
 ],

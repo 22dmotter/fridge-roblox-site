@@ -60,11 +60,14 @@ tips=["Redeem <code>SKYFORGE</code> first, then spend the Cash on Strength so th
       "Keep the Super Lucky Tosses until you can throw close to a PERFECT meter tap.",
       "Join the community server. The official description says it gives out a +10% Luck code.",
       "Watch the like count. The jump from 10KLIKES to 20KLIKES shows the developer ties codes to like milestones, so the game page often hints at the next one."],
-faq=[("How many Throw An Egg Into Space codes are working?", "Four as of December 12, 2026: BLIZZARD, 20KLIKES, SKYFORGE and TOSSCREW. The first three match the developer's ACTIVE CODES list on the game page."),
+faq=[("How many active codes are working right now?", "Four as of December 12, 2026: BLIZZARD, 20KLIKES, SKYFORGE and TOSSCREW. The first three match the developer's ACTIVE CODES list on the game page."),
      ("What does the BLIZZARD code give?", "3 Super Lucky Tosses, according to Roblox Den and Game Codes Today. 20KLIKES gives 2 Super Lucky Tosses and 6,010 Cash."),
-     ("How do you redeem Throw An Egg Into Space codes?", "Get through the tutorial, open the gear icon in the top-right corner, then paste the code into the Enter code box and press REDEEM."),
+     ("How do you redeem codes in Throw An Egg Into Space?", "Get through the tutorial, open the gear icon in the top-right corner, then paste the code into the Enter code box and press REDEEM."),
      ("Do 10KLIKES, RELEASE, 100LIKES and LUCKY still work?", "Probably not. They left the developer's ACTIVE CODES list, Game Codes Today lists them as expired and Roblox Den flags them, so we moved them to expired."),
-     ("Is there a Throw An Egg Into Space code for Luck?", "Yes. TOSSCREW gives a 10% Luck boost. The game description says the Luck code is shared in the community server."),
+     ("Which code gives a Luck boost?", "Yes. TOSSCREW gives a 10% Luck boost. The game description says the Luck code is shared in the community server."),
      ("Does the CHRISTMAS code work?", "Unconfirmed. Beebom lists it, but Roblox Den flags it and the developer has never listed it, so it is shown as disputed.")],
 more="More pet and animal games with codes: <a href=\"throw-food-for-animals-codes.html\">Throw Food for Animals codes</a>, <a href=\"snipe-for-animals-codes.html\">Snipe for Animals codes</a> and <a href=\"steal-with-spider-arms-codes.html\">Steal with Spider Arms codes</a>.",
 )
+
+G["modified"] = "2026-12-28"
+G["modified_tz"] = "2026-12-28T16:45:00-05:00"

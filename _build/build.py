@@ -76,11 +76,7 @@ for _g in guides:
 # Search-click title rewrites for codes pages that Google shows often (Search Console, Nov 3 - Dec 2, 2026).
 # The month comes from each codes module's own title, so whoever re-checks the codes keeps control of the
 # month and the codes list; only the wording around it changes here. Descriptions are left to the modules.
-CODES_TITLE_OVERRIDES = {
-    "murder-mystery-2-codes": "MM2 Codes ({month}): Murder Mystery 2 Codes Checked",
-    "the-strongest-battlegrounds-codes": "TSB Codes ({month}): The Strongest Battlegrounds",
-    "catalog-avatar-creator-codes": "Catalog Avatar Creator Codes ({month}) + Free Items",
-}
+CODES_TITLE_OVERRIDES = {}
 for _slug, _pat in CODES_TITLE_OVERRIDES.items():
     if _slug in BY:
         _m = re.search(r"\(([A-Z][a-z]+ \d{4})\)", BY[_slug]["title"])
@@ -613,7 +609,7 @@ def _asset_ver():
 # AdSense program policy: no ads on non-content pages; Publisher Policies: no ads on dead-end (error) screens.
 NO_ADS_PAGES = {"404.html", "privacy-policy.html", "terms.html", "disclaimer.html", "contact.html"}
 # Daniel, Dec 14, 2026: keep the macro guides and the ExoPanda #1 badge, but load no AdSense on these macro pages.
-NO_ADS_PAGES |= {s + ".html" for s in ("tag-macro", "best-roblox-macros", "fisch-exopanda-macro", "is-exopanda-safe", "fisch-macro", "bee-swarm-simulator-macro", "grow-a-garden-macro", "roblox-auto-clicker", "roblox-macros-windows-mac", "what-is-a-roblox-macro", "is-macroing-allowed-in-fisch")}
+NO_ADS_PAGES |= {s + ".html" for s in ("tag-macro", "best-roblox-macros", "fisch-exopanda-macro", "is-exopanda-safe", "fisch-macro", "bee-swarm-simulator-macro", "grow-a-garden-macro", "roblox-auto-clicker", "roblox-macros-windows-mac", "what-is-a-roblox-macro", "is-macroing-allowed-in-fisch", "the-forge-afk-farming")}
 ADSENSE_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6703417075646187" crossorigin="anonymous"></script>'
 
 def head(title, desc, path, og_type="website", image=None, image_alt=None, extra_ld=None, prefix="", robots="index,follow,max-image-preview:large"):
@@ -681,12 +677,13 @@ def header(active, prefix=""):
 <main id="content">
 """
 
-def footer(prefix=""):
+def footer(prefix="", post_main=""):
     latest = "".join(f'<li><a href="{prefix}{g["slug"]}.html">{esc(g["h1"].split(":")[0])}</a></li>' for g in guides[:5])
     cats = "".join(f'<li><a href="{prefix}{v[0]}">{v[1]}</a></li>' for v in CATS.values() if v[0] not in ("tag-events.html", "tag-tips.html"))
     cats += f'<li><a href="{prefix}roblox-fisch.html">Fisch wiki</a></li><li><a href="{prefix}roblox-the-forge.html">The Forge wiki</a></li>'
+    _pm = f'<div class="wrap post-main">{post_main}</div>\n' if post_main else ''
     return f"""</main>
-<footer class="site"><div class="wrap cols">
+{_pm}<footer class="site"><div class="wrap cols">
 <div><div class="foot-brand"><img src="{prefix}assets/logo.svg?v=rg3" width="28" height="28" alt=""><h2>Fridge</h2></div><p>Roblox codes, guides and event coverage from the Fridge YouTube channel. Guides are updated with new videos and re-checked for accuracy.</p><p><a class="btn yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe on YouTube</a></p></div>
 <div><h2>Latest guides</h2><ul>{latest}</ul></div>
 <div><h2>Categories</h2><ul>{cats}<li><a href="{prefix}games.html">Games</a></li><li><a href="{prefix}about.html">About Fridge</a></li><li><a href="{prefix}sitemap.xml">Sitemap</a></li></ul></div>
@@ -754,7 +751,7 @@ SHORT_PLACEHOLDER = """<!-- YOUTUBE SHORTS EMBED SLOT (9:16): no matching Fridge
 
 def _card_mod(g):
     return g_mod(g) if "g_mod" in globals() else max(TODAY, g["date"])
-def card(g, lvl="h3", excerpt=False, updated=False, extra=None):
+def card(g, lvl="h3", excerpt=False, updated=False, extra=None, show_desc=True):
     cat = g["cat"]
     # Search index for the on-page filter: title, H1, game and category only. Keyword lists were
     # dropped from the markup in the Dec 3, 2026 spam-policy audit (no hidden keyword blocks).
@@ -763,7 +760,7 @@ def card(g, lvl="h3", excerpt=False, updated=False, extra=None):
 <a class="thumb" href="{g['slug']}.html" tabindex="-1" aria-hidden="true"><img src="{g_img(g)}" alt="{esc(g_img_alt(g))}" loading="lazy" width="480" height="270"></a>
 <div class="bd"><div class="meta"><a class="tag" href="{CATS[cat][0]}">{cat}</a>{(f'<span>Updated <time datetime="{_card_mod(g)}">{human(_card_mod(g))}</time></span>') if updated else f'<time datetime="{g["date"]}">{human(g["date"])}</time>'}<span class="rt">{TL.read_time(g)} min read</span></div>
 {(f'<div class="flag">{esc(extra)}</div>') if extra else ''}<{lvl}><a href="{g['slug']}.html">{esc(g['h1'])}</a></{lvl}>
-<p{' class="excerpt"' if excerpt else ''}>{esc(TL.excerpt(g) if excerpt else g['desc'])}</p><a class="more" href="{g['slug']}.html" aria-label="Read: {esc(g['h1'])}">Read guide →</a></div></article>"""
+{f'<p{" class=\"excerpt\"" if excerpt else ""}>{esc(TL.excerpt(g) if excerpt else g["desc"])}</p>' if show_desc else ''}<a class="more" href="{g['slug']}.html" aria-label="Read: {esc(g['h1'])}">Read guide →</a></div></article>"""
 
 def video_embed(vid, title, game, poster=None):
     src = poster or thumb(vid)
@@ -859,12 +856,12 @@ def site_ld():
 
 # Pages written with robots="noindex,follow" stay reachable for readers but are left out of the sitemap.
 NOINDEX = set()
-def page(path, title, desc, crumbs_items, body, active=None, og_type="website", image=None, image_alt=None, ld=None, robots=None):
+def page(path, title, desc, crumbs_items, body, active=None, og_type="website", image=None, image_alt=None, ld=None, robots=None, post_main=""):
     body = CC.colorize(body)
     ld = site_ld() + (ld or []) + [bc_ld(crumbs_items, path)]
     if robots and "noindex" in robots:
         NOINDEX.add(path)
-    return head(title, desc, path, og_type, image, image_alt, ld, robots=robots or "index,follow,max-image-preview:large") + header(active or path) + body.replace("{CRUMBS}", bc_html(crumbs_items)) + footer()
+    return head(title, desc, path, og_type, image, image_alt, ld, robots=robots or "index,follow,max-image-preview:large") + header(active or path) + body.replace("{CRUMBS}", bc_html(crumbs_items)) + footer(post_main=post_main)
 
 # working-code counts per codes page (from each page's verified table); None = game has no code system
 CODE_COUNTS = {"steal-an-egg-codes":None,"blox-fruits-codes":24,"rivals-codes":6,"99-nights-in-the-forest-codes":3,"jujutsu-shenanigans-codes":2,
@@ -931,7 +928,7 @@ for g in guides:
     sources_html = ""
     if g.get("sources"):
         sources_html = '<section class="side-box" aria-labelledby="src-h" style="margin-top:28px"><h2 id="src-h" style="margin-top:0">Sources</h2><ul>' + "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n,u in g["sources"]) + '</ul></section>'
-    rel_html = "".join(card(r) for r in rel)
+    rel_html = "".join(card(r, show_desc=False) for r in rel)
     body_out = TL.insert_after_lead(SHOTS.insert(g["slug"], body), TL.takeaways_html(g) + TL.inline_toc(h2s))
     catp, catn, _ = CATS[g["cat"]]
     items = [("Home","index.html"),(catn,catp),(g["h1"].split(":")[0], g["slug"]+".html")]
@@ -965,8 +962,7 @@ for g in guides:
 <h2 id="faq-h">{esc(g['game'])} FAQ</h2>
 {faq_html}
 </section>
-<p class="callout">Found this helpful? <a class="yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe to Fridge on YouTube</a> for new {esc(g['game'])} videos. {"This guide is updated with every new upload." if (g["videos"] or g.get("shorts")) else "This guide is re-checked against official Roblox sources when things change."}</p>
-{TL.AUTHOR_BOX}
+
 </article>
 <aside>
 <nav class="toc" aria-label="Table of contents"><strong>On this page</strong><ol>{toc}</ol></nav>
@@ -976,8 +972,9 @@ for g in guides:
 </div>
 <section class="related" aria-labelledby="rel-h"><div class="sec-h"><h2 id="rel-h">Related Guides</h2><a href="guides.html">All guides →</a></div><div class="grid">{rel_html}</div></section>
 </div>"""
+    _post_main = f'''<p class="callout">Found this helpful? <a class="yt-sub" href="{SUB}" rel="noopener" target="_blank">Subscribe to Fridge on YouTube</a> for new {esc(g['game'])} videos. {"This guide is updated with every new upload." if (g["videos"] or g.get("shorts")) else "This guide is re-checked against official Roblox sources when things change."}</p>\n{TL.AUTHOR_BOX}'''
     write(g["slug"]+".html", page(g["slug"]+".html", g["title"], g["desc"], items, content, active="guides.html", og_type="article",
-        image=g_img(g, True), image_alt=g_img_alt(g), ld=lds_extra, robots=g.get("robots")))
+        image=g_img(g, True), image_alt=g_img_alt(g), ld=lds_extra, robots=g.get("robots"), post_main=_post_main))
     # stats
     text = re.sub(r"<!--.*?-->", " ", body, flags=re.S); text = re.sub(r"<[^>]+>", " ", text)
     fq = " ".join(q+" "+a for q,a in g["faq"])
@@ -1396,7 +1393,8 @@ IPL.INDEXED_PATHS = []
 for _it in IPL.ITEMS:
     assert len(_it["title"]) < 60 and 140 <= len(_it["desc"]) <= 160, _it["slug"] + " title/description length"
     _it["words"] = IPL.word_count(_it)
-    _it["indexed"] = _it["words"] >= 250
+    INDEXED_ITEMS = ["roblox-item-adidas-community-animation-pack.html","roblox-item-dominus-empyreus.html","roblox-item-headless-horseman.html","roblox-item-korblox-deathspeaker.html","roblox-item-pal-hair.html","roblox-item-robloxian-2-0.html","roblox-item-shrug.html","roblox-item-sparkle-time-fedora.html","roblox-item-super-super-happy-face.html","roblox-item-the-classic-roblox-fedora.html","roblox-item-true-blue-hair.html","roblox-item-valkyrie-helm.html"]
+    _it["indexed"] = (_it["words"] >= 250) and (_it["slug"] in INDEXED_ITEMS)
     _ib = IPL.body(_it, CBL.byline_html(_it["checked_iso"], _it["checked_human"], extra=f"Price checked {_it['checked_human']}"))
     write(_it["slug"], (lambda h: h.replace("<body>", '<body class="home cxp">', 1))(page(_it["slug"], _it["title"], _it["desc"],
         [("Home","index.html"),("Items",IL.SLUG),(_it["name"],_it["slug"])], _ib, active=IL.SLUG, og_type="article",

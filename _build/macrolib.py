@@ -21,7 +21,7 @@ EXO_CTA_REL = "sponsored nofollow noopener" if EXO_CTA_IS_AFFILIATE else "nofoll
 EXO_CTA_DISCLOSURE = (
     "Disclosure: this link is an affiliate link. If you download ExoPanda through it, Fridge may earn a commission at no cost to you. It does not change what this page says about ban risk."
     if EXO_CTA_IS_AFFILIATE else
-    "Disclosure: this is a plain link to ExoPanda's official downloads page. As of December 3, 2026, Fridge has no affiliate or sponsorship deal with ExoPanda and earns nothing if you click it."
+    f"Disclosure: this plain link goes straight to ExoPanda's official downloads page (no affiliate or sponsorship deal as of December 3, 2026)."
 )
 def exo_cta(label="Get ExoPanda (official site)"):
     return (f'<p class="exo-cta"><a class="btn" href="{EXO_CTA_URL}" rel="{EXO_CTA_REL}" target="_blank">{label}</a> '
@@ -40,10 +40,8 @@ CORE_SOURCES = [
 def make(slug, kw, title, h1, desc, kw2, related, lead, sections, faq, sources=(), howto=None, heading=None, extra_body="",
          videos=None, cover=None, image_alt=None, date="2026-11-12", game="Roblox", chapters=None):
     secs = "\n".join(f'<h2 id="{a}">{h}</h2>\n{b}' for a,h,b in sections)
-    more = ('<h2 id="more">More Roblox Macro Guides</h2>\n<p>Start with <a href="what-is-a-roblox-macro.html">what a Roblox macro is and whether it can get you banned</a>, '
-            'the <a href="best-roblox-macros.html">best Roblox macros and auto clickers</a> overview, or the full list on our <a href="tag-macro.html">Roblox Macros</a> hub. '
-            'Fisch players should read <a href="is-macroing-allowed-in-fisch.html">is macroing allowed in Fisch?</a>, and anyone looking at ExoPanda should read <a href="is-exopanda-safe.html">is ExoPanda safe?</a> first. '
-            'For idle play that does not automate your inputs, see <a href="how-to-afk-in-roblox.html">how to AFK in Roblox</a>.</p>')
+    _mtopic = h1.split(":")[0]
+    more = (f'<h2 id="more">More Roblox Macro Guides</h2>\n<p>Looking beyond {_mtopic}? Read <a href="what-is-a-roblox-macro.html">what a Roblox macro is</a>, our <a href="best-roblox-macros.html">best Roblox macros</a> overview, <a href="is-exopanda-safe.html">is ExoPanda safe?</a>, <a href="is-macroing-allowed-in-fisch.html">Fisch macro rules</a>, or <a href="how-to-afk-in-roblox.html">how to AFK in Roblox</a> on the <a href="tag-macro.html">Roblox Macros</a> hub.</p>')
     video_slot = "{VIDEO0}" if videos else "{VIDEO_PLACEHOLDER}"
     body = f'<p class="lead">{lead}</p>\n{{CHAPTERS}}\n{video_slot}\n{secs}\n{extra_body}{more}\n'
     src = list(CORE_SOURCES) + list(sources)

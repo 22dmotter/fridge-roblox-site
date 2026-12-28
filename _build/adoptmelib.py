@@ -871,8 +871,24 @@ def guide_body():
 
 # ---------------- FAQ ----------------
 def faq_all():
-    return [pets_faq()[1], pets_faq()[2], pets_faq()[3], eggs_faq()[0], eggs_faq()[1], neon_faq()[0], neon_faq()[2], ages_faq()[0], pot_faq()[0], pot_faq()[1],
-            trade_faq()[2], trade_faq()[1], bucks_faq()[0], xmas_faq()[0], xmas_faq()[1], bucks_faq()[3]]
+    return [
+        ("What are the rarities in Adopt Me?", "Adopt Me splits pets into five tiers—Common, Uncommon, Rare, Ultra-Rare, and Legendary—color-coded white, green, blue, purple, and orange since April 2026."),
+        ("What is the rarest pet in Adopt Me?", "Uplift does not publish an official rarity chart, so traders treat retired event and old-egg pets like the Shadow Dragon, Bat Dragon, and Giraffe as the scarcest."),
+        ("Which legendary pets can you still get?", "Currently obtainable legendaries on our list include the Unicorn and Dragon (Retired Egg), Golden and Diamond Dragon (Star-bought Gemstone Egg), Alicorn (Cracked, Pet, and Royal Eggs), and the Christmas event's Strawberry Hatchlings."),
+        ("What is the best egg in Adopt Me?", "Among Bucks eggs, the 1,450-Bucks Royal Egg offers the top legendary rate at 8%, while the daily-login Gemstone Egg (28 Stars) splits 10% legendary and 90% ultra-rare."),
+        ("What is the current egg in Adopt Me?", "The active gumball-machine egg is the 750-Bucks Fairytale Egg, which took over from the Endangered Egg on August 29, 2026."),
+        ("How do you make a Neon pet in Adopt Me?", "Grow four matching pets to Full Grown, visit the Neon Cave beneath the bridge linking Adoption Island to the Neighborhood, and place them on the four glowing pads to combine them."),
+        ("How many pets do you need for a Mega Neon?", "You need 16 regular copies of the same pet—enough to build four separate Luminous Neons."),
+        ("What are the pet ages in Adopt Me?", "Standard pets progress through six stages (Newborn, Junior, Pre-Teen, Teen, Post-Teen, Full Grown), while Neons use Reborn, Twinkle, Sparkle, Flare, Sunshine, and Luminous."),
+        ("How much is a Fly Potion in Adopt Me?", "In the Shop menu or Sky Castle, a Fly-A-Pet Potion runs 255 Robux and a Ride-A-Pet Potion runs 130 Robux; each permanently upgrades one pet."),
+        ("How many tasks does an Age-Up Potion give?", "One Age-Up Potion grants 30 tasks of aging immediately, though you cannot feed it to eggs or Full Grown pets."),
+        ("How do you get the Trade License?", "Visit the Adoption Island Safety Hub and pass the three-scenario scam quiz; if you miss a question, you can retake it right away."),
+        ("How many items can you trade at once?", "Each player can put up to 18 items in a single trade window—expanded from 4 to 9 on November 5, 2020, and to 18 on May 5, 2023."),
+        ("How do you get Bucks fast in Adopt Me?", "Stack needs across multiple pets at once—prioritizing 20-Bucks location tasks—and complete daily Task Board goals for 25 Bucks apiece plus a bonus reward."),
+        ("When did the Adopt Me Christmas update 2026 come out?", "Week 1 (Mistletoe Mimics) launched around noon Eastern on Saturday, December 5, 2026, running through December 11 according to the sources we checked."),
+        ("What are the new pets in the Adopt Me Christmas update?", "Week 1 added four holiday pets: Strawberry Hatchlings (Legendary, 1,000 Robux), Clockwork Mouse (Common, 4,500 Gingerbread), Teddy Bear Friend (Uncommon, 11,000 Gingerbread), and Ezo Flying Squirrel (Ultra-Rare, 70,000 Gingerbread)."),
+        ("Are there codes for free Bucks?", "No active Bucks codes exist right now—official Adopt Me codes rarely appear and usually award stickers or temporary boosts."),
+    ]
 
 
 def faqp_body():
@@ -896,9 +912,13 @@ CARDS = [(PETS, "pets", "pets"), (EGGS, "eggs", "eggs"), (NEON, "neon", "dragons
 
 
 def hub_faq():
-    return [("What is Adopt Me?", "Adopt Me! is a Roblox game by Uplift Games where you hatch and raise pets, decorate a house and trade with other players. Pets grow through six ages and can be fused into Neon and Mega Neon versions."),
-            pets_faq()[1], neon_faq()[0], xmas_faq()[1], ("Are trade values on this wiki?", "No. Values change every week and the community value sites disagree, so we explain rarity and availability instead.")]
-
+    return [
+        ("What is Adopt Me?", "Adopt Me! is Uplift Games' Roblox pet-raising and trading experience where you hatch eggs, decorate homes, grow pets across six age tiers, and fuse Neons and Mega Neons."),
+        ("What are the rarities in Adopt Me?", "Pets fall into five rarity tiers—Common (white), Uncommon (green), Rare (blue), Ultra-Rare (purple), and Legendary (orange)—matching the April 2026 in-game palette."),
+        ("How do you make a Neon pet in Adopt Me?", "Level four identical pets to Full Grown, head into the Neon Cave under the Adoption Island bridge, and set one on each pad to merge them into a Neon."),
+        ("What are the new pets in the Adopt Me Christmas update?", "The Christmas 2026 launch brought four pets: the 1,000-Robux Strawberry Hatchlings plus three Gingerbread pets (Clockwork Mouse at 4,500, Teddy Bear Friend at 11,000, and Ezo Flying Squirrel at 70,000)."),
+        ("Are trade values on this wiki?", "No—community trade value charts shift weekly and often contradict one another, so this wiki focuses on verified rarity tiers and current availability."),
+    ]
 
 def hub_body():
     ps = PL(); es = EL()

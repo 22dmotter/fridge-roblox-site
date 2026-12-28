@@ -57,8 +57,11 @@ tips=["Spend the Strength from <code>HUSS</code> on the next area or the next eg
 faq=[("How many Steal with Spider Arms codes are working?", "Two confirmed as of December 12, 2026: HUSS and CANDY."),
      ("What does the HUSS code give?", "100K Strength and 1 Ice Crown Egg, according to Roblox Den, Beebom, Dexerto and RobloxDatabase."),
      ("What does the CANDY code give?", "50K Strength and 300K Cash."),
-     ("How do you redeem Steal with Spider Arms codes?", "Complete the tutorial first. Then open Shop on the left, scroll all the way down, paste the code into the Enter code field and hit Redeem."),
-     ("Are there any expired Steal with Spider Arms codes?", "No source reports one yet. Both codes were released within the last two weeks."),
+     ("How do you redeem codes in Steal with Spider Arms?", "Complete the tutorial first. Then open Shop on the left, scroll all the way down, paste the code into the Enter code field and hit Redeem."),
+     ("Are there any expired codes yet?", "No source reports one yet. Both codes were released within the last two weeks."),
      ("How can I hear about new Spider Arms codes first?", "The game's Discord server and the developer's group, usually alongside updates and milestones.")],
 more="Other egg-stealing games we track: <a href=\"steal-an-egg-codes.html\">Steal an Egg codes</a>, <a href=\"steal-an-anime-pack-codes.html\">Steal an Anime Pack codes</a> and <a href=\"steal-a-brainrot-codes.html\">Steal a Brainrot codes</a>.",
 )
+
+G["modified"] = "2026-12-28"
+G["modified_tz"] = "2026-12-28T16:45:00-05:00"

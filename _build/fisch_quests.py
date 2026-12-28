@@ -147,7 +147,7 @@ def _fish_table(r):
         j = lambda xs: esc(", ".join(xs)) if xs else "Any"
         rows.append(f"<tr><th scope='row'>{im}{esc(nm)}</th><td>{esc(f['r'])}</td><td>{esc(f['a'] or '—')}</td><td>{j(f['b'])}</td><td>{j(f['w'])}</td><td>{j(f['s'])}</td><td>{j(f['t'])}</td></tr>")
     return (f'<h3 id="quest-fish">Where to catch the {esc(r["name"])} quest fish</h3>'
-            f"<p>Base catch conditions for the fish this quest asks for. Mutations and Shiny or Sparkling tags still have to come from the rods, baits or appraisals named in the steps above.</p>"
+            f"<p>Base catch conditions for the {len(rows)} target fish in the {esc(qlabel(r['name']))} ({esc(r['name'])}). Any required mutations or Shiny/Sparkling tags still come from the rods, baits, or appraisals noted in the stages above.</p>"
             '<div class="table-wrap"><table class="sfa-table"><caption>Quest fish: where and when they bite (Official Fisch Wiki and a second fish database agree)</caption>'
             "<thead><tr><th scope='col'>Fish</th><th scope='col'>Rarity</th><th scope='col'>Location</th><th scope='col'>Bait</th><th scope='col'>Weather</th><th scope='col'>Season</th><th scope='col'>Time</th></tr></thead>"
             f"<tbody>{''.join(rows)}</tbody></table></div>")
@@ -189,7 +189,7 @@ def sections(r, rods, npcs_page="fisch-npcs.html", locs_page="fisch-locations.ht
     if q.get("prereq"):
         out.append(f'<h3 id="prereq">What you need before the {esc(ql)}</h3><ul>' + "".join(f"<li>{esc(x)}</li>" for x in q["prereq"]) + "</ul>")
     # steps
-    st = [f'<h2 id="steps">{esc(ql)} Steps</h2><p>Do the stages in order; each one unlocks after you hand in the last.</p>']
+    st = [f'<h2 id="steps">{esc(ql)} Steps</h2><p>Finish all {len(q["stages"])} stages of the {esc(ql)} in order for {esc(q["npc"])} to earn the {esc(n)}; each step unlocks after the prior turn-in.</p>']
     for i, (t, steps) in enumerate(q["stages"], 1):
         st.append(f'<h3 id="stage-{i}">{i}. {esc(t)}</h3><ol>' + "".join(f"<li>{esc(s)}</li>" for s in steps) + "</ol>")
     out.append("".join(st))
@@ -212,7 +212,7 @@ def sections(r, rods, npcs_page="fisch-npcs.html", locs_page="fisch-locations.ht
     # sources
     src = "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(l)}</a></li>' for l, u in q["src"])
     src += "".join(f'<li><a href="{WIKI}{esc(p)}" rel="noopener" target="_blank">Official Fisch Wiki: {esc(p.replace("_", " ").strip())}</a></li>' for p in q.get("wiki_pages", []))
-    out.append(f'<h3 id="quest-src">Quest sources (read {QCHECKED_HUMAN})</h3><p class="small">A step is kept only when two or more of these sources agree; anything only one source mentions is left out.</p><ul class="small">{src}</ul>')
+    out.append(f'<h3 id="quest-src">{esc(n)} quest sources (read {QCHECKED_HUMAN})</h3><p class="small">Every {esc(ql)} requirement follows our <a href="editorial-policy.html">two-source policy</a>.</p><ul class="small">{src}</ul>')
     # related quest guides
     rel = related_quests(r, rods)
     if rel:
@@ -231,7 +231,7 @@ def faq(r):
     stages = ", ".join(t for t, _ in q["stages"])
     out = [(f"How do {'I' if n in FAQ_I else 'you'} get the {n} in Fisch?", f"Complete the {ql} from {npc} ({q['area']}). The stages are {stages}. Reward: {q['reward']}"),
            (f"Where do you start the {ql}?", f"{npc} hands it out. You can find {npc} {q['spot']}" + (f"; the GPS reading is {q['gps']}." if q["gps"] else ".")),
-           (f"How long is the {ql} in Fisch?", f"It has {len(q['stages'])} stage{'s' if len(q['stages']) != 1 else ''}, done in order. The level requirement is {level(r)} and the cost is {q['cost']}.")]
+           (f"How long is the {ql} in Fisch?", f"The {ql} for the {n} has {len(q['stages'])} sequential stage{'s' if len(q['stages']) != 1 else ''}, with a {level(r)} level requirement and a cost of {q['cost']}.")]
     seen = {a.lower() for a, _ in out}
     for a, b in q.get("faq", []):
         if a.lower() not in seen:

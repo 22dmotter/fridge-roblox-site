@@ -55,10 +55,13 @@ tips=["Buy a weapon with the free 6,750 Cash instead of saving it. Better gear m
       "Plan each contract. The game is about stealth, and going loud costs you the mission.",
       "Check the like ratio in a month. At 83%, the game is still being balanced."],
 faq=[("How many Silent Killer Simulator codes are working?", "Three as of December 12, 2026: ragdoll, Military and SNEAKY."),
-     ("How much Cash do the Silent Killer Simulator codes give?", "ragdoll gives 5,000 Cash, Military 1,000 and SNEAKY 750, for 6,750 together."),
-     ("How do you redeem Silent Killer Simulator codes?", "Hit STORE in the left-hand column, enter the code in the Enter a code field and press REDEEM."),
-     ("Are there expired Silent Killer Simulator codes?", "No source reports one yet."),
+     ("How much free Cash do the active codes give?", "ragdoll gives 5,000 Cash, Military 1,000 and SNEAKY 750, for 6,750 together."),
+     ("How do you redeem codes in Silent Killer Simulator?", "Hit STORE in the left-hand column, enter the code in the Enter a code field and press REDEEM."),
+     ("Are there any expired codes yet?", "No source reports one yet."),
      ("Why does Military give me only 100 Cash?", "Roblox Den lists 100 Cash, while Beebom and Pocket Tactics report 1,000. The game decides what you receive."),
      ("Who makes Silent Killer Simulator?", "RomeX Labs, a Roblox group. The game launched on November 5, 2026.")],
 more="More shooters and fighting games with codes: <a href=\"violence-district-codes.html\">Violence District codes</a>, <a href=\"rivals-codes.html\">Rivals codes</a> and <a href=\"forsaken-codes.html\">Forsaken codes</a>.",
 )
+
+G["modified"] = "2026-12-28"
+G["modified_tz"] = "2026-12-28T16:45:00-05:00"

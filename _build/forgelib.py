@@ -26,7 +26,7 @@ def embeds(ids, heading="Watch Fridge's Video", first_person=False):
     out = [f'<h2 id="videos">{heading}</h2>', f'<p>{intro}</p>']
     for k in range(nv): out.append("{VIDEO%d}" % k)
     if ns:
-        out.append('<p class="small">The Shorts play in a vertical player. Tap one to watch it here, or open it on YouTube.</p>')
+        out.append('<div class="small">The Shorts play in a vertical player. Tap one to watch it here, or open it on YouTube.</div>')
         out.append("{SHORTS}")
     vnote = "My videos show the game as it was when I filmed them." if first_person else "Fridge's videos show the game as it was when he filmed them."
     out.append(f'<div class="callout"><strong>Video date check:</strong> The Forge gets updates often. The newest is version 1.09, Halloween &amp; Guilds, from October 20, 2026. {vnote} The written steps on this page match the game as of November 11, 2026, and were checked against the <a href="https://forgewiki.org/wiki/Version_History" rel="noopener" target="_blank">Forge Wiki</a>.</div>')
@@ -35,8 +35,8 @@ def embeds(ids, heading="Watch Fridge's Video", first_person=False):
 def make(slug, order, kw, title, h1, desc, kw2, related, ids, lead, sections, faq, sources, howto=None, heading="Watch Fridge's Video", first_person=False):
     vids, shorts = split(ids)
     secs = "\n".join(f'<h2 id="{a}">{h}</h2>\n{b}' for a, h, b in sections)
-    more = ('<h2 id="more">More The Forge Guides</h2>\n<p>Looking for more The Forge help? See the <a href="the-forge-beginners-guide.html">beginner guide</a>, the <a href="the-forge-race-reroll-guide.html">race reroll guide</a> or the <a href="the-forge-pickaxe-progression.html">pickaxe progression</a> guide, and browse the rest under <a href="guides.html">Roblox Guides</a>. '
-            'For free race rerolls, start with <a href="the-forge-codes.html">The Forge codes</a>. Other games are covered in our <a href="roblox-codes-november-2026.html">Roblox codes hub</a>.</p>')
+    _topic = h1.split(":")[0]
+    more = (f'<h2 id="more">More The Forge Guides</h2>\n<p>Continuing from {_topic}? Read our <a href="the-forge-beginners-guide.html">The Forge beginner guide</a>, <a href="the-forge-race-reroll-guide.html">race reroll guide</a>, or <a href="the-forge-pickaxe-progression.html">pickaxe progression guide</a>, grab free rerolls on <a href="the-forge-codes.html">The Forge codes</a>, or explore more posts on the <a href="guides.html">Blog</a>.</p>')
     body = f'<p class="lead">{lead}</p>\n{embeds(ids, heading, first_person=first_person)}\n{secs}\n{more}\n'
     src = [("The Forge on Roblox (official game page)", PLACE)] + list(sources)
     G = dict(slug=slug, title=title, h1=h1, desc=desc, cat="Guides", game="The Forge", date="2026-11-11",

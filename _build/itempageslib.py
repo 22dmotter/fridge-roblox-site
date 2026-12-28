@@ -203,16 +203,20 @@ def _sec(i, h, inner):
             f'<a class="sx-top" href="#top">Back to top <span aria-hidden="true">\u2191</span></a></div>{inner}</section>')
 
 
-LIMITED_EXPLAIN = [
-    "Roblox no longer sells this item, so there is no store price. Every copy belongs to a player, and owners list their copies for resale, which is why this page says resale only.",
-    "RAP is short for recent average price. Roblox works it out from what buyers actually paid in recent sales. Treat it as a guide, not a price tag: the cheapest listing can sit above or below it, and a rare item that sells only now and then can have a RAP that lags behind the market.",
-    "Value is a different number. Trading sites such as Rolimons estimate it from trades and offers, so two sites can disagree. Neither one is a price you will be charged.",
-]
+def limited_explain(it):
+    nm = it["name"]
+    rap_s = rbx(it["rap"])
+    val_s = it.get("value_text") or rbx(it["value"])
+    return [
+        f"Roblox no longer sells {nm} directly in the catalog, so every copy is player-owned and changes hands only through Limited resales or trades.",
+        f"For {nm}, the {rap_s} Robux RAP (Recent Average Price) reflects what buyers actually paid in recent Roblox sales rather than a fixed sticker price, so active listings can sit above or below that average.",
+        f"Community value estimates for {nm} (around {val_s} on trackers like Rolimons) are derived from trader demand and offers rather than direct checkout prices, so different trackers can disagree.",
+    ]
 
 
 def prose_parts(it):
     """Original text only (no infobox, no sources), used for the word count."""
-    parts = [it["lede"]] + it["about"] + (LIMITED_EXPLAIN if it["kind"] == "limited" else it.get("explain", [])) + [f"{a} {b}" for a, b in it["steps"]] + it["tips"] + [f"{q} {a}" for q, a in it["faq"]]
+    parts = [it["lede"]] + it["about"] + (limited_explain(it) if it["kind"] == "limited" else it.get("explain", [])) + [f"{a} {b}" for a, b in it["steps"]] + it["tips"] + [f"{q} {a}" for q, a in it["faq"]]
     if it.get("value_note"):
         parts.append(it["value_note"])
     return parts
@@ -254,8 +258,8 @@ def body(it, byline_html):
     else:
         what = "free (0 Robux)" if it["kind"] == "free" else it["price_label"]
         price = _sec("price", f"{esc(it['name'])} price",
-                     f'<p class="it-p"><b>Price checked {CH}:</b> {esc(what)}, sold by Roblox and on sale. Prices can change, so check the number on the official item page before you confirm anything.</p>')
-    explain = (_sec("rap", "Resale and RAP in plain words", "".join(f'<p class="it-p">{esc(p)}</p>' for p in LIMITED_EXPLAIN)) if it["kind"] == "limited" else "")
+                     f'<p class="it-p"><b>{esc(it["name"])} price checked {CH}:</b> {esc(what)}, listed on sale by {esc(it["creator"])}. Verify the live price on the official Roblox item page before claiming or buying.</p>')
+    explain = (_sec("rap", "Resale and RAP in plain words", "".join(f'<p class="it-p">{esc(p)}</p>' for p in limited_explain(it))) if it["kind"] == "limited" else "")
     if it["kind"] == "offsale":
         explain = _sec("offsale", "Off sale in plain words", "".join(f'<p class="it-p">{esc(p)}</p>' for p in it["explain"]))
     steps = _sec("get", f"How to get {esc(it['name'])}",
@@ -265,7 +269,7 @@ def body(it, byline_html):
            f'<a class="sx-top" href="#top">Back to top <span aria-hidden="true">\u2191</span></a></div>'
            + "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in it["faq"]) + "</section>")
     src = "".join(f'<li><a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(t)}</a><span>Used for: {esc(w)}</span></li>' for t, u, w in it["sources"])
-    srcs = _sec("sources", "Sources", f'<p class="sx-intro">Checked on {CH}. Each fact on this page was confirmed by at least two sources.</p><ul class="it-src">{src}</ul>')
+    srcs = _sec("sources", "Sources", f'<p class="sx-intro">Sources for {esc(it["name"])}, checked on {CH} under our <a href="editorial-policy.html">editorial policy</a>.</p><ul class="it-src">{src}</ul>')
     _g = ("limited", "offsale") if it["kind"] in ("limited", "offsale") else (it["kind"],)
     same = [i for i in ITEMS if i["kind"] in _g]
     _k = same.index(it)

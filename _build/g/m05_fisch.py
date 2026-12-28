@@ -17,12 +17,12 @@ G = make(
         ("video", "Watch: Best AFK Fisch Macro",
          """<p>Fridge's video, <a href="https://www.youtube.com/watch?v=oY9ruH_KAlI" rel="noopener" target="_blank">Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch)</a>, runs about four minutes and was uploaded on November 16, 2026 at 1:25 p.m. Eastern. YouTube has not published chapter markers, and auto-generated captions were not available when this page was updated. The official description says the video shows an AFK Fisch macro meant to catch fish while you are away. The description does not name a tool, and the video gives no verified catch rate. On screen, the video shows ExoPanda's downloads page and desktop app, and the screenshot below is one frame from it. This page does not repeat any settings or catch-rate claims.</p>
 <p>For a written walkthrough of the tool the video shows, see the <a href="fisch-exopanda-macro.html">ExoPanda Fisch macro guide</a>.</p>"""),
-        ("what", "What a Fisch macro usually automates",
+        ("what", "What an auto-fishing macro usually automates",
          """<p>Fisch is built around a fishing loop: cast, wait, react, reel, sell, repeat. That loop is why "Fisch macro," "Fisch auto fish" and "Fisch auto clicker" show up so often. Typical unofficial tools try to recast for you, spam the shake prompt or replay a recorded sell path. That is a <a href="what-is-a-roblox-macro.html">Roblox macro</a> applied to one game, not a setting you turn on in Fisch's official menu.</p>
 <p>If you want progress the developers actually hand out, use our checked <a href="fisch-codes.html">Fisch codes</a> list when codes are active, or start from the <a href="roblox-fisch.html">Roblox Fisch wiki</a>. Codes and in-game events do not require a third-party executable. Picking gear? The <a href="fisch-best-rods.html">best Fisch rods (2026)</a> list shows which rod to get next, and the <a href="fisch-rods.html">Fisch rods list</a> has every rod's stats and passive.</p>"""),
-        ("types", "The three kinds of Fisch macro",
-         """<p>Every Fisch macro sits in one of three groups, and the group matters more than the brand name. The difference is <em>how</em> the tool knows what is happening in the minigame.</p>
-<div class="table-wrap"><table><caption>Fisch macro types and risk (summary, checked December 3, 2026)</caption>
+        ("types", "The three kinds of auto-fishing tools",
+         """<p>Every auto-fishing tool sits in one of three groups, and the group matters more than the brand name. The difference is <em>how</em> the tool knows what is happening in the minigame.</p>
+<div class="table-wrap"><table><caption>Auto-fishing macro types and risk (summary, checked December 3, 2026)</caption>
 <thead><tr><th scope="col">Type</th><th scope="col">How it works</th><th scope="col">What it can automate</th><th scope="col">Risk</th></tr></thead>
 <tbody>
 <tr><td>Input-only macro</td><td>Watches the screen, presses keys and clicks</td><td>Recasting, shake prompts, a recorded sell path</td><td>Lower, not zero</td></tr>
@@ -41,20 +41,20 @@ G = make(
 <p>For similar unofficial-tool questions in other grind games, see <a href="grow-a-garden-macro.html">Grow a Garden macros</a> and <a href="bee-swarm-simulator-macro.html">Bee Swarm Simulator macros</a>.</p>"""),
     ],
     faq=[
-        ("What is the difference between an input-only and a memory-reading Fisch macro?",
+        ("What is the difference between input-only and memory-reading auto-fish tools?",
          "An input-only macro reads the screen and presses keys, so it breaks when your resolution or scaling changes. A memory reader pulls data from the Roblox process, which players report Fisch treats as an exploit."),
         ("Where can I read Fisch's macro rules?",
          "Our page Is macroing allowed in Fisch? sums up what Fisch's Discord rules say, which parts we could confirm, and how Roblox's own rules apply on top."),
 
-        ("Is there an official Fisch macro or auto fish?",
+        ("Is there an official auto-fish feature?",
          "Not as a third-party download. Only features inside Fisch itself are official. A macro or auto clicker you install from another site is unofficial."),
-        ("Is there a Fridge video about a Fisch macro?",
+        ("Is there a Fridge video showing the AFK setup?",
          "Yes. Fridge uploaded Best AFK Fisch Macro | Make TONS of Money While AFK (Roblox Fisch) on November 16, 2026. In it he sets up ExoPanda's Fisher on a fresh account; his own notes from that video are in the From Fridge's Playthrough section on this page."),
-        ("Is using a Fisch macro allowed, or can it get you banned?",
+        ("Is auto-fishing with a macro allowed, or can it get you banned?",
          "It depends on the rules at the time, and there is always some risk. Fisch's Discord rules, as reported, allow macros in the game but not memory-reading or injected scripts, while Roblox's own Terms of Use limit automation. Rules can change and enforcement is up to the game and Roblox, so check the current rules, avoid anything that reads game memory, and use an alt account if you want to be careful."),
         ("Does Fisch allow macros?",
          "Fisch's Discord rules, as quoted by Dot Esports and by players, allow macros in the game and ban sharing, linking or asking for them in the Fisch server, plus injectable scripts. Our Fisch macro rules page has the sources."),
-        ("Does ExoPanda have a Fisch macro?",
+        ("Does ExoPanda support Fisch?",
          "Yes, and it is our top pick. ExoPanda publishes a Fisch guide, our ExoPanda Fisch macro guide covers its setup, and Is ExoPanda safe? covers its terms and download check."),
         ("Is a Fisch auto clicker enough?",
          "A clicker can only repeat a click. Fisch's loop often needs more than one input, which is why people look at full macros. Both approaches automate play."),

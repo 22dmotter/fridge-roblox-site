@@ -26,11 +26,11 @@ G = make(
     faq=[
         ('Is the ExoPanda macro safe for Grow a Garden?', "Fridge cannot verify it. ExoPanda's terms say it is not responsible for bans and that optional bootstrapper features modify local Roblox files. See our full Is ExoPanda safe? page before you install it."),
 
-        ("Is there an official Grow a Garden macro?",
+        ("Does the developer offer an official macro?",
          "No. Official codes and in-game features come from the developers. A downloaded macro or auto clicker is third-party software."),
-        ("Can you get banned for a Grow a Garden macro?",
+        ("Can macroing in Grow a Garden get you banned?",
          "Yes, you can. Automated farming can violate Roblox's Terms of Use and the game's rules. No vendor can honestly promise you will not be banned."),
-        ("Does ExoPanda have a Grow a Garden macro?",
+        ("Does ExoPanda support Grow a Garden?",
          "ExoPanda publishes a Grow a Garden 2 guide on its official site. Fridge is not affiliated with ExoPanda and cannot verify safety, detection or whether the profile is allowed."),
         ("Is a Grow a Garden auto clicker safer than a full macro?",
          "A simple clicker may do less than a recorded route, but both automate play. The Terms of Use risk is still there, and random clicker downloads are a frequent malware source."),

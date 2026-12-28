@@ -949,7 +949,13 @@ CARDS = [(WPN, "weapons", "crossroads"), (TIER, "tier", "onyx"), (MAPS, "maps", 
 
 
 def hub_faq():
-    return faq_all()[:3] + [faq_all()[4], faq_all()[6]]
+    return [
+        ("What is RIVALS on Roblox?", "RIVALS is a round-based Roblox FPS from Nosniy Games featuring 1v1 through 5v5 arena duels where the first side to five round wins takes the match."),
+        ("Who made RIVALS?", "The game is developed by Nosniy Games (led by Nosniy and SenseiWarrior) and debuted on Roblox in June 2024."),
+        ("Is RIVALS free?", "Yes—RIVALS is free to play, starts every player with a usable loadout, and lets you unlock all standard weapons with Keys earned through gameplay."),
+        ("What is the best weapon in RIVALS?", "For a dependable all-round setup, we favor the free Assault Rifle paired with the Katana or Scythe for melee and the Medkit for utility—full rankings sit on our tier list."),
+        ("Are there codes for RIVALS?", "Yes—official RIVALS promo codes occasionally award bonus Keys or weapon wraps; check our RIVALS codes page for verified active drops."),
+    ]
 
 
 def hub_body():

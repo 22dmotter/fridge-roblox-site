@@ -34,7 +34,7 @@ def make(*, slug, game, short, dev, icon_slug, title, h1, desc, kw, kw2, related
     if disputed:
         dis = (f'<h2 id="disputed">{short} Codes With Conflicting Reports</h2>' + (f"<p>{disputed_note}</p>" if disputed_note else "") +
                _table("Disputed codes, not counted as working", ["Code", "Listed reward", "Why it's disputed"], [(f'<code class="code-maybe">{c}</code>', r, w) for c, r, w in disputed]) +
-               "<p>Disputed codes cost nothing to try. Paste each one, and if the game says invalid or expired, move on.</p>")
+               f"<p>Testing disputed {short} codes costs nothing—paste each one in-game and move on if it returns invalid or expired.</p>")
     unv = f'<h2 id="unverified">Single-Source Codes We Left Out</h2><p>{unverified}</p>' if unverified else ""
     exp_codes = ", ".join(f'<code class="code-off">{c}</code>' for c in expired)
     if expired:
@@ -51,13 +51,13 @@ def make(*, slug, game, short, dev, icon_slug, title, h1, desc, kw, kw2, related
 <p class="small">How we check: a code goes in this table only when at least two independent, dated sources list it as active and none of the in-game checkers we read marks it expired. {active_note}Copy codes exactly, including capitals and numbers.</p>
 {extra_after_active}
 {best}
-<h2 id="redeem">How to Redeem {short} Codes</h2>
+<h2 id="redeem">How to Redeem Codes in {short}</h2>
 <ol class="steps">{redeem_steps_html}</ol>
 {redeem_note}
 
 {dis}
 {unv}
-<h2 id="expired">Expired {short} Codes</h2>
+<h2 id="expired">Expired Codes</h2>
 {exp_block}
 
 <h2 id="fix">Code Not Working? Quick Fixes</h2>

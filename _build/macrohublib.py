@@ -102,9 +102,9 @@ def cta_buttons(label="Get ExoPanda (official site)", guide=True, safe=False, gu
     g = f'<a class="btn ghost" href="{gh}">{gl}</a>' if guide else ""
     s = '<a class="btn ghost" href="is-exopanda-safe.html">Is ExoPanda safe?</a>' if safe else ""
     return (f'<div class="mx-cta"><a class="btn" href="{ML.EXO_CTA_URL}" rel="{ML.EXO_CTA_REL}" target="_blank">{label}</a>{g}{s}</div>'
-            f'<p class="mx-disc">{ML.EXO_CTA_DISCLOSURE}</p>')
+            f'<div class="mx-disc">{ML.EXO_CTA_DISCLOSURE}</div>')
 
-def feature_html(heading_tag="h2", hid="top-pick", sec_attrs="", compact=False, guide_btn=None):
+def feature_html(heading_tag="h2", hid="top-pick", sec_attrs="", compact=False, guide_btn=None, ctx="Roblox macros"):
     """The '#1 Recommended: ExoPanda' block. Used on tag-macro.html and best-roblox-macros.html."""
     fig2 = "" if compact else (
         f'<figure class="mx-fig small"><img src="{BANNER_IMG}" alt="{_html.escape(BANNER_ALT)}" loading="lazy" width="480" height="270">'
@@ -112,8 +112,8 @@ def feature_html(heading_tag="h2", hid="top-pick", sec_attrs="", compact=False, 
     return f"""<section class="mx-feat" id="{hid}" {sec_attrs} aria-labelledby="{hid}-h">
 <div class="mx-copy">
 <p class="mx-badge"><span class="mx-badge-txt"><span aria-hidden="true">★</span> #1 Recommended</span></p>
-<div class="mx-id"><img src="{LOGO_IMG}" alt="{_html.escape(LOGO_ALT)}" width="64" height="64" loading="lazy"><div><{heading_tag} id="{hid}-h">ExoPanda: our top pick for Roblox macros</{heading_tag}><p class="mx-sub">Free third-party macro hub · Windows 10/11 · macOS listed on its downloads page</p></div></div>
-<p>ExoPanda is the macro tool we recommend first, and the safest-sourced option we cover: it has an official site, published terms, a changelog and step-by-step guides, which is more than a random download link offers. That is why it ranks above random "free macro" files, key-system script hubs and executors on our list.</p>
+<div class="mx-id"><img src="{LOGO_IMG}" alt="{_html.escape(LOGO_ALT)}" width="64" height="64" loading="lazy"><div><{heading_tag} id="{hid}-h">ExoPanda: our top pick for Roblox macros</{heading_tag}><div class="mx-sub">Free third-party macro hub · Windows 10/11 · macOS listed on its downloads page</div></div></div>
+<p>For {ctx}, ExoPanda is the macro hub we recommend first because it comes from an official site with published terms, a changelog, and game-specific setup guides—ranking ahead of untraceable download packs, key-system script hubs, and executors.</p>
 <ul class="mx-checks">
 <li>Automates a game's clicking loops from one hub, with Fisch, Sailor Piece, Grow a Garden, Shells and Bee Swarm macros listed on ExoPanda's news page, plus an auto clicker and recorder.</li>
 <li>Per ExoPanda: screen-based detection that runs outside Roblox, signed releases, public VirusTotal reports for the Windows installer and app, and an Apple-notarized macOS build (<a href="https://exopanda.com/downloads" rel="nofollow noopener" target="_blank">downloads page</a>).</li>
