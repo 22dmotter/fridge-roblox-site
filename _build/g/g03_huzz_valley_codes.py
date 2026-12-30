@@ -1,23 +1,25 @@
 G = dict(
 slug="huzz-valley-codes",
-title='Huzz Valley Codes (December 2026) – 11 Working Codes',
+title='Huzz Valley Codes (December 2026) – 12 Working Codes',
 h1='Huzz Valley Codes (December 2026): All Working Codes for Free Spins',
-desc='Working Huzz Valley (Huss Valley) codes for December 2026: free Wheel Spins, Gems, boosts and an Emote Crate. See how to redeem them and claim rewards now.',
-cat="Codes", game="Huzz Valley", date="2026-10-21", modified="2026-12-12",
+desc='Huzz Valley (Huss Valley) codes for December 2026, checked December 29: 12 working codes for Wheel Spins, Gems, boosts and crates, including HUSSMASS. Claim.',
+cat="Codes", game="Huzz Valley", date="2026-10-21", modified="2026-12-29",
+modified_tz="2026-12-29T22:30:00-05:00",
 videos=[("aQiNgABeUtg","ALL WORKING Codes in Huzz Valley! (2026) FREE Spins")],
 kw_primary="huzz valley codes",
 kw_secondary=["huss valley codes december 2026","huzz valley roblox codes","huss valley codes roblox","huzz valley free spins","how to redeem huss valley codes"],
 related=["anime-dice-codes","steal-an-egg-codes","monkey-escape-sunken-shards","roblox-hollow-event-guide"],
 body="""
-<p class="lead">Here are all the working <strong>Huzz Valley codes</strong> for December 2026. Whether you spell it Huzz Valley or Huss Valley (the official Roblox name), these codes give you free Wheel Spins, Gems, coin and gem boosts, and a free Emote Crate. There are <strong>11 working codes</strong> right now, including the new <code>ITSCHRISTMAS</code>. We checked them against current code trackers on <time datetime="2026-12-12">December 12, 2026</time>, and we only list codes that at least two independent sources agree are still active.</p>
+<p class="lead">Here are all the working <strong>Huzz Valley codes</strong> for December 2026. Whether you spell it Huzz Valley or Huss Valley (the official Roblox name), these codes give you free Wheel Spins, Gems, coin and gem boosts, and a free Emote Crate. There are <strong>12 working codes</strong> right now, including the new <code>HUSSMASS</code> and <code>ITSCHRISTMAS</code>. We checked them against current code trackers on <time datetime="2026-12-29">December 29, 2026</time>, and we only list codes that at least two independent sources agree are still active.</p>
 
 <div class="callout"><strong>Huzz or Huss?</strong> Players search for both, but the game on Roblox is listed as <em>Huss Valley</em>. There's also a separate game called <em>Escape Huss Valley</em> with its own codes that give Huss Coins. The codes below are for Huss Valley, the game Fridge covers in his free spins video. Codes don't transfer between the two games.</div>
 
 <h2 id="active">All Working Huzz Valley Codes (December 2026)</h2>
 <div class="table-wrap"><table>
-<caption>Active Huzz Valley (Huss Valley) codes – last checked December 12, 2026</caption>
+<caption>Active Huzz Valley (Huss Valley) codes – last checked December 29, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Status</th></tr></thead>
 <tbody>
+<tr><td><code class="code-on">HUSSMASS</code></td><td>2x Gem and Coin Boost (15 min)</td><td>New</td></tr>
 <tr><td><code>ITSCHRISTMAS</code></td><td>Christmas Emote Crate (Roblox Den); Beebom lists 2x Coin and Gem Boosts (15 min)</td><td>New</td></tr>
 <tr><td><code>ADVENT</code></td><td>2x Coin and Gem Boost (15 min)</td><td>Active</td></tr>
 <tr><td><code>THANKSGIVING</code></td><td>50 Gems, 500 Coins</td><td>Active</td></tr>
@@ -30,7 +32,7 @@ body="""
 <tr><td><code>HUSS4CODE</code></td><td>2x Coin Boost (15 min), 2x Gem Boost (15 min), "First" title</td><td>Active</td></tr>
 <tr><td><code>FIRSTCODEEVER</code></td><td>Random Emote, 2x Gem Boost (15 min), 100 Gems</td><td>Active</td></tr>
 </tbody></table></div>
-<p class="small">Sources rechecked on December 12, 2026: <a href="https://robloxden.com/game-codes/huss-valley-3v9n" rel="nofollow noopener">Roblox Den</a> (December 8), <a href="https://getrobloxcodes.com/huss-valley-codes" rel="nofollow noopener">CodesHub</a> (December 12), <a href="https://beebom.com/huss-valley-codes/" rel="nofollow noopener">Beebom</a> (December 6) and <a href="https://www.pockettactics.com/huss-valley-codes" rel="nofollow noopener">Pocket Tactics</a> (December 2). Earlier checks also used Tech Nerdiness, TechWiser, GamesRadar+ and Radio Times (December 1–2). <code>ITSCHRISTMAS</code>, <code>ADVENT</code> and <code>THANKSGIVING</code> are listed by Roblox Den and Beebom; the other eight by at least three of these, including Roblox Den and Beebom. The two sources differ on the <code>ITSCHRISTMAS</code> reward, so we show both. Roblox Den lists <code>SPIKEIT</code> with 300 Coins, but GamesRadar+, Beebom and Radio Times say 500, so we use 500. Codes are reported as not case-sensitive, but typing them exactly as shown is the safest bet.</p>
+<p class="small">Sources rechecked on December 29, 2026: <a href="https://robloxden.com/game-codes/huss-valley-3v9n" rel="nofollow noopener">Roblox Den</a> (December 8), <a href="https://getrobloxcodes.com/huss-valley-codes" rel="nofollow noopener">CodesHub</a> (December 12), <a href="https://beebom.com/huss-valley-codes/" rel="nofollow noopener">Beebom</a> (December 6) and <a href="https://www.pockettactics.com/huss-valley-codes" rel="nofollow noopener">Pocket Tactics</a> (December 2). Earlier checks also used Tech Nerdiness, TechWiser, GamesRadar+ and Radio Times (December 1–2). <code>HUSSMASS</code> is listed as active by CodesHub and Beebom, which agree on its boost reward. <code>ITSCHRISTMAS</code>, <code>ADVENT</code> and <code>THANKSGIVING</code> are listed by Roblox Den and Beebom; the other eight by at least three of these, including Roblox Den and Beebom. The two sources differ on the <code>ITSCHRISTMAS</code> reward, so we show both. Roblox Den lists <code>SPIKEIT</code> with 300 Coins, but GamesRadar+, Beebom and Radio Times say 500, so we use 500. Codes are reported as not case-sensitive, but typing them exactly as shown is the safest bet.</p>
 
 <h3 id="unverified">Unverified</h3>
 <p><code class="code-maybe">creatorexchange</code> (1 Wheel Spin, 50 Gems, 100 Coins) was listed as active by Radio Times on December 1 and is still on Roblox Den's list, but as of December 12 Beebom, CodesHub and Pocket Tactics do not list it, so we don't count it as working. It costs nothing to try.</p>
@@ -95,7 +97,7 @@ body="""
 """,
 faq=[
 ("Are Huzz Valley and Huss Valley the same game?","Yes. Players often spell it Huzz Valley, but the game on Roblox is called Huss Valley. Escape Huss Valley is a different game with different codes."),
-("What Huzz Valley codes work right now?","As of December 12, 2026, eleven codes work: ITSCHRISTMAS, ADVENT, THANKSGIVING, HUSSHUSSHUSS, BOUNTYTIME, HUSSYORK, SPIKEIT, ITSGYMTIME, TUESDAYSROCK, HUSS4CODE and FIRSTCODEEVER."),
+("What Huzz Valley codes work right now?","As of December 29, 2026, twelve codes work: HUSSMASS, ITSCHRISTMAS, ADVENT, THANKSGIVING, HUSSHUSSHUSS, BOUNTYTIME, HUSSYORK, SPIKEIT, ITSGYMTIME, TUESDAYSROCK, HUSS4CODE and FIRSTCODEEVER."),
 ("What is the best Huzz Valley code?","TUESDAYSROCK is the best for spins, giving 5 free Wheel Spins. HUSS4CODE is great for farming because it gives 2x Coin and 2x Gem boosts plus the First title."),
 ("How do I redeem codes in Huzz Valley?","Click the Menu button on the left side of the screen, choose Codes, type the code into the Enter Code box and press Redeem."),
 ("Why did my Huzz Valley code not work?","It has most likely expired. The Halloween codes like SPOOKYSEASON and GhostKey stopped working after the event ended."),

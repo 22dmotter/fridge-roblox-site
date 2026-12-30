@@ -2,6 +2,9 @@ from newcodeslib import make
 
 _B = "3 Mysterious Arrows, 1 Lucky Arrow, 3 Arrow Parts, 333 Dalas"
 _A = [
+ ("ITSCHRISTMAS", "Arrows (Beebom lists 5 Bizarre Arrows and 5,000 Dalas)", "Roblox Den, Beebom, Bloxodes, Game Codes Today, Pocket Tactics"),
+ ("STEELBLOCKRUN", "Arrows (Beebom lists Corpse Parts and Dalas)", "Roblox Den, Beebom, Bloxodes, Game Codes Today, Pocket Tactics"),
+ ("300KLIKESWOWREALEU", "2 Bound Corpse Parts (level 25 required)", "Roblox Den, Pocket Tactics"),
  ("300KLIKESWOW", _B + " (Beebom, Bloxodes). Roblox Den lists 4 Lucky Arrows, 2,500 Dalas and 2x Dalas for 30 minutes", "Roblox Den, Beebom, Bloxodes"),
  ("WEATHERREPORT", _B + " (Beebom, Bloxodes). Roblox Den lists 2 Bizarre Arrows and 2x EXP for 30 minutes", "Roblox Den, Beebom, Bloxodes"),
  ("COOLPATCHBRO", "10 Mysterious Arrows", "Roblox Den, CodesHub, Game Codes Today, Beebom, Pocket Tactics, Bloxodes"),
@@ -12,10 +15,10 @@ _A = [
 ]
 G = make(
 slug="stand-out-codes", game="STAND OUT", short="Stand Out", dev="Studio Umbra: Europa",
-icon_slug="stand-out", checked="2026-12-12", checked_human="December 12, 2026", published="2026-12-08",
-title="Stand Out Codes (December 2026): 7 Working Codes",
-h1="Stand Out Codes (December 2026): 7 Working Codes for Free Arrows",
-desc="7 working Stand Out codes for December 2026, checked Dec 12: 300KLIKESWOW, WEATHERREPORT and more for free Arrows and Dalas, plus redeem steps. Claim them now.",
+icon_slug="stand-out", checked="2026-12-29", checked_human="December 29, 2026", published="2026-12-08",
+title="Stand Out Codes (December 2026): 10 Working Codes",
+h1="Stand Out Codes (December 2026): 10 Working Codes for Free Arrows",
+desc="10 working Stand Out codes for December 2026, checked December 29: ITSCHRISTMAS, STEELBLOCKRUN and more for free Arrows and Dalas, plus redeem steps. Claim now.",
 kw="stand out codes",
 kw2=["stand out codes december 2026","stand out roblox codes","300klikeswow code","stand out free arrows codes","how to redeem stand out codes"],
 related=["jujutsu-shenanigans-codes","the-strongest-battlegrounds-codes","king-legacy-codes","blox-fruits-codes"],
@@ -34,7 +37,7 @@ howto=("How to redeem Stand Out codes", [
  ("Open Gifts", "Open the phone and tap the green Gifts icon.", "redeem"),
  ("Redeem and claim", "Type the code, press Redeem, then press Claim when the reward appears.", "redeem"),
 ]),
-lead="There are <strong>7 working Stand Out codes</strong> in December 2026, including the new <code>300KLIKESWOW</code> and <code>WEATHERREPORT</code>. They give free <strong>Arrows</strong> to awaken Stands, plus Dalas and EXP boosts. You have to join the developer's group and finish the tutorial before you can redeem. We <strong>last checked on <time datetime=\"2026-12-12\">December 12, 2026</time></strong>.",
+lead="There are <strong>10 working Stand Out codes</strong> in December 2026, including the new <code>ITSCHRISTMAS</code>, <code>STEELBLOCKRUN</code> and <code>300KLIKESWOWREALEU</code>. They give free <strong>Arrows</strong> to awaken Stands, plus Dalas and EXP boosts. You have to join the developer's group and finish the tutorial before you can redeem. We <strong>last checked on <time datetime=\"2026-12-29\">December 29, 2026</time></strong>.",
 intro="""<p>STAND OUT is a \"bizarre adventure\" fighting game from Studio Umbra: Europa, built around Stands: spirit fighters you awaken with Arrows and summon in combat. The Roblox page was created in July 2025, and the game was on <strong>UPD 2</strong> when we read the Roblox games API on December 8, 2026. It had about 22,700 players online then, roughly 72 million visits and close to 800,000 favorites.</p>
 <p>The game's own description announces the next code target (\"NEXT CODE AT 300K LIKES!\"), which is where <code>300KLIKESWOW</code> comes from. Dalas is the in-game cash; Pocket Tactics says you spend it on fast travel and on boosts and items that speed up your progress.</p>""",
 active=_A,
@@ -60,7 +63,7 @@ tips=["Save your Arrows and use them in one go, so you can compare Stands before
       "Start <code>THANKFULFORSTANDOUT</code> when you have an hour to play, since its EXP boost lasts 60 minutes.",
       "Read the game's Roblox description now and then. It announced the 300K-like target before <code>300KLIKESWOW</code> arrived, so it is the first place a new target shows up.",
       "Beebom points to the official STAND OUT Discord, where the developers post new codes."],
-faq=[("How many Stand Out codes are working?", "Seven as of December 12, 2026: 300KLIKESWOW, WEATHERREPORT, COOLPATCHBRO, 300KMEMBERS!, IMSORRYBANDITS, THANKFULFORSTANDOUT and REAL200KLIKES."),
+faq=[("How many Stand Out codes are working?", "Ten as of December 29, 2026: ITSCHRISTMAS, STEELBLOCKRUN, 300KLIKESWOWREALEU, 300KLIKESWOW, WEATHERREPORT, COOLPATCHBRO, 300KMEMBERS!, IMSORRYBANDITS, THANKFULFORSTANDOUT and REAL200KLIKES."),
      ("How do you redeem codes in Stand Out?", "Join the Studio Umbra: Europa group, finish the tutorial to get the phone, open it, tap the green Gifts icon, enter the code, press Redeem and then Claim."),
      ("Why can't I find the code box in Stand Out?", "It is on the phone Iko Iko gives you during the tutorial. Finish the tutorial first."),
      ("What does 300KLIKESWOW give?", "The sources disagree. Beebom and Bloxodes list a smaller bundle (3 Mysterious Arrows, a Lucky Arrow, 3 Arrow Parts and 333 Dalas), whereas Roblox Den lists a larger one that includes 2,500 Dalas, 4 Lucky Arrows and a half-hour 2x Dalas boost."),
@@ -68,3 +71,5 @@ faq=[("How many Stand Out codes are working?", "Seven as of December 12, 2026: 3
      ("Who makes Stand Out?", "Studio Umbra: Europa. The game's Roblox page was created in July 2025.")],
 more="More fighting game codes: <a href=\"jujutsu-shenanigans-codes.html\">Jujutsu Shenanigans codes</a>, <a href=\"the-strongest-battlegrounds-codes.html\">The Strongest Battlegrounds codes</a> and <a href=\"king-legacy-codes.html\">King Legacy codes</a>.",
 )
+
+G["modified_tz"] = "2026-12-29T22:30:00-05:00"

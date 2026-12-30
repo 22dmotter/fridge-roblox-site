@@ -3,27 +3,27 @@ slug="fisch-codes",
 ld_type=["Article","BlogPosting"],
 title='Fisch Codes (December 2026): Active Codes & Rewards',
 h1='Fisch Codes (December 2026): Active Codes and Rewards',
-desc='Fisch codes for December 2026, checked December 19: MerryFischmas3, SaintNick and CARBON still work, SCARLET expired, plus how to redeem. Copy working codes.',
-cat="Codes", game="Fisch", date="2026-11-11", modified="2026-12-19", videos=[],
-modified_tz="2026-12-19T14:30:00-05:00",
+desc='Fisch codes for December 2026, checked December 29: Chess, ImSoGreen, ImSoRed, MerryFischmas3 and CARBON work, while SaintNick expired. Copy the codes.',
+cat="Codes", game="Fisch", date="2026-11-11", modified="2026-12-29", videos=[],
+modified_tz="2026-12-29T22:30:00-05:00",
 kw_primary="fisch codes",
-kw_secondary=["fischmas 3 codes","merryfischmas3 code","saintnick code fisch","fisch codes 2026","fisch codes december 2026","how to redeem fisch codes","scarlet code fisch","companionhattime fisch"],
+kw_secondary=["fischmas 3 codes","merryfischmas3 code","chess code fisch","imsogreen code fisch","saintnick code fisch","fisch codes 2026","fisch codes december 2026","how to redeem fisch codes","scarlet code fisch","companionhattime fisch"],
 related=["fish-it-codes","blox-fruits-codes","anime-adventures-codes","steal-a-brainrot-codes"],
-chapters=[("0:00","Intro: what still works","active"),("0:20","The 3 confirmed active codes","active"),("0:50","Unverified claims","unverified"),("1:10","How to redeem in the Menu","redeem"),("1:40","Expired codes","expired")],
+chapters=[("0:00","Intro: what still works","active"),("0:20","The 5 confirmed active codes","active"),("0:50","Unverified claims","unverified"),("1:10","How to redeem in the Menu","redeem"),("1:40","Expired codes","expired")],
 sources=[
     ("Fisch on Roblox (official game page)","https://www.roblox.com/games/16732694052/Fisch"),
-    ("Official Fisch Wiki (Fischipedia): Codes (checked December 19, 2026)","https://fischipedia.org/wiki/Codes"),
-    ("GamesRadar+: Fisch codes (updated December 17, 2026)","https://www.gamesradar.com/games/simulation/fisch-codes/"),
+    ("Official Fisch Wiki (Fischipedia): Codes (checked December 29, 2026)","https://fischipedia.org/wiki/Codes"),
+    ("GamesRadar+: Fisch codes (updated December 21, 2026)","https://www.gamesradar.com/games/simulation/fisch-codes/"),
     ("Radio Times: Fisch codes (December 2026)","https://www.radiotimes.com/technology/gaming/fisch-codes/"),
-    ("Roblox Den: Fisch codes (checked December 19, 2026)","https://robloxden.com/game-codes/fisch"),
-    ("Game Codes Today: Fisch codes (checked December 19, 2026)","https://gamecodestoday.com/fisch-codes"),
-    ("CodesHub: Fisch codes (checked December 19, 2026)","https://getrobloxcodes.com/fisch-codes"),
-    ("Bloxodes: Fisch codes (checked December 19, 2026)","https://bloxodes.com/codes/fisch"),
-    ("Pocket Tactics: Fisch codes (updated December 16, 2026)","https://www.pockettactics.com/fisch/codes"),
+    ("Roblox Den: Fisch codes (checked December 29, 2026)","https://robloxden.com/game-codes/fisch"),
+    ("Game Codes Today: Fisch codes (checked December 29, 2026)","https://gamecodestoday.com/fisch-codes"),
+    ("CodesHub: Fisch codes (checked December 29, 2026)","https://getrobloxcodes.com/fisch-codes"),
+    ("Bloxodes: Fisch codes (checked December 25, 2026)","https://bloxodes.com/codes/fisch"),
+    ("Pocket Tactics: Fisch codes (updated December 27, 2026)","https://www.pockettactics.com/fisch/codes"),
 
-    ("RBX Radar: Fisch codes (checked December 19, 2026)","https://rbxradar.com/codes/fisch"),
-    ("Beebom: Roblox Fisch codes (checked December 19, 2026)","https://beebom.com/roblox-fisch-codes/"),
-    ("Fisch Calculator: Fisch codes (checked against the Fisch Wiki on December 15, 2026)","https://fischcalculator.com/codes/"),
+    ("RBX Radar: Fisch codes (checked December 25, 2026)","https://rbxradar.com/codes/fisch"),
+    ("Beebom: Roblox Fisch codes (checked December 26, 2026)","https://beebom.com/roblox-fisch-codes/"),
+    ("Fisch Calculator: Fisch codes (checked December 29, 2026)","https://fischcalculator.com/codes/"),
 ],
 howto=("How to redeem Fisch codes", [
     ("Launch Fisch", "Open the Fisch experience on Roblox.", "redeem"),
@@ -33,29 +33,31 @@ howto=("How to redeem Fisch codes", [
     ("Press Enter", "Press Enter to claim the reward. Codes are not case-sensitive.", "redeem"),
 ]),
 body="""
-<p class="lead">Here are the confirmed <strong>Fisch codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-19">December 19, 2026</time></strong>. Three codes are listed as active by at least two independent sources: the two <a href="fisch-fischmas-3-update.html">Fischmas 3</a> codes <code>MerryFischmas3</code> and <code>SaintNick</code>, which each give 250 Peppermints and holiday bait, and the permanent <code>CARBON</code> code for the Carbon Bobber. <code>SCARLET</code> reached its announced end on December 15, 2026 and is now expired. Rewards are shown only where those sources agree. This page is the codes guide for the <a href="roblox-fisch.html">Roblox Fisch wiki</a>. Once you have redeemed them, see the <a href="fisch-best-rods.html">best Fisch rods</a> progression list, <a href="fisch-rods.html">every Fisch rod with stats</a> and the <a href="fisch-bait.html">Fisch bait list</a>.</p>
+<p class="lead">Here are the confirmed <strong>Fisch codes</strong> for December 2026, <strong>last checked <time datetime="2026-12-29">December 29, 2026</time></strong>. Five codes are active according to the official Fisch Wiki and at least one other tracker: <code>Chess</code> (added in version 2.15.1) for a Chess Table, the two Nevermoor skin codes <code>ImSoGreen</code> and <code>ImSoRed</code>, the <a href="fisch-fischmas-3-update.html">Fischmas 3</a> code <code>MerryFischmas3</code>, and the permanent <code>CARBON</code> code for the Carbon Bobber. <code>SaintNick</code> and <code>ImFreezing</code> have both expired since our last check. This page is the codes guide for the <a href="roblox-fisch.html">Roblox Fisch wiki</a>. Once you have redeemed them, see the <a href="fisch-best-rods.html">best Fisch rods</a> progression list, <a href="fisch-rods.html">every Fisch rod with stats</a> and the <a href="fisch-bait.html">Fisch bait list</a>.</p>
 {CHAPTERS}
 {VIDEO_PLACEHOLDER}
 
 <h2 id="active">Confirmed Active Fisch Codes</h2>
 <div class="table-wrap"><table>
-<caption>Active codes confirmed by at least two sources, last checked December 19, 2026</caption>
+<caption>Active codes confirmed by at least two sources, last checked December 29, 2026</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Reward</th><th scope="col">Level</th><th scope="col">Expires</th></tr></thead>
 <tbody>
-<tr><td><code>MerryFischmas3</code></td><td>250 Peppermints, 15 Northstar Bait, 25 Gingerbread Grub, 25 Mistletoe Cluster, 25 Candy Cane Cluster and a snowman title</td><td>Level 25+</td><td>Not announced</td></tr>
-<tr><td><code>SaintNick</code></td><td>250 Peppermints, 30 each of Northstar Bait, Gingerbread Grub, Mistletoe Cluster and Candy Cane Cluster, the Bag of Gifts bobber and the Saint Nick title</td><td>Level 25+</td><td>Not announced</td></tr>
-<tr><td><code>CARBON</code></td><td>Carbon Bobber</td><td>Any level</td><td>Never</td></tr>
+<tr><td><code class="code-on">ImSoGreen</code></td><td>Spectral Nevermoor skin (Rod of the Nevermoor)</td><td>Level 1+</td><td>December 31, 2026, 12 PM ET</td></tr>
+<tr><td><code class="code-on">ImSoRed</code></td><td>Fire Nevermoor skin (Rod of the Nevermoor)</td><td>Level 1+</td><td>December 31, 2026, 12 PM ET</td></tr>
+<tr><td><code class="code-on">Chess</code></td><td>Chess Table furniture for your Aquarium</td><td>Any level</td><td>Never</td></tr>
+<tr><td><code class="code-on">MerryFischmas3</code></td><td>250 Peppermints and 30 minutes of Insight IV</td><td>Level 25+</td><td>January 9, 2027, 12 PM ET</td></tr>
+<tr><td><code class="code-on">CARBON</code></td><td>Carbon Bobber</td><td>Any level</td><td>Never</td></tr>
 </tbody></table></div>
-<p class="small">Verification, checked December 19, 2026: a code is published as confirmed active only when at least two independent sources still list it as active. <code>CARBON</code> is the only code in the official Fisch Wiki's active table, and GamesRadar+, Beebom, Bloxodes, CodesHub, Game Codes Today and Roblox Den also list it as active. The wiki says it never expires, and GamesRadar+ calls it a permanent code. <code>MerryFischmas3</code> is listed as active by GamesRadar+ (December 17), Beebom and Bloxodes (both December 19), CodesHub, Game Codes Today and Roblox Den. <code>SaintNick</code> is listed as active by the same sources apart from Roblox Den, which only marks it "Check", so it still has several independent confirmations. Beebom, Bloxodes and GamesRadar+ agree on the rewards for both Fischmas 3 codes. GamesRadar+ marks both as needing level 25 or higher; Destructoid said the same for <code>MerryFischmas3</code> earlier in December. Spend the Peppermints on the event rods in our <a href="fisch-fischmas-3-rods.html">new Fisch rods guide</a>.</p>
+<p class="small">Verification, checked December 29, 2026: the official Fisch Wiki's active table lists exactly these five codes, with the level requirements and end times shown above (17:00 UTC converted to ET). <code>Chess</code> arrived with version 2.15.1 on December 19 and is also listed as active by Roblox Den, Beebom, Bloxodes, CodesHub, Game Codes Today, Pocket Tactics and GamesRadar+. <code>ImSoGreen</code> and <code>ImSoRed</code> came with version 2.15.3.2 on December 25 and are confirmed by Roblox Den, Beebom, Bloxodes, CodesHub and Game Codes Today; both stop working on New Year's Eve at noon ET. <code>MerryFischmas3</code> and <code>CARBON</code> remain active on the wiki and on every tracker we checked. One reward note: the wiki now describes the <code>MerryFischmas3</code> reward as 250 Peppermints plus 30 minutes of Insight IV, while Beebom, Bloxodes and Game Codes Today still list the older Peppermints and holiday bait bundle, so the table follows the wiki. Spend Peppermints on the event rods in our <a href="fisch-fischmas-3-rods.html">new Fisch rods guide</a>.</p>
 
 <h2 id="unverified">Unverified Fisch Codes and Claims</h2>
 <p>Codes that current sources disagree on stay in this unverified list until they agree.</p>
 <ul>
-<li><code class="code-maybe">ImFreezing</code> (250 Peppermints, 5 Northstar Bait, 30 each of Gingerbread Grub, Mistletoe Cluster and Candy Cane Cluster, an Ice bobber and an ice title) appeared on December 19, 2026. Beebom and Bloxodes list it as new and active, but CodesHub, Game Codes Today, Roblox Den and RBX Radar, all checked the same day, do not list it. Because the two lists that carry it give identical reward wording, we treat it as unconfirmed for now. It costs nothing to try.</li>
-<li><code class="code-maybe">SCARLET</code> is expired on the official wiki, GamesRadar+, Pocket Tactics and CodesHub, but Beebom, Roblox Den, Game Codes Today and RBX Radar still show it as active on December 19. Its announced end time has passed, so it is in the expired list; if it still works for you, this split is why.</li>
-<li><code class="code-maybe">SUMMER_WAVE26</code> (1,750 C$ and 3 Golden Tentacles) shows up as active on Bloxodes only. No other source lists it, so treat it as unconfirmed.</li>
-<li><code class="code-off">NorthstarCrashed</code> is in the expired list. The official Fisch Wiki ended it on December 7, 2026 at 12 PM ET, and Beebom, Bloxodes and GamesRadar+ list it as expired.</li>
-<li><code class="code-off">CompanionHatTime</code> is in the expired list: Beebom, Game Codes Today and Bloxodes list it as expired, and it is not in the official wiki's active table. Radio Times still shows it as active, but that page has not kept up with December changes.</li>
+<li><code class="code-maybe">MerryChristmas</code> (500 Peppermints, the Santa Companion skin for Him, holiday bait and a Santa title) is still shown as active by Roblox Den, Beebom, Bloxodes and Game Codes Today. The official wiki, though, records it as expired on December 27, 2026 at 12 PM ET, and CodesHub and Fisch Calculator list it as expired too. Because the wiki gives a passed end time, we do not count it as working.</li>
+<li><code class="code-maybe">SuperSecretMikuCode249</code> (Miku's Melody Rod and holiday bait) is listed as active by Beebom, Bloxodes and Game Codes Today, but the official wiki says it ended on December 25, 2026 at 12 PM ET, and Roblox Den, CodesHub and Fisch Calculator list it as expired.</li>
+<li><code class="code-maybe">SCARLET</code> is expired on the official wiki, CodesHub and Fisch Calculator, but Beebom, Bloxodes and Game Codes Today still show it as active. Its announced end on December 15 has passed, so it stays in the expired list.</li>
+<li><code class="code-off">SaintNick</code> is now in the expired list. Roblox Den, Beebom, Bloxodes, CodesHub, Game Codes Today and RBX Radar all list it as expired, and it is no longer in the official wiki's active table. Only GamesRadar+ (December 21) still shows it.</li>
+<li><code class="code-off">ImFreezing</code> is in the expired list. The official wiki ended it on December 21, 2026 at 12 PM ET, and every tracker except GamesRadar+ lists it as expired.</li>
 <li>GamesRadar+ describes a 5,000 C$ bonus chest under the code box after you join the Fisching community group on Roblox. That is not a promo code.</li>
 </ul>
 
@@ -72,6 +74,10 @@ body="""
 <h2 id="expired">Expired Fisch Codes</h2>
 <p>These recently expired codes are listed as inactive or expired by the official wiki plus at least one other source. Times below are from the official wiki, converted to ET:</p>
 <ul>
+<li><code>MerryChristmas</code> — ended December 27, 2026, 12 PM ET</li>
+<li><code>SuperSecretMikuCode249</code> — ended December 25, 2026, 12 PM ET</li>
+<li><code>ImFreezing</code> — ended December 21, 2026, 12 PM ET</li>
+<li><code>SaintNick</code> — listed as expired by Roblox Den, Beebom, Bloxodes, CodesHub, Game Codes Today and RBX Radar</li>
 <li><code>SCARLET</code> — ended December 15, 2026, 11 AM ET</li>
 <li><code>NorthstarCrashed</code> — ended December 7, 2026, 12 PM ET</li>
 <li><code>CompanionHatTime</code> — listed as expired by Beebom, Game Codes Today and Bloxodes (no end time on the wiki)</li>
@@ -88,9 +94,9 @@ body="""
 <li><code>TemporarySubmarine</code> — ended October 18, 2026, 11 AM ET</li>
 <li><code>SaveNate</code>, <code>Happy2ndYear</code>, <code>omoji</code> and <code>spookyomoji</code> also expired in October 2026.</li>
 </ul>
-<p>Full expired list confirmed by at least two sources (133 codes). Spellings follow the official wiki where the lists match:</p>
+<p>Full expired list confirmed by at least two sources (137 codes). Spellings follow the official wiki where the lists match:</p>
 <p class="small">""" + " ".join(f"<code>{c}</code>" for c in """
-SCARLET NorthstarCrashed CompanionHatTime TurkeyTime AdventSoon TurkeySoon FischFright2026 FischFrightFinale ThanksFor2MillionMembers NickQandAStage10959 TheVenueEncore ChapelTroubles ThanksFor5B TemporarySubmarine SaveNate Happy2ndYear omoji spookyomoji VroomVroom MarianaIsGoingCrazy LittleBudlingUpdate PeaceLoveUnityRespect SkycrestIsInTheSky SkycrestNextWeek ShootingStars CollectMyPufferfish TheDeepIsVeryDeep HarpoonGunsAreAwesome SorryForShopShenanigans HarpoonGunsNextWeek RoamingFishAndWaterPark DrylandsIsFire HAPPY4TH KingCrabstle 049andnickneedatan Fischfest2026 FischIsTheBest NickNate049492SnoStage105 TheDeepAwaitsForYou AquariumCustomization CREWS LivyatanAndCompanions ShadySorry Shady HumpbackAndMegamouth Sovereign VenueTakeover SLOPSKINSFORMIGUROD Companions MermaidCove WrathOfOlympus Easter2026 EverturnForest NewIslandSoon StPatricks JOUNCE BIGGLE SeventhOfMarch JungleExpansion JungleExpansionSOON ValentinesOver Valentides LunarNewYear ValentinesDay ValentinesSoon Brinestorm Tidefall TradePlazaRevamp TradeRevampSoon NewYears Astraeus BorealPines MerryFischmas2 FORAREASON ECLIPSEBLADE ALIENS ISITREALLYYOU? DEVSLOPSKINS FischmasSoon Fischgiving ThanksgivingSoon MerlinMystery CultistLair BigUpdateSoon FischFrightPart2 FISCHFRIGHT2025 FISCHFRIGHTSOON FISCHANNIVERSARY LOSTJUNGLE LOSTJUNGLESOON CAVERN ThankYou SNOWBURROW SUPPORTERDESTINY METEOR FISCHFEST SECONDARYENCHANT OGNOLIFE PERSONALAQUARIUMS SORRY ROSES DAILYSHOP DARKHEART FRIENDXP 4THOFJULY BROTHER ChangesComing legomy SORRYREWARD THEKRAKEN SORRYGUYS ATLANTEANSTORM GOODBYEFISCHMAS NewYear 1BVisits FISCHMASDAY NorthernExpedition ThankYouFollowers3 MERRYFISCHMAS ThankYouFollowers2 Advent RFG AncientIsle ThankYouFollowers Prehistoric TheDepths 100M 200K SorryForDowntime Scubaaaa ThanksFor10Mil SorryforShutdown FischFright2024
+MerryChristmas SuperSecretMikuCode249 ImFreezing SaintNick SCARLET NorthstarCrashed CompanionHatTime TurkeyTime AdventSoon TurkeySoon FischFright2026 FischFrightFinale ThanksFor2MillionMembers NickQandAStage10959 TheVenueEncore ChapelTroubles ThanksFor5B TemporarySubmarine SaveNate Happy2ndYear omoji spookyomoji VroomVroom MarianaIsGoingCrazy LittleBudlingUpdate PeaceLoveUnityRespect SkycrestIsInTheSky SkycrestNextWeek ShootingStars CollectMyPufferfish TheDeepIsVeryDeep HarpoonGunsAreAwesome SorryForShopShenanigans HarpoonGunsNextWeek RoamingFishAndWaterPark DrylandsIsFire HAPPY4TH KingCrabstle 049andnickneedatan Fischfest2026 FischIsTheBest NickNate049492SnoStage105 TheDeepAwaitsForYou AquariumCustomization CREWS LivyatanAndCompanions ShadySorry Shady HumpbackAndMegamouth Sovereign VenueTakeover SLOPSKINSFORMIGUROD Companions MermaidCove WrathOfOlympus Easter2026 EverturnForest NewIslandSoon StPatricks JOUNCE BIGGLE SeventhOfMarch JungleExpansion JungleExpansionSOON ValentinesOver Valentides LunarNewYear ValentinesDay ValentinesSoon Brinestorm Tidefall TradePlazaRevamp TradeRevampSoon NewYears Astraeus BorealPines MerryFischmas2 FORAREASON ECLIPSEBLADE ALIENS ISITREALLYYOU? DEVSLOPSKINS FischmasSoon Fischgiving ThanksgivingSoon MerlinMystery CultistLair BigUpdateSoon FischFrightPart2 FISCHFRIGHT2025 FISCHFRIGHTSOON FISCHANNIVERSARY LOSTJUNGLE LOSTJUNGLESOON CAVERN ThankYou SNOWBURROW SUPPORTERDESTINY METEOR FISCHFEST SECONDARYENCHANT OGNOLIFE PERSONALAQUARIUMS SORRY ROSES DAILYSHOP DARKHEART FRIENDXP 4THOFJULY BROTHER ChangesComing legomy SORRYREWARD THEKRAKEN SORRYGUYS ATLANTEANSTORM GOODBYEFISCHMAS NewYear 1BVisits FISCHMASDAY NorthernExpedition ThankYouFollowers3 MERRYFISCHMAS ThankYouFollowers2 Advent RFG AncientIsle ThankYouFollowers Prehistoric TheDepths 100M 200K SorryForDowntime Scubaaaa ThanksFor10Mil SorryforShutdown FischFright2024
 """.split()) + """</p>
 
 <h2 id="new">How Often New Codes Drop</h2>
@@ -103,16 +109,18 @@ SCARLET NorthstarCrashed CompanionHatTime TurkeyTime AdventSoon TurkeySoon Fisch
 </ol>
 """,
 faq=[
-("What Fisch codes work right now?","As of December 19, 2026, three codes are confirmed by at least two sources: MerryFischmas3 and SaintNick (250 Peppermints and holiday bait each) and CARBON (Carbon Bobber, permanent). SCARLET expired on December 15, 2026."),
-("What are the Fischmas 3 codes in Fisch?","Both holiday codes hand out 250 Peppermints. MerryFischmas3 adds a smaller bundle of Northstar Bait and the three festive baits plus a snowman title, while SaintNick adds 30 of each holiday bait, the Bag of Gifts bobber and the Saint Nick title."),
+("What Fisch codes work right now?","As of December 29, 2026, five codes are confirmed: Chess (Chess Table), ImSoGreen and ImSoRed (Nevermoor rod skins, until December 31), MerryFischmas3 (250 Peppermints and Insight IV) and CARBON (Carbon Bobber, permanent). SaintNick has expired."),
+("What are the Fischmas 3 codes in Fisch?","MerryFischmas3 is the Fischmas 3 code still working on December 29, 2026. It gives 250 Peppermints and 30 minutes of Insight IV according to the official wiki, needs level 25, and runs until January 9, 2027. SaintNick, the other Fischmas 3 code, has expired."),
 ("Is CompanionHatTime a working Fisch code?","No, it has most likely expired. On December 12, 2026, Beebom, Game Codes Today, CodesHub and Bloxodes listed it as expired, Roblox Den only marked it check, and the official Fisch Wiki does not list it as active."),
-("Does NorthstarCrashed still work in Fisch?","No. The official Fisch Wiki says it ended on December 7, 2026 at 12 PM ET, and Beebom, Bloxodes and Destructoid now list it as expired. Use MerryFischmas3 and SaintNick for holiday bait instead."),
-("Does the SCARLET code still work in Fisch?","No. SCARLET ended on December 15, 2026 at 11 AM ET (16:00 UTC), the expiry listed by the official Fisch Wiki and GamesRadar+. The wiki, GamesRadar+, Pocket Tactics and CodesHub now list it as expired, although a few trackers have not updated yet."),
-("Is ImFreezing a working Fisch code?","Not confirmed yet. Beebom and Bloxodes listed ImFreezing as new on December 19, 2026, but other lists checked that day do not include it, so it stays in our unverified list until more independent sources agree."),
+("Does NorthstarCrashed still work in Fisch?","No. The official Fisch Wiki says it ended on December 7, 2026 at 12 PM ET, and Beebom, Bloxodes and Destructoid now list it as expired. Use MerryFischmas3 for Peppermints instead."),
+("Does the SCARLET code still work in Fisch?","No. SCARLET ended on December 15, 2026 at 11 AM ET (16:00 UTC), the expiry listed by the official Fisch Wiki. The wiki, CodesHub and Fisch Calculator list it as expired, although Beebom, Bloxodes and Game Codes Today have not updated yet."),
+("Is ImFreezing a working Fisch code?","No. The official Fisch Wiki lists ImFreezing as expired on December 21, 2026 at 12 PM ET, and Roblox Den, Beebom, Bloxodes, CodesHub, Game Codes Today and RBX Radar list it as expired as well."),
+("Does the SaintNick code still work in Fisch?","No. As of December 29, 2026, Roblox Den, Beebom, Bloxodes, CodesHub, Game Codes Today and RBX Radar list SaintNick as expired, and the official wiki no longer shows it among active codes."),
+("What does the Chess code give in Fisch?","Chess gives a Chess Table furniture piece for your Aquarium. The official wiki added it on December 19, 2026 with version 2.15.1 and lists no level requirement and no expiry."),
 ("Does CARBON expire in Fisch?","No. The official Fisch Wiki lists CARBON, which gives the Carbon Bobber, as never expiring, and GamesRadar+ calls it a permanent code."),
 ("How do you redeem codes in Fisch?","Press Menu at the top of the screen, scroll to the Codes section at the bottom, type the code in the Type Code Here box, and press Enter. Codes are not case-sensitive, but a trailing space will break them."),
 ("Are Fisch promo codes case-sensitive?","No. The official Fisch Wiki and GamesRadar+ both say codes are not case-sensitive. Do not leave a trailing space."),
-("Do any active Fisch codes require level 25?","GamesRadar+ marks both MerryFischmas3 and SaintNick as needing level 25 or higher. CARBON has no level requirement on the official wiki."),
+("Do any active Fisch codes require level 25?","Yes. The official wiki marks MerryFischmas3 as needing level 25 or higher. ImSoGreen and ImSoRed need level 1 or higher, and Chess and CARBON have no level requirement."),
 ("Did the TurkeyTime and AdventSoon codes expire in Fisch?","Yes. The official Fisch Wiki lists both as ended on December 1, 2026 at 17:00 UTC (12 PM ET), and Beebom and RBX Radar list them as expired. Roblox Den now only marks them as check, so the official wiki is the better guide."),
 ("Does ThanksFor2MillionMembers still work in Fisch?","No. The official Fisch Wiki, GamesRadar+ and Beebom list it as expired. The wiki's expiry is November 9, 2026, at 12 PM ET. A few trackers still showed it as active."),
 ],

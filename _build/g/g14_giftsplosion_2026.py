@@ -4,9 +4,9 @@ G = dict(
 slug="roblox-giftsplosion-2026",
 title="Roblox Giftsplosion 2026: All Items & How to Get Them",
 h1="Roblox Giftsplosion 2026: All Free Items and How to Get Every One",
-desc="Get all 33+ free Roblox Giftsplosion 2026 items: all 29 featured game rewards, 4 hub lampshades, daily gift wrapping, and unwrap times. Read our full guide.",
-cat="Events", game="Roblox", date="2026-12-17", modified="2026-12-18",
-published_tz="2026-12-17T10:30:00-05:00", modified_tz="2026-12-18T12:30:00-05:00",
+desc="Get all free Roblox Giftsplosion 2026 items before the event ends December 31: 29 featured game rewards, 4 lampshades and 12 unwrapping items. Read the guide.",
+cat="Events", game="Roblox", date="2026-12-17", modified="2026-12-29",
+published_tz="2026-12-17T10:30:00-05:00", modified_tz="2026-12-29T22:30:00-05:00",
 videos=[],
 ld_type="BlogPosting", blog=True,
 cover="assets/thumbs/roblox-giftsplosion-2026.webp",
@@ -16,13 +16,15 @@ kw_secondary=["roblox giftsplosion 2026 items","how to get giftsplosion items","
 related=["roblox-items","roblox-christmas-event-2026-leak","how-to-get-free-items-roblox","roblox-promo-codes","steal-an-egg-codes","adopt-me-christmas-update-2026"],
 takeaways=[
 "<strong>Event window:</strong> The 2026 holiday event stays open <strong>December 17 through December 31</strong> inside Roblox Presents' official hub (place ID <code>132335197074703</code>).",
-"<strong>Total free items:</strong> You can unlock <strong>29 featured game avatar items</strong>, <strong>4 glowing hub lampshades</strong>, and <strong>one daily mystery gift per day</strong>—everything costs 0 Robux.",
+"<strong>Total free items:</strong> You can unlock <strong>29 featured game avatar items</strong>, <strong>4 glowing hub lampshades</strong>, <strong>12 items revealed on the first two Unwrapping Days</strong>, and <strong>one daily mystery gift per day</strong>. Roblox's official badge list names 45 item badges as of December 29. Everything costs 0 Robux.",
 "<strong>Unwrapping Days (ET):</strong> Wrapped daily gifts open together on <strong>Dec 22 at 12:00 AM ET</strong> (Dec 21, 9:00 PM PT), <strong>Dec 26 at 8:00 PM ET</strong>, and <strong>Dec 31 at 12:00 PM ET</strong>.",
 "<strong>No Robux or Plus required:</strong> You do not need Roblox Plus to claim any reward, including the Red Polka Dot Lampshade.",
 ],
 sources=[
 ("Roblox Giftsplosion hub on Roblox (place ID 132335197074703)", "https://www.roblox.com/games/132335197074703/giftsplosion"),
 ("Roblox Official Catalog API (32 verified Giftsplosion 2026 assets published by Roblox on Dec 17, 2026)", "https://www.roblox.com/catalog/95193681846480/Snow-Dog-Shoulder-Pal"),
+    ("Roblox official Giftsplosion badge list (45 item badges, checked December 29, 2026)", "https://badges.roblox.com/v1/universes/10787667405/badges?limit=100&sortOrder=Asc"),
+    ("Giftsplosion.com: Giftsplosion 2026 items (item list checked December 29, 2026)", "https://giftsplosion.com/items/"),
 ("Bloxodes: How to Get Every Free Item in Giftsplosion 2026 on Roblox (December 17, 2026)", "https://bloxodes.com/articles/roblox-giftsplosion-2026"),
 ("Beebom: How to Get All Roblox Giftsplosion 2026 Rewards (December 18, 2026)", "https://beebom.com/how-to-get-all-roblox-giftsplosion-2026-rewards/"),
 ("Output Lag: Roblox Giftsplosion 2026 All 29 Games and Unwrap Times (December 18, 2026)", "https://outputlag.com/guides/roblox-giftsplosion/"),
@@ -30,13 +32,13 @@ sources=[
 ("NamuWiki: Giftsplosion 2026 partner quests (December 18, 2026)", "https://en.namu.wiki/w/Giftsplosion%202026"),
 ],
 body="""
-<p class="lead"><strong>Roblox Giftsplosion 2026</strong> is officially live from <strong>December 17 through December 31, 2026</strong>, bringing back one of Roblox's oldest holiday traditions with <strong>29 featured game items</strong>, <strong>4 hub lampshades</strong>, and <strong>daily mystery gifts</strong> you wrap at Roblox HQ. Every single reward costs 0 Robux, and we have added dedicated item pages for all 32 catalog-listed rewards inside our <a href="roblox-items.html">Roblox Items hub</a>.</p>
+<p class="lead"><strong>Roblox Giftsplosion 2026</strong> is officially live from <strong>December 17 through December 31, 2026</strong>, bringing back one of Roblox's oldest holiday traditions with <strong>29 featured game items</strong>, <strong>4 hub lampshades</strong>, <strong>12 unwrapping-day items</strong>, and <strong>daily mystery gifts</strong> you wrap at Roblox HQ. Every single reward costs 0 Robux, and we have added dedicated item pages for all 32 catalog-listed rewards inside our <a href="roblox-items.html">Roblox Items hub</a>.</p>
 
 <aside class="gs-snap" aria-label="Roblox Giftsplosion 2026 quick facts">
 <dl class="gs-facts">
 <div><dt>Status</dt><dd><span class="gs-live"><span class="gs-dot" aria-hidden="true"></span>Live now</span></dd></div>
 <div><dt>Dates</dt><dd>Dec 17–31, 2026</dd></div>
-<div><dt>Free rewards</dt><dd>33 named items</dd></div>
+<div><dt>Free rewards</dt><dd>45 named item badges</dd></div>
 <div><dt>Unwrapping Days</dt><dd>3</dd></div>
 </dl>
 <nav class="gs-jump" aria-label="Jump to a Giftsplosion section">
@@ -213,6 +215,28 @@ body="""
 <li><strong>Tap Simulator REBORN (<a href="roblox-item-basic-pet-egg.html">Basic Pet Egg</a>):</strong> Enter Christmas World, open five elf eggs, rebirth five times, then visit Santa Greg's Workshop to hatch, paint, and pack gift boxes.</li>
 </ul>
 
+<h2 id="unwrapping-items">Items Revealed on Unwrapping Days</h2>
+<p>The daily gifts you wrap stay closed until an Unwrapping Day. Roblox's official Giftsplosion badge list has grown since launch, and giftsplosion.com reports that the new badges are the items opened on those days. As of December 29, 2026, the official list names 45 item badges, and these 12 are not among the 33 featured and lampshade items above:</p>
+<h3>Unwrapping Day 1 (December 21)</h3>
+<ul>
+<li>Body-Swap Scarf</li>
+<li>Capybara Hood</li>
+<li>Block Music Keytar</li>
+<li>Petal Dragon Tail</li>
+<li>Stained Glass Collage Hat</li>
+<li>Nooby Gift of the Starry Night</li>
+</ul>
+<h3>Unwrapping Day 2 (December 26)</h3>
+<ul>
+<li>Valkbot V.R20</li>
+<li>Sparkletime Gift Bow</li>
+<li>Starwoven Hood</li>
+<li>Arctic Aviator Cap</li>
+<li>Cloak of the Festive Valkyrie</li>
+<li>Builder's Gift of Classic Memes</li>
+</ul>
+<p>giftsplosion.com says five items on each day came from the daily gift boxes and the last one on each list was the extra item for the most popular box design. That split is a community report. The final Unwrapping Day is December 31, 2026 at 12:00 PM ET, and it may reveal more items. These 12 do not have item pages in our Items hub yet.</p>
+
 <h2 id="hub-lampshades">How to Get All 4 Giftsplosion Lampshades in the Hub</h2>
 <p>Four glowing lampshade hats are launched directly inside the Giftsplosion hub. You earn each one simply by standing in the same hub server when an eligible player fires their launcher and walking over to pick up the lampshade that lands near you.</p>
 <div class="tw"><table>
@@ -228,7 +252,7 @@ body="""
 """,
 faq=[
 ("When does Roblox Giftsplosion 2026 end?", "Roblox Giftsplosion 2026 runs from December 17 through December 31, 2026. The final community unwrapping takes place on December 31, 2026 at 12:00 PM ET (9:00 AM PT)."),
-("How many free items are in Roblox Giftsplosion 2026?", "There are 29 featured game avatar items and 4 hub lampshade hats—33 named catalog items—plus up to 15 daily mystery gifts if you wrap one box every day from December 17 to December 31."),
+("How many free items are in Roblox Giftsplosion 2026?", "Roblox's official badge list names 45 item badges as of December 29, 2026: 29 featured game avatar items, 4 hub lampshade hats and 12 items revealed on the December 21 and December 26 Unwrapping Days. Daily mystery gifts are wrapped once a day from December 17 to December 31."),
 ("Do I need Robux or Roblox Plus to get Giftsplosion 2026 items?", "No. Every item in Roblox Giftsplosion 2026 costs 0 Robux. Roblox Plus only lets subscribers launch the Red Polka Dot Lampshade, and free players in the same server can catch it without paying."),
 ("Why does a featured game pedestal say Failed to claim in the hub?", "The hub pedestal checks whether your account owns that game's Giftsplosion event badge. Finish the quest inside the partner game until the badge pops up, then return to the hub and press Claim."),
 ("When do wrapped daily gifts open in Giftsplosion 2026?", "Wrapped daily gifts open together on three Unwrapping Days: December 22 at 12:00 AM ET (Dec 21 at 9:00 PM PT), December 26 at 8:00 PM ET, and December 31 at 12:00 PM ET."),

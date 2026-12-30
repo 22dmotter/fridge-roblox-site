@@ -105,7 +105,7 @@ ART["roblox-hollow-event-guide"] = dict(h2="How I Followed the Hollow Event Leak
  ]),
 ])
 
-ART["huzz-valley-codes"] = dict(h2="How I Redeemed the Huzz Valley Codes", watch="aQiNgABeUtg", parts=[
+ART["huzz-valley-codes"] = dict(updated="2026-12-29", updated_tz="2026-12-29T22:30:00-05:00", h2="How I Redeemed the Huzz Valley Codes", watch="aQiNgABeUtg", parts=[
  ("Redeeming them in the lobby", [
   ("Open your menu and click Codes. I did this from the lobby, and a round started while I was redeeming that took forever, so I had to rejoin the game.", [("aQiNgABeUtg", "0:00"), ("aQiNgABeUtg", "1:00")]),
   ("The candy code gave me candy corn and coins, and another code gave me five wheel spins, which I thought was a little overpowered. One more gave gem boosts, a free emote and a bunch of gems.", [("aQiNgABeUtg", "0:30"), ("aQiNgABeUtg", "1:00")]),
